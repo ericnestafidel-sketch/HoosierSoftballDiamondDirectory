@@ -1,0 +1,32 @@
+# Indexing plan — Hoosier Softball Diamond Directory
+
+Goal: get indexed from day one. Search traffic is what converts; do not leave this for later.
+
+## Once the site is live (Vercel deploy done)
+1. Google Search Console: add the property `https://hoosier-softball-diamond-directory.vercel.app/` (URL-prefix), signed in as hoosierdiamonddirectory@gmail.com.
+2. Take the HTML verification file Google gives, put it in the repo root, commit + push, then verify the property in Search Console. (The baseball site's file `googlee103a23f0f84c2b7.html` is for the baseball property only — the softball property gets its own file.)
+3. Submit sitemap: `https://hoosier-softball-diamond-directory.vercel.app/sitemap.xml`.
+4. Request indexing, PACED — start with the most important pages first.
+
+## Pacing (lesson from the baseball directory)
+- Google discovered all 46 baseball pages from the sitemap but indexed only 1 at first.
+- The daily indexing-request quota ran out after the homepage — the other 9 top pages got blocked.
+- So: request 1–2 pages per day, in this order, and do not burn the quota on low-value pages:
+  1. `/` (home)
+  2. `/tournaments.html`
+  3. `/tournaments-10u.html`
+  4. `/tournaments-12u.html`
+  5. `/tournaments-14u.html`
+  6. `/tournaments-adult.html` (once live)
+  7. `/best-bat.html`
+  8. `/bat-sizing.html`
+  9. `/cages.html`
+  10. `/hotels.html` (once live)
+  11. `/first-season.html`
+  12. `/how.html`
+- Expect indexing to take weeks. Sitemap discovery does most of the work over time; manual requests just seed the top pages.
+
+## Ongoing
+- Keep `sitemap.xml` updated in build.py every time a page is added (it is generated from the BUILT set — verify the count after each build).
+- Re-check indexing weekly (Fridays, alongside the baseball directory's weekly Search Console check): Indexing report (indexed vs not indexed), Performance (clicks/impressions), and any new coverage issues.
+- If a page is discovered but not indexed after 2–3 weeks, check it renders (real browser), check it is in the sitemap, and re-request it once.

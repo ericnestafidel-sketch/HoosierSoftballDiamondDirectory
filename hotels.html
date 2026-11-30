@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="logo.webp" />
+    <title>Hotels for Indiana Softball Tournaments | Hoosier Softball Diamond Directory</title>
+    <meta name="description" content="Where to stay for an Indiana softball tournament weekend — mid-range hotels near the fields in Indianapolis, Fort Wayne, Evansville, South Bend, and Columbus." />
+    <link rel="canonical" href="https://hoosier-softball-diamond-directory.vercel.app/hotels.html" />
+    <meta property="og:title" content="Hotels for Indiana Softball Tournaments | Hoosier Softball Diamond Directory" />
+    <meta property="og:description" content="Where to stay for an Indiana softball tournament weekend — mid-range hotels near the fields in Indianapolis, Fort Wayne, Evansville, South Bend, and Columbus." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hoosier-softball-diamond-directory.vercel.app/hotels.html" />
+    <meta property="og:image" content="https://hoosier-softball-diamond-directory.vercel.app/logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <script defer src="/_vercel/insights/script.js"></script>
+<style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #f5f1e8;
+        --surface: #fffdf7;
+        --surface2: #efe9da;
+        --ink: #1d2534;
+        --muted: #5a6373;
+        --line: #ddd3bd;
+        --navy: #152a44;
+        --navy2: #0e1e33;
+        --red: #b23a26;
+        --red-ink: #9c3220;
+        --gold: #c08a1e;
+        --chip: #ece4cf;
+        --ok: #2e6b34;
+        --okbg: #e2efdd;
+        --warnbg: #f7ecd2;
+        --shadow: 0 10px 28px rgba(21, 42, 68, .12);
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.12; margin: 0; }
+      p { margin: 0; }
+      a { color: var(--red-ink); }
+      button { font: inherit; cursor: pointer; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+      /* ---------- header / nav ---------- */
+      header.site {
+        background: linear-gradient(180deg, var(--navy), var(--navy2));
+        color: #f3efe3;
+        position: sticky; top: 0; z-index: 40;
+        box-shadow: 0 2px 14px rgba(0,0,0,.25);
+      }
+      .brandrow { display: flex; align-items: center; gap: 12px; padding: 12px 0 4px; flex-wrap: wrap; }
+      .ball {
+        width: 38px; height: 38px; border-radius: 50%; flex: none;
+        background: #f5e942; position: relative;
+        box-shadow: inset 0 0 0 2px rgba(21,42,68,.15);
+      }
+      .ball::before, .ball::after {
+        content: ""; position: absolute; top: 4px; bottom: 4px; width: 12px;
+        border: 2px dashed #b23a26; border-radius: 50%;
+      }
+      .ball::before { left: 2px; border-right: none; }
+      .ball::after { right: 2px; border-left: none; }
+      .brandname { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: 1.28rem; letter-spacing: .01em; }
+      .brandname span { color: #e8b23a; }
+      .brandname span.drafttag { color: #231a04; }
+      .brandsub { font-size: .78rem; color: #c9d2de; margin-left: auto; text-align: right; }
+      .drafttag {
+        display: inline-block; background: #e8b23a; color: #231a04; font-weight: 800;
+        font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; line-height: 1.5;
+        padding: 3px 10px; border-radius: 999px; vertical-align: 3px; margin-left: 8px;
+      }
+      nav.pages { display: flex; gap: 2px; flex-wrap: nowrap; overflow-x: auto; padding: 8px 0 10px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, #000 94%, transparent 100%); }
+      nav.pages::-webkit-scrollbar { display: none; }
+      nav.pages button {
+        flex: none; background: transparent; border: 1px solid transparent; color: #dbe2ec;
+        padding: 7px 12px; border-radius: 999px; font-size: .86rem; font-weight: 600; min-height: 36px;
+        white-space: nowrap;
+      }
+      nav.pages button:hover { background: rgba(255,255,255,.1); color: #fff; }
+      nav.pages button[aria-current="page"] { background: #f3efe3; color: #152a44; }
+
+      /* ---------- pages ---------- */
+      .page { display: none; padding: 26px 0 54px; }
+      .page.active { display: block; }
+      .pagetitle { font-size: clamp(1.7rem, 4.5vw, 2.5rem); font-weight: 900; margin-bottom: 8px; }
+      .lede { color: var(--muted); max-width: 62ch; font-size: 1.02rem; }
+      .crumb { font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--red-ink); margin-bottom: 10px; }
+
+      /* ---------- hero ---------- */
+      .hero { position: relative; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 22px;  background: #0f2a4a; }
+      .hero img { display: block; width: 100%; height: clamp(210px, 38vw, 340px); object-fit: cover; }
+      .hero .overlay {
+        position: absolute; inset: auto 0 0 0; padding: 20px 22px;
+        background: linear-gradient(180deg, transparent, rgba(9, 20, 36, .88) 55%);
+        color: #f6f2e6;
+      }
+      .hero h1 { font-size: clamp(1.65rem, 5vw, 2.6rem); font-weight: 900; max-width: 18ch; }
+      .hero p { color: #d8dee8; max-width: 56ch; margin-top: 6px; font-size: .98rem; }
+
+      /* ---------- search & filters ---------- */
+      .searchbar {
+        display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 12px; box-shadow: var(--shadow); margin-bottom: 20px;
+      }
+      .searchbar input[type="search"] {
+        flex: 1 1 220px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px;
+        background: var(--bg); color: var(--ink); font: inherit; min-height: 40px;
+      }
+      .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+      .chipbtn {
+        border: 1px solid var(--line); background: var(--chip); color: var(--ink);
+        border-radius: 999px; padding: 6px 13px; font-size: .84rem; font-weight: 700; min-height: 36px;
+      }
+      .chipbtn[aria-pressed="true"] { background: var(--navy); color: #f3efe3; border-color: var(--navy); }
+      .resultcount { font-size: .85rem; color: var(--muted); margin: 0 0 12px; }
+
+      /* ---------- cards ---------- */
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px;
+      }
+      .card h3 { font-size: 1.12rem; font-weight: 600; }
+      .card .meta { font-size: .86rem; color: var(--muted); }
+      .card .note { font-size: .92rem; }
+      .cardfoot { margin-top: auto; padding-top: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .fee { font-weight: 800; }
+      .tag {
+        font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+        background: var(--chip); border-radius: 5px; padding: 3px 7px; color: var(--ink);
+      }
+      .tag.red { background: var(--red); color: #fff; }
+      .afflink { font-weight: 700; font-size: .9rem; }
+      .affnote { font-size: .72rem; color: var(--muted); }
+
+      .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+      .tile {
+        text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px; color: var(--ink); display: block; width: 100%;
+      }
+      .tile:hover { border-color: var(--red); }
+      .tile .t { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.08rem; display: block; margin-bottom: 4px; }
+      .tile .d { font-size: .87rem; color: var(--muted); display: block; }
+      .tile .n { font-size: .72rem; font-weight: 800; color: var(--red-ink); letter-spacing: .07em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+
+      section.block { margin-top: 34px; }
+      section.block > h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
+      section.block > .sub { color: var(--muted); max-width: 64ch; margin-bottom: 14px; }
+
+      /* ---------- steps / how it works ---------- */
+      .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; counter-reset: step; }
+      .step { background: var(--surface2); border-radius: 12px; padding: 16px; }
+      .step .num {
+        counter-increment: step; font-family: "Fraunces", Georgia, serif; font-weight: 900;
+        font-size: 1.5rem; color: var(--red-ink); display: block; margin-bottom: 4px;
+      }
+      .step .num::before { content: counter(step, decimal-leading-zero); }
+      .step h3 { font-size: 1rem; margin-bottom: 4px; }
+      .step p { font-size: .88rem; color: var(--muted); }
+
+      .queue { display: flex; flex-direction: column; gap: 12px; }
+      .qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+      .qcard h3 { font-size: 1.02rem; font-family: "Public Sans", sans-serif; font-weight: 800; }
+      .qcard .to { font-size: .85rem; color: var(--muted); margin: 2px 0 8px; }
+      .qcard .body { font-size: .92rem; background: var(--bg); border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; }
+      .qactions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+      .btn {
+        border-radius: 8px; padding: 8px 16px; font-weight: 800; font-size: .9rem; min-height: 40px;
+        border: 1px solid var(--navy); background: var(--navy); color: #f3efe3;
+      }
+      .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn:disabled { opacity: .45; cursor: default; }
+      .status { font-size: .85rem; font-weight: 700; }
+      .status.ok { color: var(--ok); }
+      .status.hold { color: var(--gold); }
+      .gatebar {
+        display: flex; gap: 10px; align-items: flex-start; background: var(--warnbg);
+        border-radius: 10px; padding: 12px 14px; font-size: .92rem; margin-bottom: 16px;
+      }
+      .gatebar strong { white-space: nowrap; }
+
+      /* ---------- gear & guides ---------- */
+      .gearhero { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 20px; }
+      .gearhero img { display: block; width: 100%; height: clamp(180px, 30vw, 260px); object-fit: cover; }
+      .pick { border-top: 3px solid var(--red); }
+      .pick .why { font-size: .92rem; }
+      .pick .price { font-size: 1.05rem; font-weight: 800; }
+      .prose { max-width: 68ch; }
+      .prose h2 { font-size: 1.35rem; font-weight: 900; margin: 26px 0 8px; }
+      .prose h2:first-child { margin-top: 0; }
+      .prose p { margin-bottom: 12px; }
+      .prose ul { margin: 0 0 12px; padding-left: 20px; }
+      .prose li { margin-bottom: 6px; }
+      .callout { background: var(--surface2); border-radius: 10px; padding: 14px 16px; margin: 16px 0; font-size: .95rem; }
+      .callout strong { display: block; margin-bottom: 3px; }
+
+      table.costs { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: .94rem; }
+      table.costs th, table.costs td { padding: 11px 13px; text-align: left; vertical-align: top; }
+      table.costs thead th { background: var(--navy); color: #f3efe3; font-family: "Public Sans", sans-serif; font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; }
+      table.costs tbody tr + tr td { border-top: 1px solid var(--line); }
+      table.costs td.amt { font-weight: 800; white-space: nowrap; }
+      @media (max-width: 560px) {
+        table.costs td.amt { white-space: normal; }
+        .brandsub { display: none; }
+        .hero img { height: 150px; }
+        .hero .overlay { position: static; background: var(--navy2); padding: 16px 18px 18px; }
+        .hero h1 { font-size: 1.5rem; }
+      }
+
+      /* ---------- featured / spotlight ---------- */
+      .feature {
+        background: linear-gradient(135deg, var(--navy), var(--navy2)); color: #f3efe3;
+        border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); margin: 0 0 20px;
+        display: flex; gap: 18px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      }
+      .feature h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
+      .feature p { color: #d8dee8; max-width: 58ch; font-size: .96rem; }
+      .feature .cta { display: flex; gap: 8px; flex-wrap: wrap; flex: none; }
+      .feature .btn.light { background: #e8b23a; border-color: #e8b23a; color: #231a04; }
+      .feature .btn.outline { background: transparent; border-color: rgba(255,255,255,.45); color: #f3efe3; }
+      .spotlight { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 12px; padding: 18px; }
+      .spotlight h3 { font-size: 1.2rem; margin-bottom: 6px; }
+      .datelist { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+      .dateitem { background: var(--surface2); border-radius: 10px; padding: 12px 14px; }
+      .dateitem strong { display: block; font-size: .98rem; }
+      .dateitem span { font-size: .84rem; color: var(--muted); }
+      .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+
+      /* ---------- glove sizing & positions ---------- */
+      .agegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+      .agecard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; }
+      .agecard .age { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: 1.18rem; display: block; }
+      .agecard .level { font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--red-ink); display: block; margin-bottom: 8px; }
+      .agecard dl { margin: 0; font-size: .88rem; }
+      .agecard dl div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px solid var(--line); }
+      .agecard dt { color: var(--muted); }
+      .agecard dd { margin: 0; font-weight: 800; text-align: right; white-space: nowrap; }
+      .agecard .tip { font-size: .84rem; color: var(--muted); margin-top: 9px; }
+      .posgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+      .poscard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+      .poscard h3 { font-size: 1.12rem; font-weight: 600; }
+      .poscard .spec { font-size: .84rem; font-weight: 700; color: var(--ink); background: var(--surface2); border-radius: 8px; padding: 8px 10px; }
+      .poscard p { font-size: .92rem; }
+      .poscard .buy { font-size: .9rem; }
+      .poscard .buy strong { color: var(--ok); }
+      .poscard .skip strong { color: var(--red-ink); }
+      .poscard .cardfoot { margin-top: auto; }
+
+      footer.site { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--muted); font-size: .85rem; margin-top: 10px; }
+      footer.site .wrap { display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+      .empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 22px; color: var(--muted); }
+    
+      /* split-site additions: nav/tiles are real links now, same look as the buttons */
+      .pages a { flex: none; background: transparent; border: 1px solid transparent; color: #dbe2ec;
+        padding: 7px 12px; border-radius: 999px; font-size: .86rem; font-weight: 600; min-height: 36px;
+        display: inline-flex; align-items: center; text-decoration: none; }
+      .pages a:hover { background: rgba(255,255,255,.1); color: #fff; }
+      .pages a[aria-current="page"] { background: #f3efe3; color: #152a44; }
+      a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+      a.tile { text-decoration: none; }
+    
+      /* ---------- mobile nav: hamburger toggle ---------- */
+      .nav-toggle { display: none; }
+      @media (max-width: 860px) {
+        .nav-toggle {
+          display: inline-flex; align-items: center; gap: 8px;
+          background: transparent; border: 1px solid rgba(255,255,255,.35); color: #f3efe3;
+          border-radius: 8px; padding: 8px 12px; font-size: .95rem; font-weight: 700;
+          min-height: 40px; margin: 4px 0 10px; cursor: pointer;
+        }
+        .nav-toggle:hover { background: rgba(255,255,255,.1); }
+        nav.pages {
+          display: none; flex-direction: column; align-items: stretch; gap: 2px;
+          padding: 0 0 10px; max-height: calc(100vh - 130px); overflow-y: auto;
+        }
+        header.site.nav-open nav.pages { display: flex; }
+        nav.pages a { justify-content: flex-start; }
+      }
+    
+      /* ---------- redesign pass, Nov 27: cleaner cards, tiles, spacing ---------- */
+      .tile { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+      .tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--red); }
+      .tile .eyebrow { font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--red-ink); display: block; margin-bottom: 6px; }
+      .tile .meta { font-size: .78rem; color: var(--muted); display: block; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+      .hero { margin-bottom: 16px; }
+      section.block { margin-top: 28px; }
+      .card { transition: border-color .15s ease; }
+      .card:hover { border-color: var(--red); }
+      .quicklinks { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 20px; font-size: .88rem; color: var(--muted); }
+      .quicklinks span { font-weight: 700; }
+      .quicklinks a { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-weight: 700; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
+      .quicklinks a:hover { border-color: var(--red); color: var(--red-ink); }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 26px 0 4px; }
+      .stats > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 10px; text-align: center; }
+      .stats strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.6rem; font-weight: 900; color: var(--navy); }
+      .stats span { font-size: .82rem; color: var(--muted); font-weight: 700; }
+      .golinks { font-size: 1rem; line-height: 2.1; }
+      .golinks a { font-weight: 700; }
+      .hero .searchbar { margin: 14px 0 0; }
+      .hero .searchbar input[type="search"] { background: #fff; }
+      @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+  </head>
+  <body>
+<header class="site">
+      <div class="wrap">
+        <div class="brandrow">
+          <div class="ball" aria-hidden="true"></div>
+          <div class="brandname">Hoosier Softball <span>Diamond Directory</span></div>
+          <div class="brandsub">Youth softball in Indiana &mdash; tournaments,<br />training, gear &amp; straight answers</div>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="topnav">&#9776; Menu</button>
+        <nav class="pages" id="topnav" aria-label="Directory pages"><a href="index.html">Home</a><a href="tournaments.html">Tournaments</a><a href="tournaments-adult.html">Adult Tournaments</a><a href="cages.html">Cages Near Me</a><a href="best-bat.html">Best Bats</a><a href="bat-sizing.html">Bat Sizing</a><a href="hotels.html" aria-current="page">Hotels</a><a href="first-season.html">First Season</a><a href="how.html">How It Works</a></nav>
+      </div>
+    </header>
+    <main class="wrap">
+<section class="page active" data-page="hotels">
+        <div class="crumb">Tournament travel</div>
+        <h1 class="pagetitle">Hotels for Indiana Softball Tournaments</h1>
+        <p class="lede">Where to stay for an Indiana softball tournament weekend &mdash; mid-range hotels near the fields in Indianapolis/Westfield, Fort Wayne, Evansville, South Bend, and Columbus. Prices are starting figures from the named source, not guaranteed tournament-weekend rates &mdash; tournament weekends run higher, especially in Westfield and on Notre Dame football weekends in South Bend.</p>
+        <div style="height:16px"></div>
+        <p class="note">Hotel links are plain links for now &mdash; the site&rsquo;s Priceline and Booking.com applications (via the shared CJ account) are pending. Once they approve, these become tracked links from the same accounts as the baseball directory. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        <div style="height:16px"></div>
+<section class="block" id="indianapolis-westfield">
+          <h2>Indianapolis / Westfield</h2>
+          <p class="sub">Two clusters about 30 miles apart: Grand Park in Westfield, and Indy Sports Park on the south side. Book Westfield for Grand Park weekends — it sells out first.</p>
+          <div class="grid">
+<article class="card pick">
+          <h3>Holiday Inn Express & Suites Westfield – Indianapolis</h3>
+          <p class="meta">Westfield, near Grand Park &middot; ~1.1 miles to Grand Park</p>
+<p class="meta">18975 Sunny Dr, Westfield, IN 46074</p>          <p class="why">Heated indoor pool, free hot breakfast, suites sleeping 6.</p>
+          <div class="cardfoot"><span class="price">Price not published in sources checked</span><a class="afflink" href="https://www.ihg.com/holidayinnexpress/hotels/us/en/westfield/indwf/hoteldetail" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>SpringHill Suites by Marriott Indianapolis Westfield</h3>
+          <p class="meta">Westfield, near Grand Park &middot; ~1.2 miles to Grand Park</p>
+<p class="meta">19317 Westmore Ln, Westfield, IN</p>          <p class="why">Suites, free breakfast, indoor pool.</p>
+          <div class="cardfoot"><span class="price">Price not published in sources checked</span><a class="afflink" href="https://www.marriott.com/en-us/hotels/indsw-springhill-suites-indianapolis-westfield/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Hampton Inn Westfield Indianapolis</h3>
+          <p class="meta">Westfield, near Grand Park &middot; ~1.3 miles to Grand Park</p>
+<p class="meta">17400 Wheeler Rd, Westfield, IN</p>          <p class="why">Free breakfast, indoor pool.</p>
+          <div class="cardfoot"><span class="price">Price not published in sources checked</span><a class="afflink" href="https://www.hilton.com/en/hotels/indwehx-hampton-westfield-indianapolis/?SEO_id=GMB-AMER-HX-INDWEHX" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Wyndham Westfield</h3>
+          <p class="meta">Westfield, near Grand Park &middot; Steps from Grand Park</p>
+<p class="meta">18592 Carousel Ln, Westfield, IN</p>          <p class="why">Heated indoor pool, on-site restaurant.</p>
+          <div class="cardfoot"><span class="price">Price not published in sources checked</span><a class="afflink" href="https://www.wyndhamhotels.com/" target="_blank" rel="noopener">Search Wyndham — Westfield, IN</a></div>
+        </article>
+<article class="card pick">
+          <h3>Holiday Inn Express Indianapolis South</h3>
+          <p class="meta">South side, near Indy Sports Park &middot; ~7 min / 3.8 miles to Indy Sports Park</p>
+<p class="meta">5151 S East St, Indianapolis, IN 46227</p>          <p class="why">Free hot breakfast, indoor pool.</p>
+          <div class="cardfoot"><span class="price">Typically $81–$98/night (Google Hotels); from $71/night (KAYAK) — rates vary sharply by date</span><a class="afflink" href="https://www.kayak.com/Indianapolis-Hotels-Holiday-Inn-Express-Indianapolis-South.96559.ksp" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Comfort Suites Southport</h3>
+          <p class="meta">Southport / south side, near Indy Sports Park &middot; ~11 min / 5.3 miles to Indy Sports Park</p>
+<p class="meta">4125 Kildeer Dr, Indianapolis, IN 46237</p>          <p class="why">All suites, free hot breakfast, indoor heated pool.</p>
+          <div class="cardfoot"><span class="price">$86/night (Travelocity, Dec 3–4 dates)</span><a class="afflink" href="https://tourneyguides.com/indy-sports-park-indianapolis" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+          </div>
+        </section>
+<section class="block" id="fort-wayne">
+          <h2>Fort Wayne</h2>
+          <p class="sub">The Plex South is at 5702 Engle Rd in southwest Fort Wayne. The closest hotels are the W Jefferson Blvd / I-69 corridor, 2–3.5 miles away. The north-side cluster is ~12 miles out — not listed.</p>
+          <div class="grid">
+<article class="card pick">
+          <h3>SpringHill Suites Fort Wayne Southwest</h3>
+          <p class="meta">Southwest Fort Wayne, near The Plex South &middot; ~2.15 miles / 4-min drive to The Plex South</p>
+<p class="meta">7777 W Jefferson Blvd</p>          <p class="why">Free breakfast, pool, suites.</p>
+          <div class="cardfoot"><span class="price">From $149/night (Hotels4Teams)</span><a class="afflink" href="https://www.hotels4teams.com/venues/the-plex-south-fortwayne-in-46804/" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Fairfield Inn & Suites Fort Wayne Southwest</h3>
+          <p class="meta">Southwest Fort Wayne, near The Plex South &middot; ~2.19 miles to The Plex South</p>
+<p class="meta">7737 W Jefferson Blvd</p>          <p class="why">Free breakfast, pool.</p>
+          <div class="cardfoot"><span class="price">From $148/night (Hotels4Teams)</span><a class="afflink" href="https://www.hotels4teams.com/venues/the-plex-south-fortwayne-in-46804/" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Hampton Inn Ft. Wayne–Southwest</h3>
+          <p class="meta">Southwest Fort Wayne, near The Plex South &middot; ~2 miles to The Plex South</p>
+<p class="meta">8219 W Jefferson Blvd</p>          <p class="why">TripAdvisor’s #1 Best Value near The Plex South, free breakfast, pool.</p>
+          <div class="cardfoot"><span class="price">Price not published in sources checked</span><a class="afflink" href="https://www.tripadvisor.ie/HotelsNear-g37114-d28187415-The_Plex_South-Fort_Wayne_Indiana.html" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Holiday Inn Express & Suites Fort Wayne</h3>
+          <p class="meta">Southwest Fort Wayne, near The Plex South &middot; ~3.6 km to The Plex South</p>
+<p class="meta">5915 Ellison Rd</p>          <p class="why">Free breakfast, pool.</p>
+          <div class="cardfoot"><span class="price">Price not published in sources checked</span><a class="afflink" href="https://www.tripadvisor.ie/HotelsNear-g37114-d28187415-The_Plex_South-Fort_Wayne_Indiana.html" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Residence Inn by Marriott Fort Wayne Southwest</h3>
+          <p class="meta">Southwest Fort Wayne, near The Plex South &middot; ~2.37 miles to The Plex South</p>
+          <p class="why">Suites with kitchens, free breakfast, pool.</p>
+          <div class="cardfoot"><span class="price">From $152/night (Hotels4Teams)</span><a class="afflink" href="https://www.hotels4teams.com/venues/the-plex-south-fortwayne-in-46804/" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Hilton Garden Inn Fort Wayne</h3>
+          <p class="meta">Southwest Fort Wayne, near The Plex South &middot; ~3.5 miles to The Plex South</p>
+<p class="meta">8615 US 24 West</p>          <p class="why">On-site restaurant, pool.</p>
+          <div class="cardfoot"><span class="price">From $155/night (Hotels4Teams)</span><a class="afflink" href="https://www.hotels4teams.com/venues/the-plex-south-fortwayne-in-46804/" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+          </div>
+        </section>
+<section class="block" id="evansville">
+          <h2>Evansville</h2>
+          <p class="sub">Deaconess Sports Park is on the north side (4300 Heckel Rd). No hotel cluster sits at the park — the practical base is the east-side I-69 cluster, about a 15-minute drive.</p>
+          <div class="grid">
+<article class="card pick">
+          <h3>Hampton Inn Evansville</h3>
+          <p class="meta">East side, near Deaconess Sports Park &middot; ~14 min / 6.8 miles to the park</p>
+<p class="meta">8000 Eagle Crest Blvd, Evansville, IN 47715</p>          <p class="why">Free hot breakfast, heated indoor pool.</p>
+          <div class="cardfoot"><span class="price">Roughly $75–$120/night starting range (sources vary by date)</span><a class="afflink" href="https://tourneyguides.com/deaconess-sports-park-evansville" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Fairfield Inn Evansville East</h3>
+          <p class="meta">East side, near Deaconess Sports Park &middot; ~14 min / 6.7 miles to the park</p>
+<p class="meta">7879 Eagle Crest Blvd, Evansville, IN 47715</p>          <p class="why">Free breakfast, seasonal outdoor pool.</p>
+          <div class="cardfoot"><span class="price">From $100/night</span><a class="afflink" href="https://tourneyguides.com/deaconess-sports-park-evansville" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Drury Inn & Suites Evansville East</h3>
+          <p class="meta">East side, near Deaconess Sports Park &middot; ~15 min to the park</p>
+<p class="meta">100 N Cross Pointe Blvd, Evansville, IN</p>          <p class="why">Free hot breakfast plus free evening Kickback dinner/drinks, indoor pool and hot tub — strong family value.</p>
+          <div class="cardfoot"><span class="price">From $108/night</span><a class="afflink" href="https://www.druryhotels.com/locations/evansville-in/drury-inn-and-suites-evansville-east" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Hilton Garden Inn Evansville</h3>
+          <p class="meta">East side, near Deaconess Sports Park &middot; ~15 min / 6.8 miles to the park</p>
+<p class="meta">220 Eagle Crest Dr, Evansville, IN 47715</p>          <p class="why">On-site restaurant, indoor pool.</p>
+          <div class="cardfoot"><span class="price">From $130/night</span><a class="afflink" href="https://www.hilton.com/en/hotels/evvevgi-hilton-garden-inn-evansville/?SEO_id=GMB-AMER-GI-EVVEVGI" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Courtyard by Marriott Evansville East</h3>
+          <p class="meta">East side, near Deaconess Sports Park &middot; ~15 min to the park</p>
+<p class="meta">8105 E Walnut St, Evansville, IN</p>          <p class="why">On-site restaurant, pool.</p>
+          <div class="cardfoot"><span class="price">From $103/night</span><a class="afflink" href="https://www.marriott.com/en-us/hotels/evvcy-courtyard-evansville-east/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+          </div>
+        </section>
+<section class="block" id="south-bend">
+          <h2>South Bend</h2>
+          <p class="sub">Maurice Matthys Ball Park is on the south side with no hotel cluster beside it. The practical bases are the Notre Dame area and Mishawaka–Granger, both a 15–25 minute drive.</p>
+          <div class="grid">
+<article class="card pick">
+          <h3>Holiday Inn Express & Suites South Bend – Notre Dame Univ.</h3>
+          <p class="meta">Notre Dame area, north South Bend &middot; ~15–20 min drive to Matthys Park</p>
+<p class="meta">120 N Dixie Way, South Bend, IN</p>          <p class="why">Indoor pool and hot tub, free breakfast.</p>
+          <div class="cardfoot"><span class="price">Price not published in sources checked</span><a class="afflink" href="https://www.ihg.com/holidayinnexpress/hotels/us/en/south-bend/sbnrs/hoteldetail" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Fairfield Inn & Suites South Bend at Notre Dame</h3>
+          <p class="meta">Notre Dame area, north South Bend &middot; ~15–20 min drive to Matthys Park</p>
+<p class="meta">1220 E Angela Blvd, South Bend, IN 46617</p>          <p class="why">Across from Notre Dame, free breakfast.</p>
+          <div class="cardfoot"><span class="price">Price not published in sources checked</span><a class="afflink" href="https://www.gameday.irish/travel/travel.html" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Embassy Suites by Hilton South Bend at Notre Dame</h3>
+          <p class="meta">Notre Dame area, north South Bend &middot; ~15–20 min drive to Matthys Park</p>
+<p class="meta">1140 E Angela Blvd, South Bend, IN 46617</p>          <p class="why">All-suite hotel (good for families), at Eddy Street Commons.</p>
+          <div class="cardfoot"><span class="price">Price not published in sources checked</span><a class="afflink" href="https://www.gameday.irish/travel/travel.html" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>DoubleTree by Hilton South Bend</h3>
+          <p class="meta">Downtown South Bend &middot; ~15 min drive to Matthys Park</p>
+<p class="meta">123 N Dr Martin Luther King Jr Blvd, South Bend, IN</p>          <p class="why">Heated indoor pool, on-site restaurant, skywalk to Century Center.</p>
+          <div class="cardfoot"><span class="price">Price not published in sources checked</span><a class="afflink" href="https://www.hilton.com/en/hotels/sbnsbdt-doubletree-south-bend/" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Hampton Inn & Suites Mishawaka/South Bend at Heritage Square</h3>
+          <p class="meta">Mishawaka/Granger, east of South Bend &middot; ~20–25 min drive to Matthys Park</p>
+<p class="meta">7347 Heritage Square Dr, Granger, IN 46530</p>          <p class="why">Free hot breakfast, heated indoor pool, walkable shops/restaurants.</p>
+          <div class="cardfoot"><span class="price">From $147/night (Trip.com)</span><a class="afflink" href="https://www.hilton.com/en/hotels/sbnsqhx-hampton-suites-mishawaka-south-bend-at-heritage-square/?SEO_id=GMB-AMER-HX-SBNSQHX" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+          </div>
+        </section>
+<section class="block" id="columbus">
+          <h2>Columbus</h2>
+          <p class="sub">Ceraland Sports Complex is southeast of town and Dunn Stadium is near downtown. The practical base is the I-65 / Jonathan Moore Pike cluster on the west side, a short drive to both.</p>
+          <div class="grid">
+<article class="card pick">
+          <h3>Holiday Inn Columbus</h3>
+          <p class="meta">West side / I-65, near Ceraland & Dunn Stadium &middot; Near both venues</p>
+<p class="meta">2485 W Jonathan Moore Pike, Columbus, IN</p>          <p class="why">Outdoor heated pool, restaurant; the hotel names Dunn Stadium and Ceraland as nearby.</p>
+          <div class="cardfoot"><span class="price">From $139/night (Budget Your Trip)</span><a class="afflink" href="https://www.ihg.com/holidayinn/hotels/us/en/columbus/clujm/hoteldetail" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Fairfield Inn & Suites Columbus, IN</h3>
+          <p class="meta">West side / I-65, near Ceraland & Dunn Stadium &middot; Near both venues</p>
+<p class="meta">2820 Merchants Mile, Columbus, IN 47201</p>          <p class="why">Free breakfast, indoor pool.</p>
+          <div class="cardfoot"><span class="price">From $115/night (KAYAK)</span><a class="afflink" href="https://www.marriott.com/en-us/hotels/bmgcf-fairfield-inn-and-suites-columbus-in/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Residence Inn by Marriott Columbus</h3>
+          <p class="meta">West side / State Rd 46, near Ceraland & Dunn Stadium &middot; Near both venues</p>
+<p class="meta">4525 W State Rd 46, Columbus, IN</p>          <p class="why">Suites with kitchens, free breakfast.</p>
+          <div class="cardfoot"><span class="price">From $175/night (Budget Your Trip)</span><a class="afflink" href="https://www.marriott.com/en-us/hotels/bmgri-residence-inn-columbus/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>La Quinta Inn & Suites Columbus – Edinburgh</h3>
+          <p class="meta">West side / I-65, near Ceraland & Dunn Stadium &middot; Near both venues</p>
+<p class="meta">101 Carrie Ln, Columbus, IN</p>          <p class="why">Free breakfast, pool.</p>
+          <div class="cardfoot"><span class="price">Price not published in sources checked</span><a class="afflink" href="https://www.wyndhamhotels.com/laquinta/columbus-indiana/la-quinta-columbus-edinburgh/overview?CID=LC%3A6ysy27krtpcrqev%3A7363&iata=00093796" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+<article class="card pick">
+          <h3>Hotel Indigo Columbus Architectural Center</h3>
+          <p class="meta">Downtown Columbus, near Dunn Stadium &middot; Closest option to Dunn Stadium</p>
+<p class="meta">400 Brown St, Columbus, IN</p>          <p class="why">Heated indoor pool, on-site restaurant; boutique/upscale-leaning for this list.</p>
+          <div class="cardfoot"><span class="price">From $156/night (Budget Your Trip)</span><a class="afflink" href="https://www.ihg.com/hotelindigo/hotels/us/en/columbus/clubs/hoteldetail" target="_blank" rel="noopener">View hotel →</a></div>
+        </article>
+          </div>
+        </section>
+      </section>
+    </main>
+<footer class="site">
+      <div class="wrap">
+        <span>Hoosier Softball Diamond Directory &mdash; Indiana youth softball tournaments, cages, gear guides, and straight answers for parents and coaches.</span>
+        <span>Contact: <a href="mailto:hoosierdiamonddirectory@gmail.com">hoosierdiamonddirectory@gmail.com</a> &middot; <a href="https://hoosier-diamond-directory.vercel.app/" target="_blank" rel="noopener">Hoosier Diamond Directory (baseball)</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="disclosure.html">Affiliate Disclosure</a></span>
+        <span>Listings &amp; prices are typical ranges unless a host fee is shown, verified before anything goes public.</span>
+      </div>
+    </footer>
+    <script>
+/* mobile nav toggle: show/hide the page menu on small screens */
+      (function () {
+        var btn = document.querySelector('.nav-toggle');
+        var header = document.querySelector('header.site');
+        if (!btn || !header) return;
+        btn.addEventListener('click', function () {
+          var open = header.classList.toggle('nav-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        header.querySelectorAll('nav.pages a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            header.classList.remove('nav-open');
+            btn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      })();
+    
+    </script>
+</body>
+</html>

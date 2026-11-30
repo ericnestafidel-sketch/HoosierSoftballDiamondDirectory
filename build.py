@@ -33,9 +33,11 @@ NAVJS = _hdd_index[_ni:_nj]
 NAV = [
     ("index.html", "Home"),
     ("tournaments.html", "Tournaments"),
+    ("tournaments-adult.html", "Adult Tournaments"),
     ("cages.html", "Cages Near Me"),
     ("best-bat.html", "Best Bats"),
     ("bat-sizing.html", "Bat Sizing"),
+    ("hotels.html", "Hotels"),
     ("first-season.html", "First Season"),
     ("how.html", "How It Works"),
 ]
@@ -44,7 +46,8 @@ NAV = [
 BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "privacy.html", "disclosure.html", "tournaments.html",
          "tournaments-10u.html", "tournaments-12u.html",
-         "tournaments-14u.html", "best-bat.html", "bat-sizing.html"}
+         "tournaments-14u.html", "tournaments-adult.html", "hotels.html",
+         "best-bat.html", "bat-sizing.html"}
 
 def header(current):
     links = "".join(
@@ -160,9 +163,11 @@ def home_body():
         <div class="quicklinks" aria-label="Popular searches">
           <span>Popular:</span>
           <a href="tournaments.html">Tournaments</a>
+          <a href="tournaments-adult.html">Adult tournaments</a>
           <a href="best-bat.html">Best fastpitch bat</a>
           <a href="bat-sizing.html">Bat sizing</a>
           <a href="cages.html">Cages near me</a>
+          <a href="hotels.html">Hotels</a>
           <a href="first-season.html">First season</a>
         </div>
         <div id="searchresults"></div>
@@ -181,13 +186,13 @@ def home_body():
           <h2>Start here</h2>
           <p class="sub">The first pages of the softball directory &mdash; tournaments and gear guides are being added now, one verified page at a time.</p>
           <div class="tiles" id="hometiles"></div>
-          <p class="golinks">More: <a href="tournaments.html">Tournaments</a> &middot; <a href="best-bat.html">Best Fastpitch Bat</a> &middot; <a href="bat-sizing.html">Bat Sizing</a> &middot; <a href="cages.html">Cages Near Me</a> &middot; <a href="first-season.html">First Season</a> &middot; <a href="how.html">How It Works</a></p>
+          <p class="golinks">More: <a href="tournaments.html">Tournaments</a> &middot; <a href="tournaments-adult.html">Adult Tournaments</a> &middot; <a href="best-bat.html">Best Fastpitch Bat</a> &middot; <a href="bat-sizing.html">Bat Sizing</a> &middot; <a href="cages.html">Cages Near Me</a> &middot; <a href="hotels.html">Hotels</a> &middot; <a href="first-season.html">First Season</a> &middot; <a href="how.html">How It Works</a></p>
         </section>
 
         <div class="stats" aria-label="Directory at a glance">
-          <div><strong>26</strong><span>2027 tournaments</span></div>
+          <div><strong>41</strong><span>2027 tournaments</span></div>
           <div><strong>21</strong><span>cages &amp; facilities</span></div>
-          <div><strong>3</strong><span>age groups (10U&ndash;14U)</span></div>
+          <div><strong>27</strong><span>hotels near the fields</span></div>
           <div><strong>6</strong><span>metro areas covered</span></div>
         </div>
 
@@ -343,6 +348,10 @@ PAGES = [
      "title": "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
      "blurb": "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events and more \u2014 fees, ages, and formats.",
      "keys": "tournaments"},
+    {"id": "tournaments-adult", "url": "tournaments-adult.html", "label": "Adult Tournaments",
+     "title": "Indiana Adult Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
+     "blurb": "2027 Indiana adult slowpitch tournaments: USSSA dates, senior nationals, and Conference events \u2014 fees, cities, and divisions.",
+     "keys": "adult slowpitch senior men women coed tournaments"},
     {"id": "cages", "url": "cages.html", "label": "Cages Near Me",
      "title": "Batting Cages & Training Facilities for Fastpitch Near Me | Hoosier Softball Diamond Directory",
      "blurb": "Find a batting cage or training facility near you \u2014 Indianapolis, Fort Wayne, Evansville, South Bend and Goshen. Hours, prices, and what each one is good for.",
@@ -355,6 +364,10 @@ PAGES = [
      "title": "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
      "blurb": "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
      "keys": "bat sizing"},
+    {"id": "hotels", "url": "hotels.html", "label": "Hotels",
+     "title": "Hotels for Indiana Softball Tournaments | Hoosier Softball Diamond Directory",
+     "blurb": "Where to stay for an Indiana softball tournament weekend \u2014 mid-range hotels near the fields in Indianapolis, Fort Wayne, Evansville, South Bend, and Columbus.",
+     "keys": "hotels stay sleep where to stay"},
     {"id": "first-season", "url": "first-season.html", "label": "First Season",
      "title": "Your Daughter's First Season: A Parent's Guide to Fastpitch | Hoosier Softball Diamond Directory",
      "blurb": "Rec vs travel, evaluations, and what she actually needs \u2014 a parent's guide to a first fastpitch season.",
@@ -430,11 +443,24 @@ def main():
         TOURNAMENTS,
         "Indiana Youth Softball Tournaments 2027",
         "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Search by town or month.",
-        "26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter.")
+        "26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>.")
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
          "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events and more \u2014 fees, ages, and formats.",
          hub)
+    adult = tournament_body(
+        ADULT_TOURNAMENTS,
+        "Indiana Adult Softball Tournaments 2027",
+        "2027 Indiana adult slowpitch tournaments \u2014 USSSA dates, senior nationals, and Conference events. Fees, cities, and what the calendar does and doesn\u2019t say yet.",
+        "15 adult tournaments listed now \u2014 March to September 2027. Twelve of the fifteen come from the USSSA Indiana slowpitch calendar, which publishes dates, city, and fee only \u2014 no event names, facilities, or division splits yet. Those details land here once director Richard Foltz confirms them. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Youth fastpitch? See <a href=\"tournaments.html\">Youth Tournaments 2027</a>.")
+    page("tournaments-adult.html",
+         "Indiana Adult Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
+         "2027 Indiana adult slowpitch tournaments: USSSA dates, senior nationals, and Conference events.",
+         adult)
+    page("hotels.html",
+         "Hotels for Indiana Softball Tournaments | Hoosier Softball Diamond Directory",
+         "Where to stay for an Indiana softball tournament weekend \u2014 mid-range hotels near the fields in Indianapolis, Fort Wayne, Evansville, South Bend, and Columbus.",
+         hotels_body())
     for age, label in [("10u", "10U"), ("12u", "12U"), ("14u", "14U")]:
         evs = [e for e in TOURNAMENTS if age in e["tags"]]
         body = tournament_body(
@@ -456,7 +482,8 @@ def main():
          bat_sizing_body())
 
     urls = ["index.html", "tournaments.html", "tournaments-10u.html",
-            "tournaments-12u.html", "tournaments-14u.html", "cages.html",
+            "tournaments-12u.html", "tournaments-14u.html",
+            "tournaments-adult.html", "hotels.html", "cages.html",
             "best-bat.html", "bat-sizing.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html"]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -631,17 +658,42 @@ TOURNAMENTS = [
          note="5 showcase games, 90-minute finish-the-inning, college coaches in attendance. Limited to ~140 teams."),
 ]
 
-MONTHS = ["January", "February", "March", "April", "May", "June", "July", "October"]
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October"]
+
+# hotels page hubs: city -> anchor on hotels.html (nearest hub with listings)
+HOTEL_HUB = {
+    "Indianapolis": "indianapolis-westfield",
+    "Westfield": "indianapolis-westfield",
+    "Noblesville": "indianapolis-westfield",
+    "Greenwood": "indianapolis-westfield",
+    "Shelbyville": "indianapolis-westfield",
+    "Kokomo": "indianapolis-westfield",
+    "Fort Wayne": "fort-wayne",
+    "Evansville": "evansville",
+    "South Bend": "south-bend",
+    "Granger": "south-bend",
+    "Columbus": "columbus",
+    "Bloomington": "columbus",
+    "Greensburg": "columbus",
+    "Seymour": "columbus",
+    "Jasper": "evansville",
+}
+
+def hotel_link(e):
+    first = e["city"].split("/")[0].split(",")[0].strip()
+    hub = HOTEL_HUB.get(first)
+    return "hotels.html#" + hub if hub else "hotels.html"
 
 def _js_str(s):
     return s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
 
 def tournament_script(events):
     items = ",\n        ".join(
-        '{ name: "%s", dates: "%s", month: "%s", city: "%s", facility: "%s", ages: "%s", org: "%s", fee: "%s", link: "%s", note: "%s" }'
+        '{ name: "%s", dates: "%s", month: "%s", city: "%s", facility: "%s", ages: "%s", org: "%s", fee: "%s", link: "%s", note: "%s", hotel: "%s" }'
         % (_js_str(e["name"]), _js_str(e["dates"]), e["month"], _js_str(e["city"]),
            _js_str(e["facility"]), _js_str(e["ages"]), _js_str(e["org"]),
-           _js_str(e["fee"]), _js_str(e["link"]), _js_str(e.get("note", "")))
+           _js_str(e["fee"]), _js_str(e["link"]), _js_str(e.get("note", "")),
+           _js_str(hotel_link(e)))
         for e in events)
     return """
     <script>
@@ -653,9 +705,10 @@ def tournament_script(events):
         var note = e.note ? '<p class="note">' + esc(e.note) + '</p>' : '';
         return '<article class="card"><h3>' + esc(e.name) + '</h3>' +
           '<p class="meta">' + esc(e.dates) + ' &middot; ' + esc(e.city) + ' &middot; ' + esc(e.facility) + '</p>' +
-          '<p class="note">' + esc(e.org) + ' &middot; Ages: ' + esc(e.ages) + '</p>' + note +
+          '<p class="note">' + esc(e.org) + ' &middot; Divisions: ' + esc(e.ages) + '</p>' + note +
           '<div class="cardfoot"><span class="fee">' + esc(e.fee) + '</span>' +
-          '<a class="afflink" href="' + esc(e.link) + '" target="_blank" rel="noopener">Register &rarr;</a></div></article>';
+          '<a class="afflink" href="' + esc(e.link) + '" target="_blank" rel="noopener">Register &rarr;</a>' +
+          '<a class="afflink" href="' + esc(e.hotel) + '">Hotels &rarr;</a></div></article>';
       }
       function render() {
         var q = (document.getElementById("tsearch").value || "").trim().toLowerCase();
@@ -799,6 +852,314 @@ def bat_sizing_body():
           <p class="sub">Drops run lighter, for longer. A 14-year-old baseball player might swing a -5; a 14-year-old fastpitch player is often still in a -10. Fastpitch swings are faster and more rotational, and the pitch comes in on a rise-and-drop plane that rewards bat speed over mass. Softballs are 11&Prime; (10U) and 12&Prime; (12U+) against baseball&rsquo;s 9&Prime; &mdash; the bat is built to drive a larger, heavier ball, which is part of why the lighter drop works. And the stamps are separate: a baseball bat is not legal in softball and a softball bat is not legal in baseball. Fastpitch bats carry USA Softball (formerly ASA), USSSA fastpitch, NSA, or ISA stamps; baseball uses USA Baseball, USSSA 1.15 BPF, and BBCOR. Always match the stamp to the league rulebook &mdash; many travel players own more than one bat for different sanctions. Same barrel diameter (2 1/4&Prime;) as youth baseball; the difference is weight distribution and certification, not barrel size. And don&rsquo;t buy to &ldquo;grow into&rdquo; &mdash; the biggest parent mistake is sizing up early. A bat that&rsquo;s too much right now slows the swing and teaches bad habits. Buy for the hitter today and re-check every season.</p>
         </section>
       </section>"""
+# --- adult tournaments: 15 verified 2027 Indiana slowpitch events -------------
+# Source: research/adult-tournaments.md (verified Nov 30, 2026 on host/org pages).
+# The 12 USSSA dates come from the USSSA Indiana slowpitch calendar, which
+# publishes dates, city, and fee only — no event names, facilities, or
+# division splits. Those fields say so plainly until the director confirms them.
+_USSSA_CAL = "https://inslowpitch.usssa.com/event-details/upcoming-events/"
+_USSSA_NOTE = "USSSA Indiana slowpitch calendar publishes dates, city, and fee only \u2014 event name, facility, and divisions are not published there yet."
+ADULT_TOURNAMENTS = [
+    dict(name="USSSA Indiana Slowpitch \u2014 Indianapolis", dates="Mar 5\u20137, 2027", month="March",
+         city="Indianapolis", facility="Facility not published on the calendar page",
+         ages="Not published on the calendar page",
+         org="USSSA Slowpitch (USSSA Indiana)", fee="$420",
+         link=_USSSA_CAL, note=_USSSA_NOTE),
+    dict(name="USSSA Indiana Slowpitch (1-day) \u2014 Indianapolis", dates="Mar 20, 2027", month="March",
+         city="Indianapolis", facility="Facility not published on the calendar page",
+         ages="Not published on the calendar page",
+         org="USSSA Slowpitch (USSSA Indiana)", fee="$420",
+         link=_USSSA_CAL, note=_USSSA_NOTE),
+    dict(name="USSSA Indiana Slowpitch \u2014 Bloomington", dates="Apr 2\u20134, 2027", month="April",
+         city="Bloomington", facility="Facility not published on the calendar page",
+         ages="Not published on the calendar page",
+         org="USSSA Slowpitch (USSSA Indiana)", fee="$447",
+         link=_USSSA_CAL, note=_USSSA_NOTE),
+    dict(name="USSSA Indiana Slowpitch \u2014 Kokomo", dates="Apr 10\u201311, 2027", month="April",
+         city="Kokomo", facility="Facility not published on the calendar page",
+         ages="Not published on the calendar page",
+         org="USSSA Slowpitch (USSSA Indiana)", fee="$447",
+         link=_USSSA_CAL, note=_USSSA_NOTE),
+    dict(name="USSSA Indiana Slowpitch \u2014 Columbus", dates="Apr 23\u201325, 2027", month="April",
+         city="Columbus", facility="Facility not published on the calendar page",
+         ages="Not published on the calendar page",
+         org="USSSA Slowpitch (USSSA Indiana)", fee="$473",
+         link=_USSSA_CAL, note=_USSSA_NOTE),
+    dict(name="USSSA Indiana Slowpitch \u2014 Bloomington", dates="May 7\u20139, 2027", month="May",
+         city="Bloomington", facility="Facility not published on the calendar page",
+         ages="Not published on the calendar page",
+         org="USSSA Slowpitch (USSSA Indiana)", fee="$447",
+         link=_USSSA_CAL, note=_USSSA_NOTE),
+    dict(name="USSSA Indiana Slowpitch \u2014 Bloomington", dates="May 14\u201316, 2027", month="May",
+         city="Bloomington", facility="Facility not published on the calendar page",
+         ages="Not published on the calendar page",
+         org="USSSA Slowpitch (USSSA Indiana)", fee="$447",
+         link=_USSSA_CAL, note=_USSSA_NOTE),
+    dict(name="USSSA Indiana Slowpitch \u2014 Kokomo", dates="May 22\u201323, 2027", month="May",
+         city="Kokomo", facility="Facility not published on the calendar page",
+         ages="Not published on the calendar page",
+         org="USSSA Slowpitch (USSSA Indiana)", fee="$447",
+         link=_USSSA_CAL, note=_USSSA_NOTE),
+    dict(name="USSSA Indiana Slowpitch \u2014 Kokomo", dates="Jun 18\u201320, 2027", month="June",
+         city="Kokomo", facility="Facility not published on the calendar page",
+         ages="Not published on the calendar page",
+         org="USSSA Slowpitch (USSSA Indiana)", fee="$447",
+         link=_USSSA_CAL, note=_USSSA_NOTE),
+    dict(name="USSSA Indiana Slowpitch \u2014 Bloomington", dates="Jun 25\u201327, 2027", month="June",
+         city="Bloomington", facility="Facility not published on the calendar page",
+         ages="Not published on the calendar page",
+         org="USSSA Slowpitch (USSSA Indiana)", fee="$447",
+         link=_USSSA_CAL, note=_USSSA_NOTE),
+    dict(name="USSSA Indiana Slowpitch (1-day) \u2014 Kokomo", dates="Jul 3, 2027", month="July",
+         city="Kokomo", facility="Facility not published on the calendar page",
+         ages="Not published on the calendar page",
+         org="USSSA Slowpitch (USSSA Indiana)", fee="$447",
+         link=_USSSA_CAL, note=_USSSA_NOTE),
+    dict(name="ISA Senior Men\u2019s World Championships", dates="Jul 15\u201318, 2027", month="July",
+         city="Columbus & Shelbyville",
+         facility="Blue River Memorial Park (Shelbyville) & Lincoln Park (Columbus)",
+         ages="Men\u2019s senior 50, 55, 60, 65, 70, 75, 80",
+         org="ISA (Independent Sports Association); SSUSA Tournament of Champions qualifier", fee="$625",
+         link="https://seniorsoftball.com/event/2364",
+         note="Men\u2019s 65/70/75/80 play Thu\u2013Fri Jul 15\u201316; Men\u2019s 50/55/60 play Fri\u2013Sun Jul 16\u201318. No credit cards \u2014 Cash App, Venmo, PayPal, or check. Director: Mike Caldwell, 828-506-7610."),
+    dict(name="USSSA Indiana Slowpitch \u2014 Bloomington", dates="Jul 16\u201318, 2027", month="July",
+         city="Bloomington", facility="Facility not published on the calendar page",
+         ages="Not published on the calendar page",
+         org="USSSA Slowpitch (USSSA Indiana)", fee="$447",
+         link=_USSSA_CAL, note=_USSSA_NOTE),
+    dict(name="Pocket City Dual Major (Conference USSSA)", dates="Aug 12\u201315, 2027", month="August",
+         city="Evansville", facility="Deaconess Sports Park, 4300 Heckel Rd",
+         ages="Men\u2019s & Women\u2019s Conference Major Dual I & II",
+         org="USSSA Slowpitch / Conference USSSA", fee="Not confirmed for 2027",
+         link="https://conferenceusssa.com/category/tournament-previews/",
+         note="2027 fee not published yet \u2014 do not use the $375\u2013$420 figure from the stale usssa.com record."),
+    dict(name="ISSA Southside Indy USA Championships (Senior)", dates="Sept 1\u20135, 2027", month="September",
+         city="Indianapolis", facility="Indy Sports Park, 6701 S. Harding St (other venues if needed)",
+         ages="Senior men\u2019s & women\u2019s by ISSA rating",
+         org="ISSA (International Senior Softball Association)", fee="$575",
+         link="https://mail.seniorsoftball.net/issa-southside-indy-usa-championships.pdf",
+         note="70/75/80/85 play Wed\u2013Fri Sept 1\u20133; all other divisions Fri\u2013Sun Sept 3\u20135. Entry deadline July 22, 2027. Director: Greg Thomas, 571-220-0158."),
+]
+
+# --- hotels: 28 mid-range hotels near the tournament hubs --------------------
+# Source: research/adult-tournaments.md (verified Nov 30, 2026). Prices are
+# starting figures from the named source, never invented; "not published"
+# where no source showed one. Links are plain (non-affiliate) for now.
+HOTEL_HUBS = [
+    dict(id="indianapolis-westfield", name="Indianapolis / Westfield",
+         intro="Two clusters about 30 miles apart: Grand Park in Westfield, and Indy Sports Park on the south side. Book Westfield for Grand Park weekends \u2014 it sells out first.",
+         hotels=[
+            dict(name="Holiday Inn Express & Suites Westfield \u2013 Indianapolis",
+                 area="Westfield, near Grand Park", address="18975 Sunny Dr, Westfield, IN 46074",
+                 dist="~1.1 miles to Grand Park",
+                 amenities="Heated indoor pool, free hot breakfast, suites sleeping 6.",
+                 price="Price not published in sources checked",
+                 link="https://www.ihg.com/holidayinnexpress/hotels/us/en/westfield/indwf/hoteldetail"),
+            dict(name="SpringHill Suites by Marriott Indianapolis Westfield",
+                 area="Westfield, near Grand Park", address="19317 Westmore Ln, Westfield, IN",
+                 dist="~1.2 miles to Grand Park",
+                 amenities="Suites, free breakfast, indoor pool.",
+                 price="Price not published in sources checked",
+                 link="https://www.marriott.com/en-us/hotels/indsw-springhill-suites-indianapolis-westfield/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0"),
+            dict(name="Hampton Inn Westfield Indianapolis",
+                 area="Westfield, near Grand Park", address="17400 Wheeler Rd, Westfield, IN",
+                 dist="~1.3 miles to Grand Park",
+                 amenities="Free breakfast, indoor pool.",
+                 price="Price not published in sources checked",
+                 link="https://www.hilton.com/en/hotels/indwehx-hampton-westfield-indianapolis/?SEO_id=GMB-AMER-HX-INDWEHX"),
+            dict(name="Wyndham Westfield",
+                 area="Westfield, near Grand Park", address="18592 Carousel Ln, Westfield, IN",
+                 dist="Steps from Grand Park",
+                 amenities="Heated indoor pool, on-site restaurant.",
+                 price="Price not published in sources checked",
+                 link="https://www.wyndhamhotels.com/",
+                 link_label="Search Wyndham \u2014 Westfield, IN"),
+            dict(name="Holiday Inn Express Indianapolis South",
+                 area="South side, near Indy Sports Park", address="5151 S East St, Indianapolis, IN 46227",
+                 dist="~7 min / 3.8 miles to Indy Sports Park",
+                 amenities="Free hot breakfast, indoor pool.",
+                 price="Typically $81\u2013$98/night (Google Hotels); from $71/night (KAYAK) \u2014 rates vary sharply by date",
+                 link="https://www.kayak.com/Indianapolis-Hotels-Holiday-Inn-Express-Indianapolis-South.96559.ksp"),
+            dict(name="Comfort Suites Southport",
+                 area="Southport / south side, near Indy Sports Park", address="4125 Kildeer Dr, Indianapolis, IN 46237",
+                 dist="~11 min / 5.3 miles to Indy Sports Park",
+                 amenities="All suites, free hot breakfast, indoor heated pool.",
+                 price="$86/night (Travelocity, Dec 3\u20134 dates)",
+                 link="https://tourneyguides.com/indy-sports-park-indianapolis"),
+         ]),
+    dict(id="fort-wayne", name="Fort Wayne",
+         intro="The Plex South is at 5702 Engle Rd in southwest Fort Wayne. The closest hotels are the W Jefferson Blvd / I-69 corridor, 2\u20133.5 miles away. The north-side cluster is ~12 miles out \u2014 not listed.",
+         hotels=[
+            dict(name="SpringHill Suites Fort Wayne Southwest",
+                 area="Southwest Fort Wayne, near The Plex South", address="7777 W Jefferson Blvd",
+                 dist="~2.15 miles / 4-min drive to The Plex South",
+                 amenities="Free breakfast, pool, suites.",
+                 price="From $149/night (Hotels4Teams)",
+                 link="https://www.hotels4teams.com/venues/the-plex-south-fortwayne-in-46804/"),
+            dict(name="Fairfield Inn & Suites Fort Wayne Southwest",
+                 area="Southwest Fort Wayne, near The Plex South", address="7737 W Jefferson Blvd",
+                 dist="~2.19 miles to The Plex South",
+                 amenities="Free breakfast, pool.",
+                 price="From $148/night (Hotels4Teams)",
+                 link="https://www.hotels4teams.com/venues/the-plex-south-fortwayne-in-46804/"),
+            dict(name="Hampton Inn Ft. Wayne\u2013Southwest",
+                 area="Southwest Fort Wayne, near The Plex South", address="8219 W Jefferson Blvd",
+                 dist="~2 miles to The Plex South",
+                 amenities="TripAdvisor\u2019s #1 Best Value near The Plex South, free breakfast, pool.",
+                 price="Price not published in sources checked",
+                 link="https://www.tripadvisor.ie/HotelsNear-g37114-d28187415-The_Plex_South-Fort_Wayne_Indiana.html"),
+            dict(name="Holiday Inn Express & Suites Fort Wayne",
+                 area="Southwest Fort Wayne, near The Plex South", address="5915 Ellison Rd",
+                 dist="~3.6 km to The Plex South",
+                 amenities="Free breakfast, pool.",
+                 price="Price not published in sources checked",
+                 link="https://www.tripadvisor.ie/HotelsNear-g37114-d28187415-The_Plex_South-Fort_Wayne_Indiana.html"),
+            dict(name="Residence Inn by Marriott Fort Wayne Southwest",
+                 area="Southwest Fort Wayne, near The Plex South", address="",
+                 dist="~2.37 miles to The Plex South",
+                 amenities="Suites with kitchens, free breakfast, pool.",
+                 price="From $152/night (Hotels4Teams)",
+                 link="https://www.hotels4teams.com/venues/the-plex-south-fortwayne-in-46804/"),
+            dict(name="Hilton Garden Inn Fort Wayne",
+                 area="Southwest Fort Wayne, near The Plex South", address="8615 US 24 West",
+                 dist="~3.5 miles to The Plex South",
+                 amenities="On-site restaurant, pool.",
+                 price="From $155/night (Hotels4Teams)",
+                 link="https://www.hotels4teams.com/venues/the-plex-south-fortwayne-in-46804/"),
+         ]),
+    dict(id="evansville", name="Evansville",
+         intro="Deaconess Sports Park is on the north side (4300 Heckel Rd). No hotel cluster sits at the park \u2014 the practical base is the east-side I-69 cluster, about a 15-minute drive.",
+         hotels=[
+            dict(name="Hampton Inn Evansville",
+                 area="East side, near Deaconess Sports Park", address="8000 Eagle Crest Blvd, Evansville, IN 47715",
+                 dist="~14 min / 6.8 miles to the park",
+                 amenities="Free hot breakfast, heated indoor pool.",
+                 price="Roughly $75\u2013$120/night starting range (sources vary by date)",
+                 link="https://tourneyguides.com/deaconess-sports-park-evansville"),
+            dict(name="Fairfield Inn Evansville East",
+                 area="East side, near Deaconess Sports Park", address="7879 Eagle Crest Blvd, Evansville, IN 47715",
+                 dist="~14 min / 6.7 miles to the park",
+                 amenities="Free breakfast, seasonal outdoor pool.",
+                 price="From $100/night",
+                 link="https://tourneyguides.com/deaconess-sports-park-evansville"),
+            dict(name="Drury Inn & Suites Evansville East",
+                 area="East side, near Deaconess Sports Park", address="100 N Cross Pointe Blvd, Evansville, IN",
+                 dist="~15 min to the park",
+                 amenities="Free hot breakfast plus free evening Kickback dinner/drinks, indoor pool and hot tub \u2014 strong family value.",
+                 price="From $108/night",
+                 link="https://www.druryhotels.com/locations/evansville-in/drury-inn-and-suites-evansville-east"),
+            dict(name="Hilton Garden Inn Evansville",
+                 area="East side, near Deaconess Sports Park", address="220 Eagle Crest Dr, Evansville, IN 47715",
+                 dist="~15 min / 6.8 miles to the park",
+                 amenities="On-site restaurant, indoor pool.",
+                 price="From $130/night",
+                 link="https://www.hilton.com/en/hotels/evvevgi-hilton-garden-inn-evansville/?SEO_id=GMB-AMER-GI-EVVEVGI"),
+            dict(name="Courtyard by Marriott Evansville East",
+                 area="East side, near Deaconess Sports Park", address="8105 E Walnut St, Evansville, IN",
+                 dist="~15 min to the park",
+                 amenities="On-site restaurant, pool.",
+                 price="From $103/night",
+                 link="https://www.marriott.com/en-us/hotels/evvcy-courtyard-evansville-east/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0"),
+         ]),
+    dict(id="south-bend", name="South Bend",
+         intro="Maurice Matthys Ball Park is on the south side with no hotel cluster beside it. The practical bases are the Notre Dame area and Mishawaka\u2013Granger, both a 15\u201325 minute drive.",
+         hotels=[
+            dict(name="Holiday Inn Express & Suites South Bend \u2013 Notre Dame Univ.",
+                 area="Notre Dame area, north South Bend", address="120 N Dixie Way, South Bend, IN",
+                 dist="~15\u201320 min drive to Matthys Park",
+                 amenities="Indoor pool and hot tub, free breakfast.",
+                 price="Price not published in sources checked",
+                 link="https://www.ihg.com/holidayinnexpress/hotels/us/en/south-bend/sbnrs/hoteldetail"),
+            dict(name="Fairfield Inn & Suites South Bend at Notre Dame",
+                 area="Notre Dame area, north South Bend", address="1220 E Angela Blvd, South Bend, IN 46617",
+                 dist="~15\u201320 min drive to Matthys Park",
+                 amenities="Across from Notre Dame, free breakfast.",
+                 price="Price not published in sources checked",
+                 link="https://www.gameday.irish/travel/travel.html"),
+            dict(name="Embassy Suites by Hilton South Bend at Notre Dame",
+                 area="Notre Dame area, north South Bend", address="1140 E Angela Blvd, South Bend, IN 46617",
+                 dist="~15\u201320 min drive to Matthys Park",
+                 amenities="All-suite hotel (good for families), at Eddy Street Commons.",
+                 price="Price not published in sources checked",
+                 link="https://www.gameday.irish/travel/travel.html"),
+            dict(name="DoubleTree by Hilton South Bend",
+                 area="Downtown South Bend", address="123 N Dr Martin Luther King Jr Blvd, South Bend, IN",
+                 dist="~15 min drive to Matthys Park",
+                 amenities="Heated indoor pool, on-site restaurant, skywalk to Century Center.",
+                 price="Price not published in sources checked",
+                 link="https://www.hilton.com/en/hotels/sbnsbdt-doubletree-south-bend/"),
+            dict(name="Hampton Inn & Suites Mishawaka/South Bend at Heritage Square",
+                 area="Mishawaka/Granger, east of South Bend", address="7347 Heritage Square Dr, Granger, IN 46530",
+                 dist="~20\u201325 min drive to Matthys Park",
+                 amenities="Free hot breakfast, heated indoor pool, walkable shops/restaurants.",
+                 price="From $147/night (Trip.com)",
+                 link="https://www.hilton.com/en/hotels/sbnsqhx-hampton-suites-mishawaka-south-bend-at-heritage-square/?SEO_id=GMB-AMER-HX-SBNSQHX"),
+         ]),
+    dict(id="columbus", name="Columbus",
+         intro="Ceraland Sports Complex is southeast of town and Dunn Stadium is near downtown. The practical base is the I-65 / Jonathan Moore Pike cluster on the west side, a short drive to both.",
+         hotels=[
+            dict(name="Holiday Inn Columbus",
+                 area="West side / I-65, near Ceraland & Dunn Stadium", address="2485 W Jonathan Moore Pike, Columbus, IN",
+                 dist="Near both venues",
+                 amenities="Outdoor heated pool, restaurant; the hotel names Dunn Stadium and Ceraland as nearby.",
+                 price="From $139/night (Budget Your Trip)",
+                 link="https://www.ihg.com/holidayinn/hotels/us/en/columbus/clujm/hoteldetail"),
+            dict(name="Fairfield Inn & Suites Columbus, IN",
+                 area="West side / I-65, near Ceraland & Dunn Stadium", address="2820 Merchants Mile, Columbus, IN 47201",
+                 dist="Near both venues",
+                 amenities="Free breakfast, indoor pool.",
+                 price="From $115/night (KAYAK)",
+                 link="https://www.marriott.com/en-us/hotels/bmgcf-fairfield-inn-and-suites-columbus-in/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0"),
+            dict(name="Residence Inn by Marriott Columbus",
+                 area="West side / State Rd 46, near Ceraland & Dunn Stadium", address="4525 W State Rd 46, Columbus, IN",
+                 dist="Near both venues",
+                 amenities="Suites with kitchens, free breakfast.",
+                 price="From $175/night (Budget Your Trip)",
+                 link="https://www.marriott.com/en-us/hotels/bmgri-residence-inn-columbus/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0"),
+            dict(name="La Quinta Inn & Suites Columbus \u2013 Edinburgh",
+                 area="West side / I-65, near Ceraland & Dunn Stadium", address="101 Carrie Ln, Columbus, IN",
+                 dist="Near both venues",
+                 amenities="Free breakfast, pool.",
+                 price="Price not published in sources checked",
+                 link="https://www.wyndhamhotels.com/laquinta/columbus-indiana/la-quinta-columbus-edinburgh/overview?CID=LC%3A6ysy27krtpcrqev%3A7363&iata=00093796"),
+            dict(name="Hotel Indigo Columbus Architectural Center",
+                 area="Downtown Columbus, near Dunn Stadium", address="400 Brown St, Columbus, IN",
+                 dist="Closest option to Dunn Stadium",
+                 amenities="Heated indoor pool, on-site restaurant; boutique/upscale-leaning for this list.",
+                 price="From $156/night (Budget Your Trip)",
+                 link="https://www.ihg.com/hotelindigo/hotels/us/en/columbus/clubs/hoteldetail"),
+         ]),
+]
+
+def hotels_body():
+    sections = ""
+    for hub in HOTEL_HUBS:
+        cards = ""
+        for h in hub["hotels"]:
+            addr = f"<p class=\"meta\">{h['address']}</p>" if h["address"] else ""
+            label = h.get("link_label", "View hotel \u2192")
+            cards += f"""<article class="card pick">
+          <h3>{h["name"]}</h3>
+          <p class="meta">{h["area"]} &middot; {h["dist"]}</p>
+{addr}          <p class="why">{h["amenities"]}</p>
+          <div class="cardfoot"><span class="price">{h["price"]}</span><a class="afflink" href="{h["link"]}" target="_blank" rel="noopener">{label}</a></div>
+        </article>
+"""
+        sections += f"""<section class="block" id="{hub["id"]}">
+          <h2>{hub["name"]}</h2>
+          <p class="sub">{hub["intro"]}</p>
+          <div class="grid">
+{cards}          </div>
+        </section>
+"""
+    return f"""<section class="page active" data-page="hotels">
+        <div class="crumb">Tournament travel</div>
+        <h1 class="pagetitle">Hotels for Indiana Softball Tournaments</h1>
+        <p class="lede">Where to stay for an Indiana softball tournament weekend &mdash; mid-range hotels near the fields in Indianapolis/Westfield, Fort Wayne, Evansville, South Bend, and Columbus. Prices are starting figures from the named source, not guaranteed tournament-weekend rates &mdash; tournament weekends run higher, especially in Westfield and on Notre Dame football weekends in South Bend.</p>
+        <div style="height:16px"></div>
+        <p class="note">Hotel links are plain links for now &mdash; the site&rsquo;s Priceline and Booking.com applications (via the shared CJ account) are pending. Once they approve, these become tracked links from the same accounts as the baseball directory. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        <div style="height:16px"></div>
+{sections}      </section>"""
 
 
 if __name__ == "__main__":

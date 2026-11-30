@@ -323,7 +323,7 @@
           <div class="brandsub">Youth softball in Indiana &mdash; tournaments,<br />training, gear &amp; straight answers</div>
         </div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="topnav">&#9776; Menu</button>
-        <nav class="pages" id="topnav" aria-label="Directory pages"><a href="index.html" aria-current="page">Home</a><a href="tournaments.html">Tournaments</a><a href="cages.html">Cages Near Me</a><a href="best-bat.html">Best Bats</a><a href="bat-sizing.html">Bat Sizing</a><a href="first-season.html">First Season</a><a href="how.html">How It Works</a></nav>
+        <nav class="pages" id="topnav" aria-label="Directory pages"><a href="index.html" aria-current="page">Home</a><a href="tournaments.html">Tournaments</a><a href="tournaments-adult.html">Adult Tournaments</a><a href="cages.html">Cages Near Me</a><a href="best-bat.html">Best Bats</a><a href="bat-sizing.html">Bat Sizing</a><a href="hotels.html">Hotels</a><a href="first-season.html">First Season</a><a href="how.html">How It Works</a></nav>
       </div>
     </header>
     <main class="wrap">
@@ -343,9 +343,11 @@
         <div class="quicklinks" aria-label="Popular searches">
           <span>Popular:</span>
           <a href="tournaments.html">Tournaments</a>
+          <a href="tournaments-adult.html">Adult tournaments</a>
           <a href="best-bat.html">Best fastpitch bat</a>
           <a href="bat-sizing.html">Bat sizing</a>
           <a href="cages.html">Cages near me</a>
+          <a href="hotels.html">Hotels</a>
           <a href="first-season.html">First season</a>
         </div>
         <div id="searchresults"></div>
@@ -364,13 +366,13 @@
           <h2>Start here</h2>
           <p class="sub">The first pages of the softball directory &mdash; tournaments and gear guides are being added now, one verified page at a time.</p>
           <div class="tiles" id="hometiles"></div>
-          <p class="golinks">More: <a href="tournaments.html">Tournaments</a> &middot; <a href="best-bat.html">Best Fastpitch Bat</a> &middot; <a href="bat-sizing.html">Bat Sizing</a> &middot; <a href="cages.html">Cages Near Me</a> &middot; <a href="first-season.html">First Season</a> &middot; <a href="how.html">How It Works</a></p>
+          <p class="golinks">More: <a href="tournaments.html">Tournaments</a> &middot; <a href="tournaments-adult.html">Adult Tournaments</a> &middot; <a href="best-bat.html">Best Fastpitch Bat</a> &middot; <a href="bat-sizing.html">Bat Sizing</a> &middot; <a href="cages.html">Cages Near Me</a> &middot; <a href="hotels.html">Hotels</a> &middot; <a href="first-season.html">First Season</a> &middot; <a href="how.html">How It Works</a></p>
         </section>
 
         <div class="stats" aria-label="Directory at a glance">
-          <div><strong>26</strong><span>2027 tournaments</span></div>
+          <div><strong>41</strong><span>2027 tournaments</span></div>
           <div><strong>21</strong><span>cages &amp; facilities</span></div>
-          <div><strong>3</strong><span>age groups (10U&ndash;14U)</span></div>
+          <div><strong>27</strong><span>hotels near the fields</span></div>
           <div><strong>6</strong><span>metro areas covered</span></div>
         </div>
 
@@ -406,9 +408,11 @@
       var PAGES = [
         { id: "home", url: "index.html", label: "Home", title: "Hoosier Softball Diamond Directory | Indiana Youth Softball Tournaments, Cages & Gear", blurb: "Indiana youth softball in one place: 2027 tournaments, batting cages, bat and glove sizing guides, and gear picks for parents and coaches.", keys: "home softball indiana fastpitch" },
         { id: "tournaments", url: "tournaments.html", label: "Tournaments", title: "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory", blurb: "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events and more — fees, ages, and formats.", keys: "tournaments" },
+        { id: "tournaments-adult", url: "tournaments-adult.html", label: "Adult Tournaments", title: "Indiana Adult Softball Tournaments 2027 | Hoosier Softball Diamond Directory", blurb: "2027 Indiana adult slowpitch tournaments: USSSA dates, senior nationals, and Conference events — fees, cities, and divisions.", keys: "adult slowpitch senior men women coed tournaments" },
         { id: "cages", url: "cages.html", label: "Cages Near Me", title: "Batting Cages & Training Facilities for Fastpitch Near Me | Hoosier Softball Diamond Directory", blurb: "Find a batting cage or training facility near you — Indianapolis, Fort Wayne, Evansville, South Bend and Goshen. Hours, prices, and what each one is good for.", keys: "cages" },
         { id: "best-bat", url: "best-bat.html", label: "Best Bats", title: "Best Fastpitch Softball Bat (2026–27) | Hoosier Softball Diamond Directory", blurb: "The best fastpitch softball bats by age: drop -10 and -11 picks, prices, and which bats to skip.", keys: "best bat fastpitch" },
         { id: "bat-sizing", url: "bat-sizing.html", label: "Bat Sizing", title: "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory", blurb: "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.", keys: "bat sizing" },
+        { id: "hotels", url: "hotels.html", label: "Hotels", title: "Hotels for Indiana Softball Tournaments | Hoosier Softball Diamond Directory", blurb: "Where to stay for an Indiana softball tournament weekend — mid-range hotels near the fields in Indianapolis, Fort Wayne, Evansville, South Bend, and Columbus.", keys: "hotels stay sleep where to stay" },
         { id: "first-season", url: "first-season.html", label: "First Season", title: "Your Daughter's First Season: A Parent's Guide to Fastpitch | Hoosier Softball Diamond Directory", blurb: "Rec vs travel, evaluations, and what she actually needs — a parent's guide to a first fastpitch season.", keys: "first season" },
         { id: "how", url: "how.html", label: "How It Works", title: "How Hoosier Softball Diamond Directory Runs | Hoosier Softball Diamond Directory", blurb: "How this Indiana youth softball directory runs — the pages, the affiliate model, and the sister baseball site.", keys: "how" },
         { id: "privacy", url: "privacy.html", label: "None", title: "Privacy Policy | Hoosier Softball Diamond Directory", blurb: "What Hoosier Softball Diamond Directory collects (nothing, directly) and how to reach us.", keys: "privacy" },
