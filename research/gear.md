@@ -124,5 +124,9 @@ Sources: dugoutedge.com "Softball Bat Size Chart by Age, Height & Weight" (publi
 - **Kryo's Dick's sale price ($349.99)** comes from Locally listings showing Dick's as a stockist, not from a Dick's page crawl; Bat Digest's $329.95 street price is from Nov 17, 2026 and may have changed.
 - **Mantra street prices ($179.99–$229.88)** are from deal posts in Aug–Oct 2026 and may have expired; Dick's list price $399.99 is confirmed.
 - **2027 new-model prices (Halo $399.99, Future $449, Kryo 2, Asura)** are MSRP from review guides, not individually verified at a retailer.
-- **No Amazon links gathered:** Amazon returns 403 to direct fetches, and Dick's links were found for all six bats, so Dick's was used throughout per the task preference. Amazon ASINs still need a live-browser check if the directory wants Amazon links.
+- **Amazon ASINs — checked Nov 30, 2026 via search-index Amazon listings (cloud browser is a poor fit for Amazon: 4% first-run success, wall on this user's only prior run). Added as tagged links (tag hoosierdiamon-20) on best-bat.html, commit 157320e, live verification pending:**
+  - Ghost Advanced 2026: **B0CS12QSXZ** (32" -11, EFP4GHAD11-32; $469.99 InStock per pricehistory.app Nov 26). Direct Amazon listings B0FBMPF5TV (-11, 29") and B0FBKK9TX8 (-10, 33") showed "No featured offers available", so the pricehistory ASIN was used.
+  - DeMarini CF 2026: **B0FJJNQK5Z** (-11, 28"/17 oz, WBD26300101728).
+  - Rawlings Mantra 2026: **B0FFNY3GFG** (-10, 30"). B0FFPJLDCG is the -11, 31" variant.
+  - **No verified Amazon ASIN yet:** Ghost OG 2027 standard model (only the 2025 Rainbow Sherbert colorway surfaced: B0FPNXFFH6 -10 32", B0FPNDS6CQ -11 29" — a different, cheaper closeout bat, NOT linked); LXT 2027 (no Amazon result at all); Kryo 2026 (only "View on Amazon" mentions, no ASIN). Those three cards keep Dick's links only. Re-check in the Friday link refresh.
 - **Stock/availability** was not verified for any bat — prices are as listed, not confirmed in-stock at a specific store.

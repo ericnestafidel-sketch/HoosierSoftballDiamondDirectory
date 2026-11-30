@@ -1,5 +1,10 @@
 # Facebook groups — Hoosier Softball Diamond Directory
 
+## Facebook Page — BLOCKED Nov 30, 2026
+Eric's rule (Nov 30, 2026): each directory gets its own Facebook Page; join groups and post/reply as that page, never as Eric's personal profile.
+Page creation attempted Nov 30, 4:06–4:24 PM: Facebook refused — "You have created too many Pages recently. Please try again later." Eric now manages 4 Pages (Hoosier Small-Town Weekends, created earlier Nov 30, plus Hoosier Diamond Directory, Cleats & Calluses, Player Pool). No softball Page exists yet; no photos uploaded. Retry set for Dec 1, 2026 ~2:00 PM (cron softball-page-retry-dec1).
+INTERIM until the Page exists: the 5 groups below stay joined as Eric; do NOT post or reply as Eric — scan the groups and draft replies only. Once the Page is a member of a group, post/reply as the Page (via browser — the Facebook CLI cannot post or comment as a Page). Eric's personal memberships stay in place even after the Page joins (same as the baseball directory).
+
 ## Groups joined (as Eric's personal profile)
 Joined Nov 30, 2026 (all confirmed — group page button reads "Joined"):
 

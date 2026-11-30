@@ -40,6 +40,7 @@ NAV = [
     ("hotels.html", "Hotels"),
     ("first-season.html", "First Season"),
     ("how.html", "How It Works"),
+    ("articles.html", "Articles"),
 ]
 
 # pages written by this build run; nav/search only link these
@@ -47,7 +48,8 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "privacy.html", "disclosure.html", "tournaments.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html",
-         "best-bat.html", "bat-sizing.html"}
+         "best-bat.html", "bat-sizing.html", "articles.html",
+         "article-2027-fastpitch-bats.html"}
 
 def header(current):
     links = "".join(
@@ -384,7 +386,64 @@ PAGES = [
      "title": "Affiliate Disclosure | Hoosier Softball Diamond Directory",
      "blurb": "How Hoosier Softball Diamond Directory earns from gear links \u2014 and what it does not earn yet.",
      "keys": "disclosure"},
+    {"id": "articles", "url": "articles.html", "label": "Articles",
+     "title": "Softball Articles: Indiana Fastpitch Gear, Tournaments & Tips | Hoosier Softball Diamond Directory",
+     "blurb": "One article a week on Indiana youth fastpitch \u2014 bats, tournaments, training, and tournament travel.",
+     "keys": "articles blog news"},
+    {"id": "article-bats-2027", "url": "article-2027-fastpitch-bats.html", "label": "None",
+     "title": "The 2027 fastpitch bats Indiana travel-ball parents are actually buying | Hoosier Softball Diamond Directory",
+     "blurb": "Tryouts are done and the bat she swung last spring is either outgrown or dead. Here's what's actually selling for 2027, what it costs, and where the money is wasted.",
+     "keys": "bats 2027 ghost advanced lxt kryo mantra cf"},
 ]
+
+# --- articles: one a week, human-voiced, tied to the directory + affiliates --
+# Rotation for the weekly run: gear/bats, tournaments, winter cages/training,
+# tournament travel/hotels, sizing/how-to, then fresh angles. Never repeat a
+# published topic within 8 weeks. Voice: a parent who knows Indiana fastpitch
+# — concrete prices, real places, no AI tells.
+ARTICLES = [
+    dict(slug="article-2027-fastpitch-bats.html",
+         title="The 2027 fastpitch bats Indiana travel-ball parents are actually buying",
+         date="November 30, 2026",
+         blurb="Tryouts are done and the bat she swung last spring is either outgrown or dead. Here's what's actually selling for 2027, what it costs, and where the money is wasted.",
+         body="""<p>It's the last weekend of November. Tryouts are over, the winter schedule is out, and every travel-ball parent in Indiana is doing the same math. The bat she swung last spring is either outgrown or dead, and Christmas is coming. So here's what's actually selling for 2027, what it costs, and where the money gets wasted.</p>
+<p>The bat everyone asks about first is the 2027 Easton Ghost OG, $449.99. Easton brought back the original Ghost recipe — Double Barrel, Sonic Comp, the sound that made the Ghost the Ghost. If your daughter is 14U and hits for power, this is the bat she wants, and there's nothing wrong with that. But $450 is $450, and most families don't need to spend it. <a href="https://www.dickssportinggoods.com/p/easton-ghost-og-fastpitch-bat-2027-11-26easwsofttwllu8qcemy/26easwsofttwllu8qcemy" target="_blank" rel="noopener">Ghost OG at Dick's &rarr;</a></p>
+<p>The buy most families should actually make is the 2026 Ghost Advanced. Same Ghost pop, third-generation Double Barrel 3, and it's $399.98 on sale right now — list is $499.99. It's the default pick for serious travel players at 12U and 14U, and it's the bat we'd hand a kid who needs one bat for the whole year. <a href="https://www.amazon.com/dp/B0CS12QSXZ?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Ghost Advanced on Amazon &rarr;</a></p>
+<p>For 10U and 12U, or any hitter who needs something lighter and more forgiving, the Louisville Slugger LXT at $399.99 is the safest pick in the whole lineup — balanced, fast through the zone, and it fits more kids than any other bat on this list. The DeMarini CF, also $399.99, is the most consistent-feeling bat year after year, and here's the trick nobody tells you: the 2025 CF is a closeout at about $125 in some shops right now. Same feel, a third of the price. <a href="https://www.dickssportinggoods.com/p/louisville-slugger-lxt-fastpitch-bat-2027-11-26louwsoft9izb1i6fsfu/26louwsoft9izb1i6fsfu" target="_blank" rel="noopener">LXT at Dick's &rarr;</a> <a href="https://www.amazon.com/dp/B0FJJNQK5Z?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">CF on Amazon &rarr;</a></p>
+<p>The value pick is the Rawlings Mantra. List is $399.99, but street prices are running $180 to $230, which puts flagship feel in reach of families who aren't spending four hundred bucks on a bat. If your daughter is 10U or 12U and this is her first composite, start here. <a href="https://www.amazon.com/dp/B0FFNY3GFG?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Mantra on Amazon &rarr;</a></p>
+<p>Slappers and contact hitters should look at the Louisville Slugger Kryo — $349.99 on sale, list $449.95 — and the -11 is its sweet spot for 10U and 12U. It's got the biggest sweet spot Louisville makes, and it forgives the mishits younger hitters still have. <a href="https://www.dickssportinggoods.com/p/louisville-slugger-kryo-fastpitch-bat-2026-11-25louwsoftkryfp112eti/25louwsoftkryfp112eti?recid=DS_PDP_YMAL_1" target="_blank" rel="noopener">Kryo at Dick's &rarr;</a></p>
+<p>Two things before you buy. First, get the size right — a $450 bat in the wrong length is worse than a $200 bat that fits. Our <a href="bat-sizing.html">bat sizing guide</a> walks through it by age and height. Second, the -11 drop isn't approved for college play, which doesn't matter for a 12U kid but is worth knowing if you're buying for a high schooler. And if she's playing winter ball — the Plex in Fort Wayne has <a href="tournaments.html">USSSA events running all winter</a> — that's the place to find out whether the bat fits before spring. Full picks, prices, and drops are on our <a href="best-bat.html">best fastpitch bats</a> page.</p>"""),
+]
+
+def article_body(a):
+    return f"""<section class="page active">
+        <div class="crumb"><a href="articles.html">Articles</a></div>
+        <h1 class="pagetitle">{a["title"]}</h1>
+        <p class="lede">{a["blurb"]}</p>
+        <p class="meta">{a["date"]}</p>
+        <div style="height:16px"></div>
+        <div class="prose">
+{a["body"]}
+        </div>
+        <p class="affnote">Prices as seen {a["date"]}; they change. Some links on this page may earn the site a small commission at no extra cost to you &mdash; see the <a href="disclosure.html">Affiliate Disclosure</a>. Dick&rsquo;s links are plain shop links for now while that application is pending.</p>
+      </section>"""
+
+def articles_index_body():
+    items = ""
+    for a in ARTICLES:
+        items += f"""<article class="card">
+          <h3><a href="{a["slug"]}">{a["title"]}</a></h3>
+          <p class="meta">{a["date"]}</p>
+          <p>{a["blurb"]}</p>
+        </article>
+"""
+    return f"""<section class="page active">
+        <div class="crumb">Articles</div>
+        <h1 class="pagetitle">Softball articles</h1>
+        <p class="lede">One article a week on Indiana youth fastpitch &mdash; bats, tournaments, training, and tournament travel. Written for parents, not marketers.</p>
+        <div style="height:16px"></div>
+{items}
+      </section>"""
 
 def main():
     # home (search registry covers all planned pages; tiles only render existing ones)
@@ -480,12 +539,20 @@ def main():
          "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
          "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
          bat_sizing_body())
+    page("articles.html",
+         "Softball Articles: Indiana Fastpitch Gear, Tournaments & Tips | Hoosier Softball Diamond Directory",
+         "One article a week on Indiana youth fastpitch — bats, tournaments, training, and tournament travel.",
+         articles_index_body())
+    for a in ARTICLES:
+        page(a["slug"],
+             a["title"] + " | Hoosier Softball Diamond Directory",
+             a["blurb"], article_body(a))
 
     urls = ["index.html", "tournaments.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "cages.html",
             "best-bat.html", "bat-sizing.html", "how.html", "privacy.html",
-            "disclosure.html", "first-season.html"]
+            "disclosure.html", "first-season.html", "articles.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
