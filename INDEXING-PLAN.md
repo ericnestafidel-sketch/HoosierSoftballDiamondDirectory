@@ -4,7 +4,7 @@ Goal: get indexed from day one. Search traffic is what converts; do not leave th
 
 ## Once the site is live (Vercel deploy done)
 1. Google Search Console: add the property `https://hoosier-softball-diamond-directory.vercel.app/` (URL-prefix), signed in as hoosierdiamonddirectory@gmail.com.
-2. Take the HTML verification file Google gives, put it in the repo root, commit + push, then verify the property in Search Console. (The baseball site's file `googlee103a23f0f84c2b7.html` is for the baseball property only — the softball property gets its own file.)
+2. Take the HTML verification file Google gives, put it in the repo root, commit + push, then verify the property in Search Console. (Confirmed Nov 30, 2026: the softball property uses the SAME file as the baseball property — `googlee103a23f0f84c2b7.html`, contents `google-site-verification: googlee103a23f0f84c2b7.html` — the token is per Google account, not per property. File is in the repo root and pushed.)
 3. Submit sitemap: `https://hoosier-softball-diamond-directory.vercel.app/sitemap.xml`.
 4. Request indexing, PACED — start with the most important pages first.
 
