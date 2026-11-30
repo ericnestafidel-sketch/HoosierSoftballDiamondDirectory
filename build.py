@@ -49,7 +49,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html",
          "best-bat.html", "bat-sizing.html", "articles.html",
-         "article-2027-fastpitch-bats.html"}
+         "article-2027-fastpitch-bats.html", "contact.html"}
 
 def header(current):
     links = "".join(
@@ -71,7 +71,7 @@ def header(current):
 FOOTER = f"""<footer class="site">
       <div class="wrap">
         <span>Hoosier Softball Diamond Directory &mdash; Indiana youth softball tournaments, cages, gear guides, and straight answers for parents and coaches.</span>
-        <span>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="https://hoosier-diamond-directory.vercel.app/" target="_blank" rel="noopener">Hoosier Diamond Directory (baseball)</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="disclosure.html">Affiliate Disclosure</a></span>
+        <span>Contact: <a href="contact.html">Contact</a> &middot; <a href="mailto:{EMAIL}">{EMAIL}</a> &middot; <a href="https://hoosier-diamond-directory.vercel.app/" target="_blank" rel="noopener">Hoosier Diamond Directory (baseball)</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="disclosure.html">Affiliate Disclosure</a></span>
         <span>Listings &amp; prices are typical ranges unless a host fee is shown, verified before anything goes public.</span>
       </div>
     </footer>"""
@@ -394,6 +394,10 @@ PAGES = [
      "title": "The 2027 fastpitch bats Indiana travel-ball parents are actually buying | Hoosier Softball Diamond Directory",
      "blurb": "Tryouts are done and the bat she swung last spring is either outgrown or dead. Here's what's actually selling for 2027, what it costs, and where the money is wasted.",
      "keys": "bats 2027 ghost advanced lxt kryo mantra cf"},
+    {"id": "contact", "url": "contact.html", "label": "None",
+     "title": "Contact | Hoosier Softball Diamond Directory",
+     "blurb": "How to reach the Hoosier Softball Diamond Directory — corrections, missing tournaments, gear questions.",
+     "keys": "contact email"},
 ]
 
 # --- articles: one a week, human-voiced, tied to the directory + affiliates --
@@ -494,6 +498,17 @@ def main():
                     "Rec or travel, evaluations, and what the league provides \u2014 a parent's guide to a first fastpitch season.",
                     FIRST_SEASON_PROSE))
 
+    page("contact.html",
+         "Contact | Hoosier Softball Diamond Directory",
+         "How to reach the Hoosier Softball Diamond Directory \u2014 corrections, missing tournaments, gear questions.",
+         prose_page("Site info", "Contact",
+                    "Email is the way to reach this site \u2014 corrections, a tournament we missed, a cage that closed, a gear question, or a broken link.",
+                    f"""<p>This site is a small independent directory for Indiana youth fastpitch softball \u2014 tournaments, cages, gear guides, and straight answers. It is not a team, a league, or a store.</p>
+<h2>Email</h2>
+<p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>. Say which page you are writing about and what it should say, and it gets fixed and re-checked on the live page.</p>
+<h2>What not to expect</h2>
+<p>No phone number and no mailing address \u2014 email is the only contact. The site does not run tournaments, sell gear, or take bookings; it links to the people who do.</p>"""))
+
     # robots + sitemap + readme
     write_raw("robots.txt",
               f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
@@ -552,7 +567,7 @@ def main():
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "cages.html",
             "best-bat.html", "bat-sizing.html", "how.html", "privacy.html",
-            "disclosure.html", "first-season.html", "articles.html"] + [a["slug"] for a in ARTICLES]
+            "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
