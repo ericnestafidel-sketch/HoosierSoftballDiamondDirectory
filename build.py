@@ -311,7 +311,7 @@ DISCLOSURE_PROSE = f"""<p>Last updated: November 30, 2026.</p>
 <h2>How it works</h2>
 <p>Some of the product links on the gear pages &mdash; bats, gloves, helmets &mdash; are affiliate links. If you click one and buy, the retailer pays this site a small commission at no extra cost to you. The price you pay is the same either way. Picks are chosen first, for fit and value; the link is added second. A link never makes a bad bat a good pick.</p>
 <h2>Current status &mdash; read this before you click</h2>
-<p>As of November 30, 2026, this site uses the same affiliate accounts as our sister site, Hoosier Diamond Directory (baseball) — one Amazon Associates account, one CJ account, one Impact account, one Awin account — so purchases and commissions pool together under the same accounts. Product links on the gear pages that point to Amazon carry the shared Amazon tracking tag (hoosierdiamon-20), and if you buy through one, Amazon pays a small commission at no extra cost to you. Dick&rsquo;s Sporting Goods via the shared CJ account is still to come &mdash; applied on November 27, 2026 and awaiting Dick&rsquo;s manual review, so Dick&rsquo;s links are plain shop links for now and earn nothing. Rawlings (CJ) and JustBats (Refersion) are also pending on the same shared accounts, and hotel links will use the shared CJ accounts (Priceline, Booking.com) once those applications approve. This page will be updated when any of that changes.</p>
+<p>As of November 30, 2026, this site uses the same affiliate accounts as our sister site, Hoosier Diamond Directory (baseball) — one Amazon Associates account, one CJ account, one Impact account, one Awin account — so purchases and commissions pool together under the same accounts. Product links on the gear pages that point to Amazon carry the shared Amazon tracking tag (hoosierdiamon-20), and if you buy through one, Amazon pays a small commission at no extra cost to you. Dick&rsquo;s Sporting Goods via the shared CJ account is still to come &mdash; applied on November 27, 2026 and awaiting Dick&rsquo;s manual review, so Dick&rsquo;s links are plain shop links for now and earn nothing. Rawlings (CJ) is also pending on the same shared account, and hotel links will use the shared CJ accounts (Priceline, Booking.com) once those applications approve. JustBats (Refersion) was denied on November 30, 2026, so there are no JustBats links on this site. This page will be updated when any of that changes.</p>
 <h2>Featured listings and sponsorships</h2>
 <p>No tournament, facility or business currently pays for a featured spot on this site. If one ever does, it will be labeled as featured or sponsored on the listing itself &mdash; a paid spot never reads as an earned recommendation.</p>
 <h2>Questions</h2>
@@ -767,7 +767,8 @@ BATS = [
          price="$399.98 (sale; $499.99 MSRP)", tag="Best overall",
          why="Third-generation Double Barrel 3 + Sonic Comp Max composite; the exit-velocity benchmark in travel ball, high school, and NCAA dugouts. JustBats&rsquo; #1 overall for 2026&ndash;27. BatReviews 9.3/10.",
          best="The default recommendation for serious travel players. 12U/14U in -10/-11; stronger hitters move to -9/-8.",
-         link="https://easton.rawlings.com/s/rawlings-consolidated/product/E00711884.html"),
+         link="https://easton.rawlings.com/s/rawlings-consolidated/product/E00711884.html",
+         amazon="https://www.amazon.com/dp/B0CS12QSXZ?tag=hoosierdiamon-20"),
     dict(name="2027 Louisville Slugger LXT", drops="-11 / -10 / -9",
          price="$399.99", tag="Best balanced",
          why="Revamped PBF-X single-wall composite barrel, balanced swing weight, two-piece construction. Louisville&rsquo;s volume workhorse &mdash; forgiving, fast through the zone, big sweet spot. JustBats ranks it with the Ghost Advanced as best overall.",
@@ -782,25 +783,31 @@ BATS = [
          price="$399.99", tag="Most consistent",
          why="Paraflex Plus composite barrel, balanced swing, the most consistent feel in the lineup year after year. DeMarini describes the -11 as &ldquo;preferred by young contact hitters and slappers.&rdquo; Note: the 2025 CF is a closeout at ~$125 in some shops &mdash; same feel, much cheaper.",
          best="Contact hitters, slappers, players who value barrel control. 12U/14U staple in -10/-11.",
-         link="https://www.dickssportinggoods.com/p/demarini-cf-fastpitch-bat-2026-11-25demwsoftcf112026bee/25demwsoftcf112026bee"),
+         link="https://www.dickssportinggoods.com/p/demarini-cf-fastpitch-bat-2026-11-25demwsoftcf112026bee/25demwsoftcf112026bee",
+         amazon="https://www.amazon.com/dp/B0FJJNQK5Z?tag=hoosierdiamon-20"),
     dict(name="2026 Rawlings Mantra", drops="-11 / -10 / -9",
          price="$399.99 list (street deals $180&ndash;$230)", tag="Best value flagship",
          why="Two-piece composite with a big sweet spot and strong gap power at a street price well under the other flagships. Bat Digest grade A- at -11.",
          best="Families who want flagship feel without flagship price. 10U/12U in -11; 14U in -10.",
-         link="https://www.dickssportinggoods.com/p/rawlings-mantra-fastpitch-bat-2026-10-25rawwsoftmntr10fpiuy/25rawwsoftmntr10fpiuy"),
+         link="https://www.dickssportinggoods.com/p/rawlings-mantra-fastpitch-bat-2026-10-25rawwsoftmntr10fpiuy/25rawwsoftmntr10fpiuy",
+         amazon="https://www.amazon.com/dp/B0FFNY3GFG?tag=hoosierdiamon-20"),
 ]
 
 def best_bat_body():
     cards = ""
     for b in BATS:
+        amz = f'<a class="afflink" href="{b["amazon"]}" target="_blank" rel="noopener sponsored">Amazon &rarr;</a>' if "amazon" in b else ""
+        note = "Price as seen Nov 30, 2026; it changes. Dick&rsquo;s links are plain shop links for now &mdash; the site&rsquo;s Dick&rsquo;s affiliate application is pending (see <a href=\"disclosure.html\">disclosure</a>)."
+        if "amazon" in b:
+            note += " Amazon links carry the site&rsquo;s shared Amazon tag, so a purchase through one earns a small commission at no extra cost to you."
         cards += f"""<article class="card pick">
           <div><span class="tag red">{b["tag"]}</span></div>
           <h3>{b["name"]}</h3>
           <p class="meta">Drops: {b["drops"]}</p>
           <p class="why">{b["why"]}</p>
           <p class="note"><strong>Best for:</strong> {b["best"]}</p>
-          <div class="cardfoot"><span class="price">{b["price"]}</span><a class="afflink" href="{b["link"]}" target="_blank" rel="noopener">Check price &rarr;</a></div>
-          <p class="affnote">Price as seen Nov 30, 2026; it changes. Dick&rsquo;s links are plain shop links for now &mdash; the site&rsquo;s Dick&rsquo;s affiliate application is pending (see <a href="disclosure.html">disclosure</a>).</p>
+          <div class="cardfoot"><span class="price">{b["price"]}</span><a class="afflink" href="{b["link"]}" target="_blank" rel="noopener">Check price &rarr;</a>{amz}</div>
+          <p class="affnote">{note}</p>
         </article>
 """
     return f"""<section class="page active" data-page="best-bat">
