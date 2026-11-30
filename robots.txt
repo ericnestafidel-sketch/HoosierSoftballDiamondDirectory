@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hoosier-softball-diamond-directory.vercel.app/sitemap.xml

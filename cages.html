@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="logo.webp" />
+    <title>Batting Cages & Training Facilities for Fastpitch Near Me | Hoosier Softball Diamond Directory</title>
+    <meta name="description" content="Find a batting cage or training facility near you — Indianapolis, Fort Wayne, Evansville, South Bend and Goshen. Hours, prices, and what each one is good for." />
+    <link rel="canonical" href="https://hoosier-softball-diamond-directory.vercel.app/cages.html" />
+    <meta property="og:title" content="Batting Cages & Training Facilities for Fastpitch Near Me | Hoosier Softball Diamond Directory" />
+    <meta property="og:description" content="Find a batting cage or training facility near you — Indianapolis, Fort Wayne, Evansville, South Bend and Goshen. Hours, prices, and what each one is good for." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hoosier-softball-diamond-directory.vercel.app/cages.html" />
+    <meta property="og:image" content="https://hoosier-softball-diamond-directory.vercel.app/logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <script defer src="/_vercel/insights/script.js"></script>
+<style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #f5f1e8;
+        --surface: #fffdf7;
+        --surface2: #efe9da;
+        --ink: #1d2534;
+        --muted: #5a6373;
+        --line: #ddd3bd;
+        --navy: #152a44;
+        --navy2: #0e1e33;
+        --red: #b23a26;
+        --red-ink: #9c3220;
+        --gold: #c08a1e;
+        --chip: #ece4cf;
+        --ok: #2e6b34;
+        --okbg: #e2efdd;
+        --warnbg: #f7ecd2;
+        --shadow: 0 10px 28px rgba(21, 42, 68, .12);
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.12; margin: 0; }
+      p { margin: 0; }
+      a { color: var(--red-ink); }
+      button { font: inherit; cursor: pointer; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+      /* ---------- header / nav ---------- */
+      header.site {
+        background: linear-gradient(180deg, var(--navy), var(--navy2));
+        color: #f3efe3;
+        position: sticky; top: 0; z-index: 40;
+        box-shadow: 0 2px 14px rgba(0,0,0,.25);
+      }
+      .brandrow { display: flex; align-items: center; gap: 12px; padding: 12px 0 4px; flex-wrap: wrap; }
+      .ball {
+        width: 38px; height: 38px; border-radius: 50%; flex: none;
+        background: #f5e942; position: relative;
+        box-shadow: inset 0 0 0 2px rgba(21,42,68,.15);
+      }
+      .ball::before, .ball::after {
+        content: ""; position: absolute; top: 4px; bottom: 4px; width: 12px;
+        border: 2px dashed #b23a26; border-radius: 50%;
+      }
+      .ball::before { left: 2px; border-right: none; }
+      .ball::after { right: 2px; border-left: none; }
+      .brandname { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: 1.28rem; letter-spacing: .01em; }
+      .brandname span { color: #e8b23a; }
+      .brandname span.drafttag { color: #231a04; }
+      .brandsub { font-size: .78rem; color: #c9d2de; margin-left: auto; text-align: right; }
+      .drafttag {
+        display: inline-block; background: #e8b23a; color: #231a04; font-weight: 800;
+        font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; line-height: 1.5;
+        padding: 3px 10px; border-radius: 999px; vertical-align: 3px; margin-left: 8px;
+      }
+      nav.pages { display: flex; gap: 2px; flex-wrap: nowrap; overflow-x: auto; padding: 8px 0 10px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, #000 94%, transparent 100%); }
+      nav.pages::-webkit-scrollbar { display: none; }
+      nav.pages button {
+        flex: none; background: transparent; border: 1px solid transparent; color: #dbe2ec;
+        padding: 7px 12px; border-radius: 999px; font-size: .86rem; font-weight: 600; min-height: 36px;
+        white-space: nowrap;
+      }
+      nav.pages button:hover { background: rgba(255,255,255,.1); color: #fff; }
+      nav.pages button[aria-current="page"] { background: #f3efe3; color: #152a44; }
+
+      /* ---------- pages ---------- */
+      .page { display: none; padding: 26px 0 54px; }
+      .page.active { display: block; }
+      .pagetitle { font-size: clamp(1.7rem, 4.5vw, 2.5rem); font-weight: 900; margin-bottom: 8px; }
+      .lede { color: var(--muted); max-width: 62ch; font-size: 1.02rem; }
+      .crumb { font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--red-ink); margin-bottom: 10px; }
+
+      /* ---------- hero ---------- */
+      .hero { position: relative; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 22px;  background: #0f2a4a; }
+      .hero img { display: block; width: 100%; height: clamp(210px, 38vw, 340px); object-fit: cover; }
+      .hero .overlay {
+        position: absolute; inset: auto 0 0 0; padding: 20px 22px;
+        background: linear-gradient(180deg, transparent, rgba(9, 20, 36, .88) 55%);
+        color: #f6f2e6;
+      }
+      .hero h1 { font-size: clamp(1.65rem, 5vw, 2.6rem); font-weight: 900; max-width: 18ch; }
+      .hero p { color: #d8dee8; max-width: 56ch; margin-top: 6px; font-size: .98rem; }
+
+      /* ---------- search & filters ---------- */
+      .searchbar {
+        display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 12px; box-shadow: var(--shadow); margin-bottom: 20px;
+      }
+      .searchbar input[type="search"] {
+        flex: 1 1 220px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px;
+        background: var(--bg); color: var(--ink); font: inherit; min-height: 40px;
+      }
+      .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+      .chipbtn {
+        border: 1px solid var(--line); background: var(--chip); color: var(--ink);
+        border-radius: 999px; padding: 6px 13px; font-size: .84rem; font-weight: 700; min-height: 36px;
+      }
+      .chipbtn[aria-pressed="true"] { background: var(--navy); color: #f3efe3; border-color: var(--navy); }
+      .resultcount { font-size: .85rem; color: var(--muted); margin: 0 0 12px; }
+
+      /* ---------- cards ---------- */
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px;
+      }
+      .card h3 { font-size: 1.12rem; font-weight: 600; }
+      .card .meta { font-size: .86rem; color: var(--muted); }
+      .card .note { font-size: .92rem; }
+      .cardfoot { margin-top: auto; padding-top: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .fee { font-weight: 800; }
+      .tag {
+        font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+        background: var(--chip); border-radius: 5px; padding: 3px 7px; color: var(--ink);
+      }
+      .tag.red { background: var(--red); color: #fff; }
+      .afflink { font-weight: 700; font-size: .9rem; }
+      .affnote { font-size: .72rem; color: var(--muted); }
+
+      .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+      .tile {
+        text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px; color: var(--ink); display: block; width: 100%;
+      }
+      .tile:hover { border-color: var(--red); }
+      .tile .t { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.08rem; display: block; margin-bottom: 4px; }
+      .tile .d { font-size: .87rem; color: var(--muted); display: block; }
+      .tile .n { font-size: .72rem; font-weight: 800; color: var(--red-ink); letter-spacing: .07em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+
+      section.block { margin-top: 34px; }
+      section.block > h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
+      section.block > .sub { color: var(--muted); max-width: 64ch; margin-bottom: 14px; }
+
+      /* ---------- steps / how it works ---------- */
+      .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; counter-reset: step; }
+      .step { background: var(--surface2); border-radius: 12px; padding: 16px; }
+      .step .num {
+        counter-increment: step; font-family: "Fraunces", Georgia, serif; font-weight: 900;
+        font-size: 1.5rem; color: var(--red-ink); display: block; margin-bottom: 4px;
+      }
+      .step .num::before { content: counter(step, decimal-leading-zero); }
+      .step h3 { font-size: 1rem; margin-bottom: 4px; }
+      .step p { font-size: .88rem; color: var(--muted); }
+
+      .queue { display: flex; flex-direction: column; gap: 12px; }
+      .qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+      .qcard h3 { font-size: 1.02rem; font-family: "Public Sans", sans-serif; font-weight: 800; }
+      .qcard .to { font-size: .85rem; color: var(--muted); margin: 2px 0 8px; }
+      .qcard .body { font-size: .92rem; background: var(--bg); border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; }
+      .qactions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+      .btn {
+        border-radius: 8px; padding: 8px 16px; font-weight: 800; font-size: .9rem; min-height: 40px;
+        border: 1px solid var(--navy); background: var(--navy); color: #f3efe3;
+      }
+      .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn:disabled { opacity: .45; cursor: default; }
+      .status { font-size: .85rem; font-weight: 700; }
+      .status.ok { color: var(--ok); }
+      .status.hold { color: var(--gold); }
+      .gatebar {
+        display: flex; gap: 10px; align-items: flex-start; background: var(--warnbg);
+        border-radius: 10px; padding: 12px 14px; font-size: .92rem; margin-bottom: 16px;
+      }
+      .gatebar strong { white-space: nowrap; }
+
+      /* ---------- gear & guides ---------- */
+      .gearhero { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 20px; }
+      .gearhero img { display: block; width: 100%; height: clamp(180px, 30vw, 260px); object-fit: cover; }
+      .pick { border-top: 3px solid var(--red); }
+      .pick .why { font-size: .92rem; }
+      .pick .price { font-size: 1.05rem; font-weight: 800; }
+      .prose { max-width: 68ch; }
+      .prose h2 { font-size: 1.35rem; font-weight: 900; margin: 26px 0 8px; }
+      .prose h2:first-child { margin-top: 0; }
+      .prose p { margin-bottom: 12px; }
+      .prose ul { margin: 0 0 12px; padding-left: 20px; }
+      .prose li { margin-bottom: 6px; }
+      .callout { background: var(--surface2); border-radius: 10px; padding: 14px 16px; margin: 16px 0; font-size: .95rem; }
+      .callout strong { display: block; margin-bottom: 3px; }
+
+      table.costs { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: .94rem; }
+      table.costs th, table.costs td { padding: 11px 13px; text-align: left; vertical-align: top; }
+      table.costs thead th { background: var(--navy); color: #f3efe3; font-family: "Public Sans", sans-serif; font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; }
+      table.costs tbody tr + tr td { border-top: 1px solid var(--line); }
+      table.costs td.amt { font-weight: 800; white-space: nowrap; }
+      @media (max-width: 560px) {
+        table.costs td.amt { white-space: normal; }
+        .brandsub { display: none; }
+        .hero img { height: 150px; }
+        .hero .overlay { position: static; background: var(--navy2); padding: 16px 18px 18px; }
+        .hero h1 { font-size: 1.5rem; }
+      }
+
+      /* ---------- featured / spotlight ---------- */
+      .feature {
+        background: linear-gradient(135deg, var(--navy), var(--navy2)); color: #f3efe3;
+        border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); margin: 0 0 20px;
+        display: flex; gap: 18px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      }
+      .feature h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
+      .feature p { color: #d8dee8; max-width: 58ch; font-size: .96rem; }
+      .feature .cta { display: flex; gap: 8px; flex-wrap: wrap; flex: none; }
+      .feature .btn.light { background: #e8b23a; border-color: #e8b23a; color: #231a04; }
+      .feature .btn.outline { background: transparent; border-color: rgba(255,255,255,.45); color: #f3efe3; }
+      .spotlight { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 12px; padding: 18px; }
+      .spotlight h3 { font-size: 1.2rem; margin-bottom: 6px; }
+      .datelist { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+      .dateitem { background: var(--surface2); border-radius: 10px; padding: 12px 14px; }
+      .dateitem strong { display: block; font-size: .98rem; }
+      .dateitem span { font-size: .84rem; color: var(--muted); }
+      .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+
+      /* ---------- glove sizing & positions ---------- */
+      .agegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+      .agecard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; }
+      .agecard .age { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: 1.18rem; display: block; }
+      .agecard .level { font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--red-ink); display: block; margin-bottom: 8px; }
+      .agecard dl { margin: 0; font-size: .88rem; }
+      .agecard dl div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px solid var(--line); }
+      .agecard dt { color: var(--muted); }
+      .agecard dd { margin: 0; font-weight: 800; text-align: right; white-space: nowrap; }
+      .agecard .tip { font-size: .84rem; color: var(--muted); margin-top: 9px; }
+      .posgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+      .poscard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+      .poscard h3 { font-size: 1.12rem; font-weight: 600; }
+      .poscard .spec { font-size: .84rem; font-weight: 700; color: var(--ink); background: var(--surface2); border-radius: 8px; padding: 8px 10px; }
+      .poscard p { font-size: .92rem; }
+      .poscard .buy { font-size: .9rem; }
+      .poscard .buy strong { color: var(--ok); }
+      .poscard .skip strong { color: var(--red-ink); }
+      .poscard .cardfoot { margin-top: auto; }
+
+      footer.site { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--muted); font-size: .85rem; margin-top: 10px; }
+      footer.site .wrap { display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+      .empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 22px; color: var(--muted); }
+    
+      /* split-site additions: nav/tiles are real links now, same look as the buttons */
+      .pages a { flex: none; background: transparent; border: 1px solid transparent; color: #dbe2ec;
+        padding: 7px 12px; border-radius: 999px; font-size: .86rem; font-weight: 600; min-height: 36px;
+        display: inline-flex; align-items: center; text-decoration: none; }
+      .pages a:hover { background: rgba(255,255,255,.1); color: #fff; }
+      .pages a[aria-current="page"] { background: #f3efe3; color: #152a44; }
+      a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+      a.tile { text-decoration: none; }
+    
+      /* ---------- mobile nav: hamburger toggle ---------- */
+      .nav-toggle { display: none; }
+      @media (max-width: 860px) {
+        .nav-toggle {
+          display: inline-flex; align-items: center; gap: 8px;
+          background: transparent; border: 1px solid rgba(255,255,255,.35); color: #f3efe3;
+          border-radius: 8px; padding: 8px 12px; font-size: .95rem; font-weight: 700;
+          min-height: 40px; margin: 4px 0 10px; cursor: pointer;
+        }
+        .nav-toggle:hover { background: rgba(255,255,255,.1); }
+        nav.pages {
+          display: none; flex-direction: column; align-items: stretch; gap: 2px;
+          padding: 0 0 10px; max-height: calc(100vh - 130px); overflow-y: auto;
+        }
+        header.site.nav-open nav.pages { display: flex; }
+        nav.pages a { justify-content: flex-start; }
+      }
+    
+      /* ---------- redesign pass, Nov 27: cleaner cards, tiles, spacing ---------- */
+      .tile { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+      .tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--red); }
+      .tile .eyebrow { font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--red-ink); display: block; margin-bottom: 6px; }
+      .tile .meta { font-size: .78rem; color: var(--muted); display: block; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+      .hero { margin-bottom: 16px; }
+      section.block { margin-top: 28px; }
+      .card { transition: border-color .15s ease; }
+      .card:hover { border-color: var(--red); }
+      .quicklinks { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 20px; font-size: .88rem; color: var(--muted); }
+      .quicklinks span { font-weight: 700; }
+      .quicklinks a { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-weight: 700; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
+      .quicklinks a:hover { border-color: var(--red); color: var(--red-ink); }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 26px 0 4px; }
+      .stats > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 10px; text-align: center; }
+      .stats strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.6rem; font-weight: 900; color: var(--navy); }
+      .stats span { font-size: .82rem; color: var(--muted); font-weight: 700; }
+      .golinks { font-size: 1rem; line-height: 2.1; }
+      .golinks a { font-weight: 700; }
+      .hero .searchbar { margin: 14px 0 0; }
+      .hero .searchbar input[type="search"] { background: #fff; }
+      @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+  </head>
+  <body>
+<header class="site">
+      <div class="wrap">
+        <div class="brandrow">
+          <div class="ball" aria-hidden="true"></div>
+          <div class="brandname">Hoosier Softball <span>Diamond Directory</span></div>
+          <div class="brandsub">Youth softball in Indiana &mdash; tournaments,<br />training, gear &amp; straight answers</div>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="topnav">&#9776; Menu</button>
+        <nav class="pages" id="topnav" aria-label="Directory pages"><a href="index.html">Home</a><a href="tournaments.html">Tournaments</a><a href="cages.html" aria-current="page">Cages Near Me</a><a href="best-bat.html">Best Bats</a><a href="bat-sizing.html">Bat Sizing</a><a href="first-season.html">First Season</a><a href="how.html">How It Works</a></nav>
+      </div>
+    </header>
+    <main class="wrap">
+<section class="page active" data-page="cages">
+        <div class="crumb">Directory</div>
+        <h1 class="pagetitle">Batting Cages &amp; Training Facilities for Fastpitch</h1>
+        <p class="lede">Find a batting cage or training facility near you — Indianapolis, Fort Wayne, Evansville, South Bend, and everywhere in between. Search by town, filter by area, and check hours before you drive over. Memberships almost always beat walk-in tokens if your player goes twice a week or more.</p>
+        <div style="height:16px"></div>
+        <div class="searchbar">
+          <input type="search" id="cagesearch" placeholder="Search by town or facility — try “Fort Wayne”, “D-BAT”, “lessons”…" aria-label="Search facilities" />
+          <select id="cagearea" aria-label="Filter by area" style="border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--bg);color:var(--ink);font:inherit;min-height:40px;">
+            <option value="all">All areas</option>
+            <option value="Indianapolis area">Indianapolis area</option>
+            <option value="Fort Wayne">Fort Wayne</option>
+            <option value="Evansville">Evansville</option>
+            <option value="South Bend">South Bend</option>
+            <option value="Goshen">Goshen</option>
+            <option value="Jeffersonville">Jeffersonville</option>
+            <option value="Statewide">Statewide</option>
+          </select>
+          <button class="btn ghost" type="button" id="cageclear">Clear filters</button>
+          <div class="chips" id="cagechips" role="group" aria-label="Filter facilities by type">
+            <button class="chipbtn" type="button" data-kind="all" aria-pressed="true">All facilities</button>
+            <button class="chipbtn" type="button" data-kind="cages" aria-pressed="false">Cages &amp; rentals</button>
+            <button class="chipbtn" type="button" data-kind="lessons" aria-pressed="false">Lessons</button>
+            <button class="chipbtn" type="button" data-kind="membership" aria-pressed="false">Memberships</button>
+          </div>
+        </div>
+        <p class="resultcount" id="cagecount"></p>
+        <div class="grid" id="cagegrid"></div>
+        <p class="note" style="margin-top:10px;">21 facilities listed now — Indianapolis area (9), Fort Wayne (6), Evansville, South Bend, Goshen and Jeffersonville, plus statewide options. Hours and prices change; confirm with the facility before you drive over.</p>
+
+        <section class="block">
+          <h2>The winter math</h2>
+          <div class="prose">
+            <p>A token cage at $3–$5 a round feels cheap until a 10U player burns eight rounds in 40 minutes. A $50–$80 monthly membership with unlimited or near-unlimited cage time pays for itself by the second visit of the month — and winter is exactly when reps compound. If a facility offers a team rental rate, splitting a two-hour tunnel block across a 12-player roster is usually the cheapest hitting your team will ever get.</p>
+          </div>
+        </section>
+      
+    <script>
+var CAGES = [
+        { name: "Grand Park Sports Campus", city: "Westfield", area: "Indianapolis area", meta: "Westfield · 711 E 191st St", kinds: ["cages","membership"], price: "Field & facility rentals", note: "The 400-acre complex is mostly outdoor diamonds, but the Community Health Network Events Center has indoor turf fields for team practice in winter. Field and facility rentals run through the campus — book ahead, because tournament weekends swallow the calendar.", tag: "Westfield · 26 diamonds", link: "http://www.grandpark.org/", linklabel: "Visit site →" },
+        { name: "Pro X Athlete Development", city: "Westfield", area: "Indianapolis area", meta: "Westfield · 651 E 191st St, on the Grand Park campus · Sun 9am–6pm, Mon–Fri 9am–9pm, Sat 9am–6pm · (317) 733-6000", kinds: ["cages","lessons"], price: "Lessons, memberships & cage rentals", note: "The indoor training facility on the Grand Park campus: 65,000 square feet, 22 batting cages, 30,000 square feet of open turf and a high-performance weight room. Private and small-group lessons start with a 3D swing evaluation; memberships include unlimited cage reservations.", tag: "Westfield · 22 cages", link: "https://proxathlete.com/", linklabel: "Visit site →" },
+        { name: "D-BAT Zionsville", city: "Zionsville", area: "Indianapolis area", meta: "Zionsville · 6200 Technology Center Dr, Ste 150 · Mon–Fri 10am–9pm, Sat 10am–6pm, Sun 12–6pm", kinds: ["cages","lessons","membership"], price: "Team cages from $30 / half hour", note: "D-BAT's Indy-area academy: machine cages with real balls, pitching-only tunnels, private lessons and memberships. Team cages from $30 per half hour; machine cages are first-come, first-served, so call ahead for team blocks.", tag: "Northwest side · Team cages", link: "http://www.dbatzionsville.com/", linklabel: "Visit site →" },
+        { name: "D-BAT Avon", city: "Avon", area: "Indianapolis area", meta: "Avon · 7508 Beechwood Centre Rd #700 · Mon–Fri 10am–9pm, Sat 10am–6pm, Sun 12–5pm", kinds: ["cages","lessons","membership"], price: "Cages, lessons & memberships", note: "The west-side D-BAT: climate-controlled machine lanes, pitching lanes, 1:1 lessons for all ages, and a full Rawlings-stocked pro shop. The mirror of Zionsville for families west of I-465.", tag: "West side", link: "https://www.dbatavon.com/", linklabel: "Visit site →" },
+        { name: "The Bat Cave", city: "Indianapolis", area: "Indianapolis area", meta: "Indianapolis · 8734 E 21st St · Sun & Sat 10am–8pm, Mon–Fri 4–8pm · (317) 643-2283", kinds: ["cages","lessons"], price: "Walk-in cages & Pro Tunnel", note: "Nine cages and 15 machines for baseball, slow-pitch and fastpitch softball, plus the Pro Tunnel machines that pitch 35–100 mph with curveballs and fastballs. An official DeMarini and Louisville Slugger dealer with a swing shop on site.", tag: "East side · Walk-in cages", link: "http://www.batcaveindy.com/", linklabel: "Visit site →" },
+        { name: "The Lab Sports Performance", city: "Indianapolis", area: "Indianapolis area", meta: "Indianapolis · 5545 S Meridian St · Mon–Thu 4–9pm as listed · (317) 783-1103", kinds: ["cages","membership"], price: "Tunnel rentals & memberships", note: "The former Extra Innings on the south side, now The Lab: over 24,000 square feet of indoor tunnels, a fully stocked pro shop, a members-only area and a private birthday area. Members get 20% off lessons and rentals, and the facility advertises 24/7 turf access for members.", tag: "South side · 24,000 sq ft", link: "tel:+13177831103", linklabel: "Call (317) 783-1103 →" },
+        { name: "Samp's Hack Shack", city: "Brownsburg", area: "Indianapolis area", meta: "Brownsburg · 486 Southpoint Cir · Mon–Thu 3:30–9pm, Fri 3:30–6:30pm, Sat–Sun 12–3pm · (317) 407-9929", kinds: ["cages","lessons","membership"], price: "Memberships from $30", note: "Opened in 2009 by former big-league pitcher Bill Sampen and his wife Amy: batting tunnels, pitching lanes, private lessons, team rentals and camps for ages 5–13. Memberships start at $30 for unlimited use — the cheapest unlimited winter hitting in the Indy area.", tag: "Brownsburg · Founded 2009", link: "http://www.sampshackshack.com/", linklabel: "Visit site →" },
+        { name: "Raker's Hitting and Pitching", city: "Greenwood", area: "Indianapolis area", meta: "Greenwood · 2650 Fairview Pl, Ste L · Mon–Fri 4–10pm, Sun 9am–9pm · (317) 371-0545", kinds: ["cages","lessons"], price: "Lane rental $20 / hour", note: "A small south-side facility for lane rentals and lessons: lane rental $20 an hour ($10 for 30 minutes), whole-building rental $80 an hour, and hitting or pitching lessons at $30. Best for a parent who wants a lane and a coach, not a crowd.", tag: "Greenwood · $20/hr lanes", link: "https://www.facebook.com/RakersHandP/", linklabel: "Facebook page →" },
+        { name: "Feel Good Hitting", city: "Carmel", area: "Indianapolis area", meta: "Carmel · 409 Industrial Dr · Mon–Fri 3–10pm, Sat 10am–3pm · (619) 905-3051", kinds: ["lessons"], price: "Private & group instruction", note: "A private hitting facility in Carmel: one-on-one, group and team hitting instruction from middle school to the pro level. This is a coaching shop, not a walk-in cage — book a session, don't just show up.", tag: "Carmel · Private instruction", link: "https://www.feelgoodhitting.com/", linklabel: "Visit site →" },
+        { name: "Upper Deck Fort Wayne", city: "Fort Wayne", area: "Fort Wayne", meta: "Fort Wayne · 500 E State Blvd · Daily 8am–10pm · (260) 415-0515", kinds: ["cages"], price: "Cage time", note: "The straightforward cage option in Fort Wayne: walk-in batting cages on State Boulevard, open 8am to 10pm every day. The easiest first stop for winter reps — no membership, no lesson, just swings.", tag: "Walk-in cages", link: "tel:+12604150515", linklabel: "Call (260) 415-0515 →" },
+        { name: "World Baseball Academy", city: "Fort Wayne", area: "Fort Wayne", meta: "Fort Wayne · 1701 Freeman St (ASH Centre) · Mon–Fri 6am–10pm, Sat–Sun 7am–9pm · (260) 436-1507", kinds: ["cages","lessons"], price: "Small-group training $225 / 6 weeks", note: "The 501(c)(3) nonprofit at the ASH Centre: an indoor hitting and pitching lab plus three turf fields outdoors. Small-group training runs in 6-week blocks — hitting and pitching for grades 2–7 at $225 per program as advertised for fall 2026. It also hosts the WBA Summer Hoosier Classic.", tag: "Nonprofit · Indoor lab", link: "http://www.worldbaseballacademy.com/", linklabel: "Visit site →" },
+        { name: "The Diamond Baseball and Softball Academy", city: "Fort Wayne", area: "Fort Wayne", meta: "Fort Wayne · 3203 St Joe Center Rd · Mon–Fri 3:30–9:30pm, Sat 10am–5pm · (260) 471-5790", kinds: ["cages","lessons","membership"], price: "Memberships, lessons & clinics", note: "Fort Wayne's indoor facility for baseball and softball: 13,000 square feet, nine well-lit tunnels, Hack Attack machines for high-velocity work, a full weight room and individual member access. Home base for the Fort Wayne Diamondbacks and Lady Diamondbacks travel programs, with clinics running through the winter.", tag: "13,000 sq ft · 9 tunnels", link: "http://www.thediamondbaseball.com/", linklabel: "Visit site →" },
+        { name: "Mad Apple Baseball", city: "Fort Wayne", area: "Fort Wayne", meta: "Fort Wayne · 4141 N Clinton St", kinds: ["cages","lessons"], price: "Lessons & lane rentals", note: "Travel teams 8U–17U train year-round at Mad Apple's indoor facility: three hitting lanes, three pitching lanes, a full indoor turf field and a sports-performance weight room. Private pitching, catching and hitting lessons with the Mad Apple coaches, and the facility itself is rentable by the lane.", tag: "North side · 3 hitting lanes", link: "https://www.madapplebaseball.com/", linklabel: "Visit site →" },
+        { name: "Strike Zone Baseball & Athletic Training", city: "Fort Wayne", area: "Fort Wayne", meta: "Fort Wayne · 3054 E State Blvd · (260) 471-7224", kinds: ["cages","lessons"], price: "Team practice area $140 / 90 min", note: "A full-service training center with an indoor grass infield, three dedicated batting cages under near-20-foot nets, pitching lanes for all ages and a strength area. Team practice space is listed at $140 for 90 minutes on its booking page. The old Clinton Street location shows as closed — use the State Boulevard address.", tag: "Indoor grass infield", link: "https://app.acuityscheduling.com/schedule/8fe0c155/", linklabel: "Book a session →" },
+        { name: "The Plex North & South", city: "Fort Wayne", area: "Fort Wayne", meta: "Fort Wayne · North: 1807 E California Rd · South: 5702 Engle Rd · (260) 496-9999", kinds: ["cages","lessons"], price: "Cages, lessons & rentals", note: "Fort Wayne's multi-sport complex, two campuses: Plex North has indoor XL turf fields, and Plex South is an indoor turf dome (renovated 2023) with a mini-dome that has indoor batting cages. Baseball and softball batting cages and pitching lessons run alongside the leagues — a good team-practice rental when the tunnels are booked.", tag: "Two campuses · Indoor dome", link: "http://www.plexsports.com/", linklabel: "Visit site →" },
+        { name: "D-BAT Evansville", city: "Evansville", area: "Evansville", meta: "Evansville · 4505 Ohara Dr · (812) 575-3228", kinds: ["cages","lessons","membership"], price: "Cages, lessons & memberships", note: "Nine real-ball cages in a 12,000 sq ft academy at 4505 Ohara Dr, Evansville — private lessons, camps, birthday parties and a Rawlings/Easton pro shop.", link: "https://www.dbatevansville.com/", linklabel: "Visit site →" },
+        { name: "1st Source Bank Performance Center", city: "South Bend", area: "South Bend", meta: "South Bend · 525 S Lafayette Blvd · (574) 404-3636", kinds: ["cages","lessons"], price: "Training programs & cage time", note: "Performance center at 525 S Lafayette Blvd, South Bend — individualized training programs for baseball and softball athletes, with cage work built in.", link: "https://www.1stsourcebankperformancecenter.com/", linklabel: "Visit site →" },
+        { name: "McKee's Baseball & Softball Academy", city: "Goshen", area: "Goshen", meta: "Goshen · 1826 Eisenhower Dr N · Mon–Fri 4–9pm, Sat 11am–3pm", kinds: ["cages","lessons","membership"], price: "Cage rental $40 / hour", note: "Family-oriented, veteran-owned training facility led by former MLB coach Wilson Valera: five batting cages, a pitching machine, an infield training area, and strength work. Memberships $75 first month, then $70 a month; private lessons $85 for non-members.", tag: "Goshen · 5 cages", link: "https://www.gomotionapp.com/team/inmbs/page/home", linklabel: "Visit site →" },
+        { name: "812 Training Co.", city: "Jeffersonville", area: "Jeffersonville", meta: "Jeffersonville · 252 America Place Dr · (812) 946-5652", kinds: ["cages","lessons","membership"], price: "Team memberships, lessons & cage time", note: "A 10,000 sq ft indoor turf facility in Jeffersonville: two 40' x 60' turfed cages with multiple batting lanes, a 60' bullpen for pitchers, HitTrax data analysis, an open turf area for conditioning, team training space and a parent lounge. Team memberships plus hitting and pitching lessons for baseball and softball.", tag: "Jeffersonville · 10,000 sq ft", link: "https://www.facebook.com/profile.php?id=61578619410406", linklabel: "Facebook page →" },
+        { name: "Local Rec & School Cages", city: "Statewide", area: "Statewide", meta: "Statewide", kinds: ["cages"], price: "Often free–$10 / session", note: "The overlooked option: many Indiana high schools and rec departments open their fieldhouse cages in winter. Ask your rec league director first — it's the cheapest hitting in the state." },
+        { name: "Private Hitting Instructors", city: "Statewide", area: "Statewide", meta: "Statewide", kinds: ["lessons"], price: "$30–$60 / half hour, typical", note: "Former college and high school players coach all over Indiana. One lesson a month plus cage reps beats weekly lessons with no reps — the directory's instructor listings grow from here." },
+      ];
+      var cageKind = "all", cageArea = "all", cageQuery = "";
+      function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+      function renderCages() {
+        var grid = document.getElementById("cagegrid");
+        var list = CAGES.filter(function (c) {
+          var okKind = cageKind === "all" || c.kinds.indexOf(cageKind) !== -1;
+          var okArea = cageArea === "all" || c.area === cageArea;
+          var q = cageQuery;
+          var okQ = !q || (c.name + " " + c.city + " " + (c.meta || "") + " " + c.note).toLowerCase().indexOf(q) !== -1;
+          return okKind && okArea && okQ;
+        });
+        document.getElementById("cagecount").textContent = list.length + (list.length === 1 ? " listing" : " listings");
+        grid.innerHTML = list.map(function (c) {
+          return '<article class="card">' + (c.tag ? '<div><span class="tag red">' + esc(c.tag) + '</span></div>' : '') +
+            '<h3>' + esc(c.name) + '</h3><p class="meta">' + esc(c.meta || c.city) + '</p>' +
+            '<p class="note">' + esc(c.note) + '</p><div class="cardfoot"><span class="fee">' + esc(c.price) + '</span>' +
+            (c.link ? '<a class="afflink" href="' + c.link + '" target="_blank" rel="noopener">' + esc(c.linklabel || "Visit site →") + '</a>' : '') +
+            '</div></article>';
+        }).join("") || '<div class="empty">No facilities match that search yet — try a nearby town or a different area.</div>';
+      }
+      document.getElementById("cagechips").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-kind]"); if (!b) return;
+        cageKind = b.dataset.kind;
+        this.querySelectorAll(".chipbtn").forEach(function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+        renderCages();
+      });
+      document.getElementById("cagesearch").addEventListener("input", function () { cageQuery = this.value.trim().toLowerCase(); renderCages(); });
+      document.getElementById("cagearea").addEventListener("change", function () { cageArea = this.value; renderCages(); });
+      document.getElementById("cageclear").addEventListener("click", function () {
+        cageKind = "all"; cageArea = "all"; cageQuery = "";
+        document.getElementById("cagesearch").value = "";
+        document.getElementById("cagearea").value = "all";
+        document.querySelectorAll("#cagechips .chipbtn").forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.kind === "all" ? "true" : "false"); });
+        renderCages();
+      });
+      renderCages();
+    
+    </script>
+    </main>
+<footer class="site">
+      <div class="wrap">
+        <span>Hoosier Softball Diamond Directory &mdash; Indiana youth softball tournaments, cages, gear guides, and straight answers for parents and coaches.</span>
+        <span>Contact: <a href="mailto:hoosierdiamonddirectory@gmail.com">hoosierdiamonddirectory@gmail.com</a> &middot; <a href="https://hoosier-diamond-directory.vercel.app/" target="_blank" rel="noopener">Hoosier Diamond Directory (baseball)</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="disclosure.html">Affiliate Disclosure</a></span>
+        <span>Listings &amp; prices are typical ranges unless a host fee is shown, verified before anything goes public.</span>
+      </div>
+    </footer>
+    <script>
+/* mobile nav toggle: show/hide the page menu on small screens */
+      (function () {
+        var btn = document.querySelector('.nav-toggle');
+        var header = document.querySelector('header.site');
+        if (!btn || !header) return;
+        btn.addEventListener('click', function () {
+          var open = header.classList.toggle('nav-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        header.querySelectorAll('nav.pages a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            header.classList.remove('nav-open');
+            btn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      })();
+    
+    </script>
+</body>
+</html>
