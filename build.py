@@ -11,7 +11,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://hoosier-softball-diamond-directory.vercel.app"
 SITE = "Hoosier Softball Diamond Directory"
 EMAIL = "hoosierdiamonddirectory@gmail.com"
-TODAY = "2026-11-30"
+TODAY = "2026-12-01"
 
 def read(p):
     with open(p, encoding="utf-8") as f:
@@ -59,7 +59,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "privacy.html", "disclosure.html", "tournaments.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html",
-         "best-bat.html", "bat-sizing.html", "articles.html",
+         "best-bat.html", "bat-sizing.html", "best-glove.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "contact.html"}
 
 def header(current):
@@ -362,7 +362,7 @@ FIRST_SEASON_PROSE = """<h2>Rec or travel?</h2>
 <h2>What she actually needs</h2>
 <ul>
 <li><strong>Bat:</strong> fastpitch bats are drop -10 to -13 and lighter than baseball bats. For a first season, a -11 or -12 in the right length beats an expensive -10 she can&rsquo;t swing.</li>
-<li><strong>Glove:</strong> 11 to 12 inches for most 8U&ndash;12U players; 12 to 12.5 for 14U. A fielder&rsquo;s glove, not a first-base mitt, unless she catches or plays first.</li>
+<li><strong>Glove:</strong> 11 to 12 inches for most 8U&ndash;12U players; 12 to 12.5 for 14U. A fielder&rsquo;s glove, not a first-base mitt, unless she catches or plays first. See the <a href="best-glove.html">best fastpitch glove guide</a> for picks by age and position.</li>
 <li><strong>Helmet:</strong> a batting helmet with a faceguard &mdash; required in youth fastpitch. Most leagues require the faceguard; buy the helmet with it attached.</li>
 <li><strong>Cleats:</strong> molded plastic cleats for 8U&ndash;12U. Metal cleats are not allowed until 14U in most sanctioning bodies.</li>
 <li><strong>Bag and pants:</strong> any bat bag that fits her gear; sliding shorts under the pants are worth it from day one.</li>
@@ -398,6 +398,10 @@ PAGES = [
      "title": "Best Fastpitch Softball Bat (2026\u201327) | Hoosier Softball Diamond Directory",
      "blurb": "The best fastpitch softball bats by age: drop -10 and -11 picks, prices, and which bats to skip.",
      "keys": "best bat fastpitch"},
+    {"id": "best-glove", "url": "best-glove.html", "label": "Best Gloves",
+     "title": "Best Fastpitch Softball Glove (2026\u201327) | Hoosier Softball Diamond Directory",
+     "blurb": "The best fastpitch softball gloves by age and position: Liberty Advanced, A2000, A1000, MVP Prime, Heart of the Hide, and a first glove under $50.",
+     "keys": "best glove fastpitch softball glove sizing"},
     {"id": "bat-sizing", "url": "bat-sizing.html", "label": "Bat Sizing",
      "title": "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
      "blurb": "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
@@ -603,6 +607,10 @@ def main():
          "Best Fastpitch Softball Bat (2026\u201327) | Hoosier Softball Diamond Directory",
          "The best fastpitch softball bats by age: drop -10 and -11 picks, prices, and which bats to skip.",
          best_bat_body())
+    page("best-glove.html",
+         "Best Fastpitch Softball Glove (2026\u201327) | Hoosier Softball Diamond Directory",
+         "The best fastpitch softball gloves by age and position: Liberty Advanced, A2000, A1000, MVP Prime, Heart of the Hide, and a first glove under $50.",
+         best_glove_body())
     page("bat-sizing.html",
          "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
          "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
@@ -619,7 +627,7 @@ def main():
     urls = ["index.html", "tournaments.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "cages.html",
-            "best-bat.html", "bat-sizing.html", "how.html", "privacy.html",
+            "best-bat.html", "bat-sizing.html", "best-glove.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -983,6 +991,167 @@ _BAT_PATTERN = {
         btn_price="$399.99",
         pricenote="List price; street deals run $180\u2013$230. Price checked Nov 30, 2026. Also at <a href=\"https://www.dickssportinggoods.com/p/rawlings-mantra-fastpitch-bat-2026-10-25rawwsoftmntr10fpiuy/25rawwsoftmntr10fpiuy\" target=\"_blank\" rel=\"noopener\">Dick&rsquo;s &rarr;</a>"),
 }
+
+# --- gear pages: gloves ------------------------------------------------------
+# Source: research Dec 1, 2026 — prices checked Dec 1, 2026 on the linked
+# retailer pages (Dick's, Wilson, SPC Sports) and Amazon via DealNews live
+# checks; ASINs verified against the product name before linking.
+GLOVES = [
+    dict(name="Rawlings Liberty Advanced 12\"",
+         sizes="11.75\"–13.25\" (12\" shown)",
+         price="$229.99", tag="Best overall",
+         best="Travel and high school infielders; the most popular fastpitch glove. 12U/14U in 12\".",
+         link="https://www.dickssportinggoods.com/p/rawlings-12-liberty-advanced-color-sync-series-fastpitch-glove-26rawwbase0m3lhqjxbb0/26rawwbase0m3lhqjxbb0?color=White/Berry/Gold",
+         amazon="https://www.amazon.com/dp/B0DP7GKWKL?tag=hoosierdiamon-20",
+         btn_label="Check Price at Dick&rsquo;s"),
+    dict(name="Wilson A2000 Fastpitch 12\"",
+         sizes="12\" (infield)",
+         price="$329.95", tag="Best premium",
+         best="College-bound varsity infielders. 14U and high school in 12\".",
+         link="https://www.wilson.com/en-us/products/2027-a2000-fphgss-12-infield-fastpitch-glove-wbg071?variant=54116766351674",
+         amazon="https://www.amazon.com/dp/B0GNDB5K36?tag=hoosierdiamon-20",
+         btn_label="Check Price at Wilson"),
+    dict(name="Wilson A1000 IF12 12\"",
+         sizes="12\" (infield)",
+         price="$139.87 (sale; $199.95 list)", tag="Best value leather",
+         best="High school infielders and utility players; JV moving up to varsity. 12U/14U in 12\".",
+         link="https://spcsports.com/collections/wilson-baseball-fastpitch-softball-gloves/products/2025-wilson-a1000-12-if12-fastpitch-softball-glove-wbw10259112",
+         btn_label="Check Price at SPC Sports"),
+    dict(name="Mizuno MVP Prime 12.5\"",
+         sizes="11.5\"–13\" (12.5\" shown)",
+         price="$99.99 (list $130)", tag="Best budget leather",
+         best="Outfielders and utility players who want real leather without the premium bill. 12U and up in 12.5\".",
+         amazon="https://www.amazon.com/dp/B097F9SQWH?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+    dict(name="Rawlings Heart of the Hide R2G 12.5\"",
+         sizes="11.75\"–12.75\" (12.5\" shown)",
+         price="$329.99", tag="Best pro leather",
+         best="Varsity players who want pro-grade leather that holds its shape for years. 14U and high school in 12.5\".",
+         link="https://www.dickssportinggoods.com/p/rawlings-12-5-heart-of-the-hide-r2g-fastpitch-glove-26rawwbasefogye1cbtta/26rawwbasefogye1cbtta",
+         amazon="https://www.amazon.com/dp/B0FKB2ZBQT?tag=hoosierdiamon-20",
+         btn_label="Check Price at Dick&rsquo;s"),
+    dict(name="Rawlings Sure Catch Youth Softball 11.5\"",
+         sizes="10\"–11.5\" (11.5\" shown)",
+         price="About $42", tag="Best first glove",
+         best="First-season 8U/10U players, ages 9–10. 11.5\" fits most 10U hands.",
+         amazon="https://www.amazon.com/dp/B0FHYLSNVY?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+]
+
+# Purchase-link pattern (baseball directory, Dec 1, 2026): Quick Picks table,
+# navy buy button with the price inside, award tag, 2 reason bullets, one
+# honest "Keep in mind", a "Bottom line" — all drawn from the research above.
+# Prices checked Dec 1, 2026; the Friday link-refresh moves dates forward
+# only after re-checking.
+_GLOVE_PATTERN = {
+    "Rawlings Liberty Advanced 12\"": dict(
+        qp="Most travel players",
+        bullets=["Full-grain leather with Poron XRD palm padding, built for female athletes&rsquo; hands",
+                 "70% factory break-in &mdash; game-ready in days, not weeks"],
+        keep="At $229.99 it is real money for a glove she will outgrow &mdash; buy the size she needs now, not next year.",
+        bottom="The default fastpitch glove &mdash; if you only buy one, buy this.",
+        btn_price="$229.99",
+        pricenote="Price checked Dec 1, 2026. Also on <a href=\"https://www.amazon.com/dp/B0DP7GKWKL?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
+    "Wilson A2000 Fastpitch 12\"": dict(
+        qp="College-bound varsity players",
+        bullets=["Pro Stock leather with a SuperSkin shell &mdash; lighter than full leather without giving up structure",
+                 "Dual Welting and an H-web built for quick transfers at second, short, and third"],
+        keep="Stiff out of the box &mdash; plan a real off-season break-in, and at $329.95 it is the most expensive glove on this page.",
+        bottom="The flagship &mdash; buy it when her position and hand size are settled.",
+        btn_price="$329.95",
+        pricenote="2027 list price at Wilson. Price checked Dec 1, 2026. Also on <a href=\"https://www.amazon.com/dp/B0GNDB5K36?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
+    "Wilson A1000 IF12 12\"": dict(
+        qp="High school infielders",
+        bullets=["Full-grain leather made in Wilson&rsquo;s A2000 factory, at roughly half the A2000&rsquo;s price",
+                 "Mavtrax&rsquo;s #1 overall high school glove &mdash; a 12-inch infield pattern that covers second, third, and utility"],
+        keep="Needs a real break-in, and the white in the colorway means it is a fielder&rsquo;s glove, not a pitcher&rsquo;s.",
+        bottom="Most of the A2000&rsquo;s glove for about half the money.",
+        btn_price="$139.87",
+        pricenote="2025 model, $199.95 list. Price checked Dec 1, 2026."),
+    "Mizuno MVP Prime 12.5\"": dict(
+        qp="Outfielders on a budget",
+        bullets=["Bio Soft leather with a Center Pocket design &mdash; game-ready fast, no long wrestling match",
+                 "12.5 inches gives outfielders the reach for fly balls in the gap"],
+        keep="It will not last as many seasons as a Heart of the Hide &mdash; but at $100, it does not have to.",
+        bottom="The best leather-for-the-dollar in fastpitch.",
+        btn_price="$99.99",
+        pricenote="$130 list. Price checked Dec 1, 2026 (DealNews live Amazon check)."),
+    "Rawlings Heart of the Hide R2G 12.5\"": dict(
+        qp="Varsity players who want pro leather",
+        bullets=["Full-grain steerhide with Poron XRD padding &mdash; the leather that molds to her hand and holds its shape for years",
+                 "R2G (Ready-2-Go) break-in gets it game-ready faster than the classic Heart of the Hide"],
+        keep="Still stiff at first &mdash; plan an off-season break-in &mdash; and $329.99 is the top of this page.",
+        bottom="The glove that lasts through graduation.",
+        btn_price="$329.99",
+        pricenote="Price checked Dec 1, 2026. Also on <a href=\"https://www.amazon.com/dp/B0FKB2ZBQT?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
+    "Rawlings Sure Catch Youth Softball 11.5\"": dict(
+        qp="First-season 8U/10U players",
+        bullets=["Heel cutout and cushioned finger linings &mdash; closes easily for small hands",
+                 "Game-ready out of the box; made for ages 4 to 10"],
+        keep="A youth glove &mdash; she will outgrow it in a season or two, and that is the point.",
+        bottom="The right first glove &mdash; cheap, soft, and closes easily.",
+        btn_price="About $42",
+        pricenote="Prices vary by size and color. Price checked Dec 1, 2026."),
+}
+
+def best_glove_body():
+    cards = ""
+    rows = ""
+    for g in GLOVES:
+        p = _GLOVE_PATTERN[g["name"]]
+        if "amazon" in g and g.get("btn_label") == "Check Price on Amazon":
+            btn_url = g["amazon"]
+        else:
+            btn_url = g["link"]
+        rows += f"""            <tr><td>{p["qp"]}</td><td>{g["name"]}</td><td><a href="{btn_url}" target="_blank" rel="noopener sponsored">{p["btn_price"]}</a></td></tr>
+"""
+        bullets = "".join(f"            <li>{x}</li>\n" for x in p["bullets"])
+        cards += f"""<article class="card pick">
+          <div><span class="tag red">{g["tag"]}</span></div>
+          <h3>{g["name"]}</h3>
+          <p class="meta">Best for: {g["best"]}</p>
+          <p class="note">Sizes: {g["sizes"]}</p>
+          <ul class="why">
+{bullets}          </ul>
+          <p class="keep"><strong>Keep in mind:</strong> {p["keep"]}</p>
+          <p class="bottomline"><strong>Bottom line:</strong> {p["bottom"]}</p>
+          <a class="buybtn" href="{btn_url}" target="_blank" rel="noopener sponsored">{g["btn_label"]} &mdash; <span class="pr">{p["btn_price"]}</span></a>
+          <p class="pricenote">{p["pricenote"]}</p>
+        </article>
+"""
+    return f"""<section class="page active" data-page="best-glove">
+        <div class="crumb">Gear guides</div>
+        <h1 class="pagetitle">Best Fastpitch Softball Glove (2026&ndash;27)</h1>
+        <p class="lede">Six fastpitch gloves, from a $42 first glove to the $330 flagship. Every price was checked Dec 1, 2026 &mdash; they move, so check the link before you buy.</p>
+        <p style="font-size:.9rem; margin-bottom:12px;">Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        <h2>Quick picks</h2>
+        <table class="costs">
+          <thead><tr><th>Best for</th><th>Product</th><th>Price</th></tr></thead>
+          <tbody>
+{rows}          </tbody>
+        </table>
+        <div style="height:16px"></div>
+        <div class="grid">
+{cards}        </div>
+        <section class="block">
+          <h2>What size glove by age and position</h2>
+          <table class="costs"><thead><tr><th>Age / division</th><th>Glove size</th><th>Notes</th></tr></thead><tbody>
+          <tr><td>8U (ages 7&ndash;8)</td><td>10.5&ndash;11.5&Prime;</td><td class="amt">Coach pitch and first kid pitch; light and easy to close matters more than leather.</td></tr>
+          <tr><td>10U (ages 9&ndash;10)</td><td>11&ndash;12&Prime;</td><td class="amt">11.5&Prime; fits most hands; 11&Prime; ball.</td></tr>
+          <tr><td>12U (ages 11&ndash;12)</td><td>11.5&ndash;12.5&Prime;</td><td class="amt">Most play 12&Prime;; 12&Prime; ball, 40-foot distance.</td></tr>
+          <tr><td>14U (ages 13&ndash;14)</td><td>12&ndash;12.5&Prime;</td><td class="amt">Adult patterns start here; 43-foot distance.</td></tr>
+          <tr><td>High school &mdash; SS / 2B</td><td>11.5&ndash;12&Prime;</td><td class="amt">Smaller glove, faster transfers; open web to see the ball in.</td></tr>
+          <tr><td>High school &mdash; 3B</td><td>12&ndash;12.5&Prime;</td><td class="amt">Closed web and a deeper pocket for hard-hit balls.</td></tr>
+          <tr><td>High school &mdash; pitcher</td><td>12&ndash;12.5&Prime;</td><td class="amt">Closed web in a dark color &mdash; most rulebooks ban white, gray, and optic yellow on a pitcher&rsquo;s glove.</td></tr>
+          <tr><td>High school &mdash; outfield</td><td>12.5&ndash;13&Prime;</td><td class="amt">Longest gloves on the field; reach beats transfer speed out there.</td></tr>
+          </tbody></table>
+          <p class="note" style="margin-top:10px;">Sizes by age from the site&rsquo;s <a href="first-season.html">first-season guide</a>; high school sizes by position from Mavtrax&rsquo;s 2026 high school glove guide (updated Nov 27, 2026).</p>
+        </section>
+        <section class="block">
+          <h2>What to buy by age</h2>
+          <p class="sub"><strong>8U/10U:</strong> Sure Catch 11.5&Prime; for a first season, MVP Prime 11.5&Prime; once she plays travel. <strong>12U:</strong> Liberty Advanced 12&Prime; or A1000 IF12 12&Prime; &mdash; both are real leather that lasts more than one season. <strong>14U/high school:</strong> Liberty Advanced for most players, A1000 for value, A2000 or Heart of the Hide when her position and hand size are settled; outfielders go MVP Prime 12.5&Prime; or 13&Prime;. When between two sizes, go smaller &mdash; a glove she can close beats a glove she has to fight. Catchers and first basemen need mitts, not fielding gloves &mdash; that guide is next.</p>
+        </section>
+      </section>"""
 
 def best_bat_body():
     cards = ""
