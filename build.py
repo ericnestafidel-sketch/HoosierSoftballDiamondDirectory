@@ -145,6 +145,27 @@ def cages_body():
         "Find a batting cage or training facility near you &mdash; Indianapolis, Fort Wayne, Evansville, South Bend, and everywhere in between. Search by town, filter by area, and check hours before you drive over. Memberships almost always beat walk-in tokens if your player goes twice a week or more.",
         "Find a batting cage or training facility near you &mdash; Indianapolis, Fort Wayne, Evansville, South Bend, and everywhere in between. Search by town, filter by area, and check hours before you drive over. Most of these tunnels run fastpitch machines alongside baseball &mdash; call ahead if your daughter needs a specific speed or a pitching lane. Memberships almost always beat walk-in tokens if your player goes twice a week or more.")
     section = section.replace("data-page=\"cages\"", "data-page=\"cages\"")
+    # softball gear block: the baseball block's balls are baseballs; swap in
+    # the fastpitch equivalent (JUGS Lite-Flite 12-inch softballs, ASIN
+    # B001CF4YE0, verified Nov 30, 2026) and reword the intro.
+    section = section.replace(
+        "JUGS Lite-Flite Baseballs \u2014 12 Pack",
+        "JUGS Lite-Flite Softballs \u2014 12 Pack")
+    section = section.replace(
+        "https://www.amazon.com/dp/B003NRV8V2?tag=hoosierdiamon-20",
+        "https://www.amazon.com/dp/B001CF4YE0?tag=hoosierdiamon-20")
+    section = section.replace(
+        "Light, sting-free training balls that are easy on pitching-machine wheels. An 18-ball bucket runs about $99.99.",
+        "Light, sting-free training softballs that are easy on pitching-machine wheels \u2014 12-inch for 12U and up, 11-inch for 10U.")
+    section = section.replace(
+        "The five things cage regulars actually buy \u2014 the same picks from the site's gear guides. A tee and a net turn a driveway into a cage; balls, gloves, and a helmet cover the rest.",
+        "The five things cage regulars actually buy. A tee and a net turn a driveway into a cage; softballs, gloves, and a helmet cover the rest.")
+    section = section.replace(
+        "<span class=\"fee\">$54.99</span>",
+        "<span class=\"fee\">~$55</span>")
+    section = section.replace(
+        "Amazon links are affiliate links \u2014 same price for you, small cut to this site if you buy. Prices as listed on the site's gear guides; check Amazon for the current price.",
+        "Amazon links are affiliate links \u2014 same price for you, small cut to this site if you buy. Check Amazon for the current price.")
     return section
 
 # --- page bodies -------------------------------------------------------------
@@ -177,7 +198,7 @@ def home_body():
         <div class="feature" aria-label="Featured: sister site">
           <div>
             <h2>Coaching a baseball player too?</h2>
-            <p><strong>Hoosier Diamond Directory</strong> is the sister site for Indiana youth baseball &mdash; 48 tournaments, 21 cages, bat and glove guides by age, rec leagues in 40 counties, and the same straight answers.</p>
+            <p><strong>Hoosier Diamond Directory</strong> is the sister site for Indiana youth baseball &mdash; 48 tournaments, 32 cages, bat and glove guides by age, rec leagues in 40 counties, and the same straight answers.</p>
           </div>
           <div class="cta">
             <a class="btn light" href="https://hoosier-diamond-directory.vercel.app/" target="_blank" rel="noopener" style="text-decoration:none; display:inline-flex; align-items:center;">Visit the baseball directory</a>
@@ -193,7 +214,7 @@ def home_body():
 
         <div class="stats" aria-label="Directory at a glance">
           <div><strong>41</strong><span>2027 tournaments</span></div>
-          <div><strong>21</strong><span>cages &amp; facilities</span></div>
+          <div><strong>32</strong><span>cages &amp; facilities</span></div>
           <div><strong>27</strong><span>hotels near the fields</span></div>
           <div><strong>6</strong><span>metro areas covered</span></div>
         </div>

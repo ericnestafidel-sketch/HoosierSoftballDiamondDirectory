@@ -342,6 +342,9 @@
             <option value="South Bend">South Bend</option>
             <option value="Goshen">Goshen</option>
             <option value="Jeffersonville">Jeffersonville</option>
+            <option value="Bloomington">Bloomington</option>
+            <option value="Northwest Indiana">Northwest Indiana</option>
+            <option value="Columbus">Columbus</option>
             <option value="Statewide">Statewide</option>
           </select>
           <button class="btn ghost" type="button" id="cageclear">Clear filters</button>
@@ -354,7 +357,50 @@
         </div>
         <p class="resultcount" id="cagecount"></p>
         <div class="grid" id="cagegrid"></div>
-        <p class="note" style="margin-top:10px;">21 facilities listed now — Indianapolis area (9), Fort Wayne (6), Evansville, South Bend, Goshen and Jeffersonville, plus statewide options. Hours and prices change; confirm with the facility before you drive over.</p>
+        <p class="note" style="margin-top:10px;">32 facilities listed now — Indianapolis area (10), Fort Wayne (6), Northwest Indiana (4), Bloomington (3), Evansville (2), Jeffersonville (2), South Bend, Goshen and Columbus, plus statewide options. Hours and prices change; confirm with the facility before you drive over.</p>
+
+        <section class="block">
+          <h2>Gear up before you go</h2>
+          <p class="sub">The five things cage regulars actually buy. A tee and a net turn a driveway into a cage; softballs, gloves, and a helmet cover the rest.</p>
+          <div class="grid">
+            <article class="card">
+              <div><span class="tag">Tee</span></div>
+              <h3>Tanner Tee the Original</h3>
+              <p class="meta">Best for: every youth player · Adjusts 26&Prime;&ndash;43&Prime;</p>
+              <p class="note">The tee most college and pro cages use — hand-rolled FlexTop, steel shaft, and replacement parts instead of a new tee when it wears.</p>
+              <div class="cardfoot"><span class="fee">$99.99</span> <a class="afflink" href="https://www.amazon.com/dp/B00D3PNZB0?tag=hoosierdiamon-20" target="_blank" rel="noopener">See it on Amazon &rarr;</a></div>
+            </article>
+            <article class="card">
+              <div><span class="tag">Net</span></div>
+              <h3>SKLZ Quickster 7&prime; &times; 7&prime; Net</h3>
+              <p class="meta">Best for: home cage work · Removable target</p>
+              <p class="note">The standard home net: big enough to catch everything, with a target for location work. Sets up fast and folds away.</p>
+              <div class="cardfoot"><span class="fee">$169.99</span> <a class="afflink" href="https://www.amazon.com/dp/B0047YQ2JS?tag=hoosierdiamon-20" target="_blank" rel="noopener">See it on Amazon &rarr;</a></div>
+            </article>
+            <article class="card">
+              <div><span class="tag">Practice balls</span></div>
+              <h3>JUGS Lite-Flite Softballs — 12 Pack</h3>
+              <p class="meta">Best for: tee work, soft toss &amp; pitching machines</p>
+              <p class="note">Light, sting-free training softballs that are easy on pitching-machine wheels — 12-inch for 12U and up, 11-inch for 10U.</p>
+              <div class="cardfoot"><span class="fee">~$55</span> <a class="afflink" href="https://www.amazon.com/dp/B001CF4YE0?tag=hoosierdiamon-20" target="_blank" rel="noopener">See it on Amazon &rarr;</a></div>
+            </article>
+            <article class="card">
+              <div><span class="tag">Batting gloves</span></div>
+              <h3>Franklin Digitek Youth</h3>
+              <p class="meta">Best for: a first pair, ages 5&ndash;9 · Synthetic leather</p>
+              <p class="note">The right first batting glove: light and flexible, stops blisters and keeps the grip steady — cheap enough that it does not matter when it gets outgrown in one season.</p>
+              <div class="cardfoot"><span class="fee">$15.99</span> <a class="afflink" href="https://www.amazon.com/dp/B071KKN2J5?tag=hoosierdiamon-20" target="_blank" rel="noopener">See it on Amazon &rarr;</a></div>
+            </article>
+            <article class="card">
+              <div><span class="tag">Helmet</span></div>
+              <h3>Rawlings COOLFLO (OSFM)</h3>
+              <p class="meta">One size fits most · 6&frac12;&Prime;&ndash;7&frac12;&Prime; · NOCSAE · Pre-drilled for a face guard</p>
+              <p class="note">The default team helmet at every level of rec ball. One vented shell fits an 8-year-old and still fits at 12U.</p>
+              <div class="cardfoot"><span class="fee">~$34</span> <a class="afflink" href="https://www.amazon.com/dp/B010R04KSA?tag=hoosierdiamon-20" target="_blank" rel="noopener">See it on Amazon &rarr;</a></div>
+            </article>
+          </div>
+          <p class="affnote" style="margin-top:10px;">Amazon links are affiliate links — same price for you, small cut to this site if you buy. Check Amazon for the current price.</p>
+        </section>
 
         <section class="block">
           <h2>The winter math</h2>
@@ -386,6 +432,17 @@ var CAGES = [
         { name: "812 Training Co.", city: "Jeffersonville", area: "Jeffersonville", meta: "Jeffersonville · 252 America Place Dr · (812) 946-5652", kinds: ["cages","lessons","membership"], price: "Team memberships, lessons & cage time", note: "A 10,000 sq ft indoor turf facility in Jeffersonville: two 40' x 60' turfed cages with multiple batting lanes, a 60' bullpen for pitchers, HitTrax data analysis, an open turf area for conditioning, team training space and a parent lounge. Team memberships plus hitting and pitching lessons for baseball and softball.", tag: "Jeffersonville · 10,000 sq ft", link: "https://www.facebook.com/profile.php?id=61578619410406", linklabel: "Facebook page →" },
         { name: "Local Rec & School Cages", city: "Statewide", area: "Statewide", meta: "Statewide", kinds: ["cages"], price: "Often free–$10 / session", note: "The overlooked option: many Indiana high schools and rec departments open their fieldhouse cages in winter. Ask your rec league director first — it's the cheapest hitting in the state." },
         { name: "Private Hitting Instructors", city: "Statewide", area: "Statewide", meta: "Statewide", kinds: ["lessons"], price: "$30–$60 / half hour, typical", note: "Former college and high school players coach all over Indiana. One lesson a month plus cage reps beats weekly lessons with no reps — the directory's instructor listings grow from here." },
+        { name: "Southern Indiana Batting Cages", city: "Jeffersonville", area: "Jeffersonville", meta: "Jeffersonville · 4601 Hamburg Pike · (812) 946-5560", kinds: ["cages"], price: "Tokens from $2 · Lane rentals $30 / 30 min", note: "Outdoor cages only — pitching machines, not live pitching. Five lanes: baseball up to 80 mph, fast-pitch and slow-pitch softball, plus a radar-gun pitching challenge. Seasonal: closed for winter, reopens spring 2027.", tag: "Jeffersonville · Outdoor · Seasonal", link: "https://sibatting.com/", linklabel: "Visit site →" },
+        { name: "Grit House Athletics Academy", city: "Bloomington", area: "Bloomington", meta: "Bloomington · 6873 S. Old State Rd 37 · (812) 327-9628", kinds: ["cages","lessons","membership"], price: "Memberships from $59/mo", note: "Indoor turf facility, 5,000+ sq ft: five batting/pitching cages (two 70 ft), HitTrax, pitching machines, open turf for team practice, an upstairs weight room and parent area. Private lessons, performance training, camps and a hitting league. Team rentals $150 for 90 minutes.", tag: "Bloomington · 5 cages · HitTrax", link: "https://grithouseathletics.com/", linklabel: "Visit site →" },
+        { name: "Diamond Dynamics", city: "Bloomington", area: "Bloomington", meta: "Bloomington · 7555 S. Strain Ridge Rd · (812) 500-0143", kinds: ["cages","lessons","membership"], price: "Cages from $15 / 30 min · Memberships from $50/mo", note: "Indoor skill development in the old Smithville school: six cages plus a long 70 ft cage with a pitching mound, a 50x80 ft fielding area, outdoor infield and weight area. Personal and small-group instruction, team practices, camps and travel teams. Lessons from $60 each in multi-lesson packs.", tag: "Bloomington · 7 cages", link: "https://app.acuityscheduling.com/catalog/2192b419", linklabel: "Book lessons →" },
+        { name: "D-BAT Schererville", city: "Schererville", area: "Northwest Indiana", meta: "Schererville · 815 Willowbrook Dr · (219) 203-3228", kinds: ["cages","lessons","membership"], price: "Cage rental $25 / 30 min · Gold membership $48/mo", note: "Indoor, climate-controlled academy, 15,000 sq ft: cages throw real baseballs and softballs, not token machines. Private lessons, camps, cage rentals, memberships and a Rawlings/Easton pro shop.", tag: "NW Indiana · Real-ball cages", link: "https://dbatschererville.com/", linklabel: "Visit site →" },
+        { name: "The Farm", city: "Indianapolis", area: "Indianapolis area", meta: "Indianapolis · 1203 42nd St (State Fairgrounds, Gate 2) · (317) 210-1166", kinds: ["cages","membership"], price: "Memberships & rentals — contact for pricing", note: "New 20,000 sq ft indoor facility at the Fairgrounds, opened September 2026: ten extra-wide 14 ft batting cages, eight pitching mounds in a dedicated Pitching Lab, and 10,000 sq ft of open field. Former MLB instructors; memberships, rentals, camps and hitting programs.", tag: "Indianapolis · Opened Sep 2026", link: "https://www.thefarmindy.com/", linklabel: "Visit site →" },
+        { name: "GRIT Athletic Academy", city: "Evansville", area: "Evansville", meta: "Evansville · 1650 Morgan Center Dr · (812) 419-2782", kinds: ["cages","lessons"], price: "Cages & lessons — contact for pricing", note: "Indoor baseball and softball training (formerly Ashley Academy): batting cages to rent, pitching areas and large indoor turf for team practices. Private 1-on-1 hitting, pitching, catching and fielding lessons, group hitting, Hit Lab and camps.", tag: "Evansville · Indoor turf", link: "https://www.gritacademyathletics.info/", linklabel: "Visit site →" },
+        { name: "Great Lakes Sports Hub", city: "Crown Point", area: "Northwest Indiana", meta: "Crown Point · 1301 Merrillville Rd · (219) 227-5250", kinds: ["cages","lessons","membership"], price: "Cage rentals, lessons & camps", note: "8.5-acre complex with a 33,000 sq ft air-supported bubble: seven hitting cages, pitching lanes, a full-scale infield, a Batbox baseball simulator, indoor and outdoor turf fields, plus a recovery studio and pro shop. Lessons and camps for baseball and softball, all levels.", tag: "NW Indiana · 7 cages · Dome", link: "http://greatlakessportshub.com/", linklabel: "Visit site →" },
+        { name: "Bases Loaded Indoor Practice Facility", city: "Valparaiso", area: "Northwest Indiana", meta: "Valparaiso · 884 N 100 W · (219) 678-4487 (text to book)", kinds: ["cages","membership"], price: "Team packages & memberships — text to book", note: "Indoor, year-round baseball and softball facility since 2012: batting cages, practice areas, pitching mounds, lessons and clinics, with HitTrax available. Primarily team practice rentals and memberships — book by text; team slots for the 2025–26 season were reported full, so check availability.", tag: "NW Indiana · Team rentals", link: "http://www.basesloadedllc.com/", linklabel: "Visit site →" },
+        { name: "Batting Champs", city: "Crown Point", area: "Northwest Indiana", meta: "Crown Point · 425 E. Monitor St · (219) 310-8070", kinds: ["cages","lessons"], price: "Lane rental $55 / 90 min · Lessons $50 / 30 min", note: "Family-owned indoor, temperature-controlled facility: five lanes for hitting, pitching and fielding drills, with JUGS pitching machines, Tanner tees and a soft-toss machine included in lane rental. Hitting, pitching and catching instruction for baseball and softball, all ages.", tag: "NW Indiana · 5 lanes", link: "https://www.battingchamps.com/", linklabel: "Visit site →" },
+        { name: "Walk-Off Warehouse", city: "Columbus", area: "Columbus", meta: "Columbus · 4461 Kelly St · (812) 350-1636", kinds: ["cages","lessons","membership"], price: "Lane rentals & memberships — check site for pricing", note: "10,000+ sq ft indoor, heated and cooled, opened June 2026: multiple batting cages with adjustable pitching machines, dedicated pitching areas with video analysis, fielding turf, a strength zone and a team meeting room. Instruction, lane rentals and memberships; home of Diesel Athletics.", tag: "Columbus · Opened Jun 2026", link: "https://www.walk-offwarehouse.com/", linklabel: "Visit site →" },
+        { name: "Tier Ten Sports Campus", city: "Spencer", area: "Bloomington", meta: "Spencer · 2499 IN-43 · (812) 829-2340", kinds: ["cages","membership"], price: "Cages $25 / hour · Memberships include free cage use", note: "Indoor sports campus near Bloomington: three cages open for personal use and coaching, with balls, softballs, tees and a pitching machine included, plus two full courts, concessions and an observation deck.", tag: "Spencer · 3 cages", link: "https://www.tier10sports.org/", linklabel: "Visit site →" },
       ];
       var cageKind = "all", cageArea = "all", cageQuery = "";
       function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
