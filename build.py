@@ -60,7 +60,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html",
          "best-bat.html", "bat-sizing.html", "articles.html",
-         "article-2027-fastpitch-bats.html", "contact.html"}
+         "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "contact.html"}
 
 def header(current):
     links = "".join(
@@ -430,6 +430,10 @@ PAGES = [
      "title": "The 2027 fastpitch bats Indiana travel-ball parents are actually buying | Hoosier Softball Diamond Directory",
      "blurb": "Tryouts are done and the bat she swung last spring is either outgrown or dead. Here's what's actually selling for 2027, what it costs, and where the money is wasted.",
      "keys": "bats 2027 ghost advanced lxt kryo mantra cf"},
+    {"id": "article-christmas-gifts", "url": "article-christmas-gifts-fastpitch.html", "label": "None",
+     "title": "Christmas Gifts for Fastpitch Players | Hoosier Softball Diamond Directory",
+     "blurb": "The bat she wants, the backyard setup that actually gets used, and stocking stuffers under $35 — every price checked, nothing that sits in the bag.",
+     "keys": "christmas gifts fastpitch bat tee net softballs gloves helmet"},
     {"id": "contact", "url": "contact.html", "label": "None",
      "title": "Contact | Hoosier Softball Diamond Directory",
      "blurb": "How to reach the Hoosier Softball Diamond Directory — corrections, missing tournaments, gear questions.",
@@ -453,9 +457,22 @@ ARTICLES = [
 <p>The value pick is the Rawlings Mantra. List is $399.99, but street prices are running $180 to $230, which puts flagship feel in reach of families who aren't spending four hundred bucks on a bat. If your daughter is 10U or 12U and this is her first composite, start here. <a href="https://www.amazon.com/dp/B0FFNY3GFG?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Mantra on Amazon &rarr;</a></p>
 <p>Slappers and contact hitters should look at the Louisville Slugger Kryo — $349.99 on sale, list $449.95 — and the -11 is its sweet spot for 10U and 12U. It's got the biggest sweet spot Louisville makes, and it forgives the mishits younger hitters still have. <a href="https://www.dickssportinggoods.com/p/louisville-slugger-kryo-fastpitch-bat-2026-11-25louwsoftkryfp112eti/25louwsoftkryfp112eti?recid=DS_PDP_YMAL_1" target="_blank" rel="noopener">Kryo at Dick's &rarr;</a></p>
 <p>Two things before you buy. First, get the size right — a $450 bat in the wrong length is worse than a $200 bat that fits. Our <a href="bat-sizing.html">bat sizing guide</a> walks through it by age and height. Second, the -11 drop isn't approved for college play, which doesn't matter for a 12U kid but is worth knowing if you're buying for a high schooler. And if she's playing winter ball — the Plex in Fort Wayne has <a href="tournaments.html">USSSA events running all winter</a> — that's the place to find out whether the bat fits before spring. Full picks, prices, and drops are on our <a href="best-bat.html">best fastpitch bats</a> page.</p>"""),
+    dict(slug="article-christmas-gifts-fastpitch.html",
+         title="Christmas Gifts for Fastpitch Players",
+         date="December 1, 2026",
+         prices_date="November 30, 2026",
+         blurb="The bat she wants, the backyard setup that actually gets used, and stocking stuffers under $35 — every price checked, nothing that sits in the bag.",
+         body="""<p>Christmas shopping for a fastpitch player is easy to get wrong. The wrong bat in the wrong size sits in the bag all spring, and the fancy gadget gets used once. The stuff that actually gets used is boring: a bat that fits, a tee, a net, balls, and something small she pulls out of a stocking on Christmas morning. Here's what to buy, what it costs, and what to skip.</p>
+<p>Start with the bat — it's the gift she'll remember. The 2026 Easton Ghost Advanced is $399.98 on sale right now (list $499.99), and it's the bat most serious travel players at 12U and 14U actually swing. If she's a power hitter and this is the big gift of the year, the 2027 Ghost OG at $449.99 is the new flagship. Either way, get the size right first — a $450 bat in the wrong length is worse than a $200 bat that fits, and our <a href="bat-sizing.html">bat sizing guide</a> walks through it by age and height. <a href="https://www.amazon.com/dp/B0CS12QSXZ?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Ghost Advanced on Amazon &rarr;</a> <a href="https://www.dickssportinggoods.com/p/easton-ghost-og-fastpitch-bat-2027-11-26easwsofttwllu8qcemy/26easwsofttwllu8qcemy" target="_blank" rel="noopener">Ghost OG at Dick's &rarr;</a></p>
+<p>If $400 is more than the budget, the value picks are real. The Rawlings Mantra lists at $399.99 but street prices run $180 to $230 — flagship feel for about half the money. And the 2025 DeMarini CF is a closeout at about $125 in some shops right now, same feel as the 2026 at $399.99. For a 10U or 12U player getting her first composite, start with the Mantra. <a href="https://www.amazon.com/dp/B0FFNY3GFG?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Mantra on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B0FJJNQK5Z?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">CF on Amazon &rarr;</a></p>
+<p>For younger or smaller hitters, don't buy the big bat yet. The 2027 Louisville Slugger Aura in -12 is $249.95 and the best youth pick under $250, and the DeMarini Prism+ in -11 is the best first composite for 8U through 12U. Both are on our <a href="best-bat.html">best fastpitch bats</a> page.</p>
+<p>The gift that gets used every single day is the backyard setup. A Tanner Tee at $99.99 and a SKLZ Quickster 7&prime; &times; 7&prime; net at $169.99 turn a driveway into a cage, and they're the same two things every cage in Indiana has in its tunnels. Add a 12-pack of JUGS Lite-Flite softballs for about $55 and she can hit all winter without leaving the house. <a href="https://www.amazon.com/dp/B00D3PNZB0?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Tanner Tee on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B0047YQ2JS?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">SKLZ net on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B001CF4YE0?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">JUGS softballs on Amazon &rarr;</a></p>
+<p>Stocking stuffers, all under $35: Franklin Digitek Youth batting gloves at $15.99 — light, flexible, the right first pair for ages 5 to 9 — and a Rawlings COOLFLO helmet at about $34, one vented shell that fits from 8U through 12U. Both are cheap enough to buy twice and useful enough that she'll actually use them. <a href="https://www.amazon.com/dp/B071KKN2J5?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Franklin gloves on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B010R04KSA?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">COOLFLO helmet on Amazon &rarr;</a></p>
+<p>One last thing: prices move, especially in December. Everything here was checked November 30, 2026, so check the link before you buy. And if she's between sizes, go shorter — control beats reach, and a bat she can swing fast is a bat she'll hit with. The full picks, prices, and drops are on our <a href="best-bat.html">best fastpitch bats</a> page, and the <a href="cages.html">cages page</a> has the winter training spots near you.</p>"""),
 ]
 
 def article_body(a):
+    pd = a.get("prices_date", a["date"])
     return f"""<section class="page active">
         <div class="crumb"><a href="articles.html">Articles</a></div>
         <h1 class="pagetitle">{a["title"]}</h1>
@@ -465,7 +482,7 @@ def article_body(a):
         <div class="prose">
 {a["body"]}
         </div>
-        <p class="affnote">Prices as seen {a["date"]}; they change. Some links on this page may earn the site a small commission at no extra cost to you &mdash; see the <a href="disclosure.html">Affiliate Disclosure</a>. Dick&rsquo;s links are plain shop links for now while that application is pending.</p>
+        <p class="affnote">Prices as seen {pd}; they change. Some links on this page may earn the site a small commission at no extra cost to you &mdash; see the <a href="disclosure.html">Affiliate Disclosure</a>. Dick&rsquo;s links are plain shop links for now while that application is pending.</p>
       </section>"""
 
 def articles_index_body():
