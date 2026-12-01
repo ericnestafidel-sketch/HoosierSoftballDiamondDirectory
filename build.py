@@ -25,6 +25,17 @@ STYLE = _hdd_index[_si:_sj]
 # softball ball: yellow instead of white
 STYLE = STYLE.replace("background: #f7f3e8; position: relative;",
                       "background: #f5e942; position: relative;")
+# purchase-link pattern CSS (baseball directory's Dec 1, 2026 redesign)
+STYLE = STYLE.replace("</style>", """  .buybtn { display:block; background:var(--navy); color:#f3efe3; text-align:center; font-weight:800; font-size:1rem; padding:12px 16px; border-radius:8px; text-decoration:none; margin-top:10px; }
+  .buybtn:hover { background:var(--navy2); color:#fff; }
+  .buybtn .pr { color:#e8b23a; }
+  .why { margin:0 0 10px; padding-left:20px; font-size:.92rem; }
+  .why li { margin-bottom:4px; }
+  .keep { font-size:.88rem; color:var(--muted); margin-bottom:8px; }
+  .keep strong { color:var(--ink); }
+  .bottomline { font-size:.95rem; margin-bottom:4px; }
+  .pricenote { font-size:.72rem; color:var(--muted); margin-top:6px; text-align:center; }
+</style>""")
 
 _ni = _hdd_index.find("/* mobile nav toggle")
 _nj = _hdd_index.find("</script>", _ni)
@@ -152,20 +163,24 @@ def cages_body():
         "JUGS Lite-Flite Baseballs \u2014 12 Pack",
         "JUGS Lite-Flite Softballs \u2014 12 Pack")
     section = section.replace(
-        "https://www.amazon.com/dp/B003NRV8V2?tag=hoosierdiamon-20",
+        "https://www.amazon.com/dp/B001CF3KTA?tag=hoosierdiamon-20",
         "https://www.amazon.com/dp/B001CF4YE0?tag=hoosierdiamon-20")
+    section = section.replace("$54.99", "~$55")
     section = section.replace(
-        "Light, sting-free training balls that are easy on pitching-machine wheels. An 18-ball bucket runs about $99.99.",
-        "Light, sting-free training softballs that are easy on pitching-machine wheels \u2014 12-inch for 12U and up, 11-inch for 10U.")
+        "Light, sting-free training balls, easy on pitching-machine wheels.",
+        "Light, sting-free training softballs, easy on pitching-machine wheels.")
+    section = section.replace(
+        "The standard training ball for tee work, soft toss, and machines.",
+        "The standard training softball for tee work, soft toss, and machines.")
+    section = section.replace(
+        "light poly balls, not game balls \u2014 for practice, not games. An 18-ball bucket runs about $99.99.",
+        "light poly softballs, not game balls \u2014 for practice, not games.")
+    section = section.replace(
+        "the practice balls that keep machines running and arms fresh.",
+        "the practice softballs that keep machines running and arms fresh.")
     section = section.replace(
         "The five things cage regulars actually buy \u2014 the same picks from the site's gear guides. A tee and a net turn a driveway into a cage; balls, gloves, and a helmet cover the rest.",
         "The five things cage regulars actually buy. A tee and a net turn a driveway into a cage; softballs, gloves, and a helmet cover the rest.")
-    section = section.replace(
-        "<span class=\"fee\">$54.99</span>",
-        "<span class=\"fee\">~$55</span>")
-    section = section.replace(
-        "Amazon links are affiliate links \u2014 same price for you, small cut to this site if you buy. Prices as listed on the site's gear guides; check Amazon for the current price.",
-        "Amazon links are affiliate links \u2014 same price for you, small cut to this site if you buy. Check Amazon for the current price.")
     return section
 
 # --- page bodies -------------------------------------------------------------
@@ -896,27 +911,98 @@ BATS = [
          amazon="https://www.amazon.com/dp/B0FFNY3GFG?tag=hoosierdiamon-20"),
 ]
 
+# Purchase-link pattern (baseball directory, Dec 1, 2026): Quick Picks table,
+# navy buy button with the price inside, award tag, 2 reason bullets, one
+# honest "Keep in mind", a "Bottom line" — all drawn from the page's existing
+# copy. Prices checked Nov 30, 2026; the Friday link-refresh moves dates
+# forward only after re-checking.
+_BAT_PATTERN = {
+    "2027 Easton Ghost OG": dict(
+        qp="Power hitters",
+        bullets=["Double Barrel construction with a bigger sweet spot and less break-in sting than past Ghosts",
+                 "BatReviews&rsquo; #1 2027 fastpitch bat (9.4/10); 4.9 stars from 38 reviews at Dick&rsquo;s"],
+        keep="Like every composite, it needs some break-in before it feels its best.",
+        bottom="The most-hyped bat of the 2027 season \u2014 for power hitters who want the new flagship.",
+        btn_price="$449.99",
+        pricenote="Price checked Nov 30, 2026."),
+    "2026 Easton Ghost Advanced": dict(
+        qp="Serious travel players",
+        bullets=["Third-generation Double Barrel 3 + Sonic Comp Max composite",
+                 "JustBats&rsquo; #1 overall for 2026\u201327 and the exit-velocity benchmark in travel ball, high school, and NCAA dugouts"],
+        keep="Composite bats need break-in before they feel their best, and this one is priced like a flagship.",
+        bottom="The default recommendation for serious travel players.",
+        btn_price="$399.98",
+        pricenote="Sale price; $499.99 MSRP. Price checked Nov 30, 2026. Also at <a href=\"https://easton.rawlings.com/s/rawlings-consolidated/product/E00711884.html\" target=\"_blank\" rel=\"noopener\">Easton &rarr;</a>"),
+    "2027 Louisville Slugger LXT": dict(
+        qp="Contact hitters, all-around players",
+        bullets=["Revamped PBF-X single-wall composite barrel with a balanced swing weight",
+                 "Forgiving and fast through the zone with a big sweet spot \u2014 JustBats ranks it with the Ghost Advanced as best overall"],
+        keep="Balanced bats trade a little power for bat speed \u2014 if she wants max pop, an end-loaded bat hits harder.",
+        bottom="The safest pick across all three age groups.",
+        btn_price="$399.99",
+        pricenote="Price checked Nov 30, 2026."),
+    "2026 Louisville Slugger Kryo": dict(
+        qp="Slappers and contact hitters",
+        bullets=["GO-EX1 gapped-wall barrel \u2014 Louisville&rsquo;s largest fastpitch sweet spot",
+                 "Bat Digest&rsquo;s #1 of 70 bats at -11; 4.9 stars from 28 reviews at Dick&rsquo;s (-11)"],
+        keep="Its sweet spot is the -11 \u2014 power hitters should look at the -9/-8 instead.",
+        bottom="Slappers&rsquo; favorite \u2014 and the best -11 in the lineup.",
+        btn_price="$349.99",
+        pricenote="Sale price; $449.95 MSRP. Price checked Nov 30, 2026."),
+    "2026 DeMarini CF": dict(
+        qp="Contact hitters and slappers",
+        bullets=["Paraflex Plus composite barrel with the most consistent feel in the lineup year after year",
+                 "DeMarini calls the -11 \u201cpreferred by young contact hitters and slappers\u201d"],
+        keep="The 2025 CF is a closeout at ~$125 in some shops \u2014 same feel, much cheaper, so check that before paying full price for the 2026.",
+        bottom="The 12U/14U staple for contact hitters and slappers.",
+        btn_price="$399.99",
+        pricenote="Price checked Nov 30, 2026. Also at <a href=\"https://www.dickssportinggoods.com/p/demarini-cf-fastpitch-bat-2026-11-25demwsoftcf112026bee/25demwsoftcf112026bee\" target=\"_blank\" rel=\"noopener\">Dick&rsquo;s &rarr;</a>"),
+    "2026 Rawlings Mantra": dict(
+        qp="Families who want flagship feel",
+        bullets=["Two-piece composite with a big sweet spot and strong gap power",
+                 "Bat Digest grade A- at -11 \u2014 at a street price well under the other flagships"],
+        keep="The $399.99 list price is rarely what anyone pays \u2014 street deals run $180\u2013$230, so shop around.",
+        bottom="Flagship feel without flagship price.",
+        btn_price="$399.99",
+        pricenote="List price; street deals run $180\u2013$230. Price checked Nov 30, 2026. Also at <a href=\"https://www.dickssportinggoods.com/p/rawlings-mantra-fastpitch-bat-2026-10-25rawwsoftmntr10fpiuy/25rawwsoftmntr10fpiuy\" target=\"_blank\" rel=\"noopener\">Dick&rsquo;s &rarr;</a>"),
+}
+
 def best_bat_body():
     cards = ""
+    rows = ""
     for b in BATS:
-        amz = f'<a class="afflink" href="{b["amazon"]}" target="_blank" rel="noopener sponsored">Amazon &rarr;</a>' if "amazon" in b else ""
-        note = "Price as seen Nov 30, 2026; it changes. Dick&rsquo;s links are plain shop links for now &mdash; the site&rsquo;s Dick&rsquo;s affiliate application is pending (see <a href=\"disclosure.html\">disclosure</a>)."
+        p = _BAT_PATTERN[b["name"]]
         if "amazon" in b:
-            note += " Amazon links carry the site&rsquo;s shared Amazon tag, so a purchase through one earns a small commission at no extra cost to you."
+            btn_url, btn_label = b["amazon"], "Check Price on Amazon"
+        else:
+            btn_url, btn_label = b["link"], "Check Price at Dick&rsquo;s"
+        rows += f"""            <tr><td>{p["qp"]}</td><td>{b["name"]}</td><td><a href="{btn_url}" target="_blank" rel="noopener sponsored">{p["btn_price"]}</a></td></tr>
+"""
+        bullets = "".join(f"            <li>{x}</li>\n" for x in p["bullets"])
         cards += f"""<article class="card pick">
           <div><span class="tag red">{b["tag"]}</span></div>
           <h3>{b["name"]}</h3>
-          <p class="meta">Drops: {b["drops"]}</p>
-          <p class="why">{b["why"]}</p>
-          <p class="note"><strong>Best for:</strong> {b["best"]}</p>
-          <div class="cardfoot"><span class="price">{b["price"]}</span><a class="afflink" href="{b["link"]}" target="_blank" rel="noopener">Check price &rarr;</a>{amz}</div>
-          <p class="affnote">{note}</p>
+          <p class="meta">Best for: {b["best"]}</p>
+          <p class="note">Drops: {b["drops"]}</p>
+          <ul class="why">
+{bullets}          </ul>
+          <p class="keep"><strong>Keep in mind:</strong> {p["keep"]}</p>
+          <p class="bottomline"><strong>Bottom line:</strong> {p["bottom"]}</p>
+          <a class="buybtn" href="{btn_url}" target="_blank" rel="noopener sponsored">{btn_label} &mdash; <span class="pr">{p["btn_price"]}</span></a>
+          <p class="pricenote">{p["pricenote"]}</p>
         </article>
 """
     return f"""<section class="page active" data-page="best-bat">
         <div class="crumb">Gear guides</div>
         <h1 class="pagetitle">Best Fastpitch Softball Bat (2026&ndash;27)</h1>
         <p class="lede">Six bats, all 2 1/4-inch barrel two-piece composites with USA Softball and USSSA fastpitch stamps. Prices are what Dick&rsquo;s showed on Nov 30, 2026 &mdash; they move, so check the link before you buy.</p>
+        <p style="font-size:.9rem; margin-bottom:12px;">Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        <h2>Quick picks</h2>
+        <table class="costs">
+          <thead><tr><th>Best for</th><th>Product</th><th>Price</th></tr></thead>
+          <tbody>
+{rows}          </tbody>
+        </table>
         <div style="height:16px"></div>
         <div class="grid">
 {cards}        </div>
