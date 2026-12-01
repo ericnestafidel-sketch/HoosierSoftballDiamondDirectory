@@ -511,7 +511,7 @@ def main():
     home = home_body()
     page("index.html",
          PAGES[0]["title"], PAGES[0]["blurb"], home,
-         extra_head="")
+         extra_head="    <meta name=\"impact-site-verification\" value=\"fdbc05fa-84b8-4a88-9315-841aa4a264bb\" />\n")
     # append the home search script into index.html before </body>
     idx = os.path.join(OUT, "index.html")
     html = read(idx)
