@@ -58,7 +58,7 @@ NAV = [
 BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "privacy.html", "disclosure.html", "tournaments.html",
          "tournaments-10u.html", "tournaments-12u.html",
-         "tournaments-14u.html", "tournaments-adult.html", "hotels.html",
+         "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
          "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "contact.html"}
 
@@ -414,6 +414,10 @@ PAGES = [
      "title": "Hotels for Indiana Softball Tournaments | Hoosier Softball Diamond Directory",
      "blurb": "Where to stay for an Indiana softball tournament weekend \u2014 mid-range hotels near the fields in Indianapolis, Fort Wayne, Evansville, South Bend, and Columbus.",
      "keys": "hotels stay sleep where to stay"},
+    {"id": "festivals", "url": "festivals.html", "label": "None",
+     "title": "Indiana Softball Tournaments & Town Festivals 2027 | Hoosier Softball Diamond Directory",
+     "blurb": "Five 2027 weekends where an Indiana youth softball tournament and a town festival land in the same place \u2014 Seymour, South Bend, Noblesville, Kokomo, and Northwest Indiana.",
+     "keys": "festivals town festivals county fair"},
     {"id": "first-season", "url": "first-season.html", "label": "First Season",
      "title": "Your Daughter's First Season: A Parent's Guide to Fastpitch | Hoosier Softball Diamond Directory",
      "blurb": "Rec vs travel, evaluations, and what she actually needs \u2014 a parent's guide to a first fastpitch season.",
@@ -578,7 +582,7 @@ def main():
         TOURNAMENTS,
         "Indiana Youth Softball Tournaments 2027",
         "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Search by town or month.",
-        "26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>.")
+        "26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament.")
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
          "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events and more \u2014 fees, ages, and formats.",
@@ -596,6 +600,10 @@ def main():
          "Hotels for Indiana Softball Tournaments | Hoosier Softball Diamond Directory",
          "Where to stay for an Indiana softball tournament weekend \u2014 mid-range hotels near the fields in Indianapolis, Fort Wayne, Evansville, South Bend, and Columbus.",
          hotels_body())
+    page("festivals.html",
+         "Indiana Softball Tournaments & Town Festivals 2027 | Hoosier Softball Diamond Directory",
+         "Five 2027 weekends where an Indiana youth softball tournament and a town festival land in the same place \u2014 Seymour, South Bend, Noblesville, Kokomo, and Northwest Indiana.",
+         festivals_body())
     for age, label in [("10u", "10U"), ("12u", "12U"), ("14u", "14U")]:
         evs = [e for e in TOURNAMENTS if age in e["tags"]]
         body = tournament_body(
@@ -634,7 +642,7 @@ def main():
 
     urls = ["index.html", "tournaments.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
-            "tournaments-adult.html", "hotels.html", "cages.html",
+            "tournaments-adult.html", "hotels.html", "festivals.html", "cages.html",
             "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1697,6 +1705,149 @@ def hotels_body():
         <p class="note">Hotel links are plain links for now &mdash; the site&rsquo;s Priceline and Booking.com applications (via the shared CJ account) are pending. Once they approve, these become tracked links from the same accounts as the baseball directory. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
         <div style="height:16px"></div>
 {sections}      </section>"""
+
+
+# --- festivals + tournaments pairings ---------------------------------------
+# Source: festival dates verified Dec 2, 2026 on each festival's official site
+# (or the county Extension office for the 4-H fairs); tournament dates from
+# research/tournaments.md (verified Nov 30, 2026 on host/organizer pages).
+# Only pairings where BOTH dates are verified and overlap made the cut.
+FESTIVALS = [
+    dict(city="Seymour", tag="MAY 14\u201316",
+         title="Seymour \u2014 Renaissance Faire weekend",
+         festival="Southern Indiana Renaissance Faire",
+         festival_dates="May 15\u201316, 2027 \u2014 Wizards & Wands weekend (season runs May 1\u201330)",
+         festival_desc="Five themed weekends of knights, pageantry, live music, and an artisan marketplace at Swifty Farms, run by a nonprofit that funds local scholarships.",
+         festival_link="https://renaissancefaireindiana.com/",
+         festival_place="Swifty Farms, 351 US-31, Seymour",
+         tourney="16th Annual Thunder Classic",
+         tourney_dates="May 14\u201316, 2027",
+         tourney_desc="USSSA qualifier, 8U\u201314U, at Freeman Field Complex, Kasting Park, and Kessler Park.",
+         overlap="The faire\u2019s Wizards & Wands weekend falls right inside the Thunder Classic \u2014 same town, same weekend. Games by day, faire in the evening.",
+         hotels=[
+            dict(name="Holiday Inn Express & Suites Seymour", address="249 N Sandy Creek Dr",
+                 note="Free breakfast, indoor saline pool.",
+                 link="https://www.ihg.com/holidayinnexpress/hotels/us/en/seymour/serex/hoteldetail"),
+            dict(name="Hampton Inn Seymour", address="247 N Sandy Creek Dr",
+                 note="Free breakfast.",
+                 link="https://www.hilton.com/en/hotels/clusmhx-hampton-seymour/?SEO_id=GMB-AMER-HX-CLUSMHX"),
+            dict(name="Fairfield Inn & Suites Seymour", address="327 N Sandy Creek Dr",
+                 note="Indoor heated pool, free hot breakfast.",
+                 link="https://www.marriott.com/en-us/hotels/indse-fairfield-inn-and-suites-seymour/overview"),
+         ]),
+    dict(city="South Bend", tag="JULY 9\u201311",
+         title="South Bend \u2014 County fair weekend",
+         festival="St. Joseph County 4-H Fair",
+         festival_dates="July 2\u201310, 2027",
+         festival_desc="Nine days of 4-H exhibits, carnival rides, fair food, and live entertainment at the fairgrounds on Ironwood Road.",
+         festival_link="https://www.4hfair.com/",
+         festival_place="St. Joseph County Fairgrounds, 5117 S Ironwood Rd, South Bend",
+         tourney="Shamrock Invitational",
+         tourney_dates="July 9\u201311, 2027",
+         tourney_desc="USSSA qualifier, 10U\u201318U, at Maurice Matthys Ball Park. 4 games guaranteed.",
+         overlap="The fair runs July 2\u201310 and the tournament July 9\u201311, so Friday and Saturday of tournament weekend are fair days too. Also that weekend: the <a href=\"https://www.visitsouthbend.com/events/annual-events/\" target=\"_blank\" rel=\"noopener\">Concours d\u2019Elegance at Copshaholm</a>, July 10.",
+         hotels=[
+            dict(name="Holiday Inn Express & Suites South Bend \u2013 Notre Dame Univ.", address="120 N Dixie Way, South Bend",
+                 note="Indoor pool and hot tub, free breakfast.",
+                 link="https://www.ihg.com/holidayinnexpress/hotels/us/en/south-bend/sbnrs/hoteldetail"),
+            dict(name="Fairfield Inn & Suites South Bend at Notre Dame", address="1220 E Angela Blvd, South Bend",
+                 note="Across from Notre Dame, free breakfast.",
+                 link="https://www.gameday.irish/travel/travel.html"),
+            dict(name="DoubleTree by Hilton South Bend", address="123 N Dr Martin Luther King Jr Blvd, South Bend",
+                 note="Heated indoor pool, on-site restaurant.",
+                 link="https://www.hilton.com/en/hotels/sbnsbdt-doubletree-south-bend/"),
+         ]),
+    dict(city="Noblesville", tag="JULY 15\u201319",
+         title="Noblesville \u2014 County fair meets the national championship",
+         festival="Hamilton County 4-H Fair",
+         festival_dates="July 15\u201319, 2027",
+         festival_desc="Contests, special events, public activities, animals, displays, and food at the Hamilton County Fairgrounds.",
+         festival_link="https://Extension.Purdue.edu/county/hamilton/hamilton-county-fair/4-h-fair.html",
+         festival_place="Hamilton County Fairgrounds, 2003 Pleasant St, Noblesville",
+         tourney="Alliance Fastpitch Championship Series (AFCS)",
+         tourney_dates="July 12\u201319, 2027 (10U\u201312U) and July 18\u201325 (16U/18U)",
+         tourney_desc="The Alliance national championship, at Grand Park in Westfield, Championship Park in Kokomo, and Noblesville Park. Qualification required. 14U dates were not pinned down when we checked \u2014 confirm on the AFCS page.",
+         overlap="The fair sits inside the AFCS 10U\u201312U week and overlaps the start of the 16U/18U week \u2014 Noblesville Park is an AFCS venue, and the fairgrounds are in the same town.",
+         hotels=[
+            dict(name="Holiday Inn Express & Suites Westfield \u2013 Indianapolis", address="18975 Sunny Dr, Westfield",
+                 note="Heated indoor pool, free hot breakfast, suites sleeping 6. Westfield\u2019s hotel cluster, a short drive from Noblesville Park.",
+                 link="https://www.ihg.com/holidayinnexpress/hotels/us/en/westfield/indwf/hoteldetail"),
+            dict(name="SpringHill Suites by Marriott Indianapolis Westfield", address="19317 Westmore Ln, Westfield",
+                 note="Suites, free breakfast, indoor pool.",
+                 link="https://www.marriott.com/en-us/hotels/indsw-springhill-suites-indianapolis-westfield/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0"),
+            dict(name="Hampton Inn Westfield Indianapolis", address="17400 Wheeler Rd, Westfield",
+                 note="Free breakfast, indoor pool.",
+                 link="https://www.hilton.com/en/hotels/indwehx-hampton-westfield-indianapolis/?SEO_id=GMB-AMER-HX-INDWEHX"),
+         ]),
+    dict(city="Greentown / Kokomo", tag="JULY 12\u201317",
+         title="Greentown / Kokomo \u2014 County fair meets the national championship",
+         festival="Howard County 4-H Fair",
+         festival_dates="July 12\u201317, 2027",
+         festival_desc="4-H exhibits, demonstrations, food vendors, carnival rides, live entertainment, music, and a queen pageant at the Howard County Fairgrounds.",
+         festival_link="https://howardcofair.com/",
+         festival_place="Howard County Fairgrounds, 610 E Payton St, Greentown",
+         tourney="Alliance Fastpitch Championship Series (AFCS)",
+         tourney_dates="July 12\u201319, 2027 (10U\u201312U) and July 18\u201325 (16U/18U)",
+         tourney_desc="The Alliance national championship, at Grand Park in Westfield, Championship Park in Kokomo, and Noblesville Park. Qualification required. 14U dates were not pinned down when we checked \u2014 confirm on the AFCS page.",
+         overlap="The fair runs the same week as the AFCS 10U\u201312U games, and Championship Park in Kokomo is an AFCS venue. Greentown has no hotels of its own \u2014 base in Kokomo, a short drive west.",
+         hotels=[
+            dict(name="Hampton Inn & Suites Kokomo", address="2920 S Reed Rd, Kokomo",
+                 note="Free breakfast.",
+                 link="https://www.hilton.com/en/hotels/kokmohx-hampton-suites-kokomo/?SEO_id=GMB-AMER-HX-KOKMOHX"),
+            dict(name="Courtyard by Marriott Kokomo", address="411 Kentucky Dr, Kokomo",
+                 note="Free Wi-Fi.",
+                 link="https://www.marriott.com/en-us/hotels/okkcy-courtyard-kokomo/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0"),
+         ]),
+    dict(city="Northwest Indiana", tag="JULY 13\u201318",
+         title="Northwest Indiana \u2014 Lakeside festival meets the World Series",
+         festival="Festival of the Lakes",
+         festival_dates="July 14\u201318, 2027",
+         festival_desc="Hammond\u2019s flagship summer festival at Wolf Lake Memorial Park \u2014 free admission, free concerts (VIP upgrades available), carnival, free boat rides, a free train-station shuttle, and food vendors along the waterfront.",
+         festival_link="https://www.festivalofthelakes.com/",
+         festival_place="Wolf Lake Memorial Park, Hammond",
+         tourney="NSA Northern World Series",
+         tourney_dates="July 13\u201318, 2027",
+         tourney_desc="NSA World Series, 8U\u201318U, centered on Crown Point Sportsplex (kickoff and most divisions), with games also in Dyer, LaPorte, and Schererville. About 150 teams expected.",
+         overlap="The festival runs July 14\u201318, right inside the World Series week. Festival in Hammond, tournament centered on Crown Point Sportsplex \u2014 both in Lake County.",
+         hotels=[
+            dict(name="Hampton Inn Crown Point", address="10850 Delaware Pkwy, Crown Point",
+                 note="Near I-65, close to Crown Point Sportsplex.",
+                 link="https://www.hilton.com/en/hotels/ordcphx-hampton-crown-point/?SEO_id=GMB-AMER-HX-ORDCPHX"),
+            dict(name="TownePlace Suites by Marriott Crown Point", address="801 E 109th Ave, Crown Point",
+                 note="All-suite hotel with kitchens, free breakfast, indoor pool.",
+                 link="https://www.marriott.com/en-us/hotels/chicp-towneplace-suites-crown-point/overview/"),
+         ]),
+]
+
+def festivals_body():
+    cards = ""
+    for f in FESTIVALS:
+        hotels = ""
+        for h in f["hotels"]:
+            hotels += f"""<li><a href="{h["link"]}" target="_blank" rel="noopener">{h["name"]}</a> \u2014 {h["address"]}; {h["note"]}</li>
+"""
+        cards += f"""<article class="card pick">
+          <span class="tag red">{f["tag"]}</span>
+          <h3>{f["title"]}</h3>
+          <p class="meta">{f["city"]} &middot; Festival {f["festival_dates"]} &middot; Tournament {f["tourney_dates"]}</p>
+          <p><strong>Festival:</strong> {f["festival"]} \u2014 {f["festival_desc"]} <a href="{f["festival_link"]}" target="_blank" rel="noopener">Official site &rarr;</a></p>
+          <p class="meta">{f["festival_place"]}</p>
+          <p><strong>Tournament:</strong> {f["tourney"]} \u2014 {f["tourney_desc"]} <a href="tournaments.html">See it on the tournaments page &rarr;</a></p>
+          <p class="bottomline">{f["overlap"]}</p>
+          <p><strong>Where to stay</strong></p>
+          <ul class="why">
+{hotels}          </ul>
+        </article>
+"""
+    return f"""<section class="page active" data-page="festivals">
+        <div class="crumb">Tournament travel</div>
+        <h1 class="pagetitle">Indiana Softball Tournaments &amp; Town Festivals (2027)</h1>
+        <p class="lede">Five 2027 weekends where an Indiana youth softball tournament and a town festival land in the same place at the same time. Play ball by day, walk the fairgrounds or the festival grounds in the evening \u2014 and book one hotel for both.</p>
+        <div style="height:16px"></div>
+        <div class="grid">
+{cards}        </div>
+        <p class="note" style="margin-top:10px;">Hotel links are plain links, not affiliate links. Festival dates checked December 2, 2026 on each festival\u2019s official site (or the county Extension office for the 4-H fairs); tournament dates from the host and organizer pages behind our <a href="tournaments.html">tournaments page</a>. Dates can change \u2014 confirm on the official links before you book or enter. Full hotel lists are on the <a href="hotels.html">hotels page</a>.</p>
+      </section>"""
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ Joined Nov 30, 2026 (all confirmed — group page button reads "Joined"):
 
 1. Indiana Fastpitch Softball — https://facebook.com/groups/8994647937/ (~10,900 members)
 2. Indiana Area Softball Events — https://facebook.com/groups/1896057863965918/ (~2,300 members)
-3. INDIANA FASTPITCH — https://facebook.com/groups/713561649160530/ (~4,200 members) — membership active, but PARTICIPATION (posting/commenting) is PENDING admin approval: participant questions were answered (youth fastpitch, lives in Indiana, no selling) and rules agreed to. Do not try to post/comment there until the approval lands.
+3. INDIANA FASTPITCH — https://facebook.com/groups/713561649160530/ (~4,200 members) — membership active, and PARTICIPATION APPROVED Dec 1, 2026 (notification "Welcome to INDIANA FASTPITCH. Now you can post, comment, and react in the group" seen Dec 2). Composer and comment boxes available. Still do not post/comment there as Eric — scan + draft only until the Page is a member.
 4. Indiana Softball Group — https://facebook.com/groups/2060711887549772/ (~10,600 members, Indiana Softball Podcast group)
 5. Indiana Fastpitch Softball — https://facebook.com/groups/266651211815963/ (~13,100 members)
 
