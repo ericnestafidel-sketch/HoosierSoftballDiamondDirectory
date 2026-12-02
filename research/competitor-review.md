@@ -60,11 +60,10 @@ JSON-LD on every page, Plan Your Trip blocks).
 - **Live "spots left" counts**: decays daily; only state "sold out" when
   verified on the official page at refresh time.
 - **Tryout board naming players / "looking for a team" posts**: tryouts live
-  as short-lived Facebook flyers; near-weekly curation needed. The baseball
-  directory shipped a tryouts page Dec 2 (commit 09a641c: 2 verified open
-  roster spots + 7 programs to watch) — worth copying for softball when
-  tryout season approaches (summer 2027), since most 2027 tryouts already
-  happened by December.
+  as short-lived Facebook flyers; near-weekly curation needed. **Settled
+  Dec 2: Eric had the baseball directory's tryouts page REMOVED the same
+  day it shipped (commit e00fae3) because it competes with Player Pool —
+  so no softball tryouts page either.**
 - **Rec-league finder + age-eligibility chart**: real gap for first-season
   families, but needs per-city league verification (Little League finder,
   parks departments) — a spring 2027 job, one verification pass per league.
@@ -79,6 +78,6 @@ JSON-LD on every page, Plan Your Trip blocks).
 
 ## Gaps needing Eric's decision
 
-- None blocking. The tryouts page and rec-league finder are the two
-  follow-ups worth his call on timing (both are seasonal: tryouts summer,
-  rec leagues spring).
+- None blocking. The rec-league finder is the one follow-up worth his call
+  on timing (spring 2027, one verification pass per league). Tryouts are
+  settled — not built, per his Player Pool call.
