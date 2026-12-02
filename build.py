@@ -59,7 +59,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "privacy.html", "disclosure.html", "tournaments.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
-         "exposure.html", "sanctions.html",
+         "exposure.html", "sanctions.html", "rec-leagues.html",
          "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "contact.html"}
 
@@ -367,7 +367,7 @@ DISCLOSURE_PROSE = f"""<p>Last updated: November 30, 2026.</p>
 <p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>"""
 
 FIRST_SEASON_PROSE = """<h2>Rec or travel?</h2>
-<p>Most Indiana girls start in a rec league &mdash; Little League Softball, Babe Ruth Softball, or a town park league &mdash; and play one or two seasons there before anyone says the word &ldquo;travel.&rdquo; Rec is the right call for a first season: one or two practices a week, games close to home, every kid plays. Travel ball (usually called travel fastpitch) means weekend tournaments, a bigger time commitment, and tryouts. If your daughter is under 10 and still deciding whether she likes the game, rec is the answer. Travel can wait.</p>
+<p>Most Indiana girls start in a rec league &mdash; Little League Softball, Babe Ruth Softball, or a town park league &mdash; and play one or two seasons there before anyone says the word &ldquo;travel.&rdquo; Rec is the right call for a first season: one or two practices a week, games close to home, every kid plays. Travel ball (usually called travel fastpitch) means weekend tournaments, a bigger time commitment, and tryouts. If your daughter is under 10 and still deciding whether she likes the game, rec is the answer. Travel can wait. If you need one near you, the <a href="rec-leagues.html">rec league finder</a> lists 85 verified Indiana youth softball rec leagues by county, with a registration link for each.</p>
 <h2>What the age groups mean</h2>
 <p>Fastpitch age groups are 8U, 10U, 12U, 14U, 16U and 18U, by the player&rsquo;s age on a cutoff date (usually January 1 or September 1, depending on the sanctioning body &mdash; check the tournament, not the rumor). 8U is coach pitch in most leagues; 10U is the first real kid-pitch division, with a 35-foot pitching distance; 12U moves to 40 feet; 14U and up play 43 feet with a 12-inch ball.</p>
 <h2>What she actually needs</h2>
@@ -437,6 +437,10 @@ PAGES = [
      "title": "USSSA vs USA Softball vs NSA vs PGF vs Alliance: Softball Sanctioning Guide | Hoosier Softball Diamond Directory",
      "blurb": "What USSSA, USA Softball, NSA, PGF, and Alliance actually are, which bat stamp each one needs, and the questions to ask your daughter\u2019s coach.",
      "keys": "sanctions USSSA USA Softball NSA PGF Alliance bat stamp rules"},
+    {"id": "rec-leagues", "url": "rec-leagues.html", "label": "None",
+     "title": "Indiana Youth Softball Rec Leagues: Find One Near You | Hoosier Softball Diamond Directory",
+     "blurb": "Indiana youth softball rec leagues by county, with registration links for first-season families.",
+     "keys": "rec leagues little league softball near me sign up register"},
     {"id": "first-season", "url": "first-season.html", "label": "First Season",
      "title": "Your Daughter's First Season: A Parent's Guide to Fastpitch | Hoosier Softball Diamond Directory",
      "blurb": "Rec vs travel, evaluations, and what she actually needs \u2014 a parent's guide to a first fastpitch season.",
@@ -601,7 +605,7 @@ def main():
         TOURNAMENTS,
         "Indiana Youth Softball Tournaments 2027",
         "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Filter by age, region, or sanction \u2014 or search by town.",
-        "26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>.",
+        "26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links.",
         finder=True)
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
@@ -616,6 +620,10 @@ def main():
          "Indiana Adult Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
          "2027 Indiana adult slowpitch tournaments: USSSA dates, senior nationals, and Conference events.",
          adult)
+    page("rec-leagues.html",
+         "Indiana Youth Softball Rec Leagues: Find One Near You | Hoosier Softball Diamond Directory",
+         "Indiana youth softball rec leagues by county, with registration links for first-season families.",
+         rec_leagues_body())
     page("hotels.html",
          "Hotels for Indiana Softball Tournaments | Hoosier Softball Diamond Directory",
          "Where to stay for an Indiana softball tournament weekend \u2014 mid-range hotels near the fields in Indianapolis, Fort Wayne, Evansville, South Bend, and Columbus.",
@@ -673,7 +681,7 @@ def main():
 
     urls = ["index.html", "tournaments.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
-            "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "cages.html",
+            "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "cages.html",
             "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1016,6 +1024,204 @@ def tournament_body(events, title, lede, count_note, finder=False):
           <p class="sub">Four questions before you enter: is it a qualifier or a state event (points matter for seeding), how many games are guaranteed, what does the gate cost a family for the weekend, and how far is the drive from your fields. A $450 entry with a $25 gate and a two-hour drive is a different weekend than a $450 entry with free gate ten minutes away.</p>
         </section>
       </section>""" + tournament_script(events)
+
+# --- rec leagues: 85 verified Indiana youth softball rec leagues -----------
+# Sources: research/rec-leagues-north.md, rec-leagues-central.md,
+# rec-leagues-south.md (researched Dec 2, 2026). Every link was fetched and
+# confirmed to load and mention softball/girls fastpitch. Ages are as
+# published by the league; where unpublished the entry says
+# "Check the registration page". No fees, no invented facts.
+# Dropped after link checks (see research files): Fulton Rec (wrong state),
+# Miami County Girls Softball (domain dead), Elmhurst, Middlebury, Wheatfield,
+# Warsaw, South Haven, State Park, Portage Parks (no softball evidence on the
+# league's own site), Southport (Marion), New Albany (registration page says
+# baseball + TeeBall only). Lowell is one league in Lowell, Lake County.
+REC_LEAGUES = [
+    # North (36)
+    dict(name="Northeast Little League Softball (NELLS)", city="Fort Wayne", county="Allen", org="Little League", ages="4\u201316", region="North", link="https://nellsb.org/spring-registration/"),
+    dict(name="Huntertown Lions Baseball and Softball", city="Huntertown", county="Allen", org="Independent", ages="5\u201318", region="North", link="https://www.huntertownlions.com/Default.aspx?tabid=1256114"),
+    dict(name="Leo-Grabill Softball League", city="Leo / Grabill", county="Allen", org="Independent", ages="4\u201314", region="North", link="https://lgsports.org/softball/"),
+    dict(name="Don Ayres Little League", city="Fort Wayne", county="Allen", org="Little League", ages="4\u201316", region="North", link="https://www.donayreslittleleague.com/Default.aspx?tabid=966786"),
+    dict(name="Wallen Complex Baseball & Softball (Renegades)", city="Fort Wayne", county="Allen", org="Independent", ages="4\u201318", region="North", link="https://tshq.bluesombrero.com/Default.aspx?tabid=2043727"),
+    dict(name="Fowler Girls Softball League", city="Fowler", county="Benton", org="Independent", ages="Check the registration page", region="North", link="https://www.fowlergirlssoftball.org/registration-form"),
+    dict(name="Auburn Girls Softball League (AGSL)", city="Auburn", county="DeKalb", org="Independent", ages="5\u201316", region="North", link="https://leagues.bluesombrero.com/auburngirlssoftball"),
+    dict(name="Elkhart FOP 52 Little League", city="Elkhart", county="Elkhart", org="Little League", ages="Check the registration page", region="North", link="https://leagues.bluesombrero.com/foplittleleague"),
+    dict(name="Osolo Little League", city="Elkhart", county="Elkhart", org="Little League", ages="4\u201316", region="North", link="https://osolo.org/player-registration/"),
+    dict(name="Goshen Little League", city="Goshen", county="Elkhart", org="Little League", ages="Check the registration page", region="North", link="https://clubs.bluesombrero.com/Default.aspx?tabid=928922"),
+    dict(name="Fairfield Youth League", city="New Paris", county="Elkhart", org="Independent", ages="Pre-K\u20136th grade", region="North", link="https://fairfieldyouthleague.org/"),
+    dict(name="Rochester Girls Softball League", city="Rochester", county="Fulton", org="Independent", ages="T-ball\u201312U", region="North", link="https://www.rgsleague.com/"),
+    dict(name="Huntington County Little League", city="Huntington", county="Huntington", org="Little League", ages="4\u201316", region="North", link="https://leagues.bluesombrero.com/huntingtoncountyll"),
+    dict(name="Leesburg Little League", city="Leesburg", county="Kosciusko", org="Little League", ages="Girls 6\u201317", region="North", link="https://leesburglittleleague.squadfusion.com/welcome"),
+    dict(name="Crown Point Athletics Girls Softball", city="Crown Point", county="Lake", org="Independent", ages="3\u201318", region="North", link="https://www.crownpoint.in.gov/376/Softball"),
+    dict(name="Lowell Little League", city="Lowell", county="Lake", org="Little League", ages="3\u201316", region="North", link="https://leagues.bluesombrero.com/Default.aspx?tabid=1751484"),
+    dict(name="Cedar Lake Girls Softball", city="Cedar Lake", county="Lake", org="Independent", ages="Check the registration page", region="North", link="https://www.sportsengine.com/org/cedar-lake-girls-softball"),
+    dict(name="Highland Girls Softball", city="Highland", county="Lake", org="Independent", ages="5\u201318", region="North", link="https://www.highlandgirlssoftball.org/"),
+    dict(name="Hobart Girls Softball", city="Hobart", county="Lake", org="Independent", ages="3\u201316", region="North", link="https://www.hobartgirlssoftball.org/"),
+    dict(name="La Porte Parks & Rec Girls Softball", city="La Porte", county="LaPorte", org="Independent", ages="7\u201317", region="North", link="https://laporteparkandrec.com/programs/girls-fastpitch-softball"),
+    dict(name="Michigan City Parks & Recreation Girls Youth Softball", city="Michigan City", county="LaPorte", org="Independent", ages="Check the registration page", region="North", link="https://parks.michigancityin.gov/programs/"),
+    dict(name="Bremen Softball & T-Ball League", city="Bremen", county="Marshall", org="Independent", ages="Check the registration page", region="North", link="https://www.bremensoftball.com/"),
+    dict(name="Newton County Recreation Association", city="Newton County", county="Newton", org="Little League", ages="4\u201314", region="North", link="https://tshq.bluesombrero.com/Default.aspx?tabid=1759071"),
+    dict(name="Kendallville Girls Softball League", city="Kendallville", county="Noble", org="Independent", ages="Grades K\u20138", region="North", link="https://www.kendallvillegirlssoftball.com/"),
+    dict(name="Hebron Little League and Softball", city="Hebron", county="Porter", org="Little League", ages="4\u201316", region="North", link="https://tshq.bluesombrero.com/Default.aspx?tabid=1261713"),
+    dict(name="Liberty Rec Babe Ruth League", city="Chesterton", county="Porter", org="Babe Ruth", ages="4\u201316", region="North", link="https://libertyrecbaberuthleague.sportngin.com/"),
+    dict(name="Pulaski Girls Softball Organization", city="Winamac", county="Pulaski", org="Independent", ages="4K\u201312th grade", region="North", link="https://www.pulaskigirlssoftball.com/about/about-our-organization/127861"),
+    dict(name="North Judson Youth Baseball and Softball Program", city="North Judson", county="Starke", org="Independent", ages="Check the registration page", region="North", link="https://northjudsonyouthba.wixsite.com/my-site-1"),
+    dict(name="Chet Waggoner Little League", city="South Bend", county="St. Joseph", org="Little League", ages="6\u201316", region="North", link="https://chetwaggoner.org/"),
+    dict(name="Southside Little League", city="South Bend", county="St. Joseph", org="Little League", ages="4\u201316", region="North", link="https://sports.bluesombrero.com/Default.aspx?tabid=1035109"),
+    dict(name="South Bend Southeast Little League", city="South Bend", county="St. Joseph", org="Little League", ages="4\u201316", region="North", link="https://www.selittleleague.org/"),
+    dict(name="Warren Township Little League", city="South Bend", county="St. Joseph", org="Little League", ages="Check the registration page", region="North", link="https://www.warrenll.org/registration"),
+    dict(name="East Side Youth Baseball Softball", city="South Bend", county="St. Joseph", org="Independent", ages="4\u201318", region="North", link="https://www.eastsidebaseballsoftball.org/softball-leagues"),
+    dict(name="Angola Kids League", city="Angola", county="Steuben", org="Babe Ruth", ages="5\u201315", region="North", link="https://clubs.bluesombrero.com/angolakidsleague"),
+    dict(name="Wabash County Youth Baseball & Softball", city="Wabash County", county="Wabash", org="Little League", ages="4\u201316", region="North", link="https://www.mtclittleleague.com/"),
+    dict(name="Columbia City Parks & Rec Baseball & Softball", city="Columbia City", county="Whitley", org="Independent", ages="Girls 4\u201314", region="North", link="https://columbiacityparksandrec.com/baseballsoftball"),
+    # Central (37)
+    dict(name="Anderson Youth Baseball & Softball", city="Anderson", county="Madison", org="Little League", ages="4\u201316", region="Central", link="https://www.andersonbbsb.com/Default.aspx?tabid=2542018"),
+    dict(name="Anderson Fastpitch Softball Association", city="Anderson", county="Madison", org="Independent", ages="4\u201312", region="Central", link="https://www.andersonfastpitch.com/"),
+    dict(name="Frankton Girls Softball", city="Frankton", county="Madison", org="Independent", ages="3\u201317", region="Central", link="https://leagues.teamlinkt.com/httpsfranktonsoftballcom"),
+    dict(name="Ben Davis Little League", city="Indianapolis", county="Marion", org="Little League", ages="4\u201316", region="Central", link="https://www.bendavislittleleague.org/"),
+    dict(name="Broad Ripple Haverford Little League", city="Indianapolis", county="Marion", org="Little League", ages="5\u201314", region="Central", link="https://www.brhll.com/Default.aspx?tabid=1732297"),
+    dict(name="Douglass Little League", city="Indianapolis", county="Marion", org="Little League", ages="Check the registration page", region="Central", link="https://sports.bluesombrero.com/Default.aspx?tabid=435997"),
+    dict(name="Eagle Creek Little League", city="Indianapolis", county="Marion", org="Little League", ages="4\u201316", region="Central", link="http://eaglecreekll.com/"),
+    dict(name="Eagledale Little League", city="Indianapolis", county="Marion", org="Little League", ages="4\u201316", region="Central", link="https://www.eagledalelittleleague.org/registration"),
+    dict(name="Indiana Central Little League", city="Indianapolis", county="Marion", org="Little League", ages="4\u201316", region="Central", link="https://www.icll.info/Default.aspx?tabid=2741074"),
+    dict(name="Speedway Little League", city="Speedway", county="Marion", org="Little League", ages="4\u201316", region="Central", link="https://leagues.bluesombrero.com/sjbs"),
+    dict(name="Washington Township Little League", city="Indianapolis", county="Marion", org="Little League", ages="4\u201316", region="Central", link="https://www.gowtll.org/"),
+    dict(name="Allisonville Youth Baseball-Softball", city="Indianapolis", county="Marion", org="Independent", ages="4\u201316", region="Central", link="https://www.aybsindy.com/"),
+    dict(name="Oaklandon Youth Organization", city="Indianapolis", county="Marion", org="Independent", ages="4\u201316", region="Central", link="https://oyoball.org/register/"),
+    dict(name="Skiles Test Baseball and Softball", city="Indianapolis", county="Marion", org="Independent", ages="Check the registration page", region="Central", link="https://skilestestbaseballsoftball.leagueapps.com/"),
+    dict(name="Beech Grove Girls Softball Affiliation (BGGSA)", city="Beech Grove", county="Marion", org="Independent", ages="4\u201316", region="Central", link="https://www.bggsa.com/"),
+    dict(name="Franklin Little League", city="Franklin", county="Johnson", org="Little League", ages="4\u201316", region="Central", link="https://www.franklinlittleleague.com/Default.aspx?tabid=1842649"),
+    dict(name="Lebanon Little League", city="Lebanon", county="Boone", org="Little League", ages="4\u201316", region="Central", link="https://www.lebanonll.org/"),
+    dict(name="Zionsville Little League", city="Zionsville", county="Boone", org="Little League", ages="4\u201316", region="Central", link="https://zionsvillelittleleague.org/"),
+    dict(name="Avon Youth Sports (AJAA)", city="Avon", county="Hendricks", org="Little League", ages="6\u201318", region="Central", link="https://www.ajaaonline.org/"),
+    dict(name="Brownsburg Girls Softball Little League (BGSL)", city="Brownsburg", county="Hendricks", org="Little League", ages="6\u201316", region="Central", link="https://bgsl.org/"),
+    dict(name="Mudsock Youth Softball", city="Fishers", county="Hamilton", org="Little League", ages="5\u201318", region="Central", link="https://softball.myathletics.com/"),
+    dict(name="Carmel Dads' Club \u2014 Rec Softball", city="Carmel", county="Hamilton", org="Independent", ages="Check the registration page", region="Central", link="https://www.carmeldadsclub.org/rec-softball"),
+    dict(name="Noblesville Girls Softball Association (NGSA)", city="Noblesville", county="Hamilton", org="Independent", ages="4\u201318", region="Central", link="https://www.noblesvillesoftball.com/"),
+    dict(name="Westfield Youth Sports (WYSI) \u2014 Softball", city="Westfield", county="Hamilton", org="Independent", ages="4\u201318", region="Central", link="https://westfieldyouthsports.org/programs/softball/in-house/"),
+    dict(name="New Palestine Youth League", city="New Palestine", county="Hancock", org="Independent", ages="4\u201312", region="Central", link="https://www.npyl.com/"),
+    dict(name="Greenfield Fastpitch Softball Association (GFSA)", city="Greenfield", county="Hancock", org="Independent", ages="6\u201314", region="Central", link="https://www.greenfieldsoftball.org/"),
+    dict(name="Shelby County Girls Softball", city="Shelbyville", county="Shelby", org="Independent", ages="4\u201314", region="Central", link="https://shelbyville.in.gov/shelbycountygirlssoftball"),
+    dict(name="Ross Center Little League", city="Muncie", county="Delaware", org="Little League", ages="7\u201316", region="Central", link="https://leagues.bluesombrero.com/Default.aspx?tabid=2245414"),
+    dict(name="Delta Girls Softball Association (DGSA)", city="Muncie", county="Delaware", org="Independent", ages="6\u201316", region="Central", link="https://www.deltagirlssoftball.com/"),
+    dict(name="Yorktown JAA", city="Yorktown", county="Delaware", org="Independent", ages="Check the registration page", region="Central", link="https://yorktownjuniorathleticassociation.teamsnapsites.com/"),
+    dict(name="New Castle Little League", city="New Castle", county="Henry", org="Little League", ages="4\u201316", region="Central", link="https://www.newcastlelittleleague.com/Default.aspx?tabid=2774809"),
+    dict(name="Smithville Diamonds Little League", city="Bloomington", county="Monroe", org="Little League", ages="4\u201316", region="Central", link="https://www.smithvillediamonds.com/Default.aspx?tabid=1003972"),
+    dict(name="Kokomo United Baseball & Softball (KUBS)", city="Kokomo", county="Howard", org="Independent", ages="6\u201314", region="Central", link="https://kokomounited.leagueapps.com/"),
+    dict(name="Howard County Youth Program (HCYP)", city="Kokomo", county="Howard", org="Independent", ages="5\u201318", region="Central", link="https://hcyp.teamsnapsites.com/softball-registration/"),
+    dict(name="Greentown Girls Softball League (GGSL)", city="Greentown", county="Howard", org="Independent", ages="6\u201312", region="Central", link="https://www.greentownsoftball.com/"),
+    dict(name="Mintonye-Southwestern Summer Rec", city="Lafayette", county="Tippecanoe", org="Independent", ages="4\u201314", region="Central", link="https://mintonyesouthwesternrec.weebly.com/registration-divisions-and-rules.html"),
+    dict(name="Lafayette Girls Softball League", city="Lafayette", county="Tippecanoe", org="Independent", ages="5\u201315", region="Central", link="https://lafayettesoftball.org/"),
+    # South (12)
+    dict(name="Charlestown Little League", city="Charlestown", county="Clark", org="Little League", ages="4\u201316", region="South", link="https://www.charlestownlittleleague.com/"),
+    dict(name="Jeff/GRC Little League", city="Jeffersonville", county="Clark", org="Little League", ages="6\u201312", region="South", link="https://tshq.bluesombrero.com/Default.aspx?tabid=2480544"),
+    dict(name="Silver Creek Little League", city="Sellersburg", county="Clark", org="Little League", ages="4\u201316", region="South", link="https://www.silvercreeklittleleague.com/Default.aspx?tabid=1974379&mid=2028298&newskeyid=HN1&newsid=553577&ctl=newsdetail"),
+    dict(name="Chuck Harmon Little League", city="Washington", county="Daviess", org="Little League", ages="4\u201316", region="South", link="https://www.chuckharmonlittleleague.com/"),
+    dict(name="South Knox Youth Little League", city="Monroe City", county="Knox", org="Little League", ages="4\u201314", region="South", link="https://www.southknoxyouthbaseball.com/Default.aspx?tabid=1390140"),
+    dict(name="Vincennes Girls Softball League", city="Vincennes", county="Knox", org="Independent", ages="8\u201315", region="South", link="https://vincennesgirlssoftballleague.sportngin.com/"),
+    dict(name="West Terre Haute Little League", city="West Terre Haute", county="Vigo", org="Little League", ages="4\u201316", region="South", link="https://www.wthll.com/"),
+    dict(name="Clinton Little League", city="Clinton", county="Vermillion", org="Little League", ages="4\u201314", region="South", link="https://clintonarealittleleague.org/"),
+    dict(name="Jasper Youth Softball League", city="Jasper", county="Dubois", org="Independent", ages="6U\u201318U", region="South", link="https://www.jasperindiana.gov/topic/subtopic.php?topicid%3D27"),
+    dict(name="Newburgh Girls Softball", city="Newburgh", county="Warrick", org="Independent", ages="4\u201318", region="South", link="https://www.newburghgirlssoftball.com/"),
+    dict(name="Seymour Youth League", city="Seymour", county="Jackson", org="Independent", ages="4\u201314", region="South", link="https://www.seymouryouthleague.com/"),
+    dict(name="Evansville Angels Softball", city="Evansville", county="Vanderburgh", org="Independent", ages="5\u201314", region="South", link="https://clubs.bluesombrero.com/evansvilleangelssoftball"),
+]
+
+def rec_leagues_body():
+    import html as _html
+    counties = sorted({l["county"] for l in REC_LEAGUES})
+    n = len(REC_LEAGUES)
+    copts = "".join('<option value="%s">%s County</option>' % (c, c) for c in counties)
+    rows = ""
+    for l in REC_LEAGUES:
+        rows += ('<tr data-region="%s" data-county="%s" data-org="%s">'
+                 '<td><strong>%s</strong></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td>'
+                 '<td><a href="%s" target="_blank" rel="noopener">Register &rarr;</a></td></tr>\n'
+                 % (l["region"], _html.escape(l["county"]), _html.escape(l["org"]),
+                    _html.escape(l["name"]), _html.escape(l["city"]),
+                    _html.escape(l["county"]), _html.escape(l["org"]),
+                    _html.escape(l["ages"]), _html.escape(l["link"], quote=True)))
+    sel = 'style="border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--bg);color:var(--ink);font:inherit;min-height:40px;"'
+    return """<section class="page active" data-page="rec-leagues">
+        <div class="crumb">Parent guide</div>
+        <h1 class="pagetitle">Indiana Youth Softball Rec Leagues: Find One Near You</h1>
+        <p class="lede">Rec softball is where most Indiana girls start &mdash; local games, volunteer coaches, everyone plays. Search the list below by town or county, or filter by region, to find a league near you.</p>
+        <div style="height:16px"></div>
+        <p class="note"><strong>%d leagues in %d counties, checked Dec 2, 2026.</strong> Most rec leagues open registration in January and close in mid-March, so a link may show next season&rsquo;s dates or last season&rsquo;s page &mdash; it still takes you to the league&rsquo;s own registration page. Coverage is partial &mdash; Indiana has 92 counties and this list does not have a verified league for all of them yet. If your town is not listed, check the official finders at the bottom of this page.</p>
+        <section class="block">
+          <h2>Find a rec league near you</h2>
+          <p class="sub">Type a town, league name or county &mdash; or pick a county or region from the list. The table filters as you type. No account, no email, nothing leaves your browser.</p>
+          <div class="searchbar">
+            <input type="search" id="rsearch" placeholder="Search by league, town or county&hellip;" aria-label="Search leagues" />
+            <select id="rcounty" aria-label="Filter by county" %s>
+              <option value="">All counties</option>
+              %s
+            </select>
+            <select id="rregion" aria-label="Filter by region" %s>
+              <option value="all">All regions</option>
+              <option value="North">Northern Indiana</option>
+              <option value="Central">Central Indiana</option>
+              <option value="South">Southern Indiana</option>
+            </select>
+            <select id="rorg" aria-label="Filter by organization" %s>
+              <option value="all">All organizations</option>
+              <option value="Little League">Little League</option>
+              <option value="Babe Ruth">Babe Ruth</option>
+              <option value="Independent">Independent</option>
+            </select>
+            <button class="btn ghost" type="button" id="rclear">Clear filters</button>
+          </div>
+          <p class="resultcount" id="rcount"></p>
+          <table class="costs">
+            <thead><tr><th>League</th><th>City</th><th>County</th><th>Organization</th><th>Ages</th><th>Sign up</th></tr></thead>
+            <tbody id="rbody">
+%s
+            </tbody>
+          </table>
+          <div class="empty" id="rempty" style="display:none;margin-top:12px;">No leagues match that search yet &mdash; that search is exactly the kind of league this site adds next. Try the official finders below.</div>
+        </section>
+        <section class="block">
+          <h2>Official league finders</h2>
+          <p class="sub">If your town is not on this list yet, the national finders are the next stop. Little League and Babe Ruth both keep a finder by zip code.</p>
+          <p><a href="https://www.littleleague.org/play-little-league/league-finder/" target="_blank" rel="noopener">Little League league finder &rarr;</a></p>
+          <p><a href="https://www.baberuthleague.org/" target="_blank" rel="noopener">Babe Ruth League &rarr;</a></p>
+          <p class="note">Know a league we missed, or a link that broke? <a href="contact.html">Tell us</a> and it gets checked and added.</p>
+        </section>
+      </section>
+    <script>
+      var rrows = document.querySelectorAll("#rbody tr");
+      function rrender() {
+        var q = (document.getElementById("rsearch").value || "").trim().toLowerCase();
+        var c = document.getElementById("rcounty").value;
+        var r = document.getElementById("rregion").value;
+        var o = document.getElementById("rorg").value;
+        var n = 0;
+        rrows.forEach(function (tr) {
+          var hay = tr.textContent.toLowerCase();
+          var ok = (!q || hay.indexOf(q) !== -1)
+            && (!c || tr.getAttribute("data-county") === c)
+            && (r === "all" || tr.getAttribute("data-region") === r)
+            && (o === "all" || tr.getAttribute("data-org") === o);
+          tr.style.display = ok ? "" : "none";
+          if (ok) n++;
+        });
+        document.getElementById("rcount").textContent = n + (n === 1 ? " league" : " leagues") + " listed";
+        document.getElementById("rempty").style.display = n ? "none" : "";
+      }
+      document.getElementById("rsearch").addEventListener("input", rrender);
+      document.getElementById("rcounty").addEventListener("change", rrender);
+      document.getElementById("rregion").addEventListener("change", rrender);
+      document.getElementById("rorg").addEventListener("change", rrender);
+      document.getElementById("rclear").addEventListener("click", function () {
+        document.getElementById("rsearch").value = "";
+        document.getElementById("rcounty").value = "";
+        document.getElementById("rregion").value = "all";
+        document.getElementById("rorg").value = "all";
+        rrender();
+      });
+      rrender();
+    </script>""" % (n, len(counties), sel, copts, sel, sel, rows)
+
 
 # --- gear pages ---------------------------------------------------------------
 # Source: research/gear.md (verified Nov 30, 2026 at Dick's / manufacturer pages).
