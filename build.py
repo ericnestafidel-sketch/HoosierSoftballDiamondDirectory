@@ -59,7 +59,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "privacy.html", "disclosure.html", "tournaments.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
-         "exposure.html", "sanctions.html", "rec-leagues.html",
+         "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
          "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "contact.html"}
 
@@ -441,6 +441,10 @@ PAGES = [
      "title": "Indiana Youth Softball Rec Leagues: Find One Near You | Hoosier Softball Diamond Directory",
      "blurb": "Indiana youth softball rec leagues by county, with registration links for first-season families.",
      "keys": "rec leagues little league softball near me sign up register"},
+    {"id": "tryouts", "url": "tryouts.html", "label": "None",
+     "title": "Indiana Fastpitch Softball Tryouts & Open Roster Spots | Hoosier Softball Diamond Directory",
+     "blurb": "Indiana fastpitch softball tryouts and open roster spots, verified on the team's own page, plus programs to watch for the next tryout cycle.",
+     "keys": "tryouts open roster spots travel team tryout"},
     {"id": "first-season", "url": "first-season.html", "label": "First Season",
      "title": "Your Daughter's First Season: A Parent's Guide to Fastpitch | Hoosier Softball Diamond Directory",
      "blurb": "Rec vs travel, evaluations, and what she actually needs \u2014 a parent's guide to a first fastpitch season.",
@@ -605,7 +609,7 @@ def main():
         TOURNAMENTS,
         "Indiana Youth Softball Tournaments 2027",
         "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Filter by age, region, or sanction \u2014 or search by town.",
-        "26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links.",
+        "26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>.",
         finder=True)
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
@@ -624,6 +628,10 @@ def main():
          "Indiana Youth Softball Rec Leagues: Find One Near You | Hoosier Softball Diamond Directory",
          "Indiana youth softball rec leagues by county, with registration links for first-season families.",
          rec_leagues_body())
+    page("tryouts.html",
+         "Indiana Fastpitch Softball Tryouts & Open Roster Spots | Hoosier Softball Diamond Directory",
+         "Indiana fastpitch softball tryouts and open roster spots, verified on the team's own page, plus programs to watch for the next tryout cycle.",
+         tryouts_body())
     page("hotels.html",
          "Hotels for Indiana Softball Tournaments | Hoosier Softball Diamond Directory",
          "Where to stay for an Indiana softball tournament weekend \u2014 mid-range hotels near the fields in Indianapolis, Fort Wayne, Evansville, South Bend, and Columbus.",
@@ -681,7 +689,7 @@ def main():
 
     urls = ["index.html", "tournaments.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
-            "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "cages.html",
+            "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "cages.html",
             "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1221,6 +1229,122 @@ def rec_leagues_body():
       });
       rrender();
     </script>""" % (n, len(counties), sel, copts, sel, sel, rows)
+
+
+# --- tryouts: verified open roster spots + programs to watch --------------
+# Sources: three regional research runs, Dec 2, 2026 (North, Central,
+# South + statewide). The 2027 tryout season is mostly over (rosters set
+# Jul-Oct 2026), so the open list is short on purpose: only private-tryout
+# and interest-form routes verified live on the team's own page/form.
+# Excluded: the unattributed Dec 5/12/19 Google Form (no org, city, or
+# location named); the Cyclones form (no location/contact/org base);
+# Shockwaves South as an open listing (form is from the 2026 cycle — it is
+# in the watch list with a "contact to confirm" note instead).
+TRYOUTS = [
+    dict(name="Fusion Jones", ages="14U / 16U",
+         positions="All positions considered; pitching and catching a plus",
+         when="Private tryouts, ongoing",
+         where="Tecumseh High School Softball Fields (Evansville area, Warrick County)",
+         contact="(812) 608-0720 \u00b7 fusionjones2011@gmail.com",
+         link="https://docs.google.com/forms/d/e/1FAIpQLSe_bC6HDdTPAjKiTZoddUSxaCIekdefAUMX1BTPE8qDdZcYyQ/viewform",
+         note="Costs as listed on the form: tournament fees $1,000\u2013$1,250; uniforms $300\u2013$500."),
+    dict(name="Panther Fastpitch", ages="10U / 12U / 13U / 16U",
+         positions="Not stated \u2014 the form asks for a primary and secondary position",
+         when="Private tryouts by inquiry \u2014 no dated tryout published",
+         where="Griffith, Lake County (org base; tryout location set when arranged)",
+         contact="panthersfastpitch219@gmail.com",
+         link="https://docs.google.com/forms/d/e/1FAIpQLSeabHWBgzZQMQGNiY8UtsOyItVeZiNnjd0V2mqCAtyrFn8HVA/viewform?usp=embed_facebook",
+         note=""),
+    dict(name="Indiana Shockwaves", ages="10U\u201318U",
+         positions="No specific opening stated",
+         when="No scheduled tryout \u2014 submit the interest form; roster spots open occasionally",
+         where="Statewide (Regional and National teams)",
+         contact="shockwavesinfo@gmail.com",
+         link="https://docs.google.com/forms/d/e/1FAIpQLSdOzKAnvxytFosbIoA6eeVirJrGdA8e4br8ykpvP07Bjkjiuw/viewform?usp=send_form",
+         note=""),
+]
+
+# Programs whose tryout page was verified to exist (loaded Dec 2, 2026),
+# even though no tryout is open right now. Watch these for the 2028 cycle.
+TRYOUT_WATCH = [
+    dict(name="Carmel Dads' Club \u2014 Lady Pups", city="Carmel",
+         watch="Tryouts announced in May each year; ages 8U\u201313U",
+         link="https://www.carmeldadsclub.org/travel-softball"),
+    dict(name="Westfield Youth Sports (WYSI) Travel Softball", city="Westfield",
+         watch="Tryout page exists (9U\u201316U); dates shown are 2025\u201326 \u2014 watch for the 2026\u201327 update",
+         link="https://sports.bluesombrero.com/Default.aspx?tabid=492700"),
+    dict(name="Indiana Shockwaves", city="Statewide",
+         watch="Interest form open now; tryout schedules posted when set",
+         link="https://theindianashockwaves.com/committed-players"),
+    dict(name="Franklin Township Softball \u2014 Flashes All-Stars / Indy Lightning", city="Indianapolis",
+         watch="All-star tryouts late May / early June; 8U/10U/12U; rec-league players only",
+         link="https://ftsoftball.com/content/pages/6949"),
+    dict(name="Oaklandon Youth Org \u2014 Red Storm", city="Indianapolis",
+         watch="All-star teams form Oct / early Nov; 2027 travel teams set \u2014 watch for the 2028 cycle",
+         link="https://oyoball.org/2027-all-star-tryouts-start-soon/"),
+    dict(name="US Athletic / The Strike Zone", city="Noblesville",
+         watch="Tryout page exists (10U / 13U softball); content shown is 2025 \u2014 watch for an update",
+         link="https://www.thestrikezonellc.com/blank-1"),
+    dict(name="Foundry Fastpitch", city="Hebron",
+         watch="2027 window ran mid-Aug through late Oct 2026 \u2014 expect a similar window for 2028",
+         link="https://www.foundryfastpitch.com/tryouts"),
+    dict(name="Mad Apple Softball", city="Fort Wayne",
+         watch="Team-application page (not a dated tryout page); travel teams 10U\u201318U",
+         link="https://www.madapplesoftball.com/sign-up"),
+    dict(name="Shockwaves South", city="Washington",
+         watch="Tryout inquiry form exists; contact Coach Peyton Shoultz (812-582-4872) to confirm current availability \u2014 the form on file is from the 2026 cycle",
+         link="https://docs.google.com/forms/d/e/1FAIpQLSfbqg2aNdSb-x3hPOS4eDqTvlskc91jFQcAdUFp4-n6VOwiig/viewform"),
+    dict(name="Indiana Magic Gold", city="Statewide",
+         watch="NOT a tryout \u2014 interest only, evaluated through player profiles and film; ages 9U\u201318U",
+         link="https://indianamagicgold.com/portal"),
+]
+
+def tryouts_body():
+    import html as _html
+    cards = ""
+    for t in TRYOUTS:
+        note = f'<p class="note">{_html.escape(t["note"])}</p>' if t["note"] else ""
+        cards += ('<article class="card"><h3>%s</h3>'
+                  '<p class="meta">%s &middot; %s</p>'
+                  '<p>Positions: %s</p>'
+                  '<p>%s</p>'
+                  '<p>Contact: %s</p>%s'
+                  '<p><a class="afflink" href="%s" target="_blank" rel="noopener">Tryout form &rarr;</a></p></article>\n'
+                  % (_html.escape(t["name"]), _html.escape(t["ages"]),
+                     _html.escape(t["where"]), _html.escape(t["positions"]),
+                     _html.escape(t["when"]), _html.escape(t["contact"]), note,
+                     _html.escape(t["link"], quote=True)))
+    rows = ""
+    for w in TRYOUT_WATCH:
+        rows += ('<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td>'
+                 '<td><a href="%s" target="_blank" rel="noopener">Tryout page &rarr;</a></td></tr>\n'
+                 % (_html.escape(w["name"]), _html.escape(w["city"]),
+                    _html.escape(w["watch"]), _html.escape(w["link"], quote=True)))
+    return """<section class="page active" data-page="tryouts">
+        <div class="crumb">Directory</div>
+        <h1 class="pagetitle">Indiana Fastpitch Softball Tryouts &amp; Open Roster Spots</h1>
+        <p class="lede">Travel teams looking for players right now &mdash; and the programs to watch for the next tryout cycle. Every listing below was verified on the team&rsquo;s own page or form.</p>
+        <div style="height:16px"></div>
+        <p class="note"><strong>Checked Dec 2, 2026.</strong> The 2027 tryout season is mostly over &mdash; most Indiana travel teams held tryouts July through October 2026 and rosters are set. What is open right now is private tryouts and interest forms, and that is all that is listed here. Tryouts move fast &mdash; confirm on the team&rsquo;s own page before you drive. New to the game? Start with a <a href="rec-leagues.html">rec league</a> &mdash; most girls play a season or two of rec before travel.</p>
+        <section class="block">
+          <h2>Open now</h2>
+          <p class="sub">Verified open routes as of Dec 2, 2026. Private tryouts and interest forms &mdash; no dated group tryout is currently open anywhere in Indiana that we could verify.</p>
+          <div class="grid">
+%s
+          </div>
+        </section>
+        <section class="block">
+          <h2>Programs to watch for 2028 tryouts</h2>
+          <p class="sub">These programs&rsquo; tryout pages were verified to exist on Dec 2, 2026, even though no tryout is open right now. Most Indiana travel tryouts land July through October &mdash; check back in summer 2027.</p>
+          <table class="costs">
+            <thead><tr><th>Program</th><th>City</th><th>What to watch for</th><th>Tryout page</th></tr></thead>
+            <tbody>
+%s
+            </tbody>
+          </table>
+          <p class="note" style="margin-top:10px;">Know a team with an open spot, or a link that broke? <a href="contact.html">Tell us</a> and it gets checked and added.</p>
+        </section>
+      </section>""" % (cards, rows)
 
 
 # --- gear pages ---------------------------------------------------------------
