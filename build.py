@@ -11,7 +11,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://hoosier-softball-diamond-directory.vercel.app"
 SITE = "Hoosier Softball Diamond Directory"
 EMAIL = "hoosierdiamonddirectory@gmail.com"
-TODAY = "2026-12-01"
+TODAY = "2026-12-02"
 
 def read(p):
     with open(p, encoding="utf-8") as f:
@@ -59,7 +59,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "privacy.html", "disclosure.html", "tournaments.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html",
-         "best-bat.html", "bat-sizing.html", "best-glove.html", "articles.html",
+         "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "contact.html"}
 
 def header(current):
@@ -406,6 +406,10 @@ PAGES = [
      "title": "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
      "blurb": "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
      "keys": "bat sizing"},
+    {"id": "glove-sizing", "url": "glove-sizing.html", "label": "Glove Sizing",
+     "title": "Fastpitch Glove Sizing Guide: Size by Age & Position | Hoosier Softball Diamond Directory",
+     "blurb": "Size a fastpitch glove by age and position, learn how gloves are measured, and pick youth vs adult patterns \u2014 with the gloves that fit each size.",
+     "keys": "glove sizing fastpitch glove size by age position"},
     {"id": "hotels", "url": "hotels.html", "label": "Hotels",
      "title": "Hotels for Indiana Softball Tournaments | Hoosier Softball Diamond Directory",
      "blurb": "Where to stay for an Indiana softball tournament weekend \u2014 mid-range hotels near the fields in Indianapolis, Fort Wayne, Evansville, South Bend, and Columbus.",
@@ -615,6 +619,10 @@ def main():
          "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
          "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
          bat_sizing_body())
+    page("glove-sizing.html",
+         "Fastpitch Glove Sizing Guide: Size by Age & Position | Hoosier Softball Diamond Directory",
+         "Size a fastpitch glove by age and position, learn how gloves are measured, and pick youth vs adult patterns \u2014 with the gloves that fit each size.",
+         glove_sizing_body())
     page("articles.html",
          "Softball Articles: Indiana Fastpitch Gear, Tournaments & Tips | Hoosier Softball Diamond Directory",
          "One article a week on Indiana youth fastpitch — bats, tournaments, training, and tournament travel.",
@@ -627,7 +635,7 @@ def main():
     urls = ["index.html", "tournaments.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "cages.html",
-            "best-bat.html", "bat-sizing.html", "best-glove.html", "how.html", "privacy.html",
+            "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -1234,6 +1242,153 @@ def bat_sizing_body():
           <p class="sub">Drops run lighter, for longer. A 14-year-old baseball player might swing a -5; a 14-year-old fastpitch player is often still in a -10. Fastpitch swings are faster and more rotational, and the pitch comes in on a rise-and-drop plane that rewards bat speed over mass. Softballs are 11&Prime; (10U) and 12&Prime; (12U+) against baseball&rsquo;s 9&Prime; &mdash; the bat is built to drive a larger, heavier ball, which is part of why the lighter drop works. And the stamps are separate: a baseball bat is not legal in softball and a softball bat is not legal in baseball. Fastpitch bats carry USA Softball (formerly ASA), USSSA fastpitch, NSA, or ISA stamps; baseball uses USA Baseball, USSSA 1.15 BPF, and BBCOR. Always match the stamp to the league rulebook &mdash; many travel players own more than one bat for different sanctions. Same barrel diameter (2 1/4&Prime;) as youth baseball; the difference is weight distribution and certification, not barrel size. And don&rsquo;t buy to &ldquo;grow into&rdquo; &mdash; the biggest parent mistake is sizing up early. A bat that&rsquo;s too much right now slows the swing and teaches bad habits. Buy for the hitter today and re-check every season.</p>
         </section>
       </section>"""
+
+# --- glove sizing guide -------------------------------------------------------
+# Sources (checked Dec 2, 2026): Rawlings glove sizing chart (manufacturer
+# PDF) for youth/adult fastpitch bands by position; Wilson fastpitch chart
+# (ages 8-11: 11-12" infield, 11.5-12" outfield/pitcher; 12+: 11.5-12"
+# infield, 12-12.5" pitcher, 12-13" outfield) as documented at SizeMaven;
+# Mavtrax softball glove size chart (updated Nov 27, 2026) for age bands and
+# the USSSA 14-inch rule; Rawlings break-in method via The Mommy Team.
+# Prices below were re-checked Dec 2, 2026 on the linked retailer pages
+# (Dick's, SPC Sports). Amazon-only picks are NOT repriced here — see the
+# best-glove page, prices checked Dec 1, 2026.
+_GLOVE_SIZING_PICKS = [
+    dict(name="Rawlings Liberty Advanced 12\"",
+         tag="Best overall",
+         best="Travel and high school infielders; the most popular fastpitch glove. 12U/14U in 12\".",
+         sizes="11.75\"–13.25\" (12\" shown)",
+         bullets=["Full-grain leather with Poron XRD palm padding, built for female athletes&rsquo; hands",
+                  "70% factory break-in &mdash; game-ready in days, not weeks"],
+         keep="At $229.99 it is real money for a glove she will outgrow &mdash; buy the size she needs now, not next year.",
+         bottom="The default fastpitch glove &mdash; if you only buy one, buy this.",
+         btn_url="https://www.dickssportinggoods.com/p/rawlings-12-liberty-advanced-color-sync-series-fastpitch-glove-26rawwbase0m3lhqjxbb0/26rawwbase0m3lhqjxbb0?color=White/Berry/Gold",
+         btn_label="Check Price at Dick&rsquo;s",
+         btn_price="$229.99",
+         pricenote="Price checked Dec 2, 2026. Currently backordered at Dick&rsquo;s &mdash; also on <a href=\"https://www.amazon.com/dp/B0DP7GKWKL?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
+    dict(name="Wilson A1000 IF12 12\"",
+         tag="Best value leather",
+         best="High school infielders and utility players; JV moving up to varsity. 12U/14U in 12\".",
+         sizes="12\" (infield)",
+         bullets=["Full-grain leather made in Wilson&rsquo;s A2000 factory, at roughly half the A2000&rsquo;s price",
+                 "Mavtrax&rsquo;s #1 overall high school glove &mdash; a 12-inch infield pattern that covers second, third, and utility"],
+         keep="Needs a real break-in, and the white in the colorway means it is a fielder&rsquo;s glove, not a pitcher&rsquo;s.",
+         bottom="Most of the A2000&rsquo;s glove for about half the money.",
+         btn_url="https://spcsports.com/collections/wilson-baseball-fastpitch-softball-gloves/products/2025-wilson-a1000-12-if12-fastpitch-softball-glove-wbw10259112",
+         btn_label="Check Price at SPC Sports",
+         btn_price="$139.87",
+         pricenote="2025 model, $199.95 list. Price checked Dec 2, 2026."),
+    dict(name="Rawlings Heart of the Hide R2G 12.5\"",
+         tag="Best pro leather",
+         best="Varsity players who want pro-grade leather that holds its shape for years. 14U and high school in 12.5\".",
+         sizes="11.75\"–12.75\" (12.5\" shown)",
+         bullets=["Full-grain steerhide with Poron XRD padding &mdash; the leather that molds to her hand and holds its shape for years",
+                  "R2G (Ready-2-Go) break-in gets it game-ready faster than the classic Heart of the Hide"],
+         keep="Still stiff at first &mdash; plan an off-season break-in &mdash; and $329.99 is the top of this page.",
+         bottom="The glove that lasts through graduation.",
+         btn_url="https://www.dickssportinggoods.com/p/rawlings-12-5-heart-of-the-hide-r2g-fastpitch-glove-26rawwbasefogye1cbtta/26rawwbasefogye1cbtta",
+         btn_label="Check Price at Dick&rsquo;s",
+         btn_price="$329.99",
+         pricenote="Price checked Dec 2, 2026. Also on <a href=\"https://www.amazon.com/dp/B0FKB2ZBQT?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
+]
+
+def glove_sizing_body():
+    cards = ""
+    rows = ""
+    for g in _GLOVE_SIZING_PICKS:
+        rows += f"""            <tr><td>{g["tag"]}</td><td>{g["name"]}</td><td><a href="{g["btn_url"]}" target="_blank" rel="noopener sponsored">{g["btn_price"]}</a></td></tr>
+"""
+        bullets = "".join(f"            <li>{x}</li>\n" for x in g["bullets"])
+        cards += f"""<article class="card pick">
+          <div><span class="tag red">{g["tag"]}</span></div>
+          <h3>{g["name"]}</h3>
+          <p class="meta">Best for: {g["best"]}</p>
+          <p class="note">Sizes: {g["sizes"]}</p>
+          <ul class="why">
+{bullets}          </ul>
+          <p class="keep"><strong>Keep in mind:</strong> {g["keep"]}</p>
+          <p class="bottomline"><strong>Bottom line:</strong> {g["bottom"]}</p>
+          <a class="buybtn" href="{g["btn_url"]}" target="_blank" rel="noopener sponsored">{g["btn_label"]} &mdash; <span class="pr">{g["btn_price"]}</span></a>
+          <p class="pricenote">{g["pricenote"]}</p>
+        </article>
+"""
+    return f"""<section class="page active" data-page="glove-sizing">
+        <div class="crumb">Gear guides</div>
+        <h1 class="pagetitle">Fastpitch Glove Sizing Guide</h1>
+        <p class="lede">Size by age first, then by position &mdash; and when between two sizes, go smaller. A glove she can close beats a glove she has to fight. Sizes below come from Rawlings&rsquo; and Wilson&rsquo;s published fastpitch charts, not from a guess.</p>
+        <p style="font-size:.9rem; margin-bottom:12px;">Prices checked Dec 2, 2026. Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        <div style="height:16px"></div>
+        <div class="agegrid">
+          <div class="agecard"><span class="age">8U</span><span class="level">Ages 7&ndash;8</span><dl><div><dt>Glove</dt><dd>10.5&ndash;11.5&Prime;</dd></div><div><dt>Ball</dt><dd>11&Prime;</dd></div></dl><p class="tip">Coach pitch and first kid pitch. Light and easy to close matters more than leather &mdash; most play an 11&Prime; glove.</p></div>
+          <div class="agecard"><span class="age">10U</span><span class="level">Ages 9&ndash;10</span><dl><div><dt>Glove</dt><dd>11&ndash;12&Prime;</dd></div><div><dt>Ball</dt><dd>11&Prime;</dd></div></dl><p class="tip">11.5&Prime; fits most hands. First real kid-pitch division, 35-foot distance. Positions still rotate, so one all-purpose glove does it.</p></div>
+          <div class="agecard"><span class="age">12U</span><span class="level">Ages 11&ndash;12</span><dl><div><dt>Glove</dt><dd>11.5&ndash;12.5&Prime;</dd></div><div><dt>Ball</dt><dd>12&Prime;</dd></div></dl><p class="tip">Most play 12&Prime;. 40-foot pitching distance, 12-inch ball. Adult patterns start to fit here.</p></div>
+          <div class="agecard"><span class="age">14U</span><span class="level">Ages 13&ndash;14</span><dl><div><dt>Glove</dt><dd>11.75&ndash;13&Prime;</dd></div><div><dt>Ball</dt><dd>12&Prime;</dd></div></dl><p class="tip">The transition years. 43-foot distance. From here on, position decides the size &mdash; see the chart below.</p></div>
+          <div class="agecard"><span class="age">HS</span><span class="level">Ages 15+</span><dl><div><dt>Glove</dt><dd>11.5&ndash;13&Prime;</dd></div><div><dt>Ball</dt><dd>12&Prime;</dd></div></dl><p class="tip">Sized by position, not age. Middle infield stays near 11.5&ndash;12&Prime;; outfield stretches to 12.5&ndash;13&Prime;.</p></div>
+        </div>
+        <section class="block">
+          <h2>Size by age at a glance</h2>
+          <table class="costs"><thead><tr><th>Age / division</th><th>Glove size</th><th>Typical pick</th></tr></thead><tbody>
+          <tr><td>7&ndash;8 (8U)</td><td>10.5&ndash;11.5&Prime;</td><td class="amt">11&Prime; youth glove</td></tr>
+          <tr><td>9&ndash;10 (10U)</td><td>11&ndash;12&Prime;</td><td class="amt">11.5&Prime; youth glove</td></tr>
+          <tr><td>11&ndash;12 (12U)</td><td>11.5&ndash;12.5&Prime;</td><td class="amt">12&Prime; adult pattern</td></tr>
+          <tr><td>13&ndash;14 (14U)</td><td>11.75&ndash;13&Prime;</td><td class="amt">By position (below)</td></tr>
+          <tr><td>15+ (high school)</td><td>11.5&ndash;13&Prime;</td><td class="amt">By position (below)</td></tr>
+          </tbody></table>
+          <p class="note" style="margin-top:10px;">Age bands from Rawlings&rsquo; and Wilson&rsquo;s fastpitch charts and Mavtrax&rsquo;s 2026 glove size chart (updated Nov 27, 2026). Brands differ at the edges &mdash; always check the size chart on the product page before you buy.</p>
+        </section>
+        <section class="block">
+          <h2>Size by position</h2>
+          <table class="costs"><thead><tr><th>Position</th><th>Youth fastpitch</th><th>Adult fastpitch</th></tr></thead><tbody>
+          <tr><td>Middle infield (SS / 2B)</td><td>10.5&ndash;11&Prime;</td><td class="amt">11.5&ndash;12&Prime;</td></tr>
+          <tr><td>Third base</td><td>10.5&ndash;11.5&Prime;</td><td class="amt">12&ndash;12.5&Prime;</td></tr>
+          <tr><td>Pitcher</td><td>10.5&ndash;11.5&Prime;</td><td class="amt">12&ndash;12.5&Prime;</td></tr>
+          <tr><td>Outfield</td><td>11&ndash;11.5&Prime;</td><td class="amt">12&ndash;13&Prime;</td></tr>
+          <tr><td>First base (mitt)</td><td>11.5&ndash;12&Prime;</td><td class="amt">12&ndash;13&Prime;</td></tr>
+          <tr><td>Catcher (mitt)</td><td>30&ndash;32&Prime; around</td><td class="amt">32&ndash;33&Prime; around</td></tr>
+          </tbody></table>
+          <p class="note" style="margin-top:10px;">Youth and adult fastpitch bands are Rawlings&rsquo; published sizing; Wilson&rsquo;s chart agrees within a half inch (ages 8&ndash;11: 11&ndash;12&Prime; infield, 11.5&ndash;12&Prime; outfield and pitcher; 12 and up: 11.5&ndash;12&Prime; infield, 12&ndash;12.5&Prime; pitcher, 12&ndash;13&Prime; outfield). Infield gloves run shorter for a quick transfer to the throwing hand; outfield gloves run longer for reach and a deeper pocket. Pitchers want a closed web in a dark color &mdash; most rulebooks ban white, gray, and optic yellow on a pitcher&rsquo;s glove. Catcher&rsquo;s mitts are measured around the outside of the mitt, not fingertip to heel, which is why the number looks so big.</p>
+        </section>
+        <section class="block">
+          <h2>How to measure a glove &mdash; and check the fit</h2>
+          <p class="sub"><strong>How gloves are measured:</strong> glove size is the length in inches from the tip of the index finger, down along the glove, to the center of the heel. Most gloves have the size stamped in the leather on the thumb or pinky &mdash; look there first. To measure a glove with no size, lay it flat with a soft tape measure, start at the top of the index finger, and run the tape down along the pocket to the center of the heel, letting the tape follow the curve. Read to the nearest quarter inch. Catcher&rsquo;s mitts are the one exception: measure around the outside of the mitt.</p>
+          <p class="sub"><strong>Three fit checks on her hand:</strong> (1) <strong>Squeeze test</strong> &mdash; if she can squeeze the glove closed easily with one hand, the size is right; if closing it is a struggle, try smaller. (2) <strong>Stay-on test</strong> &mdash; with her arm hanging at her side, the glove should not feel like it will slide off; if it does, the glove or its hand opening is too big. (3) <strong>Finger check</strong> &mdash; her fingers should reach near the ends of the finger stalls without jamming. A fastpitch glove has narrower hand openings and smaller finger stalls than a men&rsquo;s slowpitch glove, so a women&rsquo;s or girls&rsquo; pattern fits better than a unisex one in the same size.</p>
+        </section>
+        <section class="block">
+          <h2>Youth vs adult patterns</h2>
+          <p class="sub">Youth gloves are built for smaller hands: narrower openings, smaller finger stalls, softer leather, and a shorter break-in &mdash; most come 80 to 90 percent game-ready and need a few days of catch, not a full break-in. Adult (pro-pattern) gloves use stiffer full-grain leather that holds its shape for years but needs real work to break in &mdash; budget two to three weeks of daily catch for a stiff pro-grade glove. Fastpitch-specific patterns (like the Liberty Advanced line) are built for female athletes&rsquo; hands, with a narrower fit and pocket shaped for the 11- or 12-inch ball. A baseball glove is not a substitute: softball gloves run larger at every position with a bigger, deeper pocket for the bigger ball.</p>
+        </section>
+        <section class="block">
+          <h2>Break-in basics</h2>
+          <p class="sub">Rawlings&rsquo; own method is the gentlest of the big brands and the default for a kid&rsquo;s glove: work the padding at the heel with both hands, rub in a light coat of glove conditioner (never saturate it), put a ball in the pocket, fold the glove closed, and wrap it with rubber bands for a day or so &mdash; then play catch, a lot. Rawlings&rsquo; own words: &ldquo;The best way to get your glove in playing shape is to play with it.&rdquo; Wilson&rsquo;s method differs &mdash; it starts with warm (not boiling) water in the palm and uses a mallet to form the pocket &mdash; so follow the maker of the glove you own. Shape the fold for her position: thumb to ring finger for infielders (shallow pocket, fast transfer), thumb to pinky for outfielders and first basemen (deep pocket). Store it with a ball in the pocket, in a cool, dry place, and check the laces every six months. Never use an oven, a microwave, or more than a little conditioner &mdash; Rawlings warns heat &ldquo;can damage your glove and impact your warranty.&rdquo; And skip the shortcuts: shaving cream, petroleum jelly, and cooking oils do nothing good to leather.</p>
+        </section>
+        <section class="block">
+          <h2>Common sizing mistakes</h2>
+          <p class="sub"><strong>Buying to &ldquo;grow into.&rdquo;</strong> The biggest parent mistake. A glove that&rsquo;s too big right now can&rsquo;t be closed, teaches bad habits, and costs more than buying the right size twice. Buy for the hand today and re-check every season. <strong>Using a baseball glove.</strong> Same position, smaller pocket &mdash; the 12-inch ball won&rsquo;t sit right. <strong>Buying a mitt for a fielder.</strong> Catcher&rsquo;s and first base mitts are separate tools; a regular fielder needs a fielding glove, not a mitt. <strong>Ignoring the web.</strong> Pitchers need a closed web to hide the grip; middle infielders want an open web (I-web or H-web) to see the ball in and get it out fast. <strong>Buying white for a pitcher.</strong> Most rulebooks ban white, gray, and optic yellow on a pitcher&rsquo;s glove. <strong>Going too big in the outfield.</strong> Reach helps, but a glove she can&rsquo;t close drops fly balls &mdash; 12.5&Prime; is the sweet spot for most high school outfielders, not 13&Prime;.</p>
+        </section>
+        <section class="block">
+          <h2>Rules worth knowing</h2>
+          <p class="sub">Under the USSSA Fastpitch Rule Book, the legal ceiling is 14 inches tall and 8 inches across the palm for every fielder except the catcher &mdash; no legal fastpitch glove is anywhere near that big, so it rarely comes up, but it is the rule. Pitcher glove colors are the rule that does come up: Little League and NFHS both bar ball-colored or optic markings on the pitcher&rsquo;s glove, and most travel sanctions follow suit. When in doubt, a dark glove with a closed web is never wrong for a pitcher.</p>
+        </section>
+        <section class="block">
+          <h2>Gloves that fit these sizes</h2>
+          <p class="sub">Three picks from our <a href="best-glove.html">best fastpitch gloves</a> page, matched to the sizes above. Prices re-checked Dec 2, 2026.</p>
+          <h2>Quick picks</h2>
+          <table class="costs">
+            <thead><tr><th>Best for</th><th>Product</th><th>Price</th></tr></thead>
+            <tbody>
+{rows}            </tbody>
+          </table>
+          <div style="height:16px"></div>
+          <div class="grid">
+{cards}          </div>
+          <p class="sub" style="margin-top:12px;">For a first-season 8U/10U player, start with the Rawlings Sure Catch Youth 11.5&Prime; (about $42) &mdash; and for an outfielder on a budget, the Mizuno MVP Prime 12.5&Prime; ($99.99 list $130). Both are on the <a href="best-glove.html">best fastpitch gloves</a> page, with prices checked Dec 1, 2026.</p>
+        </section>
+        <section class="block">
+          <h2>Sources</h2>
+          <p class="sub">Size bands: <a href="https://images.recreationid.com/rawlings/info/pdf/size-chart.pdf" target="_blank" rel="noopener">Rawlings glove sizing chart (PDF)</a> &mdash; youth fastpitch infield 10.5&ndash;11&Prime;, outfield 11&ndash;11.5&Prime;; adult fastpitch infield 11.5&ndash;12&Prime;, outfield and first base 12&ndash;13&Prime;. Wilson fastpitch chart (ages 8&ndash;11 and 12+) as documented at <a href="http://sizemaven.com/baseball-glove-size/softball" target="_blank" rel="noopener">SizeMaven&rsquo;s softball glove size chart</a>. Age bands and the USSSA 14-inch rule: <a href="https://mavtrax.com/blog/softball-glove-size-chart" target="_blank" rel="noopener">Mavtrax softball glove size chart</a> (updated Nov 27, 2026). Measuring and fit checks: <a href="https://www.uplaay.com/how-to-measure-glove-size/" target="_blank" rel="noopener">Uplaay: How to measure glove size</a> and <a href="https://thealliancefastpitch.com/blog/2026/04/22/fastpitch-softball-glove-sizing-guide/" target="_blank" rel="noopener">The Alliance Fastpitch glove guide</a>. Break-in: Rawlings&rsquo; five-step method as summarized at <a href="https://Themommyteam.com/posts/how-to-break-in-a-baseball-glove/" target="_blank" rel="noopener">The Mommy Team: How to break in a baseball glove</a>. Prices: Dick&rsquo;s Sporting Goods and SPC Sports product pages, checked Dec 2, 2026.</p>
+        </section>
+      </section>"""
+
 # --- adult tournaments: 15 verified 2027 Indiana slowpitch events -------------
 # Source: research/adult-tournaments.md (verified Nov 30, 2026 on host/org pages).
 # The 12 USSSA dates come from the USSSA Indiana slowpitch calendar, which

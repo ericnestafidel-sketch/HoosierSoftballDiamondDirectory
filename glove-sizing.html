@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="logo.webp" />
+    <title>Fastpitch Glove Sizing Guide: Size by Age & Position | Hoosier Softball Diamond Directory</title>
+    <meta name="description" content="Size a fastpitch glove by age and position, learn how gloves are measured, and pick youth vs adult patterns — with the gloves that fit each size." />
+    <link rel="canonical" href="https://hoosier-softball-diamond-directory.vercel.app/glove-sizing.html" />
+    <meta property="og:title" content="Fastpitch Glove Sizing Guide: Size by Age & Position | Hoosier Softball Diamond Directory" />
+    <meta property="og:description" content="Size a fastpitch glove by age and position, learn how gloves are measured, and pick youth vs adult patterns — with the gloves that fit each size." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hoosier-softball-diamond-directory.vercel.app/glove-sizing.html" />
+    <meta property="og:image" content="https://hoosier-softball-diamond-directory.vercel.app/logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <script defer src="/_vercel/insights/script.js"></script>
+<style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #f5f1e8;
+        --surface: #fffdf7;
+        --surface2: #efe9da;
+        --ink: #1d2534;
+        --muted: #5a6373;
+        --line: #ddd3bd;
+        --navy: #152a44;
+        --navy2: #0e1e33;
+        --red: #b23a26;
+        --red-ink: #9c3220;
+        --gold: #c08a1e;
+        --chip: #ece4cf;
+        --ok: #2e6b34;
+        --okbg: #e2efdd;
+        --warnbg: #f7ecd2;
+        --shadow: 0 10px 28px rgba(21, 42, 68, .12);
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.12; margin: 0; }
+      p { margin: 0; }
+      a { color: var(--red-ink); }
+      button { font: inherit; cursor: pointer; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+      /* ---------- header / nav ---------- */
+      header.site {
+        background: linear-gradient(180deg, var(--navy), var(--navy2));
+        color: #f3efe3;
+        position: sticky; top: 0; z-index: 40;
+        box-shadow: 0 2px 14px rgba(0,0,0,.25);
+      }
+      .brandrow { display: flex; align-items: center; gap: 12px; padding: 12px 0 4px; flex-wrap: wrap; }
+      .ball {
+        width: 38px; height: 38px; border-radius: 50%; flex: none;
+        background: #f5e942; position: relative;
+        box-shadow: inset 0 0 0 2px rgba(21,42,68,.15);
+      }
+      .ball::before, .ball::after {
+        content: ""; position: absolute; top: 4px; bottom: 4px; width: 12px;
+        border: 2px dashed #b23a26; border-radius: 50%;
+      }
+      .ball::before { left: 2px; border-right: none; }
+      .ball::after { right: 2px; border-left: none; }
+      .brandname { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: 1.28rem; letter-spacing: .01em; }
+      .brandname span { color: #e8b23a; }
+      .brandname span.drafttag { color: #231a04; }
+      .brandsub { font-size: .78rem; color: #c9d2de; margin-left: auto; text-align: right; }
+      .drafttag {
+        display: inline-block; background: #e8b23a; color: #231a04; font-weight: 800;
+        font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; line-height: 1.5;
+        padding: 3px 10px; border-radius: 999px; vertical-align: 3px; margin-left: 8px;
+      }
+      nav.pages { display: flex; gap: 2px; flex-wrap: nowrap; overflow-x: auto; padding: 8px 0 10px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, #000 94%, transparent 100%); }
+      nav.pages::-webkit-scrollbar { display: none; }
+      nav.pages button {
+        flex: none; background: transparent; border: 1px solid transparent; color: #dbe2ec;
+        padding: 7px 12px; border-radius: 999px; font-size: .86rem; font-weight: 600; min-height: 36px;
+        white-space: nowrap;
+      }
+      nav.pages button:hover { background: rgba(255,255,255,.1); color: #fff; }
+      nav.pages button[aria-current="page"] { background: #f3efe3; color: #152a44; }
+
+      /* ---------- pages ---------- */
+      .page { display: none; padding: 26px 0 54px; }
+      .page.active { display: block; }
+      .pagetitle { font-size: clamp(1.7rem, 4.5vw, 2.5rem); font-weight: 900; margin-bottom: 8px; }
+      .lede { color: var(--muted); max-width: 62ch; font-size: 1.02rem; }
+      .crumb { font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--red-ink); margin-bottom: 10px; }
+
+      /* ---------- hero ---------- */
+      .hero { position: relative; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 22px;  background: #0f2a4a; }
+      .hero img { display: block; width: 100%; height: clamp(210px, 38vw, 340px); object-fit: cover; }
+      .hero .overlay {
+        position: absolute; inset: auto 0 0 0; padding: 20px 22px;
+        background: linear-gradient(180deg, transparent, rgba(9, 20, 36, .88) 55%);
+        color: #f6f2e6;
+      }
+      .hero h1 { font-size: clamp(1.65rem, 5vw, 2.6rem); font-weight: 900; max-width: 18ch; }
+      .hero p { color: #d8dee8; max-width: 56ch; margin-top: 6px; font-size: .98rem; }
+
+      /* ---------- search & filters ---------- */
+      .searchbar {
+        display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 12px; box-shadow: var(--shadow); margin-bottom: 20px;
+      }
+      .searchbar input[type="search"] {
+        flex: 1 1 220px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px;
+        background: var(--bg); color: var(--ink); font: inherit; min-height: 40px;
+      }
+      .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+      .chipbtn {
+        border: 1px solid var(--line); background: var(--chip); color: var(--ink);
+        border-radius: 999px; padding: 6px 13px; font-size: .84rem; font-weight: 700; min-height: 36px;
+      }
+      .chipbtn[aria-pressed="true"] { background: var(--navy); color: #f3efe3; border-color: var(--navy); }
+      .resultcount { font-size: .85rem; color: var(--muted); margin: 0 0 12px; }
+
+      /* ---------- cards ---------- */
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px;
+      }
+      .card h3 { font-size: 1.12rem; font-weight: 600; }
+      .card .meta { font-size: .86rem; color: var(--muted); }
+      .card .note { font-size: .92rem; }
+      .cardfoot { margin-top: auto; padding-top: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .fee { font-weight: 800; }
+      .tag {
+        font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+        background: var(--chip); border-radius: 5px; padding: 3px 7px; color: var(--ink);
+      }
+      .tag.red { background: var(--red); color: #fff; }
+      .afflink { font-weight: 700; font-size: .9rem; }
+      .affnote { font-size: .72rem; color: var(--muted); }
+
+      .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+      .tile {
+        text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px; color: var(--ink); display: block; width: 100%;
+      }
+      .tile:hover { border-color: var(--red); }
+      .tile .t { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.08rem; display: block; margin-bottom: 4px; }
+      .tile .d { font-size: .87rem; color: var(--muted); display: block; }
+      .tile .n { font-size: .72rem; font-weight: 800; color: var(--red-ink); letter-spacing: .07em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+
+      section.block { margin-top: 34px; }
+      section.block > h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
+      section.block > .sub { color: var(--muted); max-width: 64ch; margin-bottom: 14px; }
+
+      /* ---------- steps / how it works ---------- */
+      .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; counter-reset: step; }
+      .step { background: var(--surface2); border-radius: 12px; padding: 16px; }
+      .step .num {
+        counter-increment: step; font-family: "Fraunces", Georgia, serif; font-weight: 900;
+        font-size: 1.5rem; color: var(--red-ink); display: block; margin-bottom: 4px;
+      }
+      .step .num::before { content: counter(step, decimal-leading-zero); }
+      .step h3 { font-size: 1rem; margin-bottom: 4px; }
+      .step p { font-size: .88rem; color: var(--muted); }
+
+      .queue { display: flex; flex-direction: column; gap: 12px; }
+      .qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+      .qcard h3 { font-size: 1.02rem; font-family: "Public Sans", sans-serif; font-weight: 800; }
+      .qcard .to { font-size: .85rem; color: var(--muted); margin: 2px 0 8px; }
+      .qcard .body { font-size: .92rem; background: var(--bg); border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; }
+      .qactions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+      .btn {
+        border-radius: 8px; padding: 8px 16px; font-weight: 800; font-size: .9rem; min-height: 40px;
+        border: 1px solid var(--navy); background: var(--navy); color: #f3efe3;
+      }
+      .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn:disabled { opacity: .45; cursor: default; }
+      .status { font-size: .85rem; font-weight: 700; }
+      .status.ok { color: var(--ok); }
+      .status.hold { color: var(--gold); }
+      .gatebar {
+        display: flex; gap: 10px; align-items: flex-start; background: var(--warnbg);
+        border-radius: 10px; padding: 12px 14px; font-size: .92rem; margin-bottom: 16px;
+      }
+      .gatebar strong { white-space: nowrap; }
+
+      /* ---------- gear & guides ---------- */
+      .gearhero { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 20px; }
+      .gearhero img { display: block; width: 100%; height: clamp(180px, 30vw, 260px); object-fit: cover; }
+      .pick { border-top: 3px solid var(--red); }
+      .pick .why { font-size: .92rem; }
+      .pick .price { font-size: 1.05rem; font-weight: 800; }
+      .prose { max-width: 68ch; }
+      .prose h2 { font-size: 1.35rem; font-weight: 900; margin: 26px 0 8px; }
+      .prose h2:first-child { margin-top: 0; }
+      .prose p { margin-bottom: 12px; }
+      .prose ul { margin: 0 0 12px; padding-left: 20px; }
+      .prose li { margin-bottom: 6px; }
+      .callout { background: var(--surface2); border-radius: 10px; padding: 14px 16px; margin: 16px 0; font-size: .95rem; }
+      .callout strong { display: block; margin-bottom: 3px; }
+
+      table.costs { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: .94rem; }
+      table.costs th, table.costs td { padding: 11px 13px; text-align: left; vertical-align: top; }
+      table.costs thead th { background: var(--navy); color: #f3efe3; font-family: "Public Sans", sans-serif; font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; }
+      table.costs tbody tr + tr td { border-top: 1px solid var(--line); }
+      table.costs td.amt { font-weight: 800; white-space: nowrap; }
+      @media (max-width: 560px) {
+        table.costs td.amt { white-space: normal; }
+        .brandsub { display: none; }
+        .hero img { height: 150px; }
+        .hero .overlay { position: static; background: var(--navy2); padding: 16px 18px 18px; }
+        .hero h1 { font-size: 1.5rem; }
+      }
+
+      /* ---------- featured / spotlight ---------- */
+      .feature {
+        background: linear-gradient(135deg, var(--navy), var(--navy2)); color: #f3efe3;
+        border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); margin: 0 0 20px;
+        display: flex; gap: 18px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      }
+      .feature h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
+      .feature p { color: #d8dee8; max-width: 58ch; font-size: .96rem; }
+      .feature .cta { display: flex; gap: 8px; flex-wrap: wrap; flex: none; }
+      .feature .btn.light { background: #e8b23a; border-color: #e8b23a; color: #231a04; }
+      .feature .btn.outline { background: transparent; border-color: rgba(255,255,255,.45); color: #f3efe3; }
+      .spotlight { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 12px; padding: 18px; }
+      .spotlight h3 { font-size: 1.2rem; margin-bottom: 6px; }
+      .datelist { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+      .dateitem { background: var(--surface2); border-radius: 10px; padding: 12px 14px; }
+      .dateitem strong { display: block; font-size: .98rem; }
+      .dateitem span { font-size: .84rem; color: var(--muted); }
+      .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+
+      /* ---------- glove sizing & positions ---------- */
+      .agegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+      .agecard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; }
+      .agecard .age { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: 1.18rem; display: block; }
+      .agecard .level { font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--red-ink); display: block; margin-bottom: 8px; }
+      .agecard dl { margin: 0; font-size: .88rem; }
+      .agecard dl div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px solid var(--line); }
+      .agecard dt { color: var(--muted); }
+      .agecard dd { margin: 0; font-weight: 800; text-align: right; white-space: nowrap; }
+      .agecard .tip { font-size: .84rem; color: var(--muted); margin-top: 9px; }
+      .posgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+      .poscard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+      .poscard h3 { font-size: 1.12rem; font-weight: 600; }
+      .poscard .spec { font-size: .84rem; font-weight: 700; color: var(--ink); background: var(--surface2); border-radius: 8px; padding: 8px 10px; }
+      .poscard p { font-size: .92rem; }
+      .poscard .buy { font-size: .9rem; }
+      .poscard .buy strong { color: var(--ok); }
+      .poscard .skip strong { color: var(--red-ink); }
+      .poscard .cardfoot { margin-top: auto; }
+
+      footer.site { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--muted); font-size: .85rem; margin-top: 10px; }
+      footer.site .wrap { display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+      .empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 22px; color: var(--muted); }
+    
+      /* split-site additions: nav/tiles are real links now, same look as the buttons */
+      .pages a { flex: none; background: transparent; border: 1px solid transparent; color: #dbe2ec;
+        padding: 7px 12px; border-radius: 999px; font-size: .86rem; font-weight: 600; min-height: 36px;
+        display: inline-flex; align-items: center; text-decoration: none; }
+      .pages a:hover { background: rgba(255,255,255,.1); color: #fff; }
+      .pages a[aria-current="page"] { background: #f3efe3; color: #152a44; }
+      a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+      a.tile { text-decoration: none; }
+    
+      /* ---------- mobile nav: hamburger toggle ---------- */
+      .nav-toggle { display: none; }
+      @media (max-width: 860px) {
+        .nav-toggle {
+          display: inline-flex; align-items: center; gap: 8px;
+          background: transparent; border: 1px solid rgba(255,255,255,.35); color: #f3efe3;
+          border-radius: 8px; padding: 8px 12px; font-size: .95rem; font-weight: 700;
+          min-height: 40px; margin: 4px 0 10px; cursor: pointer;
+        }
+        .nav-toggle:hover { background: rgba(255,255,255,.1); }
+        nav.pages {
+          display: none; flex-direction: column; align-items: stretch; gap: 2px;
+          padding: 0 0 10px; max-height: calc(100vh - 130px); overflow-y: auto;
+        }
+        header.site.nav-open nav.pages { display: flex; }
+        nav.pages a { justify-content: flex-start; }
+      }
+    
+      /* ---------- redesign pass, Nov 27: cleaner cards, tiles, spacing ---------- */
+      .tile { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+      .tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--red); }
+      .tile .eyebrow { font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--red-ink); display: block; margin-bottom: 6px; }
+      .tile .meta { font-size: .78rem; color: var(--muted); display: block; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+      .hero { margin-bottom: 16px; }
+      section.block { margin-top: 28px; }
+      .card { transition: border-color .15s ease; }
+      .card:hover { border-color: var(--red); }
+      .quicklinks { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 20px; font-size: .88rem; color: var(--muted); }
+      .quicklinks span { font-weight: 700; }
+      .quicklinks a { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-weight: 700; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
+      .quicklinks a:hover { border-color: var(--red); color: var(--red-ink); }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 26px 0 4px; }
+      .stats > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 10px; text-align: center; }
+      .stats strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.6rem; font-weight: 900; color: var(--navy); }
+      .stats span { font-size: .82rem; color: var(--muted); font-weight: 700; }
+      .golinks { font-size: 1rem; line-height: 2.1; }
+      .golinks a { font-weight: 700; }
+      .hero .searchbar { margin: 14px 0 0; }
+      .hero .searchbar input[type="search"] { background: #fff; }
+      @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+      .buybtn { display:block; background:var(--navy); color:#f3efe3; text-align:center; font-weight:800; font-size:1rem; padding:12px 16px; border-radius:8px; text-decoration:none; margin-top:10px; }
+  .buybtn:hover { background:var(--navy2); color:#fff; }
+  .buybtn .pr { color:#e8b23a; }
+  .why { margin:0 0 10px; padding-left:20px; font-size:.92rem; }
+  .why li { margin-bottom:4px; }
+  .keep { font-size:.88rem; color:var(--muted); margin-bottom:8px; }
+  .keep strong { color:var(--ink); }
+  .bottomline { font-size:.95rem; margin-bottom:4px; }
+  .pricenote { font-size:.72rem; color:var(--muted); margin-top:6px; text-align:center; }
+</style>
+  </head>
+  <body>
+<header class="site">
+      <div class="wrap">
+        <div class="brandrow">
+          <div class="ball" aria-hidden="true"></div>
+          <div class="brandname">Hoosier Softball <span>Diamond Directory</span></div>
+          <div class="brandsub">Youth softball in Indiana &mdash; tournaments,<br />training, gear &amp; straight answers</div>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="topnav">&#9776; Menu</button>
+        <nav class="pages" id="topnav" aria-label="Directory pages"><a href="index.html">Home</a><a href="tournaments.html">Tournaments</a><a href="tournaments-adult.html">Adult Tournaments</a><a href="cages.html">Cages Near Me</a><a href="best-bat.html">Best Bats</a><a href="bat-sizing.html">Bat Sizing</a><a href="hotels.html">Hotels</a><a href="first-season.html">First Season</a><a href="how.html">How It Works</a><a href="articles.html">Articles</a></nav>
+      </div>
+    </header>
+    <main class="wrap">
+<section class="page active" data-page="glove-sizing">
+        <div class="crumb">Gear guides</div>
+        <h1 class="pagetitle">Fastpitch Glove Sizing Guide</h1>
+        <p class="lede">Size by age first, then by position &mdash; and when between two sizes, go smaller. A glove she can close beats a glove she has to fight. Sizes below come from Rawlings&rsquo; and Wilson&rsquo;s published fastpitch charts, not from a guess.</p>
+        <p style="font-size:.9rem; margin-bottom:12px;">Prices checked Dec 2, 2026. Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        <div style="height:16px"></div>
+        <div class="agegrid">
+          <div class="agecard"><span class="age">8U</span><span class="level">Ages 7&ndash;8</span><dl><div><dt>Glove</dt><dd>10.5&ndash;11.5&Prime;</dd></div><div><dt>Ball</dt><dd>11&Prime;</dd></div></dl><p class="tip">Coach pitch and first kid pitch. Light and easy to close matters more than leather &mdash; most play an 11&Prime; glove.</p></div>
+          <div class="agecard"><span class="age">10U</span><span class="level">Ages 9&ndash;10</span><dl><div><dt>Glove</dt><dd>11&ndash;12&Prime;</dd></div><div><dt>Ball</dt><dd>11&Prime;</dd></div></dl><p class="tip">11.5&Prime; fits most hands. First real kid-pitch division, 35-foot distance. Positions still rotate, so one all-purpose glove does it.</p></div>
+          <div class="agecard"><span class="age">12U</span><span class="level">Ages 11&ndash;12</span><dl><div><dt>Glove</dt><dd>11.5&ndash;12.5&Prime;</dd></div><div><dt>Ball</dt><dd>12&Prime;</dd></div></dl><p class="tip">Most play 12&Prime;. 40-foot pitching distance, 12-inch ball. Adult patterns start to fit here.</p></div>
+          <div class="agecard"><span class="age">14U</span><span class="level">Ages 13&ndash;14</span><dl><div><dt>Glove</dt><dd>11.75&ndash;13&Prime;</dd></div><div><dt>Ball</dt><dd>12&Prime;</dd></div></dl><p class="tip">The transition years. 43-foot distance. From here on, position decides the size &mdash; see the chart below.</p></div>
+          <div class="agecard"><span class="age">HS</span><span class="level">Ages 15+</span><dl><div><dt>Glove</dt><dd>11.5&ndash;13&Prime;</dd></div><div><dt>Ball</dt><dd>12&Prime;</dd></div></dl><p class="tip">Sized by position, not age. Middle infield stays near 11.5&ndash;12&Prime;; outfield stretches to 12.5&ndash;13&Prime;.</p></div>
+        </div>
+        <section class="block">
+          <h2>Size by age at a glance</h2>
+          <table class="costs"><thead><tr><th>Age / division</th><th>Glove size</th><th>Typical pick</th></tr></thead><tbody>
+          <tr><td>7&ndash;8 (8U)</td><td>10.5&ndash;11.5&Prime;</td><td class="amt">11&Prime; youth glove</td></tr>
+          <tr><td>9&ndash;10 (10U)</td><td>11&ndash;12&Prime;</td><td class="amt">11.5&Prime; youth glove</td></tr>
+          <tr><td>11&ndash;12 (12U)</td><td>11.5&ndash;12.5&Prime;</td><td class="amt">12&Prime; adult pattern</td></tr>
+          <tr><td>13&ndash;14 (14U)</td><td>11.75&ndash;13&Prime;</td><td class="amt">By position (below)</td></tr>
+          <tr><td>15+ (high school)</td><td>11.5&ndash;13&Prime;</td><td class="amt">By position (below)</td></tr>
+          </tbody></table>
+          <p class="note" style="margin-top:10px;">Age bands from Rawlings&rsquo; and Wilson&rsquo;s fastpitch charts and Mavtrax&rsquo;s 2026 glove size chart (updated Nov 27, 2026). Brands differ at the edges &mdash; always check the size chart on the product page before you buy.</p>
+        </section>
+        <section class="block">
+          <h2>Size by position</h2>
+          <table class="costs"><thead><tr><th>Position</th><th>Youth fastpitch</th><th>Adult fastpitch</th></tr></thead><tbody>
+          <tr><td>Middle infield (SS / 2B)</td><td>10.5&ndash;11&Prime;</td><td class="amt">11.5&ndash;12&Prime;</td></tr>
+          <tr><td>Third base</td><td>10.5&ndash;11.5&Prime;</td><td class="amt">12&ndash;12.5&Prime;</td></tr>
+          <tr><td>Pitcher</td><td>10.5&ndash;11.5&Prime;</td><td class="amt">12&ndash;12.5&Prime;</td></tr>
+          <tr><td>Outfield</td><td>11&ndash;11.5&Prime;</td><td class="amt">12&ndash;13&Prime;</td></tr>
+          <tr><td>First base (mitt)</td><td>11.5&ndash;12&Prime;</td><td class="amt">12&ndash;13&Prime;</td></tr>
+          <tr><td>Catcher (mitt)</td><td>30&ndash;32&Prime; around</td><td class="amt">32&ndash;33&Prime; around</td></tr>
+          </tbody></table>
+          <p class="note" style="margin-top:10px;">Youth and adult fastpitch bands are Rawlings&rsquo; published sizing; Wilson&rsquo;s chart agrees within a half inch (ages 8&ndash;11: 11&ndash;12&Prime; infield, 11.5&ndash;12&Prime; outfield and pitcher; 12 and up: 11.5&ndash;12&Prime; infield, 12&ndash;12.5&Prime; pitcher, 12&ndash;13&Prime; outfield). Infield gloves run shorter for a quick transfer to the throwing hand; outfield gloves run longer for reach and a deeper pocket. Pitchers want a closed web in a dark color &mdash; most rulebooks ban white, gray, and optic yellow on a pitcher&rsquo;s glove. Catcher&rsquo;s mitts are measured around the outside of the mitt, not fingertip to heel, which is why the number looks so big.</p>
+        </section>
+        <section class="block">
+          <h2>How to measure a glove &mdash; and check the fit</h2>
+          <p class="sub"><strong>How gloves are measured:</strong> glove size is the length in inches from the tip of the index finger, down along the glove, to the center of the heel. Most gloves have the size stamped in the leather on the thumb or pinky &mdash; look there first. To measure a glove with no size, lay it flat with a soft tape measure, start at the top of the index finger, and run the tape down along the pocket to the center of the heel, letting the tape follow the curve. Read to the nearest quarter inch. Catcher&rsquo;s mitts are the one exception: measure around the outside of the mitt.</p>
+          <p class="sub"><strong>Three fit checks on her hand:</strong> (1) <strong>Squeeze test</strong> &mdash; if she can squeeze the glove closed easily with one hand, the size is right; if closing it is a struggle, try smaller. (2) <strong>Stay-on test</strong> &mdash; with her arm hanging at her side, the glove should not feel like it will slide off; if it does, the glove or its hand opening is too big. (3) <strong>Finger check</strong> &mdash; her fingers should reach near the ends of the finger stalls without jamming. A fastpitch glove has narrower hand openings and smaller finger stalls than a men&rsquo;s slowpitch glove, so a women&rsquo;s or girls&rsquo; pattern fits better than a unisex one in the same size.</p>
+        </section>
+        <section class="block">
+          <h2>Youth vs adult patterns</h2>
+          <p class="sub">Youth gloves are built for smaller hands: narrower openings, smaller finger stalls, softer leather, and a shorter break-in &mdash; most come 80 to 90 percent game-ready and need a few days of catch, not a full break-in. Adult (pro-pattern) gloves use stiffer full-grain leather that holds its shape for years but needs real work to break in &mdash; budget two to three weeks of daily catch for a stiff pro-grade glove. Fastpitch-specific patterns (like the Liberty Advanced line) are built for female athletes&rsquo; hands, with a narrower fit and pocket shaped for the 11- or 12-inch ball. A baseball glove is not a substitute: softball gloves run larger at every position with a bigger, deeper pocket for the bigger ball.</p>
+        </section>
+        <section class="block">
+          <h2>Break-in basics</h2>
+          <p class="sub">Rawlings&rsquo; own method is the gentlest of the big brands and the default for a kid&rsquo;s glove: work the padding at the heel with both hands, rub in a light coat of glove conditioner (never saturate it), put a ball in the pocket, fold the glove closed, and wrap it with rubber bands for a day or so &mdash; then play catch, a lot. Rawlings&rsquo; own words: &ldquo;The best way to get your glove in playing shape is to play with it.&rdquo; Wilson&rsquo;s method differs &mdash; it starts with warm (not boiling) water in the palm and uses a mallet to form the pocket &mdash; so follow the maker of the glove you own. Shape the fold for her position: thumb to ring finger for infielders (shallow pocket, fast transfer), thumb to pinky for outfielders and first basemen (deep pocket). Store it with a ball in the pocket, in a cool, dry place, and check the laces every six months. Never use an oven, a microwave, or more than a little conditioner &mdash; Rawlings warns heat &ldquo;can damage your glove and impact your warranty.&rdquo; And skip the shortcuts: shaving cream, petroleum jelly, and cooking oils do nothing good to leather.</p>
+        </section>
+        <section class="block">
+          <h2>Common sizing mistakes</h2>
+          <p class="sub"><strong>Buying to &ldquo;grow into.&rdquo;</strong> The biggest parent mistake. A glove that&rsquo;s too big right now can&rsquo;t be closed, teaches bad habits, and costs more than buying the right size twice. Buy for the hand today and re-check every season. <strong>Using a baseball glove.</strong> Same position, smaller pocket &mdash; the 12-inch ball won&rsquo;t sit right. <strong>Buying a mitt for a fielder.</strong> Catcher&rsquo;s and first base mitts are separate tools; a regular fielder needs a fielding glove, not a mitt. <strong>Ignoring the web.</strong> Pitchers need a closed web to hide the grip; middle infielders want an open web (I-web or H-web) to see the ball in and get it out fast. <strong>Buying white for a pitcher.</strong> Most rulebooks ban white, gray, and optic yellow on a pitcher&rsquo;s glove. <strong>Going too big in the outfield.</strong> Reach helps, but a glove she can&rsquo;t close drops fly balls &mdash; 12.5&Prime; is the sweet spot for most high school outfielders, not 13&Prime;.</p>
+        </section>
+        <section class="block">
+          <h2>Rules worth knowing</h2>
+          <p class="sub">Under the USSSA Fastpitch Rule Book, the legal ceiling is 14 inches tall and 8 inches across the palm for every fielder except the catcher &mdash; no legal fastpitch glove is anywhere near that big, so it rarely comes up, but it is the rule. Pitcher glove colors are the rule that does come up: Little League and NFHS both bar ball-colored or optic markings on the pitcher&rsquo;s glove, and most travel sanctions follow suit. When in doubt, a dark glove with a closed web is never wrong for a pitcher.</p>
+        </section>
+        <section class="block">
+          <h2>Gloves that fit these sizes</h2>
+          <p class="sub">Three picks from our <a href="best-glove.html">best fastpitch gloves</a> page, matched to the sizes above. Prices re-checked Dec 2, 2026.</p>
+          <h2>Quick picks</h2>
+          <table class="costs">
+            <thead><tr><th>Best for</th><th>Product</th><th>Price</th></tr></thead>
+            <tbody>
+            <tr><td>Best overall</td><td>Rawlings Liberty Advanced 12"</td><td><a href="https://www.dickssportinggoods.com/p/rawlings-12-liberty-advanced-color-sync-series-fastpitch-glove-26rawwbase0m3lhqjxbb0/26rawwbase0m3lhqjxbb0?color=White/Berry/Gold" target="_blank" rel="noopener sponsored">$229.99</a></td></tr>
+            <tr><td>Best value leather</td><td>Wilson A1000 IF12 12"</td><td><a href="https://spcsports.com/collections/wilson-baseball-fastpitch-softball-gloves/products/2025-wilson-a1000-12-if12-fastpitch-softball-glove-wbw10259112" target="_blank" rel="noopener sponsored">$139.87</a></td></tr>
+            <tr><td>Best pro leather</td><td>Rawlings Heart of the Hide R2G 12.5"</td><td><a href="https://www.dickssportinggoods.com/p/rawlings-12-5-heart-of-the-hide-r2g-fastpitch-glove-26rawwbasefogye1cbtta/26rawwbasefogye1cbtta" target="_blank" rel="noopener sponsored">$329.99</a></td></tr>
+            </tbody>
+          </table>
+          <div style="height:16px"></div>
+          <div class="grid">
+<article class="card pick">
+          <div><span class="tag red">Best overall</span></div>
+          <h3>Rawlings Liberty Advanced 12"</h3>
+          <p class="meta">Best for: Travel and high school infielders; the most popular fastpitch glove. 12U/14U in 12".</p>
+          <p class="note">Sizes: 11.75"–13.25" (12" shown)</p>
+          <ul class="why">
+            <li>Full-grain leather with Poron XRD palm padding, built for female athletes&rsquo; hands</li>
+            <li>70% factory break-in &mdash; game-ready in days, not weeks</li>
+          </ul>
+          <p class="keep"><strong>Keep in mind:</strong> At $229.99 it is real money for a glove she will outgrow &mdash; buy the size she needs now, not next year.</p>
+          <p class="bottomline"><strong>Bottom line:</strong> The default fastpitch glove &mdash; if you only buy one, buy this.</p>
+          <a class="buybtn" href="https://www.dickssportinggoods.com/p/rawlings-12-liberty-advanced-color-sync-series-fastpitch-glove-26rawwbase0m3lhqjxbb0/26rawwbase0m3lhqjxbb0?color=White/Berry/Gold" target="_blank" rel="noopener sponsored">Check Price at Dick&rsquo;s &mdash; <span class="pr">$229.99</span></a>
+          <p class="pricenote">Price checked Dec 2, 2026. Currently backordered at Dick&rsquo;s &mdash; also on <a href="https://www.amazon.com/dp/B0DP7GKWKL?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Amazon &rarr;</a></p>
+        </article>
+<article class="card pick">
+          <div><span class="tag red">Best value leather</span></div>
+          <h3>Wilson A1000 IF12 12"</h3>
+          <p class="meta">Best for: High school infielders and utility players; JV moving up to varsity. 12U/14U in 12".</p>
+          <p class="note">Sizes: 12" (infield)</p>
+          <ul class="why">
+            <li>Full-grain leather made in Wilson&rsquo;s A2000 factory, at roughly half the A2000&rsquo;s price</li>
+            <li>Mavtrax&rsquo;s #1 overall high school glove &mdash; a 12-inch infield pattern that covers second, third, and utility</li>
+          </ul>
+          <p class="keep"><strong>Keep in mind:</strong> Needs a real break-in, and the white in the colorway means it is a fielder&rsquo;s glove, not a pitcher&rsquo;s.</p>
+          <p class="bottomline"><strong>Bottom line:</strong> Most of the A2000&rsquo;s glove for about half the money.</p>
+          <a class="buybtn" href="https://spcsports.com/collections/wilson-baseball-fastpitch-softball-gloves/products/2025-wilson-a1000-12-if12-fastpitch-softball-glove-wbw10259112" target="_blank" rel="noopener sponsored">Check Price at SPC Sports &mdash; <span class="pr">$139.87</span></a>
+          <p class="pricenote">2025 model, $199.95 list. Price checked Dec 2, 2026.</p>
+        </article>
+<article class="card pick">
+          <div><span class="tag red">Best pro leather</span></div>
+          <h3>Rawlings Heart of the Hide R2G 12.5"</h3>
+          <p class="meta">Best for: Varsity players who want pro-grade leather that holds its shape for years. 14U and high school in 12.5".</p>
+          <p class="note">Sizes: 11.75"–12.75" (12.5" shown)</p>
+          <ul class="why">
+            <li>Full-grain steerhide with Poron XRD padding &mdash; the leather that molds to her hand and holds its shape for years</li>
+            <li>R2G (Ready-2-Go) break-in gets it game-ready faster than the classic Heart of the Hide</li>
+          </ul>
+          <p class="keep"><strong>Keep in mind:</strong> Still stiff at first &mdash; plan an off-season break-in &mdash; and $329.99 is the top of this page.</p>
+          <p class="bottomline"><strong>Bottom line:</strong> The glove that lasts through graduation.</p>
+          <a class="buybtn" href="https://www.dickssportinggoods.com/p/rawlings-12-5-heart-of-the-hide-r2g-fastpitch-glove-26rawwbasefogye1cbtta/26rawwbasefogye1cbtta" target="_blank" rel="noopener sponsored">Check Price at Dick&rsquo;s &mdash; <span class="pr">$329.99</span></a>
+          <p class="pricenote">Price checked Dec 2, 2026. Also on <a href="https://www.amazon.com/dp/B0FKB2ZBQT?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Amazon &rarr;</a></p>
+        </article>
+          </div>
+          <p class="sub" style="margin-top:12px;">For a first-season 8U/10U player, start with the Rawlings Sure Catch Youth 11.5&Prime; (about $42) &mdash; and for an outfielder on a budget, the Mizuno MVP Prime 12.5&Prime; ($99.99 list $130). Both are on the <a href="best-glove.html">best fastpitch gloves</a> page, with prices checked Dec 1, 2026.</p>
+        </section>
+        <section class="block">
+          <h2>Sources</h2>
+          <p class="sub">Size bands: <a href="https://images.recreationid.com/rawlings/info/pdf/size-chart.pdf" target="_blank" rel="noopener">Rawlings glove sizing chart (PDF)</a> &mdash; youth fastpitch infield 10.5&ndash;11&Prime;, outfield 11&ndash;11.5&Prime;; adult fastpitch infield 11.5&ndash;12&Prime;, outfield and first base 12&ndash;13&Prime;. Wilson fastpitch chart (ages 8&ndash;11 and 12+) as documented at <a href="http://sizemaven.com/baseball-glove-size/softball" target="_blank" rel="noopener">SizeMaven&rsquo;s softball glove size chart</a>. Age bands and the USSSA 14-inch rule: <a href="https://mavtrax.com/blog/softball-glove-size-chart" target="_blank" rel="noopener">Mavtrax softball glove size chart</a> (updated Nov 27, 2026). Measuring and fit checks: <a href="https://www.uplaay.com/how-to-measure-glove-size/" target="_blank" rel="noopener">Uplaay: How to measure glove size</a> and <a href="https://thealliancefastpitch.com/blog/2026/04/22/fastpitch-softball-glove-sizing-guide/" target="_blank" rel="noopener">The Alliance Fastpitch glove guide</a>. Break-in: Rawlings&rsquo; five-step method as summarized at <a href="https://Themommyteam.com/posts/how-to-break-in-a-baseball-glove/" target="_blank" rel="noopener">The Mommy Team: How to break in a baseball glove</a>. Prices: Dick&rsquo;s Sporting Goods and SPC Sports product pages, checked Dec 2, 2026.</p>
+        </section>
+      </section>
+    </main>
+<footer class="site">
+      <div class="wrap">
+        <span>Hoosier Softball Diamond Directory &mdash; Indiana youth softball tournaments, cages, gear guides, and straight answers for parents and coaches.</span>
+        <span>Contact: <a href="contact.html">Contact</a> &middot; <a href="mailto:hoosierdiamonddirectory@gmail.com">hoosierdiamonddirectory@gmail.com</a> &middot; <a href="https://hoosier-diamond-directory.vercel.app/" target="_blank" rel="noopener">Hoosier Diamond Directory (baseball)</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="disclosure.html">Affiliate Disclosure</a></span>
+        <span>Listings &amp; prices are typical ranges unless a host fee is shown, verified before anything goes public.</span>
+      </div>
+    </footer>
+    <script>
+/* mobile nav toggle: show/hide the page menu on small screens */
+      (function () {
+        var btn = document.querySelector('.nav-toggle');
+        var header = document.querySelector('header.site');
+        if (!btn || !header) return;
+        btn.addEventListener('click', function () {
+          var open = header.classList.toggle('nav-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        header.querySelectorAll('nav.pages a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            header.classList.remove('nav-open');
+            btn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      })();
+    
+    </script>
+</body>
+</html>
