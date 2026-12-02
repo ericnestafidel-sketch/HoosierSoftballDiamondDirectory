@@ -87,6 +87,8 @@ FOOTER = f"""<footer class="site">
       </div>
     </footer>"""
 
+ADSENSE_SNIPPET = '    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227007751752536" crossorigin="anonymous"></script>\n'
+
 def page(filename, title, description, body, extra_head=""):
     html = f"""<!doctype html>
 <html lang="en">
@@ -107,7 +109,7 @@ def page(filename, title, description, body, extra_head=""):
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
     <script defer src="/_vercel/insights/script.js"></script>
-{extra_head}{STYLE}
+{extra_head}{ADSENSE_SNIPPET}{STYLE}
   </head>
   <body>
 {header(filename)}
