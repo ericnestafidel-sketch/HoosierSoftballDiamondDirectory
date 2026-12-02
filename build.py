@@ -4,7 +4,7 @@
 Copies the proven Hoosier Diamond Directory template (inline CSS, sticky navy
 header, light theme) and assembles softball pages. Run: python3 build.py
 """
-import re, os
+import re, os, json
 
 HDD = "/home/hatch/workspace/hoosier-diamond-directory"
 OUT = os.path.dirname(os.path.abspath(__file__))
@@ -59,6 +59,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "privacy.html", "disclosure.html", "tournaments.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
+         "exposure.html", "sanctions.html",
          "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "contact.html"}
 
@@ -89,7 +90,15 @@ FOOTER = f"""<footer class="site">
 
 ADSENSE_SNIPPET = '    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227007751752536" crossorigin="anonymous"></script>\n'
 
+def json_ld(title, description, filename):
+    data = {"@context": "https://schema.org", "@type": "WebPage",
+            "name": title, "description": description,
+            "url": DOMAIN + "/" + filename,
+            "isPartOf": {"@type": "WebSite", "name": SITE, "url": DOMAIN + "/"}}
+    return '    <script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
+
 def page(filename, title, description, body, extra_head=""):
+    ld = json_ld(title, description, filename)
     html = f"""<!doctype html>
 <html lang="en">
   <head>
@@ -109,7 +118,7 @@ def page(filename, title, description, body, extra_head=""):
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
     <script defer src="/_vercel/insights/script.js"></script>
-{extra_head}{ADSENSE_SNIPPET}{STYLE}
+{extra_head}{ADSENSE_SNIPPET}{ld}{STYLE}
   </head>
   <body>
 {header(filename)}
@@ -420,6 +429,14 @@ PAGES = [
      "title": "Indiana Softball Tournaments & Town Festivals 2027 | Hoosier Softball Diamond Directory",
      "blurb": "Five 2027 weekends where an Indiana youth softball tournament and a town festival land in the same place \u2014 Seymour, South Bend, Noblesville, Kokomo, and Northwest Indiana.",
      "keys": "festivals town festivals county fair"},
+    {"id": "exposure", "url": "exposure.html", "label": "None",
+     "title": "College Exposure & Showcase Softball Events in Indiana (2027) | Hoosier Softball Diamond Directory",
+     "blurb": "The Indiana events college coaches actually attend \u2014 AFCS, PGF Top 50 at Notre Dame, USSSA Nationals in Evansville \u2014 plus winter college prospect camps.",
+     "keys": "exposure showcase college recruiting AFCS PGF Top 50 camps"},
+    {"id": "sanctions", "url": "sanctions.html", "label": "None",
+     "title": "USSSA vs USA Softball vs NSA vs PGF vs Alliance: Softball Sanctioning Guide | Hoosier Softball Diamond Directory",
+     "blurb": "What USSSA, USA Softball, NSA, PGF, and Alliance actually are, which bat stamp each one needs, and the questions to ask your daughter\u2019s coach.",
+     "keys": "sanctions USSSA USA Softball NSA PGF Alliance bat stamp rules"},
     {"id": "first-season", "url": "first-season.html", "label": "First Season",
      "title": "Your Daughter's First Season: A Parent's Guide to Fastpitch | Hoosier Softball Diamond Directory",
      "blurb": "Rec vs travel, evaluations, and what she actually needs \u2014 a parent's guide to a first fastpitch season.",
@@ -583,8 +600,9 @@ def main():
     hub = tournament_body(
         TOURNAMENTS,
         "Indiana Youth Softball Tournaments 2027",
-        "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Search by town or month.",
-        "26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament.")
+        "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Filter by age, region, or sanction \u2014 or search by town.",
+        "26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>.",
+        finder=True)
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
          "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events and more \u2014 fees, ages, and formats.",
@@ -606,6 +624,17 @@ def main():
          "Indiana Softball Tournaments & Town Festivals 2027 | Hoosier Softball Diamond Directory",
          "Five 2027 weekends where an Indiana youth softball tournament and a town festival land in the same place \u2014 Seymour, South Bend, Noblesville, Kokomo, and Northwest Indiana.",
          festivals_body())
+    page("exposure.html",
+         "College Exposure & Showcase Softball Events in Indiana (2027) | Hoosier Softball Diamond Directory",
+         "The Indiana events college coaches actually attend \u2014 AFCS, PGF Top 50 at Notre Dame, USSSA Nationals in Evansville \u2014 plus winter college prospect camps at IU, Indiana State, and Indiana Wesleyan.",
+         exposure_body(),
+         extra_head=exposure_faq_jsonld())
+    page("sanctions.html",
+         "USSSA vs USA Softball vs NSA vs PGF vs Alliance: Softball Sanctioning Guide | Hoosier Softball Diamond Directory",
+         "What USSSA, USA Softball, NSA, PGF, and Alliance actually are, which bat stamp each one needs, and the questions to ask your daughter\u2019s coach.",
+         prose_page("Parents", "USSSA vs USA Softball vs NSA vs PGF vs Alliance",
+                    "Five acronyms, one confused parent. Here is what each organization actually is \u2014 and which bat stamp each one needs.",
+                    SANCTIONS_PROSE))
     for age, label in [("10u", "10U"), ("12u", "12U"), ("14u", "14U")]:
         evs = [e for e in TOURNAMENTS if age in e["tags"]]
         body = tournament_body(
@@ -644,7 +673,7 @@ def main():
 
     urls = ["index.html", "tournaments.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
-            "tournaments-adult.html", "hotels.html", "festivals.html", "cages.html",
+            "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "cages.html",
             "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -848,13 +877,48 @@ def hotel_link(e):
 def _js_str(s):
     return s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
 
+# --- tournament finder: region + sanction derived from the verified data --
+CITY_REGION = {
+    "Fort Wayne": "North", "South Bend": "North", "South Bend / Granger": "North",
+    "Dyer": "North", "Northwest Indiana": "North",
+    "Indianapolis": "Central", "Westfield": "Central",
+    "Westfield / Kokomo / Noblesville": "Central", "Kokomo": "Central",
+    "Bloomington": "Central",
+    "Greensburg": "Central", "Greensburg / Shelbyville": "Central",
+    "Shelbyville": "Central", "Shelbyville / Greenwood": "Central",
+    "Columbus": "Central", "Columbus / Greensburg": "Central",
+    "Columbus / Seymour": "Central", "Columbus & Shelbyville": "Central", "Seymour": "Central",
+    "Evansville": "South", "Jasper": "South",
+}
+
+def region_of(city):
+    return CITY_REGION.get(city, "Central")
+
+def sanction_of(org):
+    if org.startswith("USSSA"):
+        return "USSSA"
+    if org.startswith("USA Softball"):
+        return "USA Softball"
+    if org.startswith("NSA"):
+        return "NSA"
+    if org.startswith("PGF"):
+        return "PGF"
+    if org.startswith("Alliance"):
+        return "Alliance"
+    if org.startswith("ISA") or org.startswith("ISSA"):
+        return "Independent"
+    if "independent" in org.lower():
+        return "Independent"
+    return "Showcase"
+
 def tournament_script(events):
     items = ",\n        ".join(
-        '{ name: "%s", dates: "%s", month: "%s", city: "%s", facility: "%s", ages: "%s", org: "%s", fee: "%s", link: "%s", note: "%s", hotel: "%s" }'
+        '{ name: "%s", dates: "%s", month: "%s", city: "%s", facility: "%s", ages: "%s", org: "%s", fee: "%s", link: "%s", note: "%s", hotel: "%s", tags: "%s", region: "%s", sanction: "%s" }'
         % (_js_str(e["name"]), _js_str(e["dates"]), e["month"], _js_str(e["city"]),
            _js_str(e["facility"]), _js_str(e["ages"]), _js_str(e["org"]),
            _js_str(e["fee"]), _js_str(e["link"]), _js_str(e.get("note", "")),
-           _js_str(hotel_link(e)))
+           _js_str(hotel_link(e)), _js_str(" ".join(e.get("tags", []))),
+           region_of(e["city"]), sanction_of(e["org"]))
         for e in events)
     return """
     <script>
@@ -871,12 +935,17 @@ def tournament_script(events):
           '<a class="afflink" href="' + esc(e.link) + '" target="_blank" rel="noopener">Register &rarr;</a>' +
           '<a class="afflink" href="' + esc(e.hotel) + '">Hotels &rarr;</a></div></article>';
       }
+      var ae = document.getElementById("tage"), re = document.getElementById("tregion"), se = document.getElementById("tsanction");
       function render() {
         var q = (document.getElementById("tsearch").value || "").trim().toLowerCase();
         var m = document.getElementById("tmonth").value;
+        var a = ae ? ae.value : "all", r = re ? re.value : "all", s = se ? se.value : "all";
         var hits = EVENTS.filter(function (e) {
           var hay = (e.name + " " + e.city + " " + e.facility + " " + e.org + " " + e.ages).toLowerCase();
-          return (!q || hay.indexOf(q) !== -1) && (m === "all" || e.month === m);
+          return (!q || hay.indexOf(q) !== -1) && (m === "all" || e.month === m)
+            && (a === "all" || (" " + e.tags + " ").indexOf(" " + a + " ") !== -1)
+            && (r === "all" || e.region === r)
+            && (s === "all" || e.sanction === s);
         });
         document.getElementById("tgrid").innerHTML = hits.map(card).join("") ||
           '<div class="empty">No tournaments match that search yet &mdash; that search is exactly the kind of event this site adds next.</div>';
@@ -884,16 +953,48 @@ def tournament_script(events):
       }
       document.getElementById("tsearch").addEventListener("input", render);
       document.getElementById("tmonth").addEventListener("change", render);
+      if (ae) ae.addEventListener("change", render);
+      if (re) re.addEventListener("change", render);
+      if (se) se.addEventListener("change", render);
       document.getElementById("tclear").addEventListener("click", function () {
         document.getElementById("tsearch").value = "";
         document.getElementById("tmonth").value = "all";
+        if (ae) ae.value = "all";
+        if (re) re.value = "all";
+        if (se) se.value = "all";
         render();
       });
       render();
     </script>""" % items
 
-def tournament_body(events, title, lede, count_note):
+def tournament_body(events, title, lede, count_note, finder=False):
     opts = "".join('<option value="%s">%s</option>' % (m, m) for m in MONTHS)
+    sel = 'style="border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--bg);color:var(--ink);font:inherit;min-height:40px;"'
+    finder_html = ""
+    if finder:
+        finder_html = f"""<select id="tage" aria-label="Filter by age" {sel}>
+            <option value="all">All ages</option>
+            <option value="10u">10U</option>
+            <option value="12u">12U</option>
+            <option value="14u">14U</option>
+          </select>
+          <select id="tregion" aria-label="Filter by region" {sel}>
+            <option value="all">All regions</option>
+            <option value="North">Northern Indiana</option>
+            <option value="Central">Central Indiana</option>
+            <option value="South">Southern Indiana</option>
+          </select>
+          <select id="tsanction" aria-label="Filter by sanction" {sel}>
+            <option value="all">All sanctions</option>
+            <option value="USSSA">USSSA</option>
+            <option value="USA Softball">USA Softball</option>
+            <option value="NSA">NSA</option>
+            <option value="PGF">PGF</option>
+            <option value="Alliance">Alliance</option>
+            <option value="Independent">Independent</option>
+            <option value="Showcase">Showcase</option>
+          </select>
+"""
     return f"""<section class="page active" data-page="tournaments">
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">{title}</h1>
@@ -905,7 +1006,7 @@ def tournament_body(events, title, lede, count_note):
             <option value="all">All months</option>
             {opts}
           </select>
-          <button class="btn ghost" type="button" id="tclear">Clear filters</button>
+          {finder_html}<button class="btn ghost" type="button" id="tclear">Clear filters</button>
         </div>
         <p class="resultcount" id="tcount"></p>
         <div class="grid" id="tgrid"></div>
@@ -1850,6 +1951,162 @@ def festivals_body():
 {cards}        </div>
         <p class="note" style="margin-top:10px;">Hotel links are plain links, not affiliate links. Festival dates checked December 2, 2026 on each festival\u2019s official site (or the county Extension office for the 4-H fairs); tournament dates from the host and organizer pages behind our <a href="tournaments.html">tournaments page</a>. Dates can change \u2014 confirm on the official links before you book or enter. Full hotel lists are on the <a href="hotels.html">hotels page</a>.</p>
       </section>"""
+
+
+# --- exposure & showcases: the Indiana events college coaches attend -------
+# All facts verified Dec 2, 2026 on the organizer pages linked from each card.
+EXPOSURE_EVENTS = [
+    dict(tag="JUNE 11–13",
+         title="PGF Top 50 Showcase — Notre Dame",
+         meta="South Bend · 12U / 14U / 16U / 18U · 5 games guaranteed",
+         body="The 12th annual PGF Top 50 at Notre Dame’s Melissa Cook Stadium, with games also at Byers Softball Complex, Edwardsburg, Newton Park, and St. Mary’s. Only 100 teams in 14U–18U combined (24 in 12U), power pools in pool play, and every 14U–18U championship game at Melissa Cook. Over 100 college coaches have attended across the past 10 years, with 20+ at the camp the day before.",
+         facts="Entry: 12U $820 total ($595 + $225 team gate); 14U–18U $1,499 ($1,100 + $399 gate, gate included). Camp June 10, $275, 9a–3p at Byers Softball Complex, with an All-Star game that evening at Melissa Cook.",
+         link="https://www.1after7events.com/copy-of-2026-top-50-showcase-i",
+         link_label="Official event page →"),
+    dict(tag="JULY 12–25",
+         title="Alliance Fastpitch Championship Series (AFCS) — Westfield & Kokomo",
+         meta="Grand Park, Championship Park & Noblesville Park · 10U–18U · Qualification required",
+         body="The Alliance national championship, run NCAA-style: Regionals, Supers, an Elite 8, and a best-of-3 championship series. More than 40 turf fields within 30 miles of Westfield and Kokomo, and over 300 college coaches in attendance each year — the biggest coaching crowd of any Indiana event.",
+         facts="10U–12U July 12–19, 2027; 16U/18U July 18–25, 2027. 14U dates were not pinned down when we checked. Teams earn berths at AFCS Qualifiers through Alliance member leagues.",
+         link="https://thealliancefastpitch.com/afcs-2027/",
+         link_label="Official AFCS page →"),
+    dict(tag="JULY 5–10",
+         title="USSSA Great Lakes Nationals — Evansville",
+         meta="Deaconess Sports Park · 8U–18U & HS · 5 games guaranteed",
+         body="USSSA’s Great Lakes national championship, a full week at Deaconess Sports Park. Pool play into a double-elimination bracket — it takes two losses to go home.",
+         facts="Entry $720 per team. No gate fee. Entry closes June 23, 2027.",
+         link="https://www.commitbound.com/softball/tournaments/event/cw30ygwpicxhvkkjq",
+         link_label="Event details →"),
+    dict(tag="JUNE 4–6",
+         title="USSSA Indiana State Championships (8U–14U) — Columbus",
+         meta="Ceraland, Clifty Park, Lincoln Park, Dunn Stadium & Decatur County · 3 games guaranteed",
+         body="The Indiana USSSA state tournament, 4X points. The closest thing to a state championship most Indiana teams will play — and the one college coaches in the region already know.",
+         facts="Entry $450 per team. No gate fee. Entry closes May 23, 2027.",
+         link="https://infastpitch.usssa.com/event/indiana-usssa-state-championships-4/",
+         link_label="Official USSSA event page →"),
+    dict(tag="JULY 13–18",
+         title="NSA Northern World Series — Crown Point",
+         meta="Crown Point Sportsplex & more · 8U–18U · ~150 teams",
+         body="NSA’s Northern World Series, centered on Crown Point Sportsplex with games also in Dyer, LaPorte, and Schererville. One of the biggest fields in the state — about 150 teams expected.",
+         facts="Full listing on our tournaments page, with the registration link.",
+         link="https://nsanorth.com/products/2027-nsa-northern-world-series-fastpitch-tournament",
+         link_label="Official NSA North page →"),
+]
+
+EXPOSURE_CAMPS = [
+    dict(name="Indiana State Winter Top Prospect Camp",
+         school="Indiana State University — NCAA D1",
+         dates="January 17, 2027", place="West Annex indoor facility, Terre Haute",
+         price="$290", grades="Grades 8–12",
+         note="10:00 AM–2:15 PM (check-in 9:30). Register by January 16, 2027.",
+         link="https://idcampfinder.org/school/indiana-state-university-374/womens-softball"),
+    dict(name="Indiana Wesleyan High School Prospect Camp",
+         school="Indiana Wesleyan University — NAIA",
+         dates="January 23, 2027", place="IWU Softball Field, Marion",
+         price="$95–$215", grades="Grades 9–12",
+         note="Fielding, hitting, and pitching/catching sessions, 1:00–6:15 PM. Register by January 22, 2027.",
+         link="https://idcampfinder.org/camp/indiana-wesleyan-university-womens-softball-84f305901a2beef4f721d4da"),
+    dict(name="IU Advanced Prospect Clinic",
+         school="Indiana University Bloomington — NCAA D1, Big Ten",
+         dates="January 30, 2027", place="Andy Mohr Field, Bloomington",
+         price="$205.50", grades="Grades 8–11 (ages 13–17)",
+         note="11:00 AM–3:00 PM. Register by January 29, 2027.",
+         link="https://idcampfinder.org/school/indiana-university-bloomington-313/womens-softball"),
+]
+
+EXPOSURE_FAQ = [
+    ("Which Indiana softball event draws the most college coaches?",
+     "The Alliance Fastpitch Championship Series in Westfield and Kokomo, with over 300 college coaches in attendance each year. The PGF Top 50 Showcase at Notre Dame is the other big one — over 100 college coaches have attended across the past 10 years."),
+    ("What does it cost to play an exposure event in Indiana?",
+     "PGF Top 50: $820 for 12U and $1,499 for 14U–18U, gate included. USSSA Great Lakes Nationals: $720 per team, no gate fee. USSSA State Championships: $450. AFCS entry fees are set per berth — check the Alliance site. Winter prospect camps run $95–$290."),
+    ("Does my daughter need to be 16U to get exposure?",
+     "Mostly, yes, for team events: college coaches concentrate on 16U and 18U, though 14U teams play the same PGF Top 50 and AFCS events. Prospect camps start earlier — the Indiana camps on this page take grades 8–12."),
+    ("How do teams qualify for the AFCS?",
+     "Teams earn berths at AFCS Qualifiers through Alliance Fastpitch member leagues, then accept the berth, register, and pay. There is no at-large entry."),
+]
+
+def exposure_faq_jsonld():
+    items = [{"@type": "Question", "name": q,
+              "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in EXPOSURE_FAQ]
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": items}
+    return '    <script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
+
+def exposure_body():
+    cards = ""
+    for e in EXPOSURE_EVENTS:
+        cards += f"""<article class="card pick">
+          <span class="tag red">{e["tag"]}</span>
+          <h3>{e["title"]}</h3>
+          <p class="meta">{e["meta"]}</p>
+          <p>{e["body"]}</p>
+          <p class="keep"><strong>Fees &amp; details:</strong> {e["facts"]}</p>
+          <p><a href="{e["link"]}" target="_blank" rel="noopener">{e["link_label"]}</a></p>
+        </article>
+"""
+    camps = ""
+    for c in EXPOSURE_CAMPS:
+        camps += f"""<li><strong>{c["name"]}</strong> — {c["school"]}, {c["dates"]}, {c["place"]}. {c["price"]}, {c["grades"]}. {c["note"]} <a href="{c["link"]}" target="_blank" rel="noopener">Camp details &amp; registration →</a></li>
+"""
+    faq = ""
+    for q, a in EXPOSURE_FAQ:
+        faq += f"""<h3>{q}</h3>
+          <p>{a}</p>
+"""
+    return f"""<section class="page active" data-page="exposure">
+        <div class="crumb">Tournaments</div>
+        <h1 class="pagetitle">College Exposure &amp; Showcase Events in Indiana (2027)</h1>
+        <p class="lede">Indiana hosts two of the biggest college-exposure events in the country — the Alliance national championship in Westfield and Kokomo, and the PGF Top 50 at Notre Dame — plus a USSSA national championship in Evansville and winter prospect camps at Indiana colleges. These are the events coaches actually attend.</p>
+        <div style="height:16px"></div>
+        <div class="grid">
+{cards}        </div>
+        <section class="block">
+          <h2>Winter college prospect camps in Indiana</h2>
+          <p class="sub">A camp at a specific school is the shortest path to being evaluated by that school’s staff. These three are verified for winter 2027 — dates, prices, and grades checked December 2, 2026. More Indiana camps are listed on <a href="https://idcampfinder.org/womens-softball-id-camps/indiana" target="_blank" rel="noopener">ID Camp Finder’s Indiana page</a>.</p>
+          <ul class="why">
+{camps}          </ul>
+        </section>
+        <section class="block">
+          <h2>How exposure actually works</h2>
+          <p class="sub">Division I coaches may evaluate at travel-ball events during the NCAA contact periods — for 2026–27, that includes June 12–July 31, 2027. That is why the June and July events above are the ones coaches attend. Invitation and qualifier events (PGF Top 50, AFCS) draw the most coaches because the fields are pre-selected. And exposure is not a shortcut: coaches watch 16U and 18U first. A 14U player gets seen at the same events, but the recruiting conversation starts later.</p>
+        </section>
+        <section class="block">
+          <h2>Questions parents actually ask</h2>
+{faq}        </section>
+        <p class="note" style="margin-top:10px;">Event facts checked December 2, 2026 on the organizer pages linked from each card; camp facts checked the same day against each program’s own camp page (via ID Camp Finder). Dates, fees, and availability change — confirm on the official links before you register or book. Full youth tournament list: <a href="tournaments.html">Indiana Youth Softball Tournaments 2027</a>.</p>
+      </section>"""
+
+# --- sanctioning bodies: what USSSA / USA / NSA / PGF / Alliance actually are --
+SANCTIONS_PROSE = """<h2>The quick answer</h2>
+<p>USA Softball, USSSA, and NSA are true sanctioning bodies: membership organizations your team registers with. They provide insurance, run a structured championship pathway, and govern eligibility. PGF and Triple Crown work differently: they are premier tournament circuits your team enters — usually by qualifying or invitation — rather than a home membership you register with year-round. Most competitive travel teams are not choosing just one: a team often carries a base sanction with USA Softball or USSSA, then also plays PGF or Alliance events for the exposure.</p>
+<h2>USA Softball</h2>
+<p>The official national governing body for softball in the United States, recognized by the U.S. Olympic &amp; Paralympic Committee — the organization behind the USA Softball Women’s National Team and the Junior Olympic (JO) age-division structure most rec-to-travel teams grow up through. Team registration typically runs $65–$100 a year, among the cheapest options. Because of its Olympic ties and grassroots network, there is almost always a USA Softball league or qualifier within driving distance.</p>
+<h2>USSSA</h2>
+<p>The United States Specialty Sports Association is a large multi-sport organization running youth events across many sports. In fastpitch it is known for sheer volume: more tournaments, more locations, and tiers from recreational to elite under one umbrella. Team registration runs roughly $100–$150 a year. The tradeoff is that quality varies more than on a smaller circuit — a “USSSA event” can mean a small local tournament or a major national qualifier, so check the specific event. USSSA sorts teams into classes (A, B, and C) and runs a points system that feeds state and national seeding — you can see both on this directory’s own listings: C-only events, 3X-points state tournaments, 6X-points invitationals.</p>
+<h2>NSA</h2>
+<p>The National Softball Association works like USSSA: a membership-based sanctioning body running its own tournament series and national championship, with a smaller national footprint. Its presence is noticeably stronger in some regions than others — in Indiana, its flagship is the NSA Northern World Series in Crown Point. If NSA has an active, well-run circuit near you, it can be a solid, less-crowded alternative to USSSA.</p>
+<h2>PGF</h2>
+<p>Premier Girls Fastpitch is an elite, invitation- and qualifier-driven circuit, not an open-membership body. Teams do not simply register; they compete their way into PGF-sanctioned events. The flagship, PGF Nationals in Huntington Beach, California, draws one of the highest concentrations of Division I college coaches of any youth event in the country. PGF matters most for older, highly competitive teams (typically 14U and up) where college exposure is the goal. In Indiana, the PGF event is the Top 50 Showcase at Notre Dame — see the <a href="exposure.html">exposure page</a>.</p>
+<h2>Alliance Fastpitch</h2>
+<p>The Alliance is a national organizing body for travel softball, formed in summer 2020, built around nine regional member leagues. Play starts in the member leagues and leads to national events, headlined by the Alliance Fastpitch Championship Series (AFCS) — now hosted in Westfield and Kokomo, Indiana. The AFCS format follows the NCAA postseason: Regionals, Supers, an Elite 8, and a best-of-3 championship series. Alliance age eligibility follows USA Softball’s rules: a player’s age as of August 31 determines her division. Alliance events accept USA Softball or USSSA-stamped bats.</p>
+<h2>Triple Crown</h2>
+<p>Triple Crown Sports, based in Fort Collins, Colorado, has run youth events for more than 40 years and operates over 100 fastpitch events nationally under the Triple Crown Fastpitch brand. Like PGF, it is a premier circuit rather than a year-round membership body. It has historically been strongest in the Mountain West and West, and no Triple Crown events appear in this directory’s 2027 Indiana listings — but if one lands on your team’s target list, it is there for the out-of-state competition and exposure.</p>
+<h2>Which bat stamp does each one need?</h2>
+<p>The stamp is printed on the taper, between the grip and the barrel. Many bats carry two or three. If your league’s mark is not there, the bat is not legal there, no matter what else it says.</p>
+<table>
+<tr><th>Where she plays</th><th>Bat needs</th></tr>
+<tr><td>USA Softball (fastpitch)</td><td>USA Softball (or ASA 2000/2004) certification mark; not on USA Softball’s non-approved list. ASA 2013 is slowpitch only.</td></tr>
+<tr><td>USSSA fastpitch</td><td>Permanent USSSA mark, 1.20 BPF, from a licensed manufacturer. A USA-only bat is not USSSA-legal, and vice versa.</td></tr>
+<tr><td>NSA</td><td>NSA 2012 logo on a 1.20 BPF bat from an NSA-approved maker. A USA-only or USSSA-only bat is not legal in NSA play.</td></tr>
+<tr><td>PGF</td><td>USA Softball stamp at national qualifiers and Nationals.</td></tr>
+<tr><td>Alliance</td><td>USA Softball or USSSA stamp.</td></tr>
+<tr><td>High school (NFHS)</td><td>ASA 2000, ASA 2004, or USA Softball mark; not on USA Softball’s non-approved list. A USSSA mark alone does not qualify.</td></tr>
+<tr><td>NCAA college</td><td>USA Softball mark, and the exact model on the NCAA approved bat list.</td></tr>
+<tr><td>Little League softball</td><td>BPF 1.20 printed on non-wood bats.</td></tr>
+</table>
+<p>The safe buy: a bat carrying both the USA Softball and USSSA marks, on neither organization’s banned list. That covers USA Softball, USSSA, high school, and most local leagues. Full detail on the <a href="best-bat.html">best bats page</a> and the <a href="bat-sizing.html">bat sizing guide</a>.</p>
+<h2>Which one should your team choose?</h2>
+<p>Usually this is not your decision to make alone — most teams are already committed to one or two bodies before you join, and switching mid-season is not realistic. The questions worth asking at tryouts: Which sanctioning body is our home league? Which additional circuits (PGF, Alliance) does the team play for exposure? Is that mix right for your daughter’s age and goals? For a younger or rec-level player, a USA Softball or USSSA home league is usually plenty. For an older player with real college aspirations, ask directly whether the schedule includes at least one PGF- or Alliance-caliber event.</p>
+<p class="note">Facts checked December 2, 2026 against the sanctioning bodies’ own pages and rulebooks, EverySoftballGirl’s sanctioning guide, and bat-stamp guides from Direct Sports, MavTrax, and Diamond Deals. Registration prices are typical ranges, not quotes. Rules and banned lists change during the season — confirm with your league director before you buy a bat or enter a tournament.</p>"""
 
 
 if __name__ == "__main__":
