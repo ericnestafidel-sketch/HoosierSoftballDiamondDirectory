@@ -11,7 +11,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://hoosier-softball-diamond-directory.vercel.app"
 SITE = "Hoosier Softball Diamond Directory"
 EMAIL = "hoosierdiamonddirectory@gmail.com"
-TODAY = "2026-12-02"
+TODAY = "2026-12-03"
 
 def read(p):
     with open(p, encoding="utf-8") as f:
@@ -60,7 +60,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
-         "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "articles.html",
+         "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "packing-list.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "contact.html"}
 
 def header(current):
@@ -387,6 +387,49 @@ FIRST_SEASON_PROSE = """<h2>Rec or travel?</h2>
 <p>Rec ball is usually a registration fee plus gear. Travel ball adds team fees, tournament entries, hotels, and gas &mdash; the honest move is to ask any travel team for its all-in number for the season before you commit, in writing. If a team won&rsquo;t give you one, keep looking.</p>
 <div class="callout"><strong>The one rule that matters</strong>She is 8, 10, or 12. The season is a success if she wants to play again next year. Everything else &mdash; the bat, the team, the record &mdash; is a distant second.</div>"""
 
+PACKING_PROSE = """<p>Checked December 3, 2026. A travel tournament weekend in Indiana means three or four games in two days, a hotel or a long drive, and weather that changes between the first pitch and the last. This is the list that keeps a family from driving home for a forgotten glove &mdash; print it, or run through it the night before.</p>
+<h2>The gear bag</h2>
+<ul>
+<li><strong>Bat:</strong> her game bat, sized right &mdash; and a backup if she has one. If you are still deciding, the <a href="best-bat.html">best fastpitch bats</a> page has the picks by age, and the <a href="bat-sizing.html">bat sizing guide</a> walks through length and drop.</li>
+<li><strong>Glove:</strong> her fielder&rsquo;s glove, broken in. A second glove only if she plays first or catches. The <a href="best-glove.html">best fastpitch glove guide</a> and the <a href="glove-sizing.html">glove sizing guide</a> cover size by age and position.</li>
+<li><strong>Helmet with faceguard:</strong> required in youth fastpitch &mdash; check the faceguard is attached and the screws are tight before you leave.</li>
+<li><strong>Cleats:</strong> molded plastic for 8U&ndash;12U; metal only from 14U, where the sanctioning body allows it. Pack a second pair of socks.</li>
+<li><strong>Batting gloves:</strong> one pair in the bag, one spare in the car. They wear out mid-tournament more often than anyone expects.</li>
+<li><strong>Catcher&rsquo;s gear:</strong> only if she catches and the team doesn&rsquo;t provide it &mdash; ask the coach first; most teams supply the set.</li>
+<li><strong>Practice softballs:</strong> two or three for warmups. Game balls are provided by the tournament.</li>
+<li><strong>Bat bag:</strong> one that actually fits the bat, glove, helmet, and cleats &mdash; if the helmet rides on the outside, it gets rained on.</li>
+</ul>
+<h2>Uniform and extras</h2>
+<ul>
+<li><strong>Two jerseys and two pairs of pants</strong> if the team has them &mdash; Saturday&rsquo;s mud is Sunday&rsquo;s first game otherwise.</li>
+<li><strong>Sliding shorts</strong> under the pants, from day one.</li>
+<li><strong>Warmups and a hoodie:</strong> Indiana mornings in March and October are cold even when the afternoon is warm.</li>
+<li><strong>A second pair of shoes</strong> for between games &mdash; cleats off, feet dry.</li>
+<li><strong>Hair ties, a visor or cap, and sunscreen.</strong> Sunglasses if she wears them on the field.</li>
+</ul>
+<h2>Food, water, and the cooler</h2>
+<ul>
+<li><strong>Water and a refillable bottle:</strong> a full case of water for a two-day weekend, more in July. Most complexes have fountains, but lines are long between games.</li>
+<li><strong>Snacks that travel:</strong> fruit, sandwiches, granola bars, crackers. Skip the concession stand as a meal plan &mdash; it is slow, expensive, and closed between games at some fields.</li>
+<li><strong>A small cooler with ice:</strong> keeps the water cold and the sandwiches safe in a hot car.</li>
+<li><strong>Cash and a card:</strong> many Indiana tournaments charge a weekend gate pass, and some concessions are cash-only.</li>
+</ul>
+<h2>Weather and the fields</h2>
+<ul>
+<li><strong>Rain gear:</strong> a poncho and a big trash bag for the bat bag. Tournaments play through light rain and delay for lightning &mdash; check the forecast the night before and the tournament&rsquo;s rain-out policy.</li>
+<li><strong>A pop-up canopy or a folding chair:</strong> shade is scarce at most Indiana complexes. If you bring a canopy, check the complex rules first &mdash; some fields restrict them behind the fences.</li>
+<li><strong>Towels:</strong> one for the gear, one for the player. Wet gloves and wet seats are the same problem.</li>
+</ul>
+<h2>Paperwork and the night before</h2>
+<ul>
+<li><strong>Hotel confirmation and field address:</strong> if it is an away weekend, the <a href="hotels.html">hotels page</a> has where to stay near the Indiana fields, and each event on the <a href="tournaments.html">tournaments page</a> links to its registration page with the facility.</li>
+<li><strong>Team schedule and coach&rsquo;s number:</strong> game times move when rain hits &mdash; know how the team communicates.</li>
+<li><strong>Medication, inhaler, or allergy gear:</strong> in the bag, not in the hotel room.</li>
+<li><strong>Charge the phone:</strong> the schedule, the bracket, and the rain delay all live on it.</li>
+</ul>
+<div class="callout"><strong>The night-before rule</strong>Pack the bag the night before, then check it against this list in the morning. The thing you forgot is always the thing she needs in the first inning.</div>
+<p>New to travel ball? Start with <a href="first-season.html">your daughter&rsquo;s first season</a> &mdash; rec vs travel, what the league provides, and what not to buy yet. Training through the winter? The <a href="cages.html">cages page</a> has the indoor facilities across Indiana.</p>"""
+
 # --- build ------------------------------------------------------------------
 PAGES = [
     {"id": "home", "url": "index.html", "label": "Home",
@@ -445,6 +488,10 @@ PAGES = [
      "title": "Indiana Fastpitch Softball Tryouts & Open Roster Spots | Hoosier Softball Diamond Directory",
      "blurb": "Indiana fastpitch softball tryouts and open roster spots, verified on the team's own page, plus programs to watch for the next tryout cycle.",
      "keys": "tryouts open roster spots travel team tryout"},
+    {"id": "packing-list", "url": "packing-list.html", "label": "None",
+     "title": "Tournament Packing List: What to Pack for an Indiana Fastpitch Weekend | Hoosier Softball Diamond Directory",
+     "blurb": "The full tournament-weekend packing list for Indiana fastpitch families: gear bag, uniform, cooler, weather, and the night-before check.",
+     "keys": "packing list tournament checklist what to pack fastpitch weekend bag"},
     {"id": "first-season", "url": "first-season.html", "label": "First Season",
      "title": "Your Daughter's First Season: A Parent's Guide to Fastpitch | Hoosier Softball Diamond Directory",
      "blurb": "Rec vs travel, evaluations, and what she actually needs \u2014 a parent's guide to a first fastpitch season.",
@@ -609,7 +656,7 @@ def main():
         TOURNAMENTS,
         "Indiana Youth Softball Tournaments 2027",
         "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Filter by age, region, or sanction \u2014 or search by town.",
-        "26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>.",
+        "26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>.",
         finder=True)
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
@@ -678,6 +725,12 @@ def main():
          "Fastpitch Glove Sizing Guide: Size by Age & Position | Hoosier Softball Diamond Directory",
          "Size a fastpitch glove by age and position, learn how gloves are measured, and pick youth vs adult patterns \u2014 with the gloves that fit each size.",
          glove_sizing_body())
+    page("packing-list.html",
+         "Tournament Packing List: What to Pack for an Indiana Fastpitch Weekend | Hoosier Softball Diamond Directory",
+         "The full tournament-weekend packing list for Indiana fastpitch families: gear bag, uniform, cooler, weather, and the night-before check.",
+         prose_page("Parents", "Tournament packing list",
+                    "Three games in two days, a hotel or a long drive, and weather that changes between the first pitch and the last. Here is the list that keeps a family from driving home for a forgotten glove.",
+                    PACKING_PROSE))
     page("articles.html",
          "Softball Articles: Indiana Fastpitch Gear, Tournaments & Tips | Hoosier Softball Diamond Directory",
          "One article a week on Indiana youth fastpitch — bats, tournaments, training, and tournament travel.",
@@ -690,7 +743,7 @@ def main():
     urls = ["index.html", "tournaments.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "cages.html",
-            "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "how.html", "privacy.html",
+            "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

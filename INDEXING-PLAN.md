@@ -11,6 +11,8 @@ Goal: get indexed from day one. Search traffic is what converts; do not leave th
 ## Indexing requests log
 - Nov 30, 2026: sitemap submitted (14 pages discovered). Homepage indexing request hit "Quota Exceeded" — shared daily quota already used by the baseball directory property that day.
 - Dec 1, 2026 ~9:30 AM EST: retry round 2. Signed in as hoosierdiamonddirectory@gmail.com, softball property only. Homepage URL Inspection: "URL is not on Google" / "URL is unknown to Google", last crawl N/A — request indexing returned "Quota Exceeded" ("Sorry--we couldn't process this request because you've exceeded your daily quota. Please try submitting this again tomorrow."). Tournaments page NOT attempted (stop rule on quota). No pages accepted Dec 1. Note: quota was already exhausted by 9:30 AM — the shared account quota appears to be consumed early each day, likely by the baseball property's requests; retry tomorrow and consider requesting before the baseball run if possible.
+- Dec 2, 2026 ~9:31 AM EST: retry at Eric's ask — homepage hit "Quota Exceeded" again; tournaments.html and tournaments-10u.html NOT attempted (stop rule). Live-URL test passed — homepage is available to Google, just not indexed yet.
+- Dec 3, 2026 ~5:00 PM EST: round 3 SCHEDULED (cron softball-indexing-round3-dec3) — after baseball's round 5 at 4:00 PM on the same shared quota. Try /, /tournaments.html, /tournaments-10u.html in order; stop at first quota refusal.
 
 ## Pacing (lesson from the baseball directory)
 - Google discovered all 46 baseball pages from the sitemap but indexed only 1 at first.
