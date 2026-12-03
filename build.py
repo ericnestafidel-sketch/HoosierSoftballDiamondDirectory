@@ -60,7 +60,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
-         "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "packing-list.html", "articles.html",
+         "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "glove-sizing.html", "packing-list.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "contact.html"}
 
 def header(current):
@@ -456,6 +456,10 @@ PAGES = [
      "title": "Best Fastpitch Softball Glove (2026\u201327) | Hoosier Softball Diamond Directory",
      "blurb": "The best fastpitch softball gloves by age and position: Liberty Advanced, A2000, A1000, MVP Prime, Heart of the Hide, and a first glove under $50.",
      "keys": "best glove fastpitch softball glove sizing"},
+    {"id": "best-catcher", "url": "best-catcher.html", "label": "Catcher's Gear",
+     "title": "Best Fastpitch Catcher's Gear (2026\u201327) | Hoosier Softball Diamond Directory",
+     "blurb": "The best fastpitch catcher's gear sets by age: Jen Schro, Mizuno Samurai, Rawlings Velo, and first sets under $200.",
+     "keys": "catchers gear catcher's gear helmet chest protector leg guards"},
     {"id": "bat-sizing", "url": "bat-sizing.html", "label": "Bat Sizing",
      "title": "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
      "blurb": "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
@@ -717,6 +721,10 @@ def main():
          "Best Fastpitch Softball Glove (2026\u201327) | Hoosier Softball Diamond Directory",
          "The best fastpitch softball gloves by age and position: Liberty Advanced, A2000, A1000, MVP Prime, Heart of the Hide, and a first glove under $50.",
          best_glove_body())
+    page("best-catcher.html",
+         "Best Fastpitch Catcher's Gear (2026\u201327) | Hoosier Softball Diamond Directory",
+         "The best fastpitch catcher's gear sets by age: Jen Schro, Mizuno Samurai, Rawlings Velo, and first sets under $200.",
+         best_catcher_body())
     page("bat-sizing.html",
          "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
          "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
@@ -743,7 +751,7 @@ def main():
     urls = ["index.html", "tournaments.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "cages.html",
-            "best-bat.html", "bat-sizing.html", "best-glove.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
+            "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -1596,6 +1604,106 @@ _GLOVE_PATTERN = {
         pricenote="Prices vary by size and color. Price checked Dec 1, 2026."),
 }
 
+# --- gear pages: catcher's gear ---------------------------------------------
+# Source: research Dec 3, 2026 — prices checked Dec 3, 2026 on the linked
+# retailer pages (SPC Sports, Between the Lines AZ) and Amazon via
+# DealNews/Mavtrax/DugoutEdge live sale trackers; ASIN verified against the
+# product name before linking.
+CATCHERS = [
+    dict(name="Easton Jen Schro The Very Best Fastpitch Catcher's Set",
+         sizes="S / M / L — chest 14\" / 16\" / 17\"",
+         price="$349.99", tag="Best overall",
+         best="Travel and high school catchers who catch every inning. 12U in Small, 14U in Medium, high school in Large.",
+         link="https://spcsports.com/collections/spc-sports-shop-by-brand-easton/products/easton-jen-schro-the-very-best-fastpitch-catchers-gear-box-set-jstvbkitm",
+         btn_label="Check Price at SPC Sports"),
+    dict(name="Easton Jen Schro The Fundamental Fastpitch Catcher's Set",
+         sizes="S / M / L — chest 14\" / 16\" / 17\"",
+         price="$319.99", tag="Best value fastpitch fit",
+         best="12U and 14U catchers who want the female-catcher fit without the top price. Small for 12U, Medium for 14U.",
+         link="https://spcsports.com/products/easton-jen-schro-the-fundamental-fastpitch-catcher-s-gear-box-set?variant=42044311011370",
+         btn_label="Check Price at SPC Sports"),
+    dict(name="Mizuno Samurai Women's Boxed Catcher's Set 14\"/15\"",
+         sizes="Chest 14\" / 15\"; leg guards 16\"; helmet 6\u00bd\u20137\u00bc",
+         price="$349.95", tag="Best premium durability",
+         best="Committed catchers who will wear the same set for years — and families with younger siblings who will inherit it.",
+         link="https://spcsports.com/collections/spc-sports-fastpitch-catchers-gear/products/mizuno-women-s-samurai-softball-catcher-s-gear-box-set",
+         btn_label="Check Price at SPC Sports"),
+    dict(name="Rawlings Velo 2.0 Fastpitch Catcher's Set",
+         sizes="S / M / L — chest 14\" / 16\" / 17\"",
+         price="$379.99", tag="Best fit range",
+         best="Growing catchers between sizes — the only set here that publishes a real size for every piece.",
+         link="https://www.betweenthelinesaz.com/products/rawlings-velo-2-0-series-softball-catcher-s-gear-set-white-sliver",
+         btn_label="Check Price at Between the Lines"),
+    dict(name="All-Star Future Star Fastpitch Youth Catcher's Set",
+         sizes="Ages 6\u20139 / 9\u201312",
+         price="$179.99", tag="Best first set",
+         best="First-season 8U/10U catchers, ages 6 to 12. Ages 6\u20139 for the smallest, 9\u201312 for most 10U.",
+         link="https://spcsports.com/products/all-star-future-star-fastpitch-softball-catchers-set-ckw-fs2",
+         btn_label="Check Price at SPC Sports"),
+    dict(name="Easton Black Magic 3.0 Youth Catcher's Set, Large (Ages 9\u201312)",
+         sizes="Medium ages 6\u20139; Large ages 9\u201312",
+         price="About $138", tag="Best budget youth set",
+         best="Rec-league 10U/12U catchers and first-year catchers on a budget.",
+         amazon="https://www.amazon.com/dp/B0FPRNGYJ2?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+]
+
+# Purchase-link pattern (baseball directory, Dec 1, 2026): Quick Picks table,
+# navy buy button with the price inside, award tag, 2 reason bullets, one
+# honest "Keep in mind", a "Bottom line" — all drawn from the research above.
+# Prices checked Dec 3, 2026; the Friday link-refresh moves dates forward
+# only after re-checking.
+_CATCHER_PATTERN = {
+    "Easton Jen Schro The Very Best Fastpitch Catcher's Set": dict(
+        qp="Most travel catchers",
+        bullets=["Co-designed with catching coach Jen Schroeder &mdash; the only set here built around a female catcher from helmet to shin",
+                 "Two-piece chest protector with a female silhouette, silicone-grip abs, and inner-knee padding for throwing from the knees"],
+        keep="List is $499.99 &mdash; the $349.99 price is a closeout, and when the closeout stock is gone it goes back up.",
+        bottom="The best fastpitch set on the market &mdash; buy it while the closeout lasts.",
+        btn_price="$349.99",
+        pricenote="Price checked Dec 3, 2026. Closeout deals near $299.99 at some shops (Direct Sports&rsquo; 2027 guide)."),
+    "Easton Jen Schro The Fundamental Fastpitch Catcher's Set": dict(
+        qp="12U/14U catchers",
+        bullets=["Same female-catcher platform as The Very Best, with a streamlined helmet and a best-in-class chest silhouette",
+                 "Helmet is NOCSAE ND024 certified; three sizes cover 12U through high school"],
+        keep="On closeout at some shops for $249.99 &mdash; if you find that price, it is the best value on this page.",
+        bottom="The entry rung of the best fastpitch line &mdash; the set most 12U/14U catchers should buy.",
+        btn_price="$319.99",
+        pricenote="Price checked Dec 3, 2026. Closeout $249.99 at some shops (Direct Sports&rsquo; 2027 guide)."),
+    "Mizuno Samurai Women's Boxed Catcher's Set 14\"/15\"": dict(
+        qp="Catchers who wear gear out",
+        bullets=["Low-rebound foam chest protector keeps blocked balls close instead of bouncing away",
+                 "K-Pad and triple-knee-cup shin guards &mdash; the set with the best reputation for lasting season after season"],
+        keep="Mizuno sizes by inches, not age &mdash; measure her chest and shins against the chart before ordering.",
+        bottom="The durability pick &mdash; buy it once, hand it down.",
+        btn_price="$349.95",
+        pricenote="Price checked Dec 3, 2026."),
+    "Rawlings Velo 2.0 Fastpitch Catcher's Set": dict(
+        qp="Catchers between sizes",
+        bullets=["Publishes chest, leg-guard, and helmet sizes for all three sizes &mdash; measure once and order right the first time",
+                 "Arc Reactor Core chest protector meets the NOCSAE commotio cordis standard"],
+        keep="Prices run $340 to $400 depending on the shop &mdash; check the size you need before you buy.",
+        bottom="The best-fitting set under $400, for a growing catcher.",
+        btn_price="$379.99",
+        pricenote="Price checked Dec 3, 2026. Direct Sports&rsquo; 2027 guide lists $339.95&ndash;$359.95 by size."),
+    "All-Star Future Star Fastpitch Youth Catcher's Set": dict(
+        qp="First-season catchers",
+        bullets=["Hockey-style helmet, pull-strap chest protector, and double-knee leg guards &mdash; a complete set a young catcher can put on herself",
+                 "StinkStop antimicrobial padding and a detachable throat guard included"],
+        keep="A youth set &mdash; she will outgrow it in a season or two, and that is the point.",
+        bottom="The right first set for a first-season catcher.",
+        btn_price="$179.99",
+        pricenote="Price checked Dec 3, 2026."),
+    "Easton Black Magic 3.0 Youth Catcher's Set, Large (Ages 9\u201312)": dict(
+        qp="Budget first sets",
+        bullets=["NOCSAE-certified helmet with a steel mask, and a chest protector cut not to bunch when she squats",
+                 "List is $169.99 &mdash; sale prices ran $131&ndash;$138 in late-November checks"],
+        keep="Entry-level padding and single-knee guards &mdash; fine for rec ball, not the set for a travel catcher playing every weekend.",
+        bottom="The budget answer for a first season or a rec-league catcher.",
+        btn_price="About $138",
+        pricenote="List $169.99; sale prices $131&ndash;$138 in late-November checks. Price checked Dec 3, 2026."),
+}
+
 def best_glove_body():
     cards = ""
     rows = ""
@@ -1651,7 +1759,61 @@ def best_glove_body():
         </section>
         <section class="block">
           <h2>What to buy by age</h2>
-          <p class="sub"><strong>8U/10U:</strong> Sure Catch 11.5&Prime; for a first season, MVP Prime 11.5&Prime; once she plays travel. <strong>12U:</strong> Liberty Advanced 12&Prime; or A1000 IF12 12&Prime; &mdash; both are real leather that lasts more than one season. <strong>14U/high school:</strong> Liberty Advanced for most players, A1000 for value, A2000 or Heart of the Hide when her position and hand size are settled; outfielders go MVP Prime 12.5&Prime; or 13&Prime;. When between two sizes, go smaller &mdash; a glove she can close beats a glove she has to fight. Catchers and first basemen need mitts, not fielding gloves &mdash; that guide is next.</p>
+          <p class="sub"><strong>8U/10U:</strong> Sure Catch 11.5&Prime; for a first season, MVP Prime 11.5&Prime; once she plays travel. <strong>12U:</strong> Liberty Advanced 12&Prime; or A1000 IF12 12&Prime; &mdash; both are real leather that lasts more than one season. <strong>14U/high school:</strong> Liberty Advanced for most players, A1000 for value, A2000 or Heart of the Hide when her position and hand size are settled; outfielders go MVP Prime 12.5&Prime; or 13&Prime;. When between two sizes, go smaller &mdash; a glove she can close beats a glove she has to fight. Catchers and first basemen need mitts, not fielding gloves &mdash; the <a href="best-catcher.html">catcher&rsquo;s gear guide</a> has the sets by age.</p>
+        </section>
+      </section>"""
+
+def best_catcher_body():
+    cards = ""
+    rows = ""
+    for g in CATCHERS:
+        p = _CATCHER_PATTERN[g["name"]]
+        if "amazon" in g and g.get("btn_label") == "Check Price on Amazon":
+            btn_url = g["amazon"]
+        else:
+            btn_url = g["link"]
+        rows += f"""            <tr><td>{p["qp"]}</td><td>{g["name"]}</td><td><a href="{btn_url}" target="_blank" rel="noopener sponsored">{p["btn_price"]}</a></td></tr>
+"""
+        bullets = "".join(f"            <li>{x}</li>\n" for x in p["bullets"])
+        cards += f"""<article class="card pick">
+          <div><span class="tag red">{g["tag"]}</span></div>
+          <h3>{g["name"]}</h3>
+          <p class="meta">Best for: {g["best"]}</p>
+          <p class="note">Sizes: {g["sizes"]}</p>
+          <ul class="why">
+{bullets}          </ul>
+          <p class="keep"><strong>Keep in mind:</strong> {p["keep"]}</p>
+          <p class="bottomline"><strong>Bottom line:</strong> {p["bottom"]}</p>
+          <a class="buybtn" href="{btn_url}" target="_blank" rel="noopener sponsored">{g["btn_label"]} &mdash; <span class="pr">{p["btn_price"]}</span></a>
+          <p class="pricenote">{p["pricenote"]}</p>
+        </article>
+"""
+    return f"""<section class="page active" data-page="best-catcher">
+        <div class="crumb">Gear guides</div>
+        <h1 class="pagetitle">Best Fastpitch Catcher&rsquo;s Gear (2026&ndash;27)</h1>
+        <p class="lede">Six complete fastpitch catcher&rsquo;s sets, from a $138 first set to the $380 premium. Every price was checked Dec 3, 2026 &mdash; they move, so check the link before you buy.</p>
+        <p style="font-size:.9rem; margin-bottom:12px;">Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>. A set is the helmet, chest protector, and leg guards &mdash; the mitt is separate, and so is the throat guard on some sets.</p>
+        <h2>Quick picks</h2>
+        <table class="costs">
+          <thead><tr><th>Best for</th><th>Product</th><th>Price</th></tr></thead>
+          <tbody>
+{rows}          </tbody>
+        </table>
+        <div style="height:16px"></div>
+        <div class="grid">
+{cards}        </div>
+        <section class="block">
+          <h2>How to size catcher&rsquo;s gear</h2>
+          <table class="costs"><thead><tr><th>Piece</th><th>How to measure</th><th>Typical sizes</th></tr></thead><tbody>
+          <tr><td>Chest protector</td><td class="amt">Base of the collarbone to the top of the waist, standing upright.</td><td class="amt">Youth 10&ndash;13&Prime;; high school 14&ndash;15&Prime;; adult 15&ndash;17&Prime;.</td></tr>
+          <tr><td>Leg guards</td><td class="amt">Top of the kneecap to the top of the ankle bone, in a slight catching crouch.</td><td class="amt">Youth 12&ndash;14&Prime;; high school 14&ndash;16&Prime;; adult 16&ndash;17&Prime;.</td></tr>
+          <tr><td>Helmet</td><td class="amt">Hat size, or around the head just above the eyebrows.</td><td class="amt">Youth 6&frac14;&ndash;7; adult 7&frac18;&ndash;7&frac12;.</td></tr>
+          </tbody></table>
+          <p class="note" style="margin-top:10px;">Measuring guidance from SPC Sports&rsquo; catcher&rsquo;s gear FAQ. A protector should cover the sternum and ribs without restricting her throw; leg guards should reach the ankle without dragging on the ground.</p>
+        </section>
+        <section class="block">
+          <h2>What to buy by age</h2>
+          <p class="sub"><strong>8U/10U:</strong> All-Star Future Star (ages 6&ndash;9) for the smallest, Black Magic 3.0 Large (ages 9&ndash;12) for most 10U &mdash; or the Champro Optimus Pro Fastpitch Kit, ages 9&ndash;12, about $206 on Amazon, which Mavtrax rates its #1 pick for 10U. <strong>12U:</strong> Jen Schro Fundamental in Small; tall 12s go Medium. <strong>14U:</strong> Fundamental in Medium, or The Very Best in Medium if she catches every inning. <strong>High school:</strong> The Very Best in Large or the Mizuno Samurai Women&rsquo;s set &mdash; and check the label: NFHS has required a NOCSAE-certified chest protector since 2025, so confirm the mark is on the protector before buying for school ball. <strong>The mitt is separate:</strong> most 10U&ndash;12U fastpitch catchers use a 31.5&ndash;32.5&Prime; mitt; 14U and up go 33&ndash;34&Prime;. Budget about $70&ndash;$150 for it.</p>
         </section>
       </section>"""
 
