@@ -60,7 +60,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
-         "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "glove-sizing.html", "packing-list.html", "articles.html",
+         "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "glove-sizing.html", "packing-list.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "contact.html"}
 
 def header(current):
@@ -464,6 +464,10 @@ PAGES = [
      "title": "Best Fastpitch Batting Gloves (2026\u201327) | Hoosier Softball Diamond Directory",
      "blurb": "The best fastpitch batting gloves by age: Grow to Pro, Glyde, Ghost Ethos, CFX Pro, Finch, and Fundamental 2.0 \u2014 plus how to size them.",
      "keys": "batting gloves fastpitch batting gloves girls youth softball glove sizing"},
+    {"id": "best-helmets", "url": "best-helmets.html", "label": "Best Helmets",
+     "title": "Best Fastpitch Softball Helmet (2026\u201327) | Hoosier Softball Diamond Directory",
+     "blurb": "The best fastpitch softball batting helmets with face guards by age: Easton ALPHA, Rawlings COOLFLO Highlighter, and Rawlings MACH Hi-Viz \u2014 plus how to size one.",
+     "keys": "helmet fastpitch helmet batting helmet face mask face guard"},
     {"id": "bat-sizing", "url": "bat-sizing.html", "label": "Bat Sizing",
      "title": "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
      "blurb": "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
@@ -733,6 +737,10 @@ def main():
          "Best Fastpitch Batting Gloves (2026\u201327) | Hoosier Softball Diamond Directory",
          "The best fastpitch batting gloves by age: Grow to Pro, Glyde, Ghost Ethos, CFX Pro, Finch, and Fundamental 2.0 \u2014 plus how to size them.",
          best_batting_gloves_body())
+    page("best-helmets.html",
+         "Best Fastpitch Softball Helmet (2026\u201327) | Hoosier Softball Diamond Directory",
+         "The best fastpitch softball batting helmets with face guards by age: Easton ALPHA, Rawlings COOLFLO Highlighter, and Rawlings MACH Hi-Viz \u2014 plus how to size one.",
+         best_helmets_body())
     page("bat-sizing.html",
          "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
          "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
@@ -759,7 +767,7 @@ def main():
     urls = ["index.html", "tournaments.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "cages.html",
-            "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
+            "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -1986,6 +1994,140 @@ def best_batting_gloves_body():
         <section class="block">
           <h2>What to buy by age</h2>
           <p class="sub"><strong>Tee-ball / 6U:</strong> Franklin Youth Flex, about $13 &mdash; the cheapest known-brand first glove; &ldquo;good enough and inexpensive&rdquo; is the right call at this age. <strong>8U/10U:</strong> Grow to Pro for most players; Glyde if unisex gloves feel baggy through the fingers. <strong>12U:</strong> Glyde or Finch youth for most; Ghost Ethos youth once she plays travel. <strong>14U/high school:</strong> Ghost Ethos or CFX Pro for everyday hitters, Fundamental 2.0 for value, Finch if she feels sting on mishits. <strong>Backup pair:</strong> keep a cheap second pair in the bag for when the main set is in the wash &mdash; the HANDLANDY pair (about $12) or a Franklin Flex costs less than a tournament lunch. <strong>Making a pair last:</strong> air-dry after every game and never bake them on a heater, in a hot car, or in a dryer &mdash; heat stiffens the palm faster than swings do. Synthetic palms can usually be hand-washed and air-dried per the label.</p>
+        </section>
+      </section>"""
+
+HELMETS = [
+    dict(name="Easton ALPHA Fastpitch Batting Helmet with Facemask",
+         sizes="M/L (6 5/8\u20137 1/4); T-Ball/Small sold separately",
+         price="~$44", tag="Best overall",
+         best="Most fastpitch players, 12U through high school, who want one helmet that just works.",
+         amazon="https://www.amazon.com/dp/B089ND6JHJ?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+    dict(name="Rawlings COOLFLO Highlighter Helmet with Face Guard",
+         sizes="One size fits most (6 1/2\u20137 1/2)",
+         price="~$30", tag="Best value",
+         best="Families who want a proven helmet and face guard without overspending \u2014 10U through high school.",
+         amazon="https://www.amazon.com/dp/B0BDGCF3QK?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+    dict(name="Easton ALPHA Fastpitch Helmet with Facemask (T-Ball/Small)",
+         sizes="T-Ball/Small (6 1/4\u20136 7/8)",
+         price="~$40", tag="Best for little kids",
+         best="Tee-ball and 6U to 8U players whose heads do not fit a standard youth helmet yet.",
+         amazon="https://www.amazon.com/dp/B089ND6JHJ?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+    dict(name="Rawlings MACH Hi-Viz Fastpitch Batting Helmet (Junior)",
+         sizes="Junior (6 3/8\u20137 1/8); Senior sold separately",
+         price="~$85", tag="Premium pick",
+         best="Competitive travel and high school players who want the best-fitting shell and bat 300 times a year.",
+         amazon="https://www.amazon.com/dp/B0CJ9ZH9F3?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+]
+
+# Purchase-link pattern (baseball directory, Dec 1, 2026): Quick Picks table,
+# navy buy button with the price inside, award tag, 2 reason bullets, one
+# honest "Keep in mind", a "Bottom line" — all drawn from the research above.
+# Prices checked Dec 4, 2026; the Friday link-refresh moves dates forward
+# only after re-checking. Sources: Mavtrax's fastpitch helmet guide (updated
+# Sep 29, 2026), Direct Sports' 2027 batting helmet buying guide, Rawlings'
+# own listing for the MACH Hi-Viz ($84.99), and Dec 2, 2026 price checks.
+_HELMET_PATTERN = {
+    "Easton ALPHA Fastpitch Batting Helmet with Facemask": dict(
+        qp="Most players",
+        bullets=["Helmet and matched facemask in one box \u2014 no aftermarket cage to bolt on, so nothing rattles or sits crooked",
+                 "Comfortable, vented shell; the mask mounts cleanly and stays aligned"],
+        keep="Sizing is specific \u2014 measure her head and match the chart. The M/L here fits most 12U through high school heads; smaller players need the T-Ball/Small below.",
+        bottom="The helmet most fastpitch parents end up buying.",
+        btn_price="~$44",
+        pricenote="About $44 on Amazon (Mavtrax, Sep 29, 2026). Prices vary by size and color \u2014 some colors list lower; check the listing."),
+    "Rawlings COOLFLO Highlighter Helmet with Face Guard": dict(
+        qp="Best value",
+        bullets=["Face guard included \u2014 plate-ready out of the box, no second purchase",
+                 "COOLFLO venting and a comfortable fit; one size covers most players, 6 1/2 to 7 1/2"],
+        keep="One-size shells fit less precisely than sized shells, and the mask hardware can need occasional tightening.",
+        bottom="The cheapest league-ready helmet and face guard on this page.",
+        btn_price="~$30",
+        pricenote="About $30 on Amazon (Mavtrax, Sep 29, 2026); $30.16 in a Dec 2, 2026 check. The Matte White colorway is the cheapest; other colors cost more for the same shell and guard."),
+    "Easton ALPHA Fastpitch Helmet with Facemask (T-Ball/Small)": dict(
+        qp="Youngest players",
+        bullets=["Proper small-shell fit for tee-ball and 6U to 8U heads \u2014 an oversized helmet that rocks around does a fraction of its job",
+                 "Matched helmet and mask, light for first-timers"],
+        keep="Outgrown in a season or two \u2014 when the shell no longer sits level one finger above her eyebrows, move up to the Medium/Large ALPHA or the COOLFLO.",
+        bottom="The right first helmet for the smallest players.",
+        btn_price="~$40",
+        pricenote="About $40 on Amazon (Mavtrax, Sep 29, 2026); $39.97 in a Dec 2, 2026 check. Same listing as the M/L ALPHA above \u2014 pick the T-Ball/Small size on the listing."),
+    "Rawlings MACH Hi-Viz Fastpitch Batting Helmet (Junior)": dict(
+        qp="Premium fit",
+        bullets=["Rawlings' premium line \u2014 Hi-Viz stainless cage with a 30% larger viewing window than traditional helmet-and-mask combos (Rawlings)",
+                 "Sized junior shell (6 3/8 to 7 1/8) for a precise fit, with 360 Heat Exchange venting"],
+        keep="The most expensive helmet here \u2014 for a rec player, the COOLFLO does the job. Junior shell only in this listing; bigger heads need the Senior.",
+        bottom="The best-fitting shell on this page \u2014 worth it for a travel player who bats 300 times a year.",
+        btn_price="~$85",
+        pricenote="$84.99 at Rawlings (checked Dec 4, 2026); about $85 on Amazon (Mavtrax, Sep 29, 2026)."),
+}
+
+def best_helmets_body():
+    cards = ""
+    rows = ""
+    for g in HELMETS:
+        p = _HELMET_PATTERN[g["name"]]
+        if "amazon" in g and g.get("btn_label") == "Check Price on Amazon":
+            btn_url = g["amazon"]
+        else:
+            btn_url = g["link"]
+        rows += f"""            <tr><td>{p["qp"]}</td><td>{g["name"]}</td><td><a href="{btn_url}" target="_blank" rel="noopener sponsored">{p["btn_price"]}</a></td></tr>
+"""
+        bullets = "".join(f"            <li>{x}</li>\n" for x in p["bullets"])
+        cards += f"""<article class="card pick">
+          <div><span class="tag red">{g["tag"]}</span></div>
+          <h3>{g["name"]}</h3>
+          <p class="meta">Best for: {g["best"]}</p>
+          <p class="note">Sizes: {g["sizes"]}</p>
+          <ul class="why">
+{bullets}          </ul>
+          <p class="keep"><strong>Keep in mind:</strong> {p["keep"]}</p>
+          <p class="bottomline"><strong>Bottom line:</strong> {p["bottom"]}</p>
+          <a class="buybtn" href="{btn_url}" target="_blank" rel="noopener sponsored">{g["btn_label"]} &mdash; <span class="pr">{p["btn_price"]}</span></a>
+          <p class="pricenote">{p["pricenote"]}</p>
+        </article>
+"""
+    return f"""<section class="page active" data-page="best-helmets">
+        <div class="crumb">Gear guides</div>
+        <h1 class="pagetitle">Best Fastpitch Softball Helmet (2026&ndash;27)</h1>
+        <p class="lede">Four fastpitch batting helmets with the face guard included, from about $30 to $85. Every helmet here ships with the guard attached, so none of them needs a second purchase to be plate-legal. Prices checked Dec 4, 2026 &mdash; they move, so check the link before you buy.</p>
+        <p style="font-size:.9rem; margin-bottom:12px;">Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>. If your daughter catches too, that is a different helmet entirely &mdash; see the <a href="best-catcher.html">catcher&rsquo;s gear guide</a>.</p>
+        <h2>Quick picks</h2>
+        <table class="costs">
+          <thead><tr><th>Best for</th><th>Product</th><th>Price</th></tr></thead>
+          <tbody>
+{rows}          </tbody>
+        </table>
+        <div style="height:16px"></div>
+        <div class="grid">
+{cards}        </div>
+        <section class="block">
+          <h2>Does fastpitch require a helmet with a face mask?</h2>
+          <p class="sub">Yes, at nearly every youth and high school level: fastpitch leagues require batters and base runners to wear a batting helmet with a face guard. A hitter has a fraction of a second to react to an inside rise ball, and a runner can take a throw to the face. The specifics vary by sanctioning body (USA Softball, USSSA, NSA, and NFHS for high school) and change over time, so confirm your league&rsquo;s current rulebook &mdash; but plan on needing the guard. Buy the helmet with the face guard included, as every pick above has: a matched guard mounts cleanly and keeps the certification intact, while an unapproved aftermarket cage can void it. The helmet and face guard are certified as a combination, so look for the NOCSAE mark on the helmet.</p>
+        </section>
+        <section class="block">
+          <h2>How to size a fastpitch helmet</h2>
+          <p class="sub">Measure head circumference with a tape just above the ears, then match it to the brand&rsquo;s own size chart on the listing &mdash; hat sizes below are the usual translation, and the tape measure decides. The shell should sit level, one finger above the eyebrows, and not rock when she shakes her head.</p>
+          <table class="costs"><thead><tr><th>Hat size</th><th>Usual age lane</th><th>Picks on this page</th></tr></thead><tbody>
+          <tr><td>6 1/4&ndash;6 7/8</td><td class="amt">Tee-ball, 6U&ndash;8U</td><td class="amt">Easton ALPHA T-Ball/Small (about $40).</td></tr>
+          <tr><td>6 3/8&ndash;7 1/8</td><td class="amt">8U&ndash;14U</td><td class="amt">Rawlings MACH Hi-Viz Junior (about $85); COOLFLO Highlighter covers this range too.</td></tr>
+          <tr><td>6 1/2&ndash;7 1/2</td><td class="amt">10U through high school</td><td class="amt">Rawlings COOLFLO Highlighter, one size (about $30).</td></tr>
+          <tr><td>6 5/8&ndash;7 1/4</td><td class="amt">12U through high school</td><td class="amt">Easton ALPHA M/L (about $44).</td></tr>
+          <tr><td>7&ndash;7 5/8</td><td class="amt">High school and adult</td><td class="amt">Easton Z50 with softball mask (about $70) &mdash; see below.</td></tr>
+          </tbody></table>
+          <p class="note" style="margin-top:10px;">Size ranges from the manufacturers&rsquo; listings via Mavtrax&rsquo;s fastpitch helmet guide (updated Sep 29, 2026) and Direct Sports&rsquo; 2027 buying guide. The measuring method &mdash; tape above the ears, shell level one finger above the eyebrows &mdash; is from Mavtrax.</p>
+        </section>
+        <section class="block">
+          <h2>How it should fit</h2>
+          <p class="sub">Snug all around with no rocking, the shell level and one finger above the eyebrows. The chin should sit inside the bottom of the cage, and the bars should not touch her nose or cheeks when she swings. A ponytail channel helps if she wears her hair up. Helmets are impact gear: replace after any significant hit, a crack, crushed padding, or a bent cage &mdash; even if it still looks fine from the outside.</p>
+        </section>
+        <section class="block">
+          <h2>What to buy by age</h2>
+          <p class="sub"><strong>Tee-ball / 6U&ndash;8U:</strong> Easton ALPHA T-Ball/Small, about $40 &mdash; the smallest proper fit with a matched cage. <strong>8U/10U:</strong> Rawlings COOLFLO Highlighter, about $30 &mdash; the cheapest league-ready helmet and guard, and the one most rec dugouts already own. <strong>12U:</strong> Easton ALPHA M/L, about $44, for most players; the MACH Hi-Viz Junior if she plays travel and wants the sized fit. <strong>14U/high school:</strong> ALPHA M/L or MACH Hi-Viz Junior for most heads; bigger heads (7 to 7 5/8) need the Easton Z50 with softball mask, about $70. <strong>Also worth a look:</strong> the Easton Ghost with mask (about $80, Direct Sports&rsquo; fastpitch pick) and the Mizuno F6 (about $70, a fastpitch-first shell) and the Champro HX Rise Pro (about $60, two-tone team colors) &mdash; all with the face guard attached; we have not verified their current listings yet, so they are named here without a buy link. <strong>Team orders:</strong> the Champro HX Rise Pro is the one travel programs order in bulk for matching colors.</p>
         </section>
       </section>"""
 
