@@ -11,7 +11,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://hoosier-softball-diamond-directory.vercel.app"
 SITE = "Hoosier Softball Diamond Directory"
 EMAIL = "hoosierdiamonddirectory@gmail.com"
-TODAY = "2026-12-03"
+TODAY = "2026-12-04"
 
 def read(p):
     with open(p, encoding="utf-8") as f:
@@ -60,7 +60,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
-         "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "glove-sizing.html", "packing-list.html", "articles.html",
+         "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "glove-sizing.html", "packing-list.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "contact.html"}
 
 def header(current):
@@ -460,6 +460,10 @@ PAGES = [
      "title": "Best Fastpitch Catcher's Gear (2026\u201327) | Hoosier Softball Diamond Directory",
      "blurb": "The best fastpitch catcher's gear sets by age: Jen Schro, Mizuno Samurai, Rawlings Velo, and first sets under $200.",
      "keys": "catchers gear catcher's gear helmet chest protector leg guards"},
+    {"id": "best-batting-gloves", "url": "best-batting-gloves.html", "label": "Batting Gloves",
+     "title": "Best Fastpitch Batting Gloves (2026\u201327) | Hoosier Softball Diamond Directory",
+     "blurb": "The best fastpitch batting gloves by age: Grow to Pro, Glyde, Ghost Ethos, CFX Pro, Finch, and Fundamental 2.0 \u2014 plus how to size them.",
+     "keys": "batting gloves fastpitch batting gloves girls youth softball glove sizing"},
     {"id": "bat-sizing", "url": "bat-sizing.html", "label": "Bat Sizing",
      "title": "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
      "blurb": "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
@@ -725,6 +729,10 @@ def main():
          "Best Fastpitch Catcher's Gear (2026\u201327) | Hoosier Softball Diamond Directory",
          "The best fastpitch catcher's gear sets by age: Jen Schro, Mizuno Samurai, Rawlings Velo, and first sets under $200.",
          best_catcher_body())
+    page("best-batting-gloves.html",
+         "Best Fastpitch Batting Gloves (2026\u201327) | Hoosier Softball Diamond Directory",
+         "The best fastpitch batting gloves by age: Grow to Pro, Glyde, Ghost Ethos, CFX Pro, Finch, and Fundamental 2.0 \u2014 plus how to size them.",
+         best_batting_gloves_body())
     page("bat-sizing.html",
          "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
          "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
@@ -751,7 +759,7 @@ def main():
     urls = ["index.html", "tournaments.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "cages.html",
-            "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
+            "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -1704,6 +1712,109 @@ _CATCHER_PATTERN = {
         pricenote="List $169.99; sale prices $131&ndash;$138 in late-November checks. Price checked Dec 3, 2026."),
 }
 
+# --- gear pages: batting gloves ----------------------------------------------
+# Source: research Dec 4, 2026 — Mavtrax's softball batting glove guide
+# (updated Oct 28, 2026) for the Amazon-priced picks; SPC Sports and Dick's
+# product pages for the retailer-priced picks; Custom Batting Gloves
+# (checked Nov 15, 2026) and easytopten (Dec 2, 2026) as corroboration.
+# Amazon refused AI-agent access Dec 4, so Amazon prices are the guide's
+# "about" prices, stated as such — never a live Amazon price. ASINs verified
+# against the product name before linking.
+BATTING_GLOVES = [
+    dict(name="Franklin Youth Grow to Pro Batting Gloves",
+         sizes="Youth XXS\u2013XL",
+         price="About $20", tag="Best overall youth",
+         best="Most 6U to 12U players, especially anyone between sizes or growing fast.",
+         amazon="https://www.amazon.com/dp/B0CP6HYN4X?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+    dict(name="Under Armour Glyde Softball Batting Gloves",
+         sizes="Girls' youth S\u2013L; women's S\u2013L",
+         price="$24.95", tag="Best girls' fit",
+         best="8U to 14U girls who want a glove cut for their hands, not a scaled-down adult glove.",
+         link="https://spcsports.com/products/under-armour-glyde-womens-softball-batting-gloves-1385425?variant=43079108493354",
+         btn_label="Check Price at SPC Sports"),
+    dict(name="Easton Ghost Ethos Fastpitch Batting Gloves",
+         sizes="Youth S\u2013XL; women's S\u2013XL",
+         price="$39.95", tag="Best premium fastpitch",
+         best="High school and committed travel players who hit every day \u2014 and gift buyers.",
+         link="https://spcsports.com/collections/spc-sports-fastpitch-gloves/products/easton-ghost-softball-batting-gloves-sherbet-rocket-pop-pink-lemonade",
+         btn_label="Check Price at SPC Sports"),
+    dict(name="Franklin CFX Pro Batting Gloves",
+         sizes="Youth S\u2013XL; adult S\u2013XXL",
+         price="$39.99", tag="Best travel pick",
+         best="12U through high school players stepping up from a youth glove \u2014 Franklin's top glove.",
+         link="https://www.dickssportinggoods.com/p/franklin-adult-cfx-pro-series-batting-gloves-15framcfxprnvrsrybtg/15framcfxprnvrsrybtg?categoryId=2993053&color=Pearl",
+         btn_label="Check Price at Dick's"),
+    dict(name="Mizuno Finch Women's Padded Softball Batting Glove",
+         sizes="Women's XS\u2013L; youth version too",
+         price="About $25", tag="Best padded",
+         best="Players who feel sting on mishits, especially in early-season cold.",
+         amazon="https://www.amazon.com/dp/B0GFPT7CR9?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+    dict(name="Easton Fundamental 2.0 Fastpitch Batting Gloves (Women's)",
+         sizes="Women's S\u2013L; youth girls' S\u2013L",
+         price="About $26", tag="Best value fastpitch",
+         best="High school and adult players who want a fastpitch glove without paying premium.",
+         amazon="https://www.amazon.com/dp/B0FMV8KYCN?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+]
+
+# Purchase-link pattern (baseball directory, Dec 1, 2026): Quick Picks table,
+# navy buy button with the price inside, award tag, 2 reason bullets, one
+# honest "Keep in mind", a "Bottom line" — all drawn from the research above.
+# Prices checked Dec 4, 2026; the Friday link-refresh moves dates forward
+# only after re-checking.
+_BATTING_GLOVE_PATTERN = {
+    "Franklin Youth Grow to Pro Batting Gloves": dict(
+        qp="Most youth players",
+        bullets=["Flexible \u201cgrow zone\u201d at the base of the palm keeps working as her hands grow \u2014 one pair can cover more than one season",
+                 "Grippy palm and a hook closure a young player can work herself"],
+        keep="A forgiving fit feels less precise than an exact size \u2014 if she is between sizes and wants a snug game-day feel, size down or try the Glyde.",
+        bottom="The safe default first pair \u2014 buy it and stop shopping.",
+        btn_price="About $20",
+        pricenote="About $20 on Amazon (Mavtrax's softball batting glove guide, updated Oct 28, 2026). Prices vary by size and color \u2014 check the listing."),
+    "Under Armour Glyde Softball Batting Gloves": dict(
+        qp="Girls who hate baggy gloves",
+        bullets=["Cut for girls' hands \u2014 snug through the fingers and palm without bunching, where unisex youth gloves go baggy",
+                 "HeatGear fabric with 4-way stretch and a perforated, breathable back"],
+        keep="She will outgrow it like any youth glove \u2014 and the women's version at SPC runs $24.95, while the youth version is about $18 on Amazon.",
+        bottom="The best-fitting youth glove for girls \u2014 worth it if unisex gloves have felt baggy.",
+        btn_price="$24.95",
+        pricenote="Price checked Dec 4, 2026 at SPC Sports (women's sizes). The youth (girls') version is about $18 on Amazon (Mavtrax, Oct 28, 2026)."),
+    "Easton Ghost Ethos Fastpitch Batting Gloves": dict(
+        qp="Travel and high school hitters",
+        bullets=["One-piece tackified goatskin leather palm \u2014 the grippiest palm on this page",
+                 "Female-specific fit in youth and women's sizes, with an extended neoprene cuff that wraps up the thumb"],
+        keep="The most expensive pair here \u2014 and the bright colorways (Sherbet, Rocket Pop, Pink Lemonade) sell out and rotate; the OG version lists at $44.99.",
+        bottom="The premium fastpitch glove \u2014 the one serious travel players ask for by name.",
+        btn_price="$39.95",
+        pricenote="Price checked Dec 4, 2026 at SPC Sports (Sherbet / Rocket Pop / Pink Lemonade). OG version $44.99 at Easton and Smash It Sports."),
+    "Franklin CFX Pro Batting Gloves": dict(
+        qp="Travel players stepping up",
+        bullets=["Seamless one-piece Digital Cabretta leather palm \u2014 no stitched ridge between hand and bat",
+                 "Tri-Curve shaping and Tectonic Fit inserts keep the glove flexible without bulk"],
+        keep="This is the baseball-cut CFX Pro \u2014 the women's fastpitch-cut version (CFX FP) is the same glove shaped for girls' and women's hands, about $31\u2013$35 on Amazon.",
+        bottom="Franklin's top glove at a mid-premium price \u2014 the natural next pair after a youth glove.",
+        btn_price="$39.99",
+        pricenote="Price checked Dec 4, 2026 at Dick's Sporting Goods. CFX FP (fastpitch cut) about $31 on Amazon (Mavtrax, Oct 28, 2026)."),
+    "Mizuno Finch Women's Padded Softball Batting Glove": dict(
+        qp="Players who feel the sting",
+        bullets=["Padded ShockPalm under the heel of the hand soaks up vibration from mishits and cold-weather stingers",
+                 "Nonslip synthetic palm, FlexMesh back, and a QuikAdjust wrist strap"],
+        keep="Padding adds a little bulk and dulls bat feel \u2014 hitters who read feedback through their hands may prefer the unpadded Ethos or CFX.",
+        bottom="The padded pick \u2014 buy it if mishits make her flinch.",
+        btn_price="About $25",
+        pricenote="About $25 on Amazon (Mavtrax, Oct 28, 2026); $25.49 in a Dec 2, 2026 check. Prices vary by size and color \u2014 check the listing."),
+    "Easton Fundamental 2.0 Fastpitch Batting Gloves (Women's)": dict(
+        qp="High school value",
+        bullets=["One-piece embossed synthetic palm \u2014 light, flexible, and a direct feel on the bat",
+                 "Fastpitch cut in women's and youth girls' sizes, with a soft neoprene cuff for wrist support"],
+        keep="Synthetic, not leather \u2014 a different feel from the leather gloves above, and no palm padding, so vibration-sensitive hitters should look at the Finch.",
+        bottom="A real fastpitch glove from a major brand for about the price of a youth glove.",
+        btn_price="About $26",
+        pricenote="About $26 on Amazon (Mavtrax, Oct 28, 2026); $27.99 at Easton (checked Nov 15, 2026). Prices vary by size and color \u2014 check the listing."),
+}
+
 def best_glove_body():
     cards = ""
     rows = ""
@@ -1814,6 +1925,67 @@ def best_catcher_body():
         <section class="block">
           <h2>What to buy by age</h2>
           <p class="sub"><strong>8U/10U:</strong> All-Star Future Star (ages 6&ndash;9) for the smallest, Black Magic 3.0 Large (ages 9&ndash;12) for most 10U &mdash; or the Champro Optimus Pro Fastpitch Kit, ages 9&ndash;12, about $206 on Amazon, which Mavtrax rates its #1 pick for 10U. <strong>12U:</strong> Jen Schro Fundamental in Small; tall 12s go Medium. <strong>14U:</strong> Fundamental in Medium, or The Very Best in Medium if she catches every inning. <strong>High school:</strong> The Very Best in Large or the Mizuno Samurai Women&rsquo;s set &mdash; and check the label: NFHS has required a NOCSAE-certified chest protector since 2025, so confirm the mark is on the protector before buying for school ball. <strong>The mitt is separate:</strong> most 10U&ndash;12U fastpitch catchers use a 31.5&ndash;32.5&Prime; mitt; 14U and up go 33&ndash;34&Prime;. Budget about $70&ndash;$150 for it.</p>
+        </section>
+      </section>"""
+
+def best_batting_gloves_body():
+    cards = ""
+    rows = ""
+    for g in BATTING_GLOVES:
+        p = _BATTING_GLOVE_PATTERN[g["name"]]
+        if "amazon" in g and g.get("btn_label") == "Check Price on Amazon":
+            btn_url = g["amazon"]
+        else:
+            btn_url = g["link"]
+        rows += f"""            <tr><td>{p["qp"]}</td><td>{g["name"]}</td><td><a href="{btn_url}" target="_blank" rel="noopener sponsored">{p["btn_price"]}</a></td></tr>
+"""
+        bullets = "".join(f"            <li>{x}</li>\n" for x in p["bullets"])
+        cards += f"""<article class="card pick">
+          <div><span class="tag red">{g["tag"]}</span></div>
+          <h3>{g["name"]}</h3>
+          <p class="meta">Best for: {g["best"]}</p>
+          <p class="note">Sizes: {g["sizes"]}</p>
+          <ul class="why">
+{bullets}          </ul>
+          <p class="keep"><strong>Keep in mind:</strong> {p["keep"]}</p>
+          <p class="bottomline"><strong>Bottom line:</strong> {p["bottom"]}</p>
+          <a class="buybtn" href="{btn_url}" target="_blank" rel="noopener sponsored">{g["btn_label"]} &mdash; <span class="pr">{p["btn_price"]}</span></a>
+          <p class="pricenote">{p["pricenote"]}</p>
+        </article>
+"""
+    return f"""<section class="page active" data-page="best-batting-gloves">
+        <div class="crumb">Gear guides</div>
+        <h1 class="pagetitle">Best Fastpitch Batting Gloves (2026&ndash;27)</h1>
+        <p class="lede">Six fastpitch batting gloves, from about $20 to $40. Batting gloves are not required &mdash; but they are the cheapest upgrade in the bag: grip on cold mornings and sweaty afternoons, fewer blisters, and a hitter who feels locked in. Prices checked Dec 4, 2026 &mdash; they move, so check the link before you buy.</p>
+        <p style="font-size:.9rem; margin-bottom:12px;">Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        <h2>Quick picks</h2>
+        <table class="costs">
+          <thead><tr><th>Best for</th><th>Product</th><th>Price</th></tr></thead>
+          <tbody>
+{rows}          </tbody>
+        </table>
+        <div style="height:16px"></div>
+        <div class="grid">
+{cards}        </div>
+        <section class="block">
+          <h2>How to size batting gloves</h2>
+          <p class="sub">Measure from the crease at the base of her palm to the tip of her middle finger, then match that length to the brand&rsquo;s own size chart on the listing. Some brands also use hand width (around the palm just below the knuckles). A youth Medium in one brand is not always a youth Medium in another &mdash; always check the chart on the specific listing.</p>
+          <table class="costs"><thead><tr><th>Age / division</th><th>Usual size lane</th><th>Picks on this page</th></tr></thead><tbody>
+          <tr><td>Tee-ball (ages 4&ndash;6)</td><td class="amt">Tee-ball or youth XS</td><td class="amt">Franklin Youth Flex (about $13) &mdash; the cheapest known-brand first glove.</td></tr>
+          <tr><td>8U&ndash;10U (ages 7&ndash;10)</td><td class="amt">Youth S&ndash;M</td><td class="amt">Grow to Pro, Glyde.</td></tr>
+          <tr><td>10U&ndash;14U (ages 9&ndash;14)</td><td class="amt">Youth M&ndash;XL</td><td class="amt">Glyde, Finch youth, Ghost Ethos youth.</td></tr>
+          <tr><td>High school and adult</td><td class="amt">Women&rsquo;s S&ndash;L</td><td class="amt">CFX Pro, Fundamental 2.0, Finch, Ghost Ethos.</td></tr>
+          </tbody></table>
+          <p class="note" style="margin-top:10px;">Size lanes and the measuring method from Mavtrax&rsquo;s softball batting glove guide (updated Oct 28, 2026). The age lanes are a starting point only &mdash; hands grow on their own schedule; the tape measure and the brand chart decide.</p>
+        </section>
+        <section class="block">
+          <h2>How they should fit</h2>
+          <p class="sub">Snug everywhere, with no empty space at the fingertips, and a closure that pulls firm without cutting in. Have her put them on and grip a bat: the palm should not bunch or fold, and the fingertips should reach the end of the glove fingers. A glove that is too big bunches in the palm and hurts grip, which defeats the point. One that is slightly snug breaks in and stays put. Between sizes, go snug for grip &mdash; or pick a forgiving fit like the Grow to Pro.</p>
+          <p class="sub"><strong>Fastpitch-cut vs unisex:</strong> fastpitch gloves are cut narrower through the palm and fingers for girls&rsquo; and women&rsquo;s hands; unisex baseball gloves are cut wider. A girl in a boys&rsquo; or unisex glove often gets the length right and ends up with a baggy palm, or gets the palm right and finds the fingers too long. Young players with small hands often fit unisex youth gloves fine (the Grow to Pro is unisex); from about 12U up, a fastpitch cut usually fits noticeably better. <strong>Leather vs synthetic:</strong> leather palms grip better and last longer but cost more; synthetic palms are cheaper and easier to wash &mdash; usually the better trade for a fast-growing young player. Spend up on leather when she is older, hits every day, or is hard on gear.</p>
+        </section>
+        <section class="block">
+          <h2>What to buy by age</h2>
+          <p class="sub"><strong>Tee-ball / 6U:</strong> Franklin Youth Flex, about $13 &mdash; the cheapest known-brand first glove; &ldquo;good enough and inexpensive&rdquo; is the right call at this age. <strong>8U/10U:</strong> Grow to Pro for most players; Glyde if unisex gloves feel baggy through the fingers. <strong>12U:</strong> Glyde or Finch youth for most; Ghost Ethos youth once she plays travel. <strong>14U/high school:</strong> Ghost Ethos or CFX Pro for everyday hitters, Fundamental 2.0 for value, Finch if she feels sting on mishits. <strong>Backup pair:</strong> keep a cheap second pair in the bag for when the main set is in the wash &mdash; the HANDLANDY pair (about $12) or a Franklin Flex costs less than a tournament lunch. <strong>Making a pair last:</strong> air-dry after every game and never bake them on a heater, in a hot car, or in a dryer &mdash; heat stiffens the palm faster than swings do. Synthetic palms can usually be hand-washed and air-dried per the label.</p>
         </section>
       </section>"""
 
