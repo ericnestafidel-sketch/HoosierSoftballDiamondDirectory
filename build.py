@@ -60,7 +60,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
-         "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "glove-sizing.html", "packing-list.html", "articles.html",
+         "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "contact.html"}
 
 def header(current):
@@ -468,6 +468,10 @@ PAGES = [
      "title": "Best Fastpitch Softball Helmet (2026\u201327) | Hoosier Softball Diamond Directory",
      "blurb": "The best fastpitch softball batting helmets with face guards by age: Easton ALPHA, Rawlings COOLFLO Highlighter, and Rawlings MACH Hi-Viz \u2014 plus how to size one.",
      "keys": "helmet fastpitch helmet batting helmet face mask face guard"},
+    {"id": "best-practice-softballs", "url": "best-practice-softballs.html", "label": "Practice Softballs",
+     "title": "Best Practice Softballs (2026\u201327) | Hoosier Softball Diamond Directory",
+     "blurb": "The best practice softballs by job: bucket-filling dozens, game-spec Dream Seam, 11-inch for 10U, and machine balls \u2014 prices and picks for Indiana fastpitch teams.",
+     "keys": "practice softballs fastpitch practice balls practice softball dozen"},
     {"id": "bat-sizing", "url": "bat-sizing.html", "label": "Bat Sizing",
      "title": "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
      "blurb": "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
@@ -741,6 +745,10 @@ def main():
          "Best Fastpitch Softball Helmet (2026\u201327) | Hoosier Softball Diamond Directory",
          "The best fastpitch softball batting helmets with face guards by age: Easton ALPHA, Rawlings COOLFLO Highlighter, and Rawlings MACH Hi-Viz \u2014 plus how to size one.",
          best_helmets_body())
+    page("best-practice-softballs.html",
+         "Best Practice Softballs (2026\u201327) | Hoosier Softball Diamond Directory",
+         "The best practice softballs by job: bucket-filling dozens, game-spec Dream Seam, 11-inch for 10U, and machine balls \u2014 prices and picks for Indiana fastpitch teams.",
+         best_practice_softballs_body())
     page("bat-sizing.html",
          "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
          "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
@@ -767,7 +775,7 @@ def main():
     urls = ["index.html", "tournaments.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "cages.html",
-            "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
+            "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -2128,6 +2136,184 @@ def best_helmets_body():
         <section class="block">
           <h2>What to buy by age</h2>
           <p class="sub"><strong>Tee-ball / 6U&ndash;8U:</strong> Easton ALPHA T-Ball/Small, about $40 &mdash; the smallest proper fit with a matched cage. <strong>8U/10U:</strong> Rawlings COOLFLO Highlighter, about $30 &mdash; the cheapest league-ready helmet and guard, and the one most rec dugouts already own. <strong>12U:</strong> Easton ALPHA M/L, about $44, for most players; the MACH Hi-Viz Junior if she plays travel and wants the sized fit. <strong>14U/high school:</strong> ALPHA M/L or MACH Hi-Viz Junior for most heads; bigger heads (7 to 7 5/8) need the Easton Z50 with softball mask, about $70. <strong>Also worth a look:</strong> the Easton Ghost with mask (about $80, Direct Sports&rsquo; fastpitch pick) and the Mizuno F6 (about $70, a fastpitch-first shell) and the Champro HX Rise Pro (about $60, two-tone team colors) &mdash; all with the face guard attached; we have not verified their current listings yet, so they are named here without a buy link. <strong>Team orders:</strong> the Champro HX Rise Pro is the one travel programs order in bulk for matching colors.</p>
+        </section>
+      </section>"""
+
+PRACTICE_SOFTBALLS = [
+    dict(name="Champro 12\" Recreational Fastpitch Softballs, Durahide Cover (12 Pack)",
+         sizes="12-inch, Durahide cover, dozen",
+         price="~$74", tag="Best value (dozen)",
+         best="Most teams, 12U and up, who need to fill a practice bucket without overpaying.",
+         amazon="https://www.amazon.com/dp/B01HQIVXZE?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+    dict(name="Rawlings Official Dream Seam 12\" Fastpitch Softballs (Synthetic, 12 Count)",
+         sizes="12-inch, synthetic cover, USA Softball (ASA), dozen",
+         price="~$100", tag="Game-spec practice",
+         best="Travel and high school teams that want practice reps with a real game ball.",
+         amazon="https://www.amazon.com/dp/B0FKK19VTT?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+    dict(name="Rawlings Official USA Pro Leather Dream Seam 12\" Softballs (12 Count)",
+         sizes="12-inch, pro leather cover, USA Softball (ASA), dozen",
+         price="~$82", tag="Best leather feel",
+         best="Pitchers, catchers, and teams that want practice to feel exactly like games.",
+         amazon="https://www.amazon.com/dp/B0FQKW3D4L?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+    dict(name="Champion Sports 12\" Syntex Softballs (Poly Core, NFHS, Pack of 12)",
+         sizes="12-inch, synthetic cover, poly core, dozen",
+         price="~$71", tag="Wet-weather pick",
+         best="School and rec programs that practice outdoors in any weather.",
+         amazon="https://www.amazon.com/dp/B002MI8LYU?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+    dict(name="Champion Sports 11\" Synthetic Softballs (Cork Core, Pack of 12)",
+         sizes="11-inch, synthetic cover, cork core, dozen",
+         price="~$44", tag="Best for 10U",
+         best="10U and younger teams and players who practice at home.",
+         amazon="https://www.amazon.com/dp/B002MI8LYU?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+    dict(name="Franklin Sports Official 12\" Fastpitch Practice Softballs (4-Pack)",
+         sizes="12-inch, synthetic cover, cork core, 4 balls",
+         price="~$16", tag="Budget 4-pack",
+         best="Families playing catch at home and players who need a few balls, not a bucket.",
+         amazon="https://www.amazon.com/dp/B0BHFBJRGS?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+    dict(name="Baden Ballistic 12\" Leather Pitching Machine Softballs (Dozen)",
+         sizes="12-inch, leather cover, Kevlar seams, dozen",
+         price="~$76", tag="Pitching machines",
+         best="Teams and families running a pitching machine.",
+         amazon="https://www.amazon.com/dp/B00W9JSG7E?tag=hoosierdiamon-20",
+         btn_label="Check Price on Amazon"),
+]
+
+_PRACTICE_SOFTBALL_PATTERN = {
+    "Champro 12\" Recreational Fastpitch Softballs, Durahide Cover (12 Pack)": dict(
+        qp="Most teams",
+        bullets=["Full dozen at a fair price \u2014 about $6 a ball",
+                 "Durahide cover built for outdoor practice: BP, soft toss, tee work, and fielding"],
+        keep="Recreational grade, not a game ball \u2014 and not for pitching machines; the wheels chew up regular covers.",
+        bottom="The bucket-filler most Indiana teams should start with.",
+        btn_price="~$74",
+        pricenote="About $74 on Amazon (Mavtrax, Sep 29, 2026)."),
+    "Rawlings Official Dream Seam 12\" Fastpitch Softballs (Synthetic, 12 Count)": dict(
+        qp="Game-spec practice",
+        bullets=["The official fastpitch ball (C12RYSA) with a synthetic cover \u2014 practice feels like game day",
+                 "Synthetic cover holds up to damp grass better than leather, at about three quarters of the leather price"],
+        keep="Pricier than practice-grade balls, and too nice to beat up in a machine \u2014 keep it out of the wheels.",
+        bottom="The game-spec practice ball for travel and high school teams.",
+        btn_price="~$100",
+        pricenote="About $100 on Amazon (Mavtrax, Sep 29, 2026); $99.99 in ToolsNova\u2019s Dec 1, 2026 price check."),
+    "Rawlings Official USA Pro Leather Dream Seam 12\" Softballs (12 Count)": dict(
+        qp="Best leather feel",
+        bullets=["Genuine leather game-ball feel \u2014 the truest feel in the hand and off the bat (C12RYLA)",
+                 "USA Softball approved, .47 COR / 375 lb compression \u2014 doubles as game balls"],
+        keep="Leather hates moisture and machines \u2014 keep it dry and never run it through a pitching machine.",
+        bottom="The leather dozen for pitchers and live BP.",
+        btn_price="~$82",
+        pricenote="About $82 on Amazon (Mavtrax, Sep 29, 2026)."),
+    "Champion Sports 12\" Syntex Softballs (Poly Core, NFHS, Pack of 12)": dict(
+        qp="Wet fields",
+        bullets=["Synthetic cover and poly core, NFHS approved per the listing \u2014 built for outdoor practice in any weather",
+                 "The cover shrugs off damp grass, dew, and the rain delay that would swell a leather ball"],
+        keep="Synthetic never quite matches leather in the hand \u2014 the trade for weather-proofing \u2014 and it costs more than the Champro dozen.",
+        bottom="The wet-field dozen for school and rec programs.",
+        btn_price="~$71",
+        pricenote="About $71 on Amazon (Mavtrax, Sep 29, 2026). Choose the 12-inch Syntex (poly core) style on the listing."),
+    "Champion Sports 11\" Synthetic Softballs (Cork Core, Pack of 12)": dict(
+        qp="10U and younger",
+        bullets=["11-inch, the size 10U and younger actually play with \u2014 a 12-inch bucket does not help a 9-year-old learn to grip and throw",
+                 "Full dozen, synthetic cover, cork core, NFHS approved per the listing"],
+        keep="Wrong size once she reaches 12U \u2014 the 12-inch dozen above takes over.",
+        bottom="The right-size dozen for 10U and younger.",
+        btn_price="~$44",
+        pricenote="About $44 on Amazon (Mavtrax, Sep 29, 2026). Choose the 11-inch synthetic (cork core) style on the listing."),
+    "Franklin Sports Official 12\" Fastpitch Practice Softballs (4-Pack)": dict(
+        qp="Backyard catch",
+        bullets=["Four official-size-and-weight 12-inch balls for about $16 \u2014 the cheapest way into 12-inch fastpitch balls",
+                 "Cork core, synthetic cover, flat seams \u2014 good for catch and light tee work"],
+        keep="Only four balls \u2014 once she does real tee work, move to a dozen; four balls means walking to the net after every fourth swing.",
+        bottom="The right buy for backyard catch, not for a team bucket.",
+        btn_price="~$16",
+        pricenote="$16.23 in ToolsNova\u2019s Dec 1, 2026 price check; about $19 in Mavtrax\u2019s Sep 29, 2026 guide. Choose the 4-pack on the listing."),
+    "Baden Ballistic 12\" Leather Pitching Machine Softballs (Dozen)": dict(
+        qp="Pitching machines",
+        bullets=["12-inch leather machine ball with reinforced Kevlar seams \u2014 built to cycle through a machine far longer than a regular practice ball",
+                 "Consistent balls give consistent pitches, and it is cheaper than replacing torn practice balls"],
+        keep="The most expensive dozen here \u2014 overkill without a machine \u2014 and never run your game balls through a machine either.",
+        bottom="If you own a machine, buy balls made for it.",
+        btn_price="~$76",
+        pricenote="About $76 on Amazon (Mavtrax, Sep 29, 2026)."),
+}
+
+def best_practice_softballs_body():
+    cards = ""
+    rows = ""
+    for g in PRACTICE_SOFTBALLS:
+        p = _PRACTICE_SOFTBALL_PATTERN[g["name"]]
+        btn_url = g["amazon"]
+        rows += f"""            <tr><td>{p["qp"]}</td><td>{g["name"]}</td><td><a href="{btn_url}" target="_blank" rel="noopener sponsored">{p["btn_price"]}</a></td></tr>
+"""
+        bullets = "".join(f"            <li>{x}</li>\n" for x in p["bullets"])
+        cards += f"""<article class="card pick">
+          <div><span class="tag red">{g["tag"]}</span></div>
+          <h3>{g["name"]}</h3>
+          <p class="meta">Best for: {g["best"]}</p>
+          <p class="note">Sizes: {g["sizes"]}</p>
+          <ul class="why">
+{bullets}          </ul>
+          <p class="keep"><strong>Keep in mind:</strong> {p["keep"]}</p>
+          <p class="bottomline"><strong>Bottom line:</strong> {p["bottom"]}</p>
+          <a class="buybtn" href="{btn_url}" target="_blank" rel="noopener sponsored">{g["btn_label"]} &mdash; <span class="pr">{p["btn_price"]}</span></a>
+          <p class="pricenote">{p["pricenote"]}</p>
+        </article>
+"""
+    return f"""<section class="page active" data-page="best-practice-softballs">
+        <div class="crumb">Gear guides</div>
+        <h1 class="pagetitle">Best Practice Softballs (2026&ndash;27)</h1>
+        <p class="lede">Seven practice softballs, from a $16 four-pack for the backyard to a $100 game-spec dozen for travel teams. Match the ball to the job &mdash; buckets and BP, game-like reps, or machine work &mdash; and buy at least a dozen so practice never stops while someone chases balls. Prices checked Dec 5, 2026 &mdash; they move, so check the link before you buy.</p>
+        <p style="font-size:.9rem; margin-bottom:12px;">Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>. Prices are from Mavtrax&rsquo;s practice softballs guide (Sep 29, 2026) and ToolsNova&rsquo;s Dec 1, 2026 price check, as noted under each pick.</p>
+        <h2>Quick picks</h2>
+        <table class="costs">
+          <thead><tr><th>Best for</th><th>Product</th><th>Price</th></tr></thead>
+          <tbody>
+{rows}          </tbody>
+        </table>
+        <div style="height:16px"></div>
+        <div class="grid">
+{cards}        </div>
+        <section class="block">
+          <h2>What size softball by age: 11-inch vs 12-inch</h2>
+          <p class="sub">12U and up use a 12-inch fastpitch ball; 10U and younger usually use an 11-inch ball. The size step lets younger players grip, throw, and field a ball scaled to their hands. Divisions and local rules vary &mdash; some 6U and 8U programs use softer or smaller balls &mdash; so confirm with your league before you order a dozen.</p>
+          <table class="costs"><thead><tr><th>Age division</th><th>Typical ball</th><th>Our pick</th></tr></thead><tbody>
+          <tr><td>8U and younger</td><td class="amt">11&Prime;</td><td class="amt">Champion 11&Prime; dozen (about $44).</td></tr>
+          <tr><td>10U</td><td class="amt">11&Prime;</td><td class="amt">Champion 11&Prime; dozen (about $44).</td></tr>
+          <tr><td>12U and up</td><td class="amt">12&Prime;</td><td class="amt">Champro dozen (about $74) or Rawlings Dream Seam (about $82&ndash;$100).</td></tr>
+          <tr><td>High school and college</td><td class="amt">12&Prime;</td><td class="amt">Rawlings Dream Seam (about $82&ndash;$100) or Champion Syntex (about $71).</td></tr>
+          </tbody></table>
+          <p class="note" style="margin-top:10px;">Size chart from Mavtrax&rsquo;s softball sizes guide (rules checked Nov 30, 2026 against USA Softball and USSSA rulebooks).</p>
+        </section>
+        <section class="block">
+          <h2>Practice vs game vs pitching-machine balls</h2>
+          <p class="sub">Use practice balls for buckets and BP, save game balls for games, and use machine balls in a pitching machine. Practice balls are about durability and quantity. Game balls are the nicer, consistent balls you keep fresh. A machine needs balls built to survive its wheels. The most common expensive mistake is feeding leather game balls into a machine.</p>
+          <table class="costs"><thead><tr><th>Ball type</th><th>Use it for</th><th>Avoid</th></tr></thead><tbody>
+          <tr><td>Practice</td><td class="amt">Buckets, BP, soft toss, tee, fielding</td><td class="amt">Game day</td></tr>
+          <tr><td>Game</td><td class="amt">Games, live BP with pitchers</td><td class="amt">Pitching machines, wet storage</td></tr>
+          <tr><td>Machine</td><td class="amt">Pitching machines only</td><td class="amt">Everything else &mdash; it is built for wheels, not gloves</td></tr>
+          </tbody></table>
+        </section>
+        <section class="block">
+          <h2>How many practice softballs do you need?</h2>
+          <p class="sub">A dozen is the practical minimum for a team bucket. Two dozen across two buckets means BP and a fielding station can run at the same time. For a single player at home, a 4-pack covers catch and tee work; a dozen covers a full winter of cage sessions. Count on losing a few every season to fences, roofs, and the neighbor&rsquo;s yard &mdash; that is what the bucket is for.</p>
+        </section>
+        <section class="block">
+          <h2>Leather vs synthetic covers</h2>
+          <p class="sub">Leather feels best and costs most; synthetic covers shrug off wet grass; cheap practice balls are bucket ammo. Keep balls dry and indoors &mdash; a wet, swollen ball loses its shape. A synthetic dozen is the right call for a shed or a garage that is not climate-controlled; a leather dozen belongs in a dry bag, off the floor.</p>
+        </section>
+        <section class="block">
+          <h2>What do .47 COR and 375 compression mean?</h2>
+          <p class="sub">The numbers stamped on a 12-inch fastpitch game ball: .47 COR is the bounciness (coefficient of restitution) and 375 lb compression is how hard the ball is. A practice ball does not need the stamp &mdash; but matching it means practice feels like the game. If your league plays a .47/375 ball, the Rawlings Dream Seam dozen above is that ball.</p>
+        </section>
+        <section class="block">
+          <h2>What to buy by age</h2>
+          <p class="sub"><strong>8U/10U:</strong> Champion 11-inch dozen, about $44 &mdash; the right size for hands that are still growing. <strong>12U:</strong> Champro dozen, about $74, for most teams; the Dream Seam synthetic, about $100, once travel starts. <strong>14U/high school:</strong> Dream Seam synthetic or leather, about $82&ndash;$100, for game-like reps; Champion Syntex, about $71, for wet fields. <strong>Own a machine:</strong> Baden Ballistic, about $76, and nothing else goes through the wheels. <strong>Backyard only:</strong> Franklin 4-pack, about $16. Need a bucket to put them in? The <a href="packing-list.html">tournament packing list</a> covers what else goes in the bag, and the <a href="cages.html">cages page</a> has the winter training spots near you.</p>
         </section>
       </section>"""
 
