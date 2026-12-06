@@ -257,7 +257,7 @@ def home_script(pages):
     fmeta = {
         "cages": ("Cages", "Indianapolis to Evansville \u00b7 Updated Nov 2026"),
         "tournaments": ("Tournaments", "2027 fastpitch \u00b7 Updated Nov 2026"),
-        "bat-sizing": ("Sizing", "Ages 8\u201314 \u00b7 Updated Nov 2026"),
+        "bat-sizing": ("Sizing", "Ages 8\u201314 \u00b7 Updated Dec 2026"),
         "best-bat": ("Bats", "Fastpitch picks \u00b7 Updated Nov 2026"),
         "first-season": ("First Season", "Rec vs travel \u00b7 Updated Nov 2026"),
         "how": ("About", "How this site runs \u00b7 Updated Nov 2026"),
@@ -2512,6 +2512,10 @@ def bat_sizing_body():
           <div class="agecard"><span class="age">12U</span><span class="level">Ages 11&ndash;12</span><dl><div><dt>Length</dt><dd>29&ndash;31&Prime;</dd></div><div><dt>Drop</dt><dd>-10 to -11</dd></div></dl><p class="tip">Most play 30&Prime; at -11 or -12. 40-foot pitching distance, 12-inch ball.</p></div>
           <div class="agecard"><span class="age">14U</span><span class="level">Ages 13&ndash;14</span><dl><div><dt>Length</dt><dd>30&ndash;32&Prime;</dd></div><div><dt>Drop</dt><dd>-9 to -10</dd></div></dl><p class="tip">The transition years. 43-foot distance. Stronger hitters move toward -9; most stay -10.</p></div>
         </div>
+        <section class="block">
+          <h2>Buying for an 11U player?</h2>
+          <p class="sub">11U is the transition year: most players move from drop -11 to drop -10 during the season, and the right bat depends on whether she is ready for the heavier drop yet. Our <a href="best-bat-11u.html">best bat for 11U</a> guide has the six picks by drop &mdash; 29&Prime;&ndash;31&Prime;, -11 and -10 &mdash; and when to make the jump.</p>
+        </section>
         <section class="block">
           <h2>Length and drop at a glance</h2>
           <table class="costs"><thead><tr><th>Age / division</th><th>Typical height</th><th>Bat length</th><th>Drop</th></tr></thead><tbody>
