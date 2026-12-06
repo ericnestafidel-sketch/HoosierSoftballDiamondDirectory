@@ -39,8 +39,8 @@ Joined Nov 30, 2026 as Eric (all confirmed — group page button reads "Joined")
 - Original posts (max 1 per group per 15 days): share a genuinely useful page (e.g. new tournament list, sizing guide) — not a bare link drop.
 
 ## Last original post per group
-- Indiana Fastpitch Softball (8994647937): Dec 4, 2026 — Christmas gift guide, still pending admin approval as of Dec 5, 2026 ~10:00 AM check (post https://www.facebook.com/groups/8994647937/posts/10166113632717938 shows "Your post is pending")
-- Indiana Area Softball Events (1896057863965918): Dec 4, 2026 — Christmas gift guide, still pending admin approval as of Dec 5, 2026 ~10:00 AM check (pending-posts queue shows "Pending posts • 1"; post https://www.facebook.com/groups/1896057863965918/pending_posts/4626239907614353)
+- Indiana Fastpitch Softball (8994647937): Dec 4, 2026 — Christmas gift guide, DECLINED by admins (verified Dec 5, 2026 ~2:26 PM via browser as the Page: group's "Your content" shows Declined 1 post, Pending none; post https://www.facebook.com/groups/8994647937/posts/10166113632717938 now shows "This content isn't available"). Do NOT repost without Eric. Facebook says the declined post is editable until Dec 19, 2026.
+- Indiana Area Softball Events (1896057863965918): Dec 4, 2026 — Christmas gift guide, still pending admin approval as of Dec 5, 2026 ~9:36 PM browser check (Your content view as the Page shows Pending 1 post; CLI pending-posts command is server-side disabled, HTTP 403)
 - INDIANA FASTPITCH (713561649160530): — (skipped Dec 4, 2026 — group rules ban self-promotion/spam)
 - Indiana Softball Group (2060711887549772): — (skipped Dec 4, 2026 — group rules ban self-promotion/spam)
 - Indiana Fastpitch Softball (266651211815963): Dec 4, 2026 — Christmas gift guide, LIVE (approved; post https://www.facebook.com/groups/266651211815963/permalink/1625686492579088; re-verified live Dec 5, 2026 ~9:56 AM)
