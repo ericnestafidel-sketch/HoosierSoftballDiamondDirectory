@@ -11,7 +11,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://hoosier-softball-diamond-directory.vercel.app"
 SITE = "Hoosier Softball Diamond Directory"
 EMAIL = "hoosierdiamonddirectory@gmail.com"
-TODAY = "2026-12-04"
+TODAY = "2026-12-06"
 
 def read(p):
     with open(p, encoding="utf-8") as f:
@@ -60,7 +60,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
-         "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "articles.html",
+         "best-bat.html", "bat-sizing.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "contact.html"}
 
 def header(current):
@@ -452,6 +452,10 @@ PAGES = [
      "title": "Best Fastpitch Softball Bat (2026\u201327) | Hoosier Softball Diamond Directory",
      "blurb": "The best fastpitch softball bats by age: drop -10 and -11 picks, prices, and which bats to skip.",
      "keys": "best bat fastpitch"},
+    {"id": "best-bat-11u", "url": "best-bat-11u.html", "label": "None",
+     "title": "Best Fastpitch Bat for 11U (2026\u201327) | Hoosier Softball Diamond Directory",
+     "blurb": "The best fastpitch bats for 11U players, ages 10\u201311: drop -11 and -10 picks, 29\u201331 inch sizing, and when to make the jump to drop -10.",
+     "keys": "best bat 11u fastpitch bat 11 year old -11 -10"},
     {"id": "best-glove", "url": "best-glove.html", "label": "Best Gloves",
      "title": "Best Fastpitch Softball Glove (2026\u201327) | Hoosier Softball Diamond Directory",
      "blurb": "The best fastpitch softball gloves by age and position: Liberty Advanced, A2000, A1000, MVP Prime, Heart of the Hide, and a first glove under $50.",
@@ -729,6 +733,10 @@ def main():
          "Best Fastpitch Softball Bat (2026\u201327) | Hoosier Softball Diamond Directory",
          "The best fastpitch softball bats by age: drop -10 and -11 picks, prices, and which bats to skip.",
          best_bat_body())
+    page("best-bat-11u.html",
+         "Best Fastpitch Bat for 11U (2026\u201327) | Hoosier Softball Diamond Directory",
+         "The best fastpitch bats for 11U players, ages 10\u201311: drop -11 and -10 picks, 29\u201331 inch sizing, and when to make the jump to drop -10.",
+         best_bat_11u_body())
     page("best-glove.html",
          "Best Fastpitch Softball Glove (2026\u201327) | Hoosier Softball Diamond Directory",
          "The best fastpitch softball gloves by age and position: Liberty Advanced, A2000, A1000, MVP Prime, Heart of the Hide, and a first glove under $50.",
@@ -775,7 +783,7 @@ def main():
     urls = ["index.html", "tournaments.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "cages.html",
-            "best-bat.html", "bat-sizing.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
+            "best-bat.html", "bat-sizing.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -2362,8 +2370,120 @@ def best_bat_body():
         </section>
         <section class="block">
           <h2>What to buy by age</h2>
-          <p class="sub"><strong>10U:</strong> Prism+ (-11), Aura (-12), Ghost Advanced -11, Kryo -11 &mdash; most play a 30&quot; at -11 or -12. <strong>12U:</strong> Ghost Advanced -10/-11, Kryo -11, LXT -10/-11, CF -11/-10, Mantra -11. <strong>14U:</strong> Ghost OG -10, Ghost Advanced -10, LXT -10, CF -10, Mantra -10, Kryo -10/-9. When between two lengths, go shorter &mdash; control beats reach. Full chart on the <a href="bat-sizing.html">bat sizing guide</a>.</p>
+          <p class="sub"><strong>10U:</strong> Prism+ (-11), Aura (-12), Ghost Advanced -11, Kryo -11 &mdash; most play a 30&quot; at -11 or -12. <strong>11U:</strong> see the dedicated <a href="best-bat-11u.html">best bat for 11U</a> guide &mdash; the -11 to -10 transition year. <strong>12U:</strong> Ghost Advanced -10/-11, Kryo -11, LXT -10/-11, CF -11/-10, Mantra -11. <strong>14U:</strong> Ghost OG -10, Ghost Advanced -10, LXT -10, CF -10, Mantra -10, Kryo -10/-9. When between two lengths, go shorter &mdash; control beats reach. Full chart on the <a href="bat-sizing.html">bat sizing guide</a>.</p>
         </section>
+      </section>"""
+
+def best_bat_11u_body():
+    # Mirror of the baseball directory's best-bat-11u.html (Dec 6, 2026):
+    # the -11 to -10 transition year, ages 10-11, 29-31 inches.
+    # Prices reuse the Nov 30, 2026 checks from best-bat.html; the Aura was
+    # verified Dec 6, 2026 via Meta Catalog (Dick's $249.99).
+    picks = [
+        dict(name="2026 Easton Ghost Advanced", drops="-11 (balanced); -10 for strong hitters",
+             tag="Best overall",
+             best="Most 11U travel players &mdash; the default recommendation, in the drop she swings now.",
+             bullets=["Third-generation Double Barrel 3 + Sonic Comp Max composite",
+                      "JustBats&rsquo; #1 overall for 2026&ndash;27 and the exit-velocity benchmark in travel ball, high school, and NCAA dugouts"],
+             keep="Composite bats need break-in before they feel their best, and this one is priced like a flagship.",
+             bottom="The default answer for a reason &mdash; and at 11U, most players should stay -11 one more year.",
+             btn_url="https://www.amazon.com/dp/B0CS12QSXZ?tag=hoosierdiamon-20", btn_label="Check Price on Amazon",
+             btn_price="$399.98",
+             pricenote="Sale price; $499.99 MSRP. Price checked Nov 30, 2026. Also at <a href=\"https://easton.rawlings.com/s/rawlings-consolidated/product/E00711884.html\" target=\"_blank\" rel=\"noopener\">Easton &rarr;</a>"),
+        dict(name="2027 Louisville Slugger LXT", drops="-11 / -10",
+             tag="Best balanced",
+             best="Contact hitters and all-around players who want pop without losing bat speed.",
+             bullets=["Revamped PBF-X single-wall composite barrel with a balanced swing weight",
+                      "Forgiving and fast through the zone with a big sweet spot &mdash; JustBats ranks it with the Ghost Advanced as best overall"],
+             keep="Balanced bats trade a little power for bat speed &mdash; if she wants max pop, an end-loaded bat hits harder.",
+             bottom="The safest pick across all three age groups &mdash; and the easiest -11 to -10 step up.",
+             btn_url="https://www.dickssportinggoods.com/p/louisville-slugger-lxt-fastpitch-bat-2027-11-26louwsoft9izb1i6fsfu/26louwsoft9izb1i6fsfu", btn_label="Check Price at Dick&rsquo;s",
+             btn_price="$399.99",
+             pricenote="Price checked Nov 30, 2026."),
+        dict(name="2026 Louisville Slugger Kryo", drops="-11 / -10",
+             tag="Best -11",
+             best="Slappers and contact hitters &mdash; Bat Digest&rsquo;s #1 of 70 bats at -11.",
+             bullets=["GO-EX1 gapped-wall barrel &mdash; Louisville&rsquo;s largest fastpitch sweet spot",
+                      "Bat Digest&rsquo;s #1 of 70 bats at -11; 4.9 stars from 28 reviews at Dick&rsquo;s (-11)"],
+             keep="Its sweet spot is the -11 &mdash; power hitters should look at the -9/-8 instead.",
+             bottom="The best -11 in the lineup &mdash; buy it in -11 now, and the -10 is the same swing next year.",
+             btn_url="https://www.dickssportinggoods.com/p/louisville-slugger-kryo-fastpitch-bat-2026-11-25louwsoftkryfp112eti/25louwsoftkryfp112eti?recid=DS_PDP_YMAL_1", btn_label="Check Price at Dick&rsquo;s",
+             btn_price="$349.99",
+             pricenote="Sale price; $449.95 MSRP. Price checked Nov 30, 2026."),
+        dict(name="2026 DeMarini CF", drops="-11 / -10",
+             tag="Most consistent",
+             best="Contact hitters and slappers who value barrel control.",
+             bullets=["Paraflex Plus composite barrel with the most consistent feel in the lineup year after year",
+                      "DeMarini calls the -11 &ldquo;preferred by young contact hitters and slappers&rdquo;"],
+             keep="The 2025 CF is a closeout at ~$125 in some shops &mdash; same feel, much cheaper, so check that before paying full price for the 2026.",
+             bottom="The 12U staple for contact hitters and slappers &mdash; buying it at 11U means no re-learning the swing next year.",
+             btn_url="https://www.amazon.com/dp/B0FJJNQK5Z?tag=hoosierdiamon-20", btn_label="Check Price on Amazon",
+             btn_price="$399.99",
+             pricenote="Price checked Nov 30, 2026. Also at <a href=\"https://www.dickssportinggoods.com/p/demarini-cf-fastpitch-bat-2026-11-25demwsoftcf112026bee/25demwsoftcf112026bee\" target=\"_blank\" rel=\"noopener\">Dick&rsquo;s &rarr;</a>"),
+        dict(name="2026 Rawlings Mantra", drops="-11 / -10",
+             tag="Best value flagship",
+             best="Families who want flagship feel &mdash; street deals run $180&ndash;$230.",
+             bullets=["Two-piece composite with a big sweet spot and strong gap power",
+                      "Bat Digest grade A- at -11 &mdash; at a street price well under the other flagships"],
+             keep="The $399.99 list price is rarely what anyone pays &mdash; street deals run $180&ndash;$230, so shop around.",
+             bottom="Flagship feel without flagship price &mdash; the smart money for most 11U families.",
+             btn_url="https://www.amazon.com/dp/B0FFNY3GFG?tag=hoosierdiamon-20", btn_label="Check Price on Amazon",
+             btn_price="$399.99",
+             pricenote="List price; street deals run $180&ndash;$230. Price checked Nov 30, 2026. Also at <a href=\"https://www.dickssportinggoods.com/p/rawlings-mantra-fastpitch-bat-2026-10-25rawwsoftmntr10fpiuy/25rawwsoftmntr10fpiuy\" target=\"_blank\" rel=\"noopener\">Dick&rsquo;s &rarr;</a>"),
+        dict(name="2027 Louisville Slugger Aura", drops="-12",
+             tag="Best under $250",
+             best="Smaller 11-year-olds and first-composite buyers &mdash; the lightest drop in the lineup.",
+             bullets=["One-piece composite at -12 &mdash; the easiest full-size swing a smaller 11-year-old will take",
+                      "The best youth pick under $250, and light enough that bat speed stays ahead of the pitch"],
+             keep="At -12 it is a one-season bridge for a growing hitter &mdash; plan on the -11 next year, not the year after.",
+             bottom="Buy it when -11 is still too much bat &mdash; bat speed now beats mass she cannot control.",
+             btn_url="https://www.dickssportinggoods.com/p/louisville-slugger-aura-fastpitch-bat-2027-12-26louwsoftwizdn63em9c/26louwsoftwizdn63em9c", btn_label="Check Price at Dick&rsquo;s",
+             btn_price="$249.99",
+             pricenote="Price checked Dec 6, 2026."),
+    ]
+    rows = ""
+    cards = ""
+    for p in picks:
+        rows += f"""            <tr><td>{p["tag"]}</td><td>{p["name"]} ({p["drops"].split(" ")[0]})</td><td><a href="{p["btn_url"]}" target="_blank" rel="noopener sponsored">{p["btn_price"]}</a></td></tr>
+"""
+        bullets = "".join(f"            <li>{x}</li>\n" for x in p["bullets"])
+        cards += f"""<article class="card pick">
+          <div><span class="tag red">{p["tag"]}</span></div>
+          <h3>{p["name"]}</h3>
+          <p class="meta">Best for: {p["best"]}</p>
+          <p class="note">Drops: {p["drops"]}</p>
+          <ul class="why">
+{bullets}          </ul>
+          <p class="keep"><strong>Keep in mind:</strong> {p["keep"]}</p>
+          <p class="bottomline"><strong>Bottom line:</strong> {p["bottom"]}</p>
+          <a class="buybtn" href="{p["btn_url"]}" target="_blank" rel="noopener sponsored">{p["btn_label"]} &mdash; <span class="pr">{p["btn_price"]}</span></a>
+          <p class="pricenote">{p["pricenote"]}</p>
+        </article>
+"""
+    return f"""<section class="page active" data-page="best-bat-11u">
+        <div class="crumb">Gear guides</div>
+        <h1 class="pagetitle">Best Fastpitch Bat for 11U (2026&ndash;27)</h1>
+        <p class="lede">Eleven is the transition year. Most 11-year-olds swing <strong>29&ndash;31 inches at drop -11</strong> &mdash; and the strong ones are ready for <strong>drop -10</strong>, the drop most 12U players settle on. Buy the -10 now and it covers 11U and 12U; buy another -11 and you&rsquo;re shopping again next spring. Before you spend a dollar, answer one question: <strong>what stamp does your league require?</strong> Indiana travel ball runs USA Softball and USSSA fastpitch stamps &mdash; a baseball bat is not legal in softball. <a href="bat-sizing.html">Bat sizing guide</a> &middot; <a href="sanctions.html">Sanctioning guide</a></p>
+        <p class="note"><strong>The short answer:</strong> for most 11-year-olds, stay on the Easton Ghost Advanced -11 (2026 model on closeout) &mdash; the bat that tops the main list. If she handles -11 easily, buy the Ghost Advanced -10 in the same model instead: the -10 is the drop most 12U players swing, so it covers this season and the next. Don&rsquo;t buy -8 yet &mdash; that&rsquo;s a 14U and high-school drop, too heavy at 11U.</p>
+        <p style="font-size:.9rem; margin-bottom:12px;">Prices checked Nov 30, 2026 (Aura Dec 6, 2026) &mdash; they move, especially on last-year models now on closeout. Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        <h2>Quick picks</h2>
+        <table class="costs">
+          <thead><tr><th>Best for</th><th>Product</th><th>Price</th></tr></thead>
+          <tbody>
+{rows}          </tbody>
+        </table>
+        <div style="height:16px"></div>
+        <div class="grid">
+{cards}        </div>
+        <section class="block">
+          <h2>When to move to -10</h2>
+          <p class="sub">She is ready for -10 when she can take ten full swings at game speed with the -11 and the barrel never drags through the zone &mdash; and when her coach says her timing is early, not late. If she is late on the pitch or the bat head drops on the follow-through, she is not ready yet, and a heavier bat will only slow her down. The -10 she buys now is the -10 she swings at 12U, so the jump pays for itself if she is genuinely ready; if she is not, it costs a season of bat speed.</p>
+        </section>
+        <section class="block">
+          <h2>What size at 11U</h2>
+          <p class="sub"><strong>Most 11-year-olds:</strong> 30&Prime; at -11 (29&Prime; if she is under 4&prime;8&Prime;, 31&Prime; if she is over 5&prime;2&Prime; and strong). <strong>Strong hitters:</strong> 30&Prime;&ndash;31&Prime; at -10. <strong>Smaller hitters:</strong> 29&Prime;&ndash;30&Prime; at -12. When between two lengths, go shorter &mdash; control beats reach. Full chart on the <a href="bat-sizing.html">bat sizing guide</a>. The rest of the age ladder is on the <a href="best-bat.html">main best-bat guide</a>.</p>
+        </section>
+        <p class="note">Written by a youth softball coach in Indiana &mdash; these are the bats Indiana 11U travel families actually buy, matched to the stamp their league requires and the drop rules coming next season. Sources: Bat Digest&rsquo;s 2026&ndash;27 fastpitch rankings, JustBats&rsquo; 2026&ndash;27 fastpitch guides, and Dick&rsquo;s Sporting Goods product pages. Prices checked Nov 30, 2026 (Aura Dec 6, 2026).</p>
       </section>"""
 
 def bat_sizing_body():
