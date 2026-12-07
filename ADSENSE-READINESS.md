@@ -33,7 +33,14 @@ Bar: 15+ original pages live; About (how.html), Contact, Privacy, Disclosure in 
 - AdSense status (verified live Dec 4 ~11:00 AM): application for this site filed Dec 2, 2026 11:09 AM EST, status **"Getting ready"** — ownership verified ✓, review requested ✓, awaiting Google's review. Publisher ID pub-5227007751752536. AdSense dashboard still shows ads.txt "Not found" (last updated Dec 2, 11:09 AM) — but ads.txt IS live at the URL (200, `google.com, pub-5227007751752536, DIRECT, f08c47fec0942fa0`) and the snippet is in build.py and live pages, so AdSense simply hasn't re-crawled it yet; not blocking review. **Do NOT reapply while pending.** (Baseball directory site also "Getting ready", ads.txt "Not found", last updated Nov 30.)
 - **Verdict: APPLICATION ALREADY PENDING — nothing to file.** No material change vs Dec 3; still awaiting Google's decision. No application filed.
 
-## 2026-12-05
+## 2026-12-06
+- Page count: **32** in live sitemap (15+ ✓; Search Console sitemap read Dec 6, 30 pages discovered, up from 27 on Dec 4)
+- Four pages live: how.html, contact.html, privacy.html, disclosure.html — all return 200 with real content ✓
+- Traffic (Vercel Analytics, last 7 days, Nov 29–Dec 6 ~11:00 AM): **40 visitors, 72 page views**, 75% bounce. Days with traffic: Nov 30 (7), Dec 1 (18), Dec 2 (4), Dec 3 (3), Dec 4 (7), Dec 5 (1), Dec 6 (1, partial) — **7 days ✓** (traffic bar fully met; top page "/" 26 visitors; top referrer facebook.com, 11 visitors; 83% US). Only +1 visitor / +1 page view since Dec 5.
+- Indexing (Search Console, hoosierdiamonddirectory@gmail.com): still "Processing data, please check again in a day or so" — **indexed count unconfirmed**. Performance: 0 clicks, 0 impressions. ✗ (unconfirmed)
+- AdSense status (verified live Dec 6 ~11:00 AM): application filed Dec 2, 2026 11:09 AM EST, status **"Getting ready"** — unchanged, no decision, no rejection. Publisher ID pub-5227007751752536. AdSense dashboard still shows ads.txt "Not found" (last updated Dec 2, 11:09 AM) — but ads.txt IS live at the URL and the snippet is live on the homepage, so AdSense simply hasn't re-crawled it yet; not blocking review. **Do NOT reapply while pending.** (Baseball directory site also "Getting ready", ads.txt "Not found", last updated Nov 30.)
+- **Verdict: APPLICATION ALREADY PENDING — nothing to file.** No material change vs Dec 5; still awaiting Google's decision. No application filed.
+
 - Page count: **30** in live sitemap (15+ ✓)
 - Four pages live: how.html, contact.html, privacy.html, disclosure.html — all return 200 ✓
 - Traffic (Vercel Analytics, last 7 days, Nov 28–Dec 5 ~11:00 AM): **39 visitors, 71 page views**, 74% bounce. Days with traffic: Nov 30 (7), Dec 1 (18), Dec 2 (4), Dec 3 (3), Dec 4 (7), Dec 5 (1, partial) — **6 days ✓** (traffic bar fully met; top page "/" 26 visitors; top referrer facebook.com, 10 visitors)
