@@ -12,6 +12,9 @@ DOMAIN = "https://hoosier-softball-diamond-directory.vercel.app"
 SITE = "Hoosier Softball Diamond Directory"
 EMAIL = "hoosierdiamonddirectory@gmail.com"
 TODAY = "2026-12-07"
+# CJ property for this site's links: 101952818 "Hoosier Softball Diamond
+# Directory" (created Dec 7, 2026; per-site split, Eric-approved). The old
+# shared property 101943790 is no longer used on this site.
 
 def read(p):
     with open(p, encoding="utf-8") as f:
@@ -649,7 +652,7 @@ ARTICLES = [
          prices_date="December 6, 2026",
          blurb="One family, one RV, no hotel checkout on game day — how renting an RV for a softball tournament weekend works, what it costs, and why it beats two hotel rooms.",
          body="""<p>Friday afternoon, a family picks up a rented RV, loads the bats and the cooler, and drives to the tournament town. Instead of checking into a hotel, they park at a campground a few minutes from the fields — and the RV becomes the hotel, the kitchen, and the place everybody gathers between games. By Sunday, most families who try it once don't go back to hotel rooms.</p>
-<p>The math is the first thing that sells it. RV rentals in Indiana average $171 a night on RVShare, with 400+ rentals listed (checked December 6, 2026) — Class A motorhomes average about $185 a night, Class B camper vans about $149. One rig sleeps the whole family, so there's no second room to book, and the fridge and stove mean you're not eating every meal out for two days. <a href="https://www.anrdoezrs.net/click-101943790-15734916?url=https%3A%2F%2Frvshare.com%2Frv-rental%2Findiana" target="_blank" rel="noopener sponsored">Browse RV rentals in Indiana on RVShare &rarr;</a></p>
+<p>The math is the first thing that sells it. RV rentals in Indiana average $171 a night on RVShare, with 400+ rentals listed (checked December 6, 2026) — Class A motorhomes average about $185 a night, Class B camper vans about $149. One rig sleeps the whole family, so there's no second room to book, and the fridge and stove mean you're not eating every meal out for two days. <a href="https://www.tkqlhce.com/click-101952818-15734916?url=https%3A%2F%2Frvshare.com%2Frv-rental%2Findiana" target="_blank" rel="noopener sponsored">Browse RV rentals in Indiana on RVShare &rarr;</a></p>
 <p>The part that actually wins the weekend is between games. Shade instead of bleachers in the sun. A real bathroom instead of the porta-potty line. Lunch from your own fridge instead of the concession stand. The little ones nap while the older one's team waits for the next bracket game, and all the gear lives in the RV instead of getting hauled in and out of the car four times a day. A rain delay stops being miserable — you're dry, with a roof and a bathroom, watching the radar.</p>
 <p>One honest note: you can't just park at the ballpark overnight. Most complexes don't allow overnight parking at the fields, so the move is a campground near the fields — most Indiana tournament towns have one within a few minutes' drive — and you drive in for games. Check the campground's hookups and the tournament's parking rules before you book. And if driving a big rig isn't your thing, plenty of RVShare owners will deliver the RV to your campground and pick it up after the weekend.</p>
 <p>Book early for tournament weekends — the good rigs near Grand Park and the big USSSA weekends go first. If you're new to it, a smaller Class B or a travel trailer is the easiest first rental. The full list of where to stay is on our <a href="hotels.html">hotels page</a>, the <a href="tournaments.html">tournaments page</a> has the 2027 schedule, and the <a href="packing-list.html">packing list</a> covers what to bring. And if the RV life fits your family, it's the best tournament weekend upgrade there is — no 11 AM checkout on game day, ever.</p>"""),
@@ -3100,7 +3103,7 @@ def hotels_body():
         <div style="height:16px"></div>
         <section class="block">
           <h2>Staying in an RV?</h2>
-          <p class="sub">Some families rent an RV for tournament weekends instead of booking hotel rooms &mdash; one rig sleeps the whole family, the kitchen saves on eating out, and there&rsquo;s no 11 AM checkout on game day. RV rentals in Indiana average $171 a night on RVShare (checked December 6, 2026). Our <a href="article-rv-tournament-weekend.html">RV tournament weekend guide</a> walks through how it works. <a href="https://www.anrdoezrs.net/click-101943790-15734916?url=https%3A%2F%2Frvshare.com%2Frv-rental%2Findiana" target="_blank" rel="noopener sponsored">Browse RV rentals in Indiana on RVShare &rarr;</a></p>
+          <p class="sub">Some families rent an RV for tournament weekends instead of booking hotel rooms &mdash; one rig sleeps the whole family, the kitchen saves on eating out, and there&rsquo;s no 11 AM checkout on game day. RV rentals in Indiana average $171 a night on RVShare (checked December 6, 2026). Our <a href="article-rv-tournament-weekend.html">RV tournament weekend guide</a> walks through how it works. <a href="https://www.tkqlhce.com/click-101952818-15734916?url=https%3A%2F%2Frvshare.com%2Frv-rental%2Findiana" target="_blank" rel="noopener sponsored">Browse RV rentals in Indiana on RVShare &rarr;</a></p>
         </section>
         <div style="height:16px"></div>
 {sections}      </section>"""
