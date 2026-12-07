@@ -35,6 +35,9 @@ STYLE = STYLE.replace("</style>", """  .buybtn { display:block; background:var(-
   .keep strong { color:var(--ink); }
   .bottomline { font-size:.95rem; margin-bottom:4px; }
   .pricenote { font-size:.72rem; color:var(--muted); margin-top:6px; text-align:center; }
+  .photo { margin:0 0 18px; }
+  .photo img { width:100%; height:auto; display:block; border-radius:10px; }
+  .photo figcaption { font-size:.78rem; color:var(--muted); margin-top:6px; }
 </style>""")
 
 _ni = _hdd_index.find("/* mobile nav toggle")
@@ -97,8 +100,50 @@ def json_ld(title, description, filename):
             "isPartOf": {"@type": "WebSite", "name": SITE, "url": DOMAIN + "/"}}
     return '    <script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
 
+# --- page photos (real, visually verified Wikimedia Commons photos) -----------
+# Standing rule (Dec 7, 2026, Supervisor): no page gets pinned or posted until
+# it carries a real photo, and the pin/post uses that photo. Never pin with
+# the logo. Photos are CC-licensed; credit line is required (CC0 excepted).
+PAGE_PHOTOS = {
+    "best-bat.html": ("photo-bat-swing.webp",
+        "A fastpitch batter mid-swing at home plate, catcher and umpire behind her",
+        "Rick Obst via Wikimedia Commons (CC BY 2.0)"),
+    "best-bat-11u.html": ("photo-batter-catcher.webp",
+        "A youth fastpitch batter at the plate with the catcher set behind her",
+        "Terren Peterson via Wikimedia Commons (CC BY 2.0)"),
+    "best-batting-gloves.html": ("photo-batter-gloves.webp",
+        "A fastpitch batter in a Rawlings helmet and batting gloves, bat on her shoulder",
+        "2017 Canada Summer Games via Wikimedia Commons (CC BY 2.0)"),
+    "best-catcher.html": ("photo-catcher.webp",
+        "A youth fastpitch catcher in full gear, mitt ready at home plate",
+        "KeithJJ via Wikimedia Commons (CC0)"),
+    "best-glove.html": ("photo-fielder.webp",
+        "A youth fastpitch infielder in ready position, glove on her left hand",
+        "Kirt Edblom via Wikimedia Commons (CC BY-SA 2.0)"),
+    "best-helmets.html": ("photo-helmet.webp",
+        "A fastpitch player in a batting helmet with a face mask",
+        "Osmium_Dog via Wikimedia Commons (CC BY-SA 3.0)"),
+    "best-practice-softballs.html": ("photo-softball.webp",
+        "A yellow 12-inch fastpitch softball with red seams",
+        "Oknazevad via Wikimedia Commons (CC BY-SA 4.0)"),
+    "tournaments.html": ("photo-tournament-field.webp",
+        "A fastpitch tournament field during a game, seen from behind home plate",
+        "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)"),
+    "cages.html": ("photo-batter-contact.webp",
+        "A fastpitch batter making contact with a yellow softball, catcher reaching for the pitch",
+        "dave_hensley via Wikimedia Commons (CC BY-SA 2.0)"),
+}
+
 def page(filename, title, description, body, extra_head=""):
     ld = json_ld(title, description, filename)
+    photo = PAGE_PHOTOS.get(filename)
+    if photo:
+        src, alt, credit = photo
+        fig = (f"""<figure class="photo"><img src="{src}" alt="{alt}" loading="lazy" />"""
+               f"""<figcaption>Photo: {credit}</figcaption></figure>""")
+        j = body.find("<section")
+        k = body.find(">", j)
+        body = body[:k + 1] + "\n        " + fig + body[k + 1:]
     html = f"""<!doctype html>
 <html lang="en">
   <head>
@@ -132,6 +177,10 @@ def page(filename, title, description, body, extra_head=""):
 </body>
 </html>
 """
+    if photo:
+        html = html.replace(
+            f'<meta property="og:image" content="{DOMAIN}/logo.webp" />',
+            f'<meta property="og:image" content="{DOMAIN}/{src}" />')
     with open(os.path.join(OUT, filename), "w", encoding="utf-8") as f:
         f.write(html)
     print("wrote", filename, len(html), "bytes")
