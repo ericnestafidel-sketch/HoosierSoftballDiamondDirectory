@@ -11,7 +11,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://hoosier-softball-diamond-directory.vercel.app"
 SITE = "Hoosier Softball Diamond Directory"
 EMAIL = "hoosierdiamonddirectory@gmail.com"
-TODAY = "2026-12-06"
+TODAY = "2026-12-07"
 
 def read(p):
     with open(p, encoding="utf-8") as f:
@@ -64,7 +64,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
          "best-bat.html", "bat-sizing.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "articles.html",
-         "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "contact.html"}
+         "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "contact.html"}
 
 def header(current):
     links = "".join(
@@ -130,6 +130,9 @@ PAGE_PHOTOS = {
         "A fastpitch tournament field during a game, seen from behind home plate",
         "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)"),
     "cages.html": ("photo-batter-contact.webp",
+        "A fastpitch batter making contact with a yellow softball, catcher reaching for the pitch",
+        "dave_hensley via Wikimedia Commons (CC BY-SA 2.0)"),
+    "article-winter-cages-training.html": ("photo-batter-contact.webp",
         "A fastpitch batter making contact with a yellow softball, catcher reaching for the pitch",
         "dave_hensley via Wikimedia Commons (CC BY-SA 2.0)"),
 }
@@ -601,6 +604,10 @@ PAGES = [
      "title": "A Tournament Weekend in an RV Beats Two Hotel Rooms | Hoosier Softball Diamond Directory",
      "blurb": "One family, one RV, no hotel checkout on game day — how renting an RV for a softball tournament weekend works, what it costs, and why it beats two hotel rooms.",
      "keys": "rv rental tournament weekend rvshare camper campground"},
+    {"id": "article-winter-cages", "url": "article-winter-cages-training.html", "label": "None",
+     "title": "Winter training in Indiana: where to hit, what it costs, and how to pick a cage | Hoosier Softball Diamond Directory",
+     "blurb": "The season's over, the garage is freezing, and her swing is going to rust by March if nothing happens. Here's where Indiana fastpitch families actually train all winter — the cages, the prices, and the setup that works.",
+     "keys": "winter training cages batting cages indoor hitting lessons"},
     {"id": "contact", "url": "contact.html", "label": "None",
      "title": "Contact | Hoosier Softball Diamond Directory",
      "blurb": "How to reach the Hoosier Softball Diamond Directory — corrections, missing tournaments, gear questions.",
@@ -646,6 +653,19 @@ ARTICLES = [
 <p>The part that actually wins the weekend is between games. Shade instead of bleachers in the sun. A real bathroom instead of the porta-potty line. Lunch from your own fridge instead of the concession stand. The little ones nap while the older one's team waits for the next bracket game, and all the gear lives in the RV instead of getting hauled in and out of the car four times a day. A rain delay stops being miserable — you're dry, with a roof and a bathroom, watching the radar.</p>
 <p>One honest note: you can't just park at the ballpark overnight. Most complexes don't allow overnight parking at the fields, so the move is a campground near the fields — most Indiana tournament towns have one within a few minutes' drive — and you drive in for games. Check the campground's hookups and the tournament's parking rules before you book. And if driving a big rig isn't your thing, plenty of RVShare owners will deliver the RV to your campground and pick it up after the weekend.</p>
 <p>Book early for tournament weekends — the good rigs near Grand Park and the big USSSA weekends go first. If you're new to it, a smaller Class B or a travel trailer is the easiest first rental. The full list of where to stay is on our <a href="hotels.html">hotels page</a>, the <a href="tournaments.html">tournaments page</a> has the 2027 schedule, and the <a href="packing-list.html">packing list</a> covers what to bring. And if the RV life fits your family, it's the best tournament weekend upgrade there is — no 11 AM checkout on game day, ever.</p>"""),
+    dict(slug="article-winter-cages-training.html",
+         title="Winter training in Indiana: where to hit, what it costs, and how to pick a cage",
+         date="December 7, 2026",
+         prices_date="December 7, 2026",
+         blurb="The season's over, the garage is freezing, and her swing is going to rust by March if nothing happens. Here's where Indiana fastpitch families actually train all winter — the cages, the prices, and the setup that works.",
+         body="""<p>It's the first week of December. The season ended in October, the garage is freezing, and the bat she swung all summer is sitting in the bag. Here's the thing nobody tells a first-year travel parent: the swing she brings to March is the swing she keeps alive all winter. Three months off is a long time for a 12-year-old's muscle memory, and the families who treat winter like a season — not a break — are the ones whose daughters show up in spring already hitting.</p>
+<p>The good news is Indiana is not short on places to hit. There are 32 indoor facilities on our <a href="cages.html">cages page</a>, from Grand Park's campus in Westfield to small walk-in tunnels in Jeffersonville, and they fall into three buckets: walk-in cages you pay for by the half hour, memberships that make sense if she goes twice a week or more, and lessons. Most families end up mixing two of the three — a membership or a standing lane rental for reps, plus a lesson now and then to fix what the reps are grooving wrong.</p>
+<p>Around Indianapolis, the D-BATs in Zionsville and Avon are the default: climate-controlled machine lanes with real balls, pitching lanes, and team cages from $30 a half hour. If you want cheaper reps, Raker's Hitting and Pitching in Greenwood rents a lane for $20 an hour, and Samp's Hack Shack in Brownsburg runs memberships from $30. Down in Bloomington, Diamond Dynamics has cages from $15 a half hour and memberships from $50 a month — that's the cheapest unlimited-style setup in the Indy area if you're willing to drive south. Prices are what each facility lists on our <a href="cages.html">cages page</a>; call ahead, because winter hours and rates move.</p>
+<p>Fort Wayne is the winter capital, and not just for cages. The Plex runs USSSA indoor tournaments all winter — the Confetti Classic January 2–3 ($575), the Big Chill January 8–10 ($680), and the Ice Breaker January 22–24 ($680) — so a Fort Wayne family can train and play without leaving town. For pure reps, Upper Deck on State Boulevard is the easiest first stop in the city: walk-in cages, open 8am to 10pm every day, no membership, no lesson, just swings. And World Baseball Academy's small-group training runs $225 for six weeks, which is the right shape for a kid who needs structure more than she needs another bucket of balls. All three are on the <a href="tournaments.html">tournaments page</a> and the <a href="cages.html">cages page</a>.</p>
+<p>Elsewhere in the state, the numbers stay friendly. D-BAT Schererville rents a cage for $25 a half hour with a Gold membership at $48 a month; McKee's Baseball &amp; Softball Academy in Goshen is $40 an hour; Southern Indiana Batting Cages in Jeffersonville still runs tokens from $2, with lane rentals at $30 a half hour; Tier Ten Sports Campus in Spencer is $25 an hour with free cage use built into memberships. And don't sleep on the cheapest hitting in Indiana: a lot of high schools and rec departments open their fieldhouse cages in winter, often free to $10 a session. Ask your rec league director first — that lane is how a lot of families afford a whole winter of swings.</p>
+<p>Lessons are the other half of the equation, and the honest math is this: one lesson a month plus cage reps beats weekly lessons with no reps. Private hitting instructors across Indiana typically run $30 to $60 a half hour — Batting Champs in Crown Point lists lessons at $50 a half hour — and a good instructor's real job in winter is to give her one thing to work on, then send her to the cages to work on it. Before you spend a dollar on winter training, get the bat size right: a winter of reps with a bat that's too long grooves a slow swing. Our <a href="bat-sizing.html">bat sizing guide</a> walks through it by age and height, and the <a href="best-bat.html">best fastpitch bats</a> page has the picks if she's outgrown last year's.</p>
+<p>And if the house has a garage or a basement, the home setup is the cheapest winter training there is. A Tanner Tee at $99.99 and a SKLZ Quickster 7&prime; &times; 7&prime; net at $169.99 turn a driveway into a cage, and a 12-pack of JUGS Lite-Flite softballs for about $55 means she can hit without leaving the house on the nights you can't get to a facility. <a href="https://www.amazon.com/dp/B00D3PNZB0?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Tanner Tee on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B0047YQ2JS?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">SKLZ net on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B001CF4YE0?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">JUGS softballs on Amazon &rarr;</a></p>
+<p>The plan that actually works is boring: pick one facility, book a standing slot on the same night every week, and protect it like a practice. Two half-hour sessions a week from now to March is roughly two dozen sessions — that's the difference between a kid who remembers how to hit and a kid who has to relearn it in April. The full list of facilities, prices, and hours is on our <a href="cages.html">cages page</a>, and the winter tournament dates are on the <a href="tournaments.html">tournaments page</a>. Pick the place, pick the night, and start this week.</p>"""),
 ]
 
 def article_body(a):
