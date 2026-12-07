@@ -57,3 +57,4 @@ Joined Nov 30, 2026 as Eric (all confirmed — group page button reads "Joined")
 - INDIANA FASTPITCH (713561649160530): — (skipped Dec 4, 2026 — group rules ban self-promotion/spam)
 - Indiana Softball Group (2060711887549772): — (skipped Dec 4, 2026 — group rules ban self-promotion/spam)
 - Indiana Fastpitch Softball (266651211815963): Dec 4, 2026 — Christmas gift guide, LIVE (approved; post https://www.facebook.com/groups/266651211815963/permalink/1625686492579088; re-verified live Dec 5, 2026 ~9:56 AM)
+- Southern Indiana Softball (194081114053688): Dec 7, 2026 — winter cages training article, LIVE (first post in this group; https://www.facebook.com/groups/194081114053688/posts/29047734558261626; photo attached, went live immediately, no approval hold). A duplicate created by a second Post click was permanently deleted the same day; only the single photo post remains. Next post in this group no earlier than Dec 22, 2026.

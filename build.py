@@ -138,6 +138,9 @@ PAGE_PHOTOS = {
     "article-winter-cages-training.html": ("photo-batter-contact.webp",
         "A fastpitch batter making contact with a yellow softball, catcher reaching for the pitch",
         "dave_hensley via Wikimedia Commons (CC BY-SA 2.0)"),
+    "article-christmas-gifts-fastpitch.html": ("photo-christmas-gifts.webp",
+        "A fastpitch batter in a Rawlings helmet with a face mask and batting gloves, bat ready at the plate",
+        "2017 Canada Summer Games via Wikimedia Commons (CC BY 2.0)"),
 }
 
 def page(filename, title, description, body, extra_head=""):
