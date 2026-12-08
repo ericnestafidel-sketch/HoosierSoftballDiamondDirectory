@@ -62,7 +62,7 @@ NAV = [
 
 # pages written by this build run; nav/search only link these
 BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
-         "privacy.html", "disclosure.html", "tournaments.html", "tournament-calendar.html",
+         "privacy.html", "disclosure.html", "tournaments.html", "tournament-calendar.html", "slowpitch-calendar.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
@@ -135,6 +135,9 @@ PAGE_PHOTOS = {
     "tournament-calendar.html": ("photo-tournament-field.webp",
         "A fastpitch tournament field during a game, seen from behind home plate",
         "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)"),
+    "slowpitch-calendar.html": ("photo-slowpitch-calendar.webp",
+        "An adult slowpitch team in orange jerseys on the bench at a tournament, bats and gear bags beside them",
+        "Daieuxetdailleurs via Wikimedia Commons (CC BY-SA 4.0)"),
     "cages.html": ("photo-batter-contact.webp",
         "A fastpitch batter making contact with a yellow softball, catcher reaching for the pitch",
         "dave_hensley via Wikimedia Commons (CC BY-SA 2.0)"),
@@ -785,12 +788,24 @@ def main():
     page("tournament-calendar.html",
          "2027 Indiana Fastpitch Tournament Calendar | Hoosier Softball Diamond Directory",
          "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 dates, cities, fees, registration and hotel links.",
-         calendar_body())
+         calendar_body(TOURNAMENTS,
+                       "2027 Indiana Fastpitch Tournament Calendar",
+                       "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 January to October, 26 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
+                       "26 tournaments listed now \u2014 January to October 2027. Dates and fees verified on host and organizer pages November 30, 2026; fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>.",
+                       FASTPITCH_PLAN))
+    page("slowpitch-calendar.html",
+         "2027 Indiana Slowpitch Tournament Calendar | Hoosier Softball Diamond Directory",
+         "Every 2027 Indiana adult slowpitch tournament, month by month \u2014 dates, cities, fees, registration and hotel links.",
+         calendar_body(ADULT_TOURNAMENTS,
+                       "2027 Indiana Slowpitch Tournament Calendar",
+                       "Every 2027 Indiana adult slowpitch tournament, month by month \u2014 March to September, 15 events from Indianapolis to Evansville. Each entry has dates, city, fee, a registration link, and a hotel link for the weekend.",
+                       "15 tournaments listed now \u2014 March to September 2027. Twelve of the fifteen come from the USSSA Indiana slowpitch calendar, which publishes dates, city, and fee only \u2014 event names, facilities, and divisions are not published there yet; those details land here once director Richard Foltz confirms them. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments-adult.html\">Adult Tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Youth fastpitch? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a>.",
+                       SLOWPITCH_PLAN))
     adult = tournament_body(
         ADULT_TOURNAMENTS,
         "Indiana Adult Softball Tournaments 2027",
         "2027 Indiana adult slowpitch tournaments \u2014 USSSA dates, senior nationals, and Conference events. Fees, cities, and what the calendar does and doesn\u2019t say yet.",
-        "15 adult tournaments listed now \u2014 March to September 2027. Twelve of the fifteen come from the USSSA Indiana slowpitch calendar, which publishes dates, city, and fee only \u2014 no event names, facilities, or division splits yet. Those details land here once director Richard Foltz confirms them. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Youth fastpitch? See <a href=\"tournaments.html\">Youth Tournaments 2027</a>.")
+        "Prefer a month-by-month view? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 15 adult tournaments listed now \u2014 March to September 2027. Twelve of the fifteen come from the USSSA Indiana slowpitch calendar, which publishes dates, city, and fee only \u2014 no event names, facilities, or division splits yet. Those details land here once director Richard Foltz confirms them. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Youth fastpitch? See <a href=\"tournaments.html\">Youth Tournaments 2027</a>.")
     page("tournaments-adult.html",
          "Indiana Adult Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
          "2027 Indiana adult slowpitch tournaments: USSSA dates, senior nationals, and Conference events.",
@@ -884,7 +899,7 @@ def main():
              a["title"] + " | Hoosier Softball Diamond Directory",
              a["blurb"], article_body(a))
 
-    urls = ["index.html", "tournaments.html", "tournament-calendar.html", "tournaments-10u.html",
+    urls = ["index.html", "tournaments.html", "tournament-calendar.html", "slowpitch-calendar.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "cages.html",
             "best-bat.html", "bat-sizing.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
@@ -1230,18 +1245,28 @@ def tournament_body(events, title, lede, count_note, finder=False):
         </section>
       </section>""" + tournament_script(events)
 
-def calendar_body():
-    # Month-by-month calendar view, built from the same verified TOURNAMENTS
-    # list as the tournaments page — one source of truth, so the two pages
-    # can never drift apart. A tournament edit rebuilds both. Hotel link on
+FASTPITCH_PLAN = """<section class="block">
+          <h2>Plan the weekend</h2>
+          <p class="sub">A tournament is a weekend, not just a bracket. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms; and the <a href="cages.html">cages page</a> has where to get swings in before the first game.</p>
+        </section>"""
+
+SLOWPITCH_PLAN = """<section class="block">
+          <h2>Plan the weekend</h2>
+          <p class="sub">A slowpitch weekend is a road trip with a cooler. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; and the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms. Youth fastpitch? See the <a href="tournament-calendar.html">fastpitch calendar</a>.</p>
+        </section>"""
+
+def calendar_body(events, title, lede, data_note, plan_html):
+    # Month-by-month calendar view, built from the same verified list as the
+    # matching tournaments page — one source of truth, so the two pages can
+    # never drift apart. A tournament edit rebuilds both. Hotel link on
     # every entry comes from hotel_link() (hotels.html hub anchor).
-    months = [m for m in MONTHS if any(e["month"] == m for e in TOURNAMENTS)]
+    months = [m for m in MONTHS if any(e["month"] == m for e in events)]
     nav = " &middot; ".join(
-        '<a href="#%s">%s (%d)</a>' % (m.lower(), m, sum(1 for e in TOURNAMENTS if e["month"] == m))
+        '<a href="#%s">%s (%d)</a>' % (m.lower(), m, sum(1 for e in events if e["month"] == m))
         for m in months)
     sections = []
     for m in months:
-        evs = [e for e in TOURNAMENTS if e["month"] == m]
+        evs = [e for e in events if e["month"] == m]
         cards = []
         for e in evs:
             note = '<p class="note">' + html.escape(e["note"]) + '</p>' if e.get("note") else ""
@@ -1257,17 +1282,14 @@ def calendar_body():
             % (m.lower(), m, len(evs), "" if len(evs) == 1 else "s", "".join(cards)))
     return """<section class="page active" data-page="tournaments">
         <div class="crumb">Directory</div>
-        <h1 class="pagetitle">2027 Indiana Fastpitch Tournament Calendar</h1>
-        <p class="lede">Every 2027 Indiana youth fastpitch tournament, month by month \u2014 January to October, 26 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.</p>
+        <h1 class="pagetitle">%s</h1>
+        <p class="lede">%s</p>
         <div style="height:16px"></div>
         <p class="sub">Jump to a month: %s</p>
         %s
-        <p class="note" style="margin-top:10px;">26 tournaments listed now \u2014 January to October 2027. Dates and fees verified on host and organizer pages November 30, 2026; fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href="tournaments.html">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href="tournaments-adult.html">Adult Tournaments 2027</a>.</p>
-        <section class="block">
-          <h2>Plan the weekend</h2>
-          <p class="sub">A tournament is a weekend, not just a bracket. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms; and the <a href="cages.html">cages page</a> has where to get swings in before the first game.</p>
-        </section>
-      </section>""" % (nav, "\n        ".join(sections))
+        <p class="note" style="margin-top:10px;">%s</p>
+        %s
+      </section>""" % (title, lede, nav, "\n        ".join(sections), data_note, plan_html)
 
 # --- rec leagues: 85 verified Indiana youth softball rec leagues -----------
 # Sources: research/rec-leagues-north.md, rec-leagues-central.md,
