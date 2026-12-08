@@ -2020,8 +2020,8 @@ _BATTING_GLOVE_PATTERN = {
                  "Tri-Curve shaping and Tectonic Fit inserts keep the glove flexible without bulk"],
         keep="This is the baseball-cut CFX Pro \u2014 the women's fastpitch-cut version (CFX FP) is the same glove shaped for girls' and women's hands, about $31\u2013$35 on Amazon.",
         bottom="Franklin's top glove at a mid-premium price \u2014 the natural next pair after a youth glove.",
-        btn_price="$39.99",
-        pricenote="Price checked Dec 4, 2026 at Fanatics. CFX FP (fastpitch cut) about $31 on Amazon (Mavtrax, Oct 28, 2026)."),
+        btn_price="$34.39",
+        pricenote="Price checked Dec 8, 2026 at Fanatics ($34.39, was $39.99; regular $42.99). CFX FP (fastpitch cut) about $31 on Amazon (Mavtrax, Oct 28, 2026)."),
     "Mizuno Finch Women's Padded Softball Batting Glove": dict(
         qp="Players who feel the sting",
         bullets=["Padded ShockPalm under the heel of the hand soaks up vibration from mishits and cold-weather stingers",
