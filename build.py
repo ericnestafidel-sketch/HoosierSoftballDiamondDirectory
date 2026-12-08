@@ -66,7 +66,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
-         "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "articles.html",
+         "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "contact.html"}
 
 def header(current):
@@ -117,6 +117,9 @@ PAGE_PHOTOS = {
     "bat-size-calculator.html": ("photo-bat-swing.webp",
         "A fastpitch batter mid-swing at home plate, catcher and umpire behind her",
         "Rick Obst via Wikimedia Commons (CC BY 2.0)"),
+    "tournament-cost-calculator.html": ("photo-tournament-field.webp",
+        "A fastpitch tournament field during a game, seen from behind home plate",
+        "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)"),
     "best-batting-gloves.html": ("photo-batter-gloves.webp",
         "A fastpitch batter in a Rawlings helmet and batting gloves, bat on her shoulder",
         "2017 Canada Summer Games via Wikimedia Commons (CC BY 2.0)"),
@@ -559,6 +562,10 @@ PAGES = [
      "title": "Fastpitch Bat Size Calculator: What Size Bat Does She Need? | Hoosier Softball Diamond Directory",
      "blurb": "Answer three questions — age, height, league — and get the right fastpitch bat length, drop weight, and stamp, plus the guide that matches her age.",
      "keys": "bat size calculator what size bat fastpitch bat calculator"},
+    {"id": "tournament-cost-calculator", "url": "tournament-cost-calculator.html", "label": "None",
+     "title": "Tournament Weekend Cost Calculator: What Does a Softball Weekend Really Cost? | Hoosier Softball Diamond Directory",
+     "blurb": "Add up a tournament weekend before you book it — real entry fees from our tournament lists, plus your hotel, driving, and food.",
+     "keys": "tournament cost calculator weekend cost how much tournament hotel cost"},
     {"id": "glove-sizing", "url": "glove-sizing.html", "label": "Glove Sizing",
      "title": "Fastpitch Glove Sizing Guide: Size by Age & Position | Hoosier Softball Diamond Directory",
      "blurb": "Size a fastpitch glove by age and position, learn how gloves are measured, and pick youth vs adult patterns \u2014 with the gloves that fit each size.",
@@ -891,6 +898,10 @@ def main():
          "Fastpitch Bat Size Calculator: What Size Bat Does She Need? | Hoosier Softball Diamond Directory",
          "Answer three questions — age, height, league — and get the right fastpitch bat length, drop weight, and stamp, plus the guide that matches her age.",
          bat_size_calculator_body())
+    page("tournament-cost-calculator.html",
+         "Tournament Weekend Cost Calculator: What Does a Softball Weekend Really Cost? | Hoosier Softball Diamond Directory",
+         "Add up a tournament weekend before you book it — real entry fees from our tournament lists, plus your hotel, driving, and food.",
+         tournament_cost_calculator_body())
     page("glove-sizing.html",
          "Fastpitch Glove Sizing Guide: Size by Age & Position | Hoosier Softball Diamond Directory",
          "Size a fastpitch glove by age and position, learn how gloves are measured, and pick youth vs adult patterns \u2014 with the gloves that fit each size.",
@@ -913,7 +924,7 @@ def main():
     urls = ["index.html", "tournaments.html", "tournament-calendar.html", "slowpitch-calendar.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "cages.html",
-            "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
+            "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -1269,12 +1280,12 @@ def tournament_body(events, title, lede, count_note, finder=False):
 
 FASTPITCH_PLAN = """<section class="block">
           <h2>Plan the weekend</h2>
-          <p class="sub">A tournament is a weekend, not just a bracket. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms; and the <a href="cages.html">cages page</a> has where to get swings in before the first game.</p>
+          <p class="sub">A tournament is a weekend, not just a bracket. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms; and the <a href="cages.html">cages page</a> has where to get swings in before the first game. Wondering what the weekend costs? The <a href="tournament-cost-calculator.html">tournament cost calculator</a> adds it up &mdash; entry fee, hotel, driving, and food.</p>
         </section>"""
 
 SLOWPITCH_PLAN = """<section class="block">
           <h2>Plan the weekend</h2>
-          <p class="sub">A slowpitch weekend is a road trip with a cooler. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; and the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms. Youth fastpitch? See the <a href="tournament-calendar.html">fastpitch calendar</a>.</p>
+          <p class="sub">A slowpitch weekend is a road trip with a cooler. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; and the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms. Wondering what the weekend costs? The <a href="tournament-cost-calculator.html">tournament cost calculator</a> adds it up &mdash; entry fee, hotel, driving, and food. Youth fastpitch? See the <a href="tournament-calendar.html">fastpitch calendar</a>.</p>
         </section>"""
 
 def calendar_body(events, title, lede, data_note, plan_html):
@@ -2802,6 +2813,115 @@ def bat_size_calculator_body():
         });
       })();
       </script>"""
+
+def _fee_number(fee):
+    # First dollar amount in a fee string, or 0 for "No entry fee",
+    # or None when no fee is published. Ranges and multi-division fees
+    # use the first (lowest) amount.
+    import re as _re
+    if fee.startswith("No entry fee"):
+        return 0
+    m = _re.search(r"\$([\d,]+)", fee)
+    return int(m.group(1).replace(",", "")) if m else None
+
+def tournament_cost_calculator_body():
+    # Tournament weekend cost calculator — softball's own tool page
+    # (Dec 8, 2026): entry fees come straight from TOURNAMENTS and
+    # ADULT_TOURNAMENTS, so the dropdown can never drift from the
+    # calendars. Hotel rate, miles, and food are the family's own
+    # numbers; driving defaults to the IRS 2026 standard rate (72.5c).
+    import html as _html
+    def options(events, label):
+        out = ['<optgroup label="%s">' % label]
+        for e in events:
+            n = _fee_number(e["fee"])
+            val = "" if n is None else str(n)
+            out.append('<option value="%s">%s &mdash; %s (%s)</option>'
+                       % (val, _html.escape(e["name"]), _html.escape(e["dates"]), _html.escape(e["city"])))
+        out.append('</optgroup>')
+        return "\n            ".join(out)
+    opts = (options(TOURNAMENTS, "Youth fastpitch \u2014 2027") + "\n            "
+            + options(ADULT_TOURNAMENTS, "Adult slowpitch \u2014 2027"))
+    first_fee = _fee_number(TOURNAMENTS[0]["fee"])
+    body = """<section class="page active" data-page="tournaments">
+        <div class="crumb">Tool &middot; Planning</div>
+        <h1 class="pagetitle">Tournament Weekend Cost Calculator: What Does a Softball Weekend Really Cost?</h1>
+        <p class="lede">Entry fee, hotel, driving, and food &mdash; the four numbers that decide a tournament weekend. Pick the tournament and the calculator fills in its real entry fee from our lists; the rest is your trip. Same fees as the <a href="tournament-calendar.html">fastpitch calendar</a> and <a href="slowpitch-calendar.html">slowpitch calendar</a> &mdash; this pulls from the same verified lists, so it can never drift from them.</p>
+        <div style="height:16px"></div>
+        <h2>Add up your weekend</h2>
+        <form id="calc" onsubmit="return false;" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px;">
+          <p style="margin-bottom:12px;"><label for="tourney" style="font-weight:800;">Tournament</label><br />
+          <select id="tourney" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;min-width:220px;max-width:100%;">
+            __OPTIONS__
+            <option value="">A different tournament &mdash; I&rsquo;ll enter the fee myself</option>
+          </select><br /><span id="feehint" style="font-size:0.9rem;"></span></p>
+          <p style="margin-bottom:12px;"><label for="fee" style="font-weight:800;">Entry fee ($)</label><br />
+          <input id="fee" type="number" min="0" step="1" value="__FIRST_FEE__" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;width:140px;" /></p>
+          <p style="margin-bottom:12px;"><label for="nights" style="font-weight:800;">Nights away</label><br />
+          <input id="nights" type="number" min="0" step="1" value="2" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;width:100px;" /></p>
+          <p style="margin-bottom:12px;"><label for="rooms" style="font-weight:800;">Hotel rooms</label><br />
+          <input id="rooms" type="number" min="1" step="1" value="1" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;width:100px;" /></p>
+          <p style="margin-bottom:12px;"><label for="rate" style="font-weight:800;">Nightly hotel rate ($)</label><br />
+          <input id="rate" type="number" min="0" step="1" value="150" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;width:140px;" />
+          <br /><span style="font-size:0.9rem;">Change it to the rate you booked &mdash; starting rates for all 27 hotels are on our <a href="hotels.html">hotels page</a>.</span></p>
+          <p style="margin-bottom:12px;"><label for="miles" style="font-weight:800;">Round-trip miles</label><br />
+          <input id="miles" type="number" min="0" step="1" placeholder="e.g. 180" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;width:140px;" /></p>
+          <p style="margin-bottom:12px;"><label for="permile" style="font-weight:800;">Driving rate ($ per mile)</label><br />
+          <input id="permile" type="number" min="0" step="0.005" value="0.725" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;width:100px;" />
+          <br /><span style="font-size:0.9rem;">Defaults to the IRS 2026 standard rate of 72.5&cent;/mile &mdash; change it if your car costs more or less.</span></p>
+          <p style="margin-bottom:14px;"><label for="food" style="font-weight:800;">Food per day ($)</label><br />
+          <input id="food" type="number" min="0" step="1" value="60" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;width:140px;" />
+          <br /><span style="font-size:0.9rem;">Counted for nights + 1 days &mdash; the travel day home still needs lunch.</span></p>
+          <button type="button" id="calcbtn" style="background:var(--navy);color:#f3efe3;border:0;border-radius:999px;padding:10px 22px;font-weight:800;cursor:pointer;">Add up my weekend</button>
+        </form>
+        <div id="result" style="display:none;background:var(--surface);border:2px solid var(--navy);border-radius:12px;padding:18px;margin-bottom:18px;"></div>
+        <h2>Where the numbers come from</h2>
+        <p><strong>Entry fee</strong> is the tournament&rsquo;s own published fee, from the same verified lists behind our <a href="tournaments.html">tournaments page</a> and both calendars. Where a fee is listed as a range, the calculator uses the low end; where fees differ by age group, it uses the lowest division&rsquo;s fee; where no fee is published, the field stays blank for you to fill in from the registration page. <strong>Hotel rate</strong> is yours &mdash; we don&rsquo;t guess your booking. <strong>Driving</strong> defaults to the IRS 2026 standard mileage rate of 72.5&cent; per mile (IRS Notice 2026-10); the 2027 rate posts in December, so treat it as an estimate until then. <strong>Food</strong> is your daily number, counted for every day of the trip including the travel day home.</p>
+        <h2>What it doesn&rsquo;t count</h2>
+        <p>Gate fees at the park, team fees, gear, and the concession stand &mdash; the four things that always cost more than you planned. If you&rsquo;re driving an RV instead of booking rooms, the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through that weekend instead, and the <a href="packing-list.html">packing list</a> covers what to bring either way.</p>
+        <p class="note">Fees verified on host and organizer pages November 30, 2026, except the Little League Central Regional, verified against Little League&rsquo;s own announcement December 7, 2026; fees and dates change &mdash; confirm on the registration link before you enter.</p>
+        <p><a href="tournament-calendar.html">Fastpitch calendar &rarr;</a> &middot; <a href="slowpitch-calendar.html">Slowpitch calendar &rarr;</a> &middot; <a href="hotels.html">Hotels near the fields &rarr;</a> &middot; <a href="packing-list.html">Packing list &rarr;</a></p>
+      </section>
+      <script>
+      /* Tournament weekend cost calculator — fees from TOURNAMENTS + ADULT_TOURNAMENTS */
+      (function () {
+        var btn = document.getElementById('calcbtn');
+        if (!btn) return;
+        var sel = document.getElementById('tourney');
+        var feeEl = document.getElementById('fee');
+        var hint = document.getElementById('feehint');
+        function syncFee() {
+          var v = sel.value;
+          if (v === '') { feeEl.value = ''; hint.textContent = 'Fee not published for this event — check the registration page and enter it here.'; }
+          else { feeEl.value = v; hint.textContent = ''; }
+        }
+        sel.addEventListener('change', syncFee);
+        function num(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+        function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+        btn.addEventListener('click', function () {
+          var fee = num('fee');
+          var nights = Math.max(0, num('nights'));
+          var rooms = Math.max(1, num('rooms'));
+          var rate = num('rate');
+          var miles = num('miles');
+          var permile = num('permile');
+          var food = num('food');
+          var days = nights + 1;
+          var hotel = nights * rooms * rate;
+          var drive = miles * permile;
+          var meals = food * days;
+          var total = fee + hotel + drive + meals;
+          var box = document.getElementById('result');
+          box.style.display = 'block';
+          box.innerHTML = '<h3 style="margin:0 0 8px;">Your tournament weekend: ' + money(total) + '</h3>'
+            + '<p>Entry fee ' + money(fee) + ' &middot; Hotel ' + money(hotel) + ' (' + nights + ' nights &times; ' + rooms + ' room' + (rooms > 1 ? 's' : '') + ' &times; ' + money(rate) + '/night) &middot; Driving ' + money(drive) + ' (' + miles + ' miles &times; $' + permile.toFixed(3) + '/mile) &middot; Food ' + money(meals) + ' ($' + food + ' a day &times; ' + days + ' days)</p>'
+            + (rate === 0 ? '<p><strong>Add your hotel rate</strong> &mdash; the total above counts $0 for the hotel. Starting rates for all 27 hotels are on our <a href="hotels.html">hotels page</a>.</p>' : '')
+            + '<p>Not in this total: gate fees at the park, team fees, and gear. <a href="packing-list.html">Packing list &rarr;</a> &middot; <a href="tournament-calendar.html">Fastpitch calendar &rarr;</a> &middot; <a href="slowpitch-calendar.html">Slowpitch calendar &rarr;</a></p>';
+          box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      })();
+      </script>"""
+    return body.replace("__OPTIONS__", opts).replace("__FIRST_FEE__", str(first_fee))
 
 def bat_sizing_body():
     return """<section class="page active" data-page="bat-sizing">
