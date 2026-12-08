@@ -11,7 +11,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://hoosier-softball-diamond-directory.vercel.app"
 SITE = "Hoosier Softball Diamond Directory"
 EMAIL = "hoosierdiamonddirectory@gmail.com"
-TODAY = "2026-12-07"
+TODAY = "2026-12-08"
 # CJ property for this site's links: 101952818 "Hoosier Softball Diamond
 # Directory" (created Dec 7, 2026; per-site split, Eric-approved). The old
 # shared property 101943790 is no longer used on this site.
@@ -66,7 +66,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
-         "best-bat.html", "bat-sizing.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "articles.html",
+         "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "contact.html"}
 
 def header(current):
@@ -114,6 +114,9 @@ PAGE_PHOTOS = {
     "best-bat-11u.html": ("photo-batter-catcher.webp",
         "A youth fastpitch batter at the plate with the catcher set behind her",
         "Terren Peterson via Wikimedia Commons (CC BY 2.0)"),
+    "bat-size-calculator.html": ("photo-bat-swing.webp",
+        "A fastpitch batter mid-swing at home plate, catcher and umpire behind her",
+        "Rick Obst via Wikimedia Commons (CC BY 2.0)"),
     "best-batting-gloves.html": ("photo-batter-gloves.webp",
         "A fastpitch batter in a Rawlings helmet and batting gloves, bat on her shoulder",
         "2017 Canada Summer Games via Wikimedia Commons (CC BY 2.0)"),
@@ -552,6 +555,10 @@ PAGES = [
      "title": "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
      "blurb": "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
      "keys": "bat sizing"},
+    {"id": "bat-size-calculator", "url": "bat-size-calculator.html", "label": "None",
+     "title": "Fastpitch Bat Size Calculator: What Size Bat Does She Need? | Hoosier Softball Diamond Directory",
+     "blurb": "Answer three questions — age, height, league — and get the right fastpitch bat length, drop weight, and stamp, plus the guide that matches her age.",
+     "keys": "bat size calculator what size bat fastpitch bat calculator"},
     {"id": "glove-sizing", "url": "glove-sizing.html", "label": "Glove Sizing",
      "title": "Fastpitch Glove Sizing Guide: Size by Age & Position | Hoosier Softball Diamond Directory",
      "blurb": "Size a fastpitch glove by age and position, learn how gloves are measured, and pick youth vs adult patterns \u2014 with the gloves that fit each size.",
@@ -880,6 +887,10 @@ def main():
          "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
          "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
          bat_sizing_body())
+    page("bat-size-calculator.html",
+         "Fastpitch Bat Size Calculator: What Size Bat Does She Need? | Hoosier Softball Diamond Directory",
+         "Answer three questions — age, height, league — and get the right fastpitch bat length, drop weight, and stamp, plus the guide that matches her age.",
+         bat_size_calculator_body())
     page("glove-sizing.html",
          "Fastpitch Glove Sizing Guide: Size by Age & Position | Hoosier Softball Diamond Directory",
          "Size a fastpitch glove by age and position, learn how gloves are measured, and pick youth vs adult patterns \u2014 with the gloves that fit each size.",
@@ -902,7 +913,7 @@ def main():
     urls = ["index.html", "tournaments.html", "tournament-calendar.html", "slowpitch-calendar.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "cages.html",
-            "best-bat.html", "bat-sizing.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
+            "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -2665,11 +2676,139 @@ def best_bat_11u_body():
         <p class="note">Written by a youth softball coach in Indiana &mdash; these are the bats Indiana 11U travel families actually buy, matched to the stamp their league requires and the drop rules coming next season. Sources: Bat Digest&rsquo;s 2026&ndash;27 fastpitch rankings, JustBats&rsquo; 2026&ndash;27 fastpitch guides, and Dick&rsquo;s Sporting Goods product pages. Prices checked Nov 30, 2026 (Aura Dec 6, 2026).</p>
       </section>"""
 
+def bat_size_calculator_body():
+    # Lead-directory play (Dec 8, 2026): mirrors the baseball directory's
+    # bat-size-calculator.html, re-tabled for fastpitch. All numbers match
+    # bat-sizing.html on this site; drop/stamp bands cross-checked Dec 8,
+    # 2026 against Dugout Edge, Gear Size Chart, and DeMarini/Easton via
+    # FindSportsUSA (see sources note at the bottom of the page).
+    return """<section class="page active" data-page="bat-size-calculator">
+        <div class="crumb">Tool &middot; Gear guide</div>
+        <h1 class="pagetitle">Fastpitch Bat Size Calculator: What Size Bat Does She Need?</h1>
+        <p class="lede">Three answers decide the bat &mdash; <strong>age, height, and league</strong>. Put them in below and the calculator gives you the length, the drop weight, and the stamp your player&rsquo;s league actually requires, plus the guide that matches her age. Same numbers as our <a href="bat-sizing.html">Fastpitch Bat Sizing Guide</a> &mdash; this just does the looking-up for you.</p>
+        <div style="height:16px"></div>
+        <h2>Find your player&rsquo;s bat size</h2>
+        <form id="calc" onsubmit="return false;" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px;">
+          <p style="margin-bottom:12px;"><label for="age" style="font-weight:800;">Player&rsquo;s age</label><br />
+          <select id="age" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;min-width:220px;">
+            <option value="5">5</option><option value="6">6</option><option value="7">7</option>
+            <option value="8">8</option><option value="9">9</option>
+            <option value="10" selected>10</option><option value="11">11</option><option value="12">12</option>
+            <option value="13">13</option><option value="14">14</option><option value="15">15</option>
+            <option value="16">16</option><option value="17">17+</option>
+          </select></p>
+          <p style="margin-bottom:12px;"><label style="font-weight:800;">Player&rsquo;s height</label><br />
+          <select id="hft" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;">
+            <option value="3">3 ft</option><option value="4" selected>4 ft</option><option value="5">5 ft</option><option value="6">6 ft</option>
+          </select>
+          <select id="hin" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;">
+            <option value="0">0 in</option><option value="1">1 in</option><option value="2">2 in</option><option value="3">3 in</option>
+            <option value="4">4 in</option><option value="5">5 in</option><option value="6" selected>6 in</option><option value="7">7 in</option>
+            <option value="8">8 in</option><option value="9">9 in</option><option value="10">10 in</option><option value="11">11 in</option>
+          </select></p>
+          <p style="margin-bottom:14px;"><label for="league" style="font-weight:800;">League this season</label><br />
+          <select id="league" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;min-width:220px;">
+            <option value="rec">Rec league (Little League / USA Softball rec)</option>
+            <option value="travel" selected>Travel ball (USSSA / USA Softball / PGF)</option>
+            <option value="school">School ball, 14U and up</option>
+            <option value="unsure">Not sure yet</option>
+          </select></p>
+          <button type="button" id="calcbtn" style="background:var(--navy);color:#f3efe3;border:0;border-radius:999px;padding:10px 22px;font-weight:800;cursor:pointer;">Get her bat size</button>
+        </form>
+        <div id="result" style="display:none;background:var(--surface);border:2px solid var(--navy);border-radius:12px;padding:18px;margin-bottom:18px;"></div>
+        <h2>What the numbers mean</h2>
+        <p><strong>Length</strong> comes from height &mdash; the better guide than age, because a 10-year-old can be anywhere from 4-foot-2 to 5-foot-2. <strong>Drop</strong> is length minus weight in ounces: a 30-inch bat that weighs 19 ounces is a &minus;11, and a bigger drop means a lighter bat for its length. Fastpitch drops stay lighter, for longer, than baseball: a 14-year-old baseball player might swing a &minus;5, while a 14-year-old fastpitch player is often still in a &minus;10. <strong>Stamp</strong> is the certification on the barrel &mdash; get it wrong and the bat is illegal in her league, whatever it cost. A baseball bat is not legal in softball and a softball bat is not legal in baseball. Default to &minus;11 for anyone under 12, and go &minus;12 or &minus;13 for a smaller or younger player without a second thought.</p>
+        <h2>Length by height</h2>
+        <table class="costs">
+          <thead><tr><th>Player height</th><th>Bat length</th></tr></thead>
+          <tbody>
+            <tr><td>3&prime;5&Prime; and under</td><td class="amt">26&Prime;</td></tr>
+            <tr><td>3&prime;6&Prime;&ndash;3&prime;8&Prime;</td><td class="amt">27&Prime;</td></tr>
+            <tr><td>3&prime;9&Prime;&ndash;4&prime;0&Prime;</td><td class="amt">28&Prime;</td></tr>
+            <tr><td>4&prime;1&Prime;&ndash;4&prime;4&Prime;</td><td class="amt">29&Prime;</td></tr>
+            <tr><td>4&prime;5&Prime;&ndash;4&prime;8&Prime;</td><td class="amt">30&Prime;</td></tr>
+            <tr><td>4&prime;9&Prime;&ndash;5&prime;0&Prime;</td><td class="amt">31&Prime;</td></tr>
+            <tr><td>5&prime;1&Prime;&ndash;5&prime;4&Prime;</td><td class="amt">32&Prime;</td></tr>
+            <tr><td>5&prime;5&Prime; and over</td><td class="amt">32&Prime; (consider 33&Prime;)</td></tr>
+          </tbody>
+        </table>
+        <h2>Drop &amp; stamp by age</h2>
+        <table class="costs">
+          <thead><tr><th>Age</th><th>Typical length</th><th>Drop</th><th>Stamp</th></tr></thead>
+          <tbody>
+            <tr><td>5&ndash;7</td><td class="amt">24&Prime;&ndash;28&Prime;</td><td class="amt">&minus;13 to &minus;11</td><td>USA Softball</td></tr>
+            <tr><td>8&ndash;9</td><td class="amt">26&Prime;&ndash;28&Prime;</td><td class="amt">&minus;12 to &minus;10</td><td>USA Softball / USSSA fastpitch</td></tr>
+            <tr><td>10</td><td class="amt">28&Prime;&ndash;29&Prime;</td><td class="amt">&minus;11 to &minus;12</td><td>USA Softball / USSSA fastpitch</td></tr>
+            <tr><td>11</td><td class="amt">29&Prime;&ndash;31&Prime;</td><td class="amt">&minus;11 to &minus;10</td><td>USA Softball / USSSA fastpitch</td></tr>
+            <tr><td>12</td><td class="amt">29&Prime;&ndash;31&Prime;</td><td class="amt">&minus;10 to &minus;11</td><td>USA Softball / USSSA fastpitch</td></tr>
+            <tr><td>13&ndash;14</td><td class="amt">30&Prime;&ndash;32&Prime;</td><td class="amt">&minus;9 to &minus;10</td><td>USA Softball / USSSA fastpitch</td></tr>
+            <tr><td>15&ndash;16</td><td class="amt">32&Prime;&ndash;33&Prime;</td><td class="amt">&minus;10 to &minus;8</td><td>USA Softball / USSSA fastpitch</td></tr>
+            <tr><td>17+</td><td class="amt">33&Prime;&ndash;34&Prime;</td><td class="amt">&minus;10 to &minus;8</td><td>USA Softball / USSSA fastpitch</td></tr>
+          </tbody>
+        </table>
+        <h2>Two fit tests, at home</h2>
+        <p><strong>The hold test.</strong> Player holds the bat by the handle with the bottom hand only, arm straight out to the side at shoulder height. If the barrel starts dipping before about 30&ndash;45 seconds, it&rsquo;s too heavy. <strong>The hip test.</strong> Rest the bat on the ground, barrel down, alongside her leg. The knob should land between the top of the hip bone and the middle of the thigh &mdash; if it climbs toward her belt, the bat is too long. Bat speed beats barrel size at every youth age &mdash; when in doubt, go lighter and shorter, and don&rsquo;t buy to &ldquo;grow into.&rdquo;</p>
+        <p class="note">Written by a youth softball coach in Indiana. Tables match our <a href="bat-sizing.html">Fastpitch Bat Sizing Guide</a>, which is the full version of this page &mdash; stamp rules by sanction, the 11U transition, and bats to shop by size. Little League softball limits: 33&Prime; max (Minors/Majors), 34&Prime; (Junior/Senior), 2 1/4&Prime; barrel, BPF 1.20 mark on non-wood bats. Table sources: <a href="https://www.dugoutedge.com/articles/softball-bat-size-chart-by-age-height-weight" target="_blank" rel="noopener">Dugout Edge softball bat size chart</a>, <a href="https://gearsizechart.com/softball-bat-size-chart/" target="_blank" rel="noopener">Gear Size Chart fastpitch chart</a>, and <a href="https://findsportsusa.com/tools/softball-bat-size-chart/" target="_blank" rel="noopener">DeMarini / Easton fastpitch charts via FindSportsUSA</a> (checked Dec 8, 2026).</p>
+        <p><a href="bat-sizing.html">Full bat sizing guide &rarr;</a> &middot; <a href="best-bat.html">Best fastpitch bats &rarr;</a> &middot; <a href="best-bat-11u.html">Best bat for 11U &rarr;</a> &middot; <a href="sanctions.html">Sanctioning guide &rarr;</a></p>
+      </section>
+      <script>
+      /* Fastpitch bat size calculator — tables match bat-sizing.html */
+      (function () {
+        var btn = document.getElementById('calcbtn');
+        if (!btn) return;
+        function lengthByHeight(ft, inch) {
+          var total = ft * 12 + inch;
+          if (total <= 41) return 26;
+          if (total <= 44) return 27;
+          if (total <= 48) return 28;
+          if (total <= 52) return 29;
+          if (total <= 56) return 30;
+          if (total <= 60) return 31;
+          if (total <= 64) return 32;
+          return 32;
+        }
+        function ageRow(age) {
+          if (age <= 7)  return { len: '24&Prime;&ndash;28&Prime;', drop: '&minus;13 to &minus;11', stamp: 'USA Softball', guide: 'best-bat.html', gname: 'Best fastpitch bats' };
+          if (age <= 9)  return { len: '26&Prime;&ndash;28&Prime;', drop: '&minus;12 to &minus;10', stamp: 'USA Softball / USSSA fastpitch', guide: 'best-bat.html', gname: 'Best fastpitch bats' };
+          if (age === 10) return { len: '28&Prime;&ndash;29&Prime;', drop: '&minus;11 to &minus;12', stamp: 'USA Softball / USSSA fastpitch', guide: 'best-bat.html', gname: 'Best fastpitch bats' };
+          if (age === 11) return { len: '29&Prime;&ndash;31&Prime;', drop: '&minus;11 to &minus;10', stamp: 'USA Softball / USSSA fastpitch', guide: 'best-bat-11u.html', gname: 'Best bat for 11U' };
+          if (age === 12) return { len: '29&Prime;&ndash;31&Prime;', drop: '&minus;10 to &minus;11', stamp: 'USA Softball / USSSA fastpitch', guide: 'best-bat.html', gname: 'Best fastpitch bats' };
+          if (age <= 14) return { len: '30&Prime;&ndash;32&Prime;', drop: '&minus;9 to &minus;10', stamp: 'USA Softball / USSSA fastpitch', guide: 'best-bat.html', gname: 'Best fastpitch bats' };
+          if (age <= 16) return { len: '32&Prime;&ndash;33&Prime;', drop: '&minus;10 to &minus;8', stamp: 'USA Softball / USSSA fastpitch', guide: 'best-bat.html', gname: 'Best fastpitch bats' };
+          return { len: '33&Prime;&ndash;34&Prime;', drop: '&minus;10 to &minus;8', stamp: 'USA Softball / USSSA fastpitch', guide: 'best-bat.html', gname: 'Best fastpitch bats' };
+        }
+        btn.addEventListener('click', function () {
+          var age = parseInt(document.getElementById('age').value, 10);
+          var ft = parseInt(document.getElementById('hft').value, 10);
+          var inch = parseInt(document.getElementById('hin').value, 10);
+          var league = document.getElementById('league').value;
+          var len = lengthByHeight(ft, inch);
+          var row = ageRow(age);
+          var stamp = row.stamp;
+          if (league === 'rec' && age <= 12) stamp = 'USA Softball (Little League: BPF 1.20)';
+          if (league === 'travel') stamp = 'USA Softball or USSSA fastpitch (1.20 BPF)';
+          if (league === 'school' || age >= 15) stamp = 'USA Softball / USSSA fastpitch &mdash; high school plays &minus;10 to &minus;8';
+          if (league === 'unsure') stamp = 'Buy a bat carrying BOTH the USA Softball and USSSA marks';
+          var tallNote = '';
+          if (ft * 12 + inch >= 65) tallNote = ' At 5&prime;5&Prime; and over, try a 33&Prime; too &mdash; if the hold test passes at 33&Prime;, take the longer bat.';
+          var box = document.getElementById('result');
+          box.style.display = 'block';
+          box.innerHTML = '<h3 style="margin:0 0 8px;">Your player&rsquo;s bat size</h3>'
+            + '<p style="font-size:1.15rem;"><strong>' + len + '&Prime; long</strong> &middot; drop <strong>' + row.drop + '</strong> &middot; <strong>' + stamp + '</strong> stamp</p>'
+            + '<p>Height says ' + len + '&Prime;; age ' + age + ' usually swings ' + row.len + '. If those two disagree by more than an inch, trust height &mdash; and when in doubt, go shorter and lighter.' + tallNote + '</p>'
+            + '<p>Before you buy, do the <strong>hold test</strong>: bottom hand only, arm straight out &mdash; if the barrel dips before 30 seconds, it&rsquo;s too heavy.</p>'
+            + '<p><a href="' + row.guide + '">' + row.gname + ' &rarr;</a> &middot; <a href="bat-sizing.html">Full sizing guide &rarr;</a></p>';
+          box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      })();
+      </script>"""
+
 def bat_sizing_body():
     return """<section class="page active" data-page="bat-sizing">
         <div class="crumb">Gear guides</div>
         <h1 class="pagetitle">Fastpitch Bat Sizing Guide</h1>
         <p class="lede">Length by age and height, drop weight by age and strength, and how softball sizing differs from baseball. Get length from height first, then drop from age and strength &mdash; and when between two lengths, go shorter.</p>
+        <p class="note" style="margin-top:10px;">Short on time? The <a href="bat-size-calculator.html">fastpitch bat size calculator</a> does the looking-up for you &mdash; age, height, and league in, length, drop, and stamp out.</p>
         <div style="height:16px"></div>
         <div class="agegrid">
           <div class="agecard"><span class="age">8U</span><span class="level">Ages 7&ndash;8</span><dl><div><dt>Length</dt><dd>26&ndash;28&Prime;</dd></div><div><dt>Drop</dt><dd>-11 to -13</dd></div></dl><p class="tip">Coach pitch and first kid pitch. Keep it light so she can swing fast and learn good mechanics.</p></div>
