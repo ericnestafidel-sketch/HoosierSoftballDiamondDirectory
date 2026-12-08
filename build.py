@@ -1968,7 +1968,7 @@ BATTING_GLOVES = [
          sizes="Youth S\u2013XL; adult S\u2013XXL",
          price="$39.99", tag="Best travel pick",
          best="12U through high school players stepping up from a youth glove \u2014 Franklin's top glove.",
-         link="https://fanatics.93n6tx.net/L07ZvL",
+         link="https://fanatics.93n6tx.net/oNYQbn",  # Impact sub-ID hoosier-softball (Dec 8, 2026) — replaces L07ZvL so Impact attributes clicks to softball
          btn_label="Check Price at Fanatics"),
     dict(name="Mizuno Finch Women's Padded Softball Batting Glove",
          sizes="Women's XS\u2013L; youth version too",
