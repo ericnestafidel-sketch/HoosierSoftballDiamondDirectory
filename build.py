@@ -4,7 +4,7 @@
 Copies the proven Hoosier Diamond Directory template (inline CSS, sticky navy
 header, light theme) and assembles softball pages. Run: python3 build.py
 """
-import re, os, json
+import re, os, json, html
 
 HDD = "/home/hatch/workspace/hoosier-diamond-directory"
 OUT = os.path.dirname(os.path.abspath(__file__))
@@ -62,7 +62,7 @@ NAV = [
 
 # pages written by this build run; nav/search only link these
 BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
-         "privacy.html", "disclosure.html", "tournaments.html",
+         "privacy.html", "disclosure.html", "tournaments.html", "tournament-calendar.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
@@ -130,6 +130,9 @@ PAGE_PHOTOS = {
         "A yellow 12-inch fastpitch softball with red seams",
         "Oknazevad via Wikimedia Commons (CC BY-SA 4.0)"),
     "tournaments.html": ("photo-tournament-field.webp",
+        "A fastpitch tournament field during a game, seen from behind home plate",
+        "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)"),
+    "tournament-calendar.html": ("photo-tournament-field.webp",
         "A fastpitch tournament field during a game, seen from behind home plate",
         "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)"),
     "cages.html": ("photo-batter-contact.webp",
@@ -773,12 +776,16 @@ def main():
         TOURNAMENTS,
         "Indiana Youth Softball Tournaments 2027",
         "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Filter by age, region, or sanction \u2014 or search by town.",
-        "26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>.",
+        "Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>.",
         finder=True)
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
          "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events and more \u2014 fees, ages, and formats.",
          hub)
+    page("tournament-calendar.html",
+         "2027 Indiana Fastpitch Tournament Calendar | Hoosier Softball Diamond Directory",
+         "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 dates, cities, fees, registration and hotel links.",
+         calendar_body())
     adult = tournament_body(
         ADULT_TOURNAMENTS,
         "Indiana Adult Softball Tournaments 2027",
@@ -821,7 +828,7 @@ def main():
             evs,
             "Indiana %s Softball Tournaments 2027" % label,
             "2027 Indiana %s fastpitch softball tournaments \u2014 dates, fees, and how to pick one." % label,
-            "%d %s tournaments listed now \u2014 verified on host and organizer pages Nov 30, 2026." % (len(evs), label))
+            "%d %s tournaments listed now \u2014 verified on host and organizer pages Nov 30, 2026. Month-by-month view: <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a>." % (len(evs), label))
         page("tournaments-%s.html" % age,
              "Indiana %s Softball Tournaments 2027 | Hoosier Softball Diamond Directory" % label,
              "2027 Indiana %s fastpitch softball tournaments: dates, fees, and how to pick one." % label,
@@ -877,7 +884,7 @@ def main():
              a["title"] + " | Hoosier Softball Diamond Directory",
              a["blurb"], article_body(a))
 
-    urls = ["index.html", "tournaments.html", "tournaments-10u.html",
+    urls = ["index.html", "tournaments.html", "tournament-calendar.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "cages.html",
             "best-bat.html", "bat-sizing.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
@@ -1222,6 +1229,45 @@ def tournament_body(events, title, lede, count_note, finder=False):
           <p class="sub">Four questions before you enter: is it a qualifier or a state event (points matter for seeding), how many games are guaranteed, what does the gate cost a family for the weekend, and how far is the drive from your fields. A $450 entry with a $25 gate and a two-hour drive is a different weekend than a $450 entry with free gate ten minutes away.</p>
         </section>
       </section>""" + tournament_script(events)
+
+def calendar_body():
+    # Month-by-month calendar view, built from the same verified TOURNAMENTS
+    # list as the tournaments page — one source of truth, so the two pages
+    # can never drift apart. A tournament edit rebuilds both. Hotel link on
+    # every entry comes from hotel_link() (hotels.html hub anchor).
+    months = [m for m in MONTHS if any(e["month"] == m for e in TOURNAMENTS)]
+    nav = " &middot; ".join(
+        '<a href="#%s">%s (%d)</a>' % (m.lower(), m, sum(1 for e in TOURNAMENTS if e["month"] == m))
+        for m in months)
+    sections = []
+    for m in months:
+        evs = [e for e in TOURNAMENTS if e["month"] == m]
+        cards = []
+        for e in evs:
+            note = '<p class="note">' + html.escape(e["note"]) + '</p>' if e.get("note") else ""
+            cards.append(
+                '<article class="card"><h3>' + html.escape(e["name"]) + '</h3>' +
+                '<p class="meta">' + html.escape(e["dates"]) + ' &middot; ' + html.escape(e["city"]) + ' &middot; ' + html.escape(e["facility"]) + '</p>' +
+                '<p class="note">' + html.escape(e["org"]) + ' &middot; Divisions: ' + html.escape(e["ages"]) + '</p>' + note +
+                '<div class="cardfoot"><span class="fee">' + html.escape(e["fee"]) + '</span>' +
+                '<a class="afflink" href="' + html.escape(e["link"], quote=True) + '" target="_blank" rel="noopener">Register \u2192</a>' +
+                '<a class="afflink" href="' + hotel_link(e) + '">Hotels \u2192</a></div></article>')
+        sections.append(
+            '<section class="block" id="%s"><h2>%s 2027</h2><p class="sub">%d tournament%s</p><div class="grid">%s</div></section>'
+            % (m.lower(), m, len(evs), "" if len(evs) == 1 else "s", "".join(cards)))
+    return """<section class="page active" data-page="tournaments">
+        <div class="crumb">Directory</div>
+        <h1 class="pagetitle">2027 Indiana Fastpitch Tournament Calendar</h1>
+        <p class="lede">Every 2027 Indiana youth fastpitch tournament, month by month \u2014 January to October, 26 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.</p>
+        <div style="height:16px"></div>
+        <p class="sub">Jump to a month: %s</p>
+        %s
+        <p class="note" style="margin-top:10px;">26 tournaments listed now \u2014 January to October 2027. Dates and fees verified on host and organizer pages November 30, 2026; fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href="tournaments.html">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href="tournaments-adult.html">Adult Tournaments 2027</a>.</p>
+        <section class="block">
+          <h2>Plan the weekend</h2>
+          <p class="sub">A tournament is a weekend, not just a bracket. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms; and the <a href="cages.html">cages page</a> has where to get swings in before the first game.</p>
+        </section>
+      </section>""" % (nav, "\n        ".join(sections))
 
 # --- rec leagues: 85 verified Indiana youth softball rec leagues -----------
 # Sources: research/rec-leagues-north.md, rec-leagues-central.md,
