@@ -303,7 +303,7 @@ def home_body():
         </section>
 
         <div class="stats" aria-label="Directory at a glance">
-          <div><strong>41</strong><span>2027 tournaments</span></div>
+          <div><strong>42</strong><span>2027 tournaments</span></div>
           <div><strong>32</strong><span>cages &amp; facilities</span></div>
           <div><strong>27</strong><span>hotels near the fields</span></div>
           <div><strong>6</strong><span>metro areas covered</span></div>
@@ -779,7 +779,7 @@ def main():
         TOURNAMENTS,
         "Indiana Youth Softball Tournaments 2027",
         "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Filter by age, region, or sanction \u2014 or search by town.",
-        "Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 26 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>.",
+        "Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 27 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>.",
         finder=True)
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
@@ -790,8 +790,8 @@ def main():
          "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 dates, cities, fees, registration and hotel links.",
          calendar_body(TOURNAMENTS,
                        "2027 Indiana Fastpitch Tournament Calendar",
-                       "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 January to October, 26 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
-                       "26 tournaments listed now \u2014 January to October 2027. Dates and fees verified on host and organizer pages November 30, 2026; fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>.",
+                       "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 January to October, 27 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
+                       "27 tournaments listed now \u2014 January to October 2027. Dates and fees verified on host and organizer pages November 30, 2026, except the Little League Central Regional, verified against Little League's own announcement December 7, 2026; fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>.",
                        FASTPITCH_PLAN))
     page("slowpitch-calendar.html",
          "2027 Indiana Slowpitch Tournament Calendar | Hoosier Softball Diamond Directory",
@@ -843,7 +843,7 @@ def main():
             evs,
             "Indiana %s Softball Tournaments 2027" % label,
             "2027 Indiana %s fastpitch softball tournaments \u2014 dates, fees, and how to pick one." % label,
-            "%d %s tournaments listed now \u2014 verified on host and organizer pages Nov 30, 2026. Month-by-month view: <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a>." % (len(evs), label))
+            "%d %s tournaments listed now \u2014 verified on host and organizer pages Nov 30, 2026%s. Month-by-month view: <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a>." % (len(evs), label, "; the Little League Central Regional was verified Dec 7, 2026" if any(e["name"].startswith("Little League") for e in evs) else ""))
         page("tournaments-%s.html" % age,
              "Indiana %s Softball Tournaments 2027 | Hoosier Softball Diamond Directory" % label,
              "2027 Indiana %s fastpitch softball tournaments: dates, fees, and how to pick one." % label,
@@ -1062,6 +1062,13 @@ TOURNAMENTS = [
          org="NSA", fee="$900 ($600 entry + $300 deposit, includes gate)",
          link="https://nsanorth.com/products/2027-nsa-northern-world-series-fastpitch-tournament",
          note="~150+ teams expected. Entry deadline July 1, 2027. $100 early-payment discount if paid in full by Mar 10, 2027. All games Central Time."),
+    dict(name="Little League Softball Central Region Tournament", dates="Jul 16\u201321, 2027", month="July",
+         city="Whitestown", facility="Little League Central Region Complex, 7185 S. Indianapolis Rd",
+         ages="Little League Softball, ages 10\u201312 (Majors)",
+         org="Little League International", fee="No entry fee",
+         link="https://www.littleleague.org/news/2027-little-league-u-s-region-and-world-series-tournament-dates-announced/",
+         tags=["10u", "12u"], link_label="Details \u2192",
+         note="Regional championship \u2014 not an open registration event; teams qualify by winning their state tournament. Winner advances to the Little League Softball World Series, Aug 1\u20138, 2027, in Greenville, North Carolina. Dates are anticipated and subject to change (Little League, Aug 31, 2026)."),
     dict(name="REC All Star State Championship", dates="July 23\u201325, 2027", month="July",
          city="Columbus", facility="Dunn Stadium",
          ages="8U\u201314U", tags=["10u", "12u", "14u"],
@@ -1133,6 +1140,8 @@ def sanction_of(org):
         return "PGF"
     if org.startswith("Alliance"):
         return "Alliance"
+    if org.startswith("Little League"):
+        return "Little League"
     if org.startswith("ISA") or org.startswith("ISSA"):
         return "Independent"
     if "independent" in org.lower():
@@ -1141,10 +1150,11 @@ def sanction_of(org):
 
 def tournament_script(events):
     items = ",\n        ".join(
-        '{ name: "%s", dates: "%s", month: "%s", city: "%s", facility: "%s", ages: "%s", org: "%s", fee: "%s", link: "%s", note: "%s", hotel: "%s", tags: "%s", region: "%s", sanction: "%s" }'
+        '{ name: "%s", dates: "%s", month: "%s", city: "%s", facility: "%s", ages: "%s", org: "%s", fee: "%s", link: "%s", label: "%s", note: "%s", hotel: "%s", tags: "%s", region: "%s", sanction: "%s" }'
         % (_js_str(e["name"]), _js_str(e["dates"]), e["month"], _js_str(e["city"]),
            _js_str(e["facility"]), _js_str(e["ages"]), _js_str(e["org"]),
-           _js_str(e["fee"]), _js_str(e["link"]), _js_str(e.get("note", "")),
+           _js_str(e["fee"]), _js_str(e["link"]), _js_str(e.get("link_label", "Register \u2192")),
+           _js_str(e.get("note", "")),
            _js_str(hotel_link(e)), _js_str(" ".join(e.get("tags", []))),
            region_of(e["city"]), sanction_of(e["org"]))
         for e in events)
@@ -1160,7 +1170,7 @@ def tournament_script(events):
           '<p class="meta">' + esc(e.dates) + ' &middot; ' + esc(e.city) + ' &middot; ' + esc(e.facility) + '</p>' +
           '<p class="note">' + esc(e.org) + ' &middot; Divisions: ' + esc(e.ages) + '</p>' + note +
           '<div class="cardfoot"><span class="fee">' + esc(e.fee) + '</span>' +
-          '<a class="afflink" href="' + esc(e.link) + '" target="_blank" rel="noopener">Register &rarr;</a>' +
+          '<a class="afflink" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(e.label) + '</a>' +
           '<a class="afflink" href="' + esc(e.hotel) + '">Hotels &rarr;</a></div></article>';
       }
       var ae = document.getElementById("tage"), re = document.getElementById("tregion"), se = document.getElementById("tsanction");
@@ -1219,6 +1229,7 @@ def tournament_body(events, title, lede, count_note, finder=False):
             <option value="NSA">NSA</option>
             <option value="PGF">PGF</option>
             <option value="Alliance">Alliance</option>
+            <option value="Little League">Little League</option>
             <option value="Independent">Independent</option>
             <option value="Showcase">Showcase</option>
           </select>
@@ -1275,7 +1286,7 @@ def calendar_body(events, title, lede, data_note, plan_html):
                 '<p class="meta">' + html.escape(e["dates"]) + ' &middot; ' + html.escape(e["city"]) + ' &middot; ' + html.escape(e["facility"]) + '</p>' +
                 '<p class="note">' + html.escape(e["org"]) + ' &middot; Divisions: ' + html.escape(e["ages"]) + '</p>' + note +
                 '<div class="cardfoot"><span class="fee">' + html.escape(e["fee"]) + '</span>' +
-                '<a class="afflink" href="' + html.escape(e["link"], quote=True) + '" target="_blank" rel="noopener">Register \u2192</a>' +
+                '<a class="afflink" href="' + html.escape(e["link"], quote=True) + '" target="_blank" rel="noopener">' + html.escape(e.get("link_label", "Register \u2192")) + '</a>' +
                 '<a class="afflink" href="' + hotel_link(e) + '">Hotels \u2192</a></div></article>')
         sections.append(
             '<section class="block" id="%s"><h2>%s 2027</h2><p class="sub">%d tournament%s</p><div class="grid">%s</div></section>'
