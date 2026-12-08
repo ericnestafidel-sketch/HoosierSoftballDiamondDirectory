@@ -1966,7 +1966,7 @@ BATTING_GLOVES = [
          btn_label="Check Price at SPC Sports"),
     dict(name="Franklin CFX Pro Batting Gloves",
          sizes="Youth S\u2013XL; adult S\u2013XXL",
-         price="$39.99", tag="Best travel pick",
+         price="$34.39", tag="Best travel pick",
          best="12U through high school players stepping up from a youth glove \u2014 Franklin's top glove.",
          link="https://fanatics.93n6tx.net/oNYQbn",  # Impact sub-ID hoosier-softball (Dec 8, 2026) — replaces L07ZvL so Impact attributes clicks to softball
          btn_label="Check Price at Fanatics"),
@@ -2181,7 +2181,7 @@ def best_batting_gloves_body():
     return f"""<section class="page active" data-page="best-batting-gloves">
         <div class="crumb">Gear guides</div>
         <h1 class="pagetitle">Best Fastpitch Batting Gloves (2026&ndash;27)</h1>
-        <p class="lede">Six fastpitch batting gloves, from about $20 to $40. Batting gloves are not required &mdash; but they are the cheapest upgrade in the bag: grip on cold mornings and sweaty afternoons, fewer blisters, and a hitter who feels locked in. Prices checked Dec 4, 2026 &mdash; they move, so check the link before you buy.</p>
+        <p class="lede">Six fastpitch batting gloves, from about $20 to $40. Batting gloves are not required &mdash; but they are the cheapest upgrade in the bag: grip on cold mornings and sweaty afternoons, fewer blisters, and a hitter who feels locked in. Prices checked Dec 4, 2026; the Franklin CFX Pro was re-checked Dec 8, 2026. They move, so check the link before you buy.</p>
         <p style="font-size:.9rem; margin-bottom:12px;">Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
         <h2>Quick picks</h2>
         <table class="costs">
