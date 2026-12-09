@@ -1610,6 +1610,10 @@ def travel_teams_body():
         <p class="note"><strong>%d teams in %d counties, checked Dec 9, 2026.</strong> This is a static list of teams &mdash; no tryout dates or open roster spots are listed here. Coverage is partial: a team may have formed since this list was checked, and coaches change. A link goes to the team&rsquo;s own Facebook page or website; where a team has no public page, that is stated rather than guessed. If a link is wrong or a team is missing, <a href="contact.html">tell us</a> and it gets checked and added.</p>
 %s
         <section class="block">
+          <h2>Is your team missing from this list?</h2>
+          <p class="sub"><a href="contact.html">Add your team and contact info to our directory! &rarr;</a></p>
+        </section>
+        <section class="block">
           <h2>More from the directory</h2>
           <p class="sub">Playing a tournament weekend instead? See the <a href="tournament-calendar.html">2027 tournament calendar</a> and the <a href="cages.html">batting cages near you</a>.</p>
         </section>
