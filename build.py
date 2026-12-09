@@ -661,7 +661,7 @@ PAGES = [
      "keys": "tryouts open roster spots travel team tryout"},
     {"id": "travel-teams", "url": "travel-teams.html", "label": "None",
      "title": "West Central Indiana Travel Softball Teams | Hoosier Softball Diamond Directory",
-     "blurb": "Travel fastpitch softball teams in west-central Indiana by county \u2014 Clay, Clinton, Fountain, Montgomery, Parke, Putnam, Tippecanoe, Vermillion \u2014 with ages, home fields, coaches, and team links.",
+     "blurb": "Travel fastpitch softball teams in west-central Indiana by county \u2014 Clay, Clinton, Fountain, Montgomery, Parke, Putnam, Tippecanoe, Vermillion, Boone, Hendricks \u2014 with ages, home fields, coaches, and team links.",
      "keys": "travel teams travel softball teams near me west central indiana teams list"},
     {"id": "packing-list", "url": "packing-list.html", "label": "None",
      "title": "Tournament Packing List: What to Pack for an Indiana Fastpitch Weekend | Hoosier Softball Diamond Directory",
@@ -906,7 +906,7 @@ def main():
     # tryouts page links to it as the related parent page.
     page("travel-teams.html",
          "West Central Indiana Travel Softball Teams | Hoosier Softball Diamond Directory",
-         "Travel fastpitch softball teams in west-central Indiana by county \u2014 Putnam, Fountain, Tippecanoe, Parke, Clay, Clinton, Montgomery \u2014 with ages, home fields, coaches, and team links.",
+         "Travel fastpitch softball teams in west-central Indiana by county \u2014 Putnam, Fountain, Tippecanoe, Parke, Clay, Clinton, Montgomery, Boone, Hendricks \u2014 with ages, home fields, coaches, and team links.",
          travel_teams_body())
     page("hotels.html",
          "Hotels for Indiana Softball Tournaments | Hoosier Softball Diamond Directory",
@@ -1524,6 +1524,9 @@ REC_LEAGUES = [
 # on this page. Static list only: no tryout dates, no roster openings, no
 # player search (Player Pool overlap screen).
 TRAVEL_TEAMS = [
+    dict(county="Boone", name="Lebanon Select 12U", ages="12U",
+         town="Lebanon", coach="Gene Gosewehr",
+         link=None, link_label=None),
     dict(county="Clay", name="Clay City 14U Softball (C level)", ages="14U",
          town="Clay City \u2014 Harrison Township Park", coach="Kristie Oliver",
          link=None, link_label=None),
@@ -1585,7 +1588,7 @@ TRAVEL_TEAMS = [
 
 def travel_teams_body():
     import html as _html
-    counties = ["Clay", "Clinton", "Fountain", "Montgomery", "Parke", "Putnam", "Tippecanoe", "Vermillion"]
+    counties = ["Boone", "Clay", "Clinton", "Fountain", "Hendricks", "Montgomery", "Parke", "Putnam", "Tippecanoe", "Vermillion"]
     sections = ""
     for county in counties:
         teams = [t for t in TRAVEL_TEAMS if t["county"] == county]
@@ -1610,7 +1613,7 @@ def travel_teams_body():
     return """<section class="page active" data-page="travel-teams">
         <div class="crumb">Parent guide</div>
         <h1 class="pagetitle">West Central Indiana Travel Softball Teams</h1>
-        <p class="lede">Travel fastpitch teams based in west-central Indiana &mdash; Clay, Clinton, Fountain, Montgomery, Parke, Putnam, Tippecanoe, and Vermillion counties. Find a team near you, then follow its own page for the details.</p>
+        <p class="lede">Travel fastpitch teams based in west-central Indiana &mdash; Boone, Clay, Clinton, Fountain, Hendricks, Montgomery, Parke, Putnam, Tippecanoe, and Vermillion counties. Find a team near you, then follow its own page for the details.</p>
         <div style="height:16px"></div>
         <p class="note"><strong>Last updated Dec 9, 2026 &mdash; %d teams in %d counties.</strong> This is a static list of teams &mdash; no tryout dates or open roster spots are listed here. Coverage is partial: a team may have formed since this list was checked, and coaches change. A link goes to the team&rsquo;s own Facebook page or website; where a team has no public page, that is stated rather than guessed. If a link is wrong or a team is missing, <a href="contact.html">tell us</a> and it gets checked and added.</p>
 %s
