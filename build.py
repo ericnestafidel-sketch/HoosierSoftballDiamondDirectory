@@ -1653,7 +1653,7 @@ TRAVEL_TEAMS = [
          link="https://www.facebook.com/indianamagic", link_label="Facebook"),
     dict(county="Tippecanoe", name="Indiana Shockwaves Ivey 11U", ages="11U",
          town="Lafayette \u2014 Shadeland Park", coach="Scott Ivey",
-         link="https://www.indianashockwaves.com", link_label="Website"),
+         link="https://theindianashockwaves.com", link_label="Website"),
     dict(county="Tippecanoe", name="Indiana Magic 16U", ages="16U",
          town="Lafayette", coach="Blair Mathis",
          link="https://www.facebook.com/indianamagic", link_label="Facebook"),
