@@ -394,7 +394,8 @@
           '<p class="note">' + esc(e.org) + ' &middot; Divisions: ' + esc(e.ages) + '</p>' + note +
           '<div class="cardfoot"><span class="fee">' + esc(e.fee) + '</span>' +
           '<a class="afflink" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(e.label) + '</a>' +
-          '<a class="afflink" href="' + esc(e.hotel) + '">Hotels &rarr;</a></div></article>';
+          '<a class="afflink" href="' + esc(e.hotel) + '">Hotels &rarr;</a></div>' +
+          '<p class="note">Run this event? <a href="list-tournament.html">Claim or correct this listing</a> &mdash; free.</p></article>';
       }
       var ae = document.getElementById("tage"), re = document.getElementById("tregion"), se = document.getElementById("tsanction");
       function render() {

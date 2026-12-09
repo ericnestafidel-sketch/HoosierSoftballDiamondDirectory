@@ -65,7 +65,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "privacy.html", "disclosure.html", "tournaments.html", "tournament-calendar.html", "slowpitch-calendar.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
-         "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "travel-teams.html",
+         "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "travel-teams.html", "list-tournament.html",
          "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "best-slowpitch-bats.html", "glove-sizing.html", "packing-list.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "contact.html"}
 
@@ -204,6 +204,9 @@ PAGE_PHOTOS = {
     "travel-teams.html": ("photo-league-age.webp",
         "Youth fastpitch players in tan and green jerseys raising their gloves together in a team huddle on the dirt",
         "Aaron Hines via Wikimedia Commons (public domain)"),
+    "list-tournament.html": ("photo-tournament-field.webp",
+        "A fastpitch tournament field during a game, seen from behind home plate",
+        "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)"),
     "first-season.html": ("photo-batter-catcher.webp",
         "A youth fastpitch batter at the plate with the catcher set behind her",
         "Terren Peterson via Wikimedia Commons (CC BY 2.0)"),
@@ -463,13 +466,13 @@ HOW_PROSE = """<h2>One boring niche</h2>
 <p>It is not a team, a league, or a store. It does not run tournaments, sell gear, or take a cut from any event. Listings are picked for parents, not for whoever pays &mdash; nobody currently pays for a featured spot.</p>
 <p>This site is the sister of <a href="https://hoosier-diamond-directory.vercel.app/" target="_blank" rel="noopener">Hoosier Diamond Directory</a>, the Indiana youth baseball directory, run the same way.</p>"""
 
-PRIVACY_PROSE = f"""<p>Last updated: November 30, 2026.</p>
+PRIVACY_PROSE = f"""<p>Last updated: December 9, 2026.</p>
 <h2>Short version</h2>
 <p>This site does not collect your personal information directly, and it does not sell or share anything for marketing.</p>
 <h2>What this site collects</h2>
-<p>Nothing directly. There are no accounts, no sign-up forms, and no forms on this site that store your name, email, address or phone number. The site does not set cookies of its own.</p>
+<p>Two forms on this site collect information you choose to give. The monthly email sign-up asks only for your email address; it goes to Buttondown, the email service that sends the monthly &ldquo;New Indiana tournaments&rdquo; email, and is used only for that email &mdash; never sold, never shared, and you can unsubscribe from any issue. The &ldquo;List your tournament&rdquo; form asks for tournament details and a contact email so the listing can be verified; it is sent to the directory&rsquo;s inbox, the contact email is never published, and it is never added to the mailing list. There are no accounts on this site, and the site does not set cookies of its own.</p>
 <h2>If you email us</h2>
-<p>Contact is by email at <a href="mailto:{EMAIL}">{EMAIL}</a>. If you write to us, we receive only what you send, and we use it only to reply to you. We do not add your address to a mailing list and we do not share it.</p>
+<p>Contact is by email at <a href="mailto:{EMAIL}">{EMAIL}</a>. If you write to us, we receive only what you send, and we use it only to reply to you. Writing to us does not add your address to the mailing list &mdash; only the sign-up form on the tournament pages does that, and only if you fill it in. We do not share your address.</p>
 <h2>Hosting and analytics</h2>
 <p>The site is hosted on Vercel. The hosting provider may keep standard server logs (pages visited, approximate location, browser type) to keep the site running and secure. The site runs Vercel&rsquo;s privacy-friendly analytics, which count page visits without cookies and without identifying you.</p>
 <h2>What we never do with your information</h2>
@@ -663,6 +666,10 @@ PAGES = [
      "title": "West Central Indiana Travel Softball Teams | Hoosier Softball Diamond Directory",
      "blurb": "Travel fastpitch softball teams in west-central Indiana by county \u2014 Clay, Clinton, Fountain, Montgomery, Parke, Putnam, Tippecanoe, Vermillion, Boone, Hendricks \u2014 with ages, home fields, coaches, and team links.",
      "keys": "travel teams travel softball teams near me west central indiana teams list"},
+    {"id": "list-tournament", "url": "list-tournament.html", "label": "None",
+     "title": "List Your Tournament | Hoosier Softball Diamond Directory",
+     "blurb": "List your Indiana youth fastpitch or adult slowpitch tournament on the directory — free, verified within 48 hours.",
+     "keys": "list tournament submit tournament add tournament indiana softball event listing"},
     {"id": "packing-list", "url": "packing-list.html", "label": "None",
      "title": "Tournament Packing List: What to Pack for an Indiana Fastpitch Weekend | Hoosier Softball Diamond Directory",
      "blurb": "The full tournament-weekend packing list for Indiana fastpitch families: gear bag, uniform, cooler, weather, and the night-before check.",
@@ -854,6 +861,59 @@ def main():
 <h2>What not to expect</h2>
 <p>No phone number and no mailing address \u2014 email is the only contact. The site does not run tournaments, sell gear, or take bookings; it links to the people who do.</p>"""))
 
+    # List-your-tournament page (Eric approved Dec 9, 2026): free listings,
+    # verified against the organizer's own page within 48 hours. Form posts
+    # to FormSubmit (free, no account) -> directory inbox; the first live
+    # submission triggers FormSubmit's activation email, after which the
+    # action URL swaps to the random-string alias it issues.
+    page("list-tournament.html",
+         "List Your Tournament | Hoosier Softball Diamond Directory",
+         "List your Indiana youth fastpitch or adult slowpitch tournament on the directory — free, verified within 48 hours.",
+         prose_page("Directory", "List Your Tournament",
+                    "Run an Indiana softball tournament? List it here &mdash; free. Every submission is verified against the organizer&rsquo;s own page and answered within 48 hours.",
+                    """<div id="listthanks" style="display:none;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:16px;"><strong>Thanks &mdash; your tournament is in.</strong> We verify every submission against the organizer&rsquo;s own page and reply within 48 hours.</div>
+<p>Listings are free, for youth fastpitch and adult slowpitch. Your contact email is only used to verify the listing &mdash; it is never published and never added to the monthly email list. See the <a href="privacy.html">Privacy Policy</a>.</p>
+<p>Correcting a listing? Choose &ldquo;Correction to a listed tournament&rdquo; below, put the event name in, and say what should change.</p>
+<form action="https://formsubmit.co/hoosierdiamonddirectory@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New tournament listing for the directory">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="true">
+<input type="hidden" name="_next" value="https://hoosier-softball-diamond-directory.vercel.app/list-tournament.html?sent=1">
+<input type="text" name="_honey" style="display:none">
+<label style="display:block;font-weight:700;margin:14px 0 4px;">What are you sending?</label>
+<select name="submission_type" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box;min-height:40px;">
+<option>New tournament</option>
+<option>Correction to a listed tournament</option>
+</select>
+<label style="display:block;font-weight:700;margin:14px 0 4px;">Tournament name *</label>
+<input type="text" name="tournament_name" required style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box;min-height:40px;">
+<label style="display:block;font-weight:700;margin:14px 0 4px;">Organization / sanctioning body *</label>
+<input type="text" name="organization" required placeholder="USSSA, USA Softball, NSA, PGF, Alliance, Little League, Independent&hellip;" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box;min-height:40px;">
+<label style="display:block;font-weight:700;margin:14px 0 4px;">Dates *</label>
+<input type="text" name="dates" required placeholder="June 12&ndash;14, 2027" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box;min-height:40px;">
+<label style="display:block;font-weight:700;margin:14px 0 4px;">City *</label>
+<input type="text" name="city" required style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box;min-height:40px;">
+<label style="display:block;font-weight:700;margin:14px 0 4px;">Facility / fields</label>
+<input type="text" name="facility" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box;min-height:40px;">
+<label style="display:block;font-weight:700;margin:14px 0 4px;">Age divisions *</label>
+<input type="text" name="ages" required placeholder="10U, 12U, 14U" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box;min-height:40px;">
+<label style="display:block;font-weight:700;margin:14px 0 4px;">Entry fee</label>
+<input type="text" name="fee" placeholder="$450 per team" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box;min-height:40px;">
+<label style="display:block;font-weight:700;margin:14px 0 4px;">Game guarantee</label>
+<input type="text" name="guarantee" placeholder="4 games" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box;min-height:40px;">
+<label style="display:block;font-weight:700;margin:14px 0 4px;">Registration link *</label>
+<input type="url" name="registration_link" required placeholder="https://&hellip;" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box;min-height:40px;">
+<label style="display:block;font-weight:700;margin:14px 0 4px;">Your name *</label>
+<input type="text" name="director_name" required style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box;min-height:40px;">
+<label style="display:block;font-weight:700;margin:14px 0 4px;">Your email *</label>
+<input type="email" name="email" required style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box;min-height:40px;">
+<label style="display:block;font-weight:700;margin:14px 0 4px;">Anything else</label>
+<textarea name="notes" rows="4" placeholder="Hotel info, gate fee, divisions by day, or what should change on a listed event." style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box;"></textarea>
+<div style="height:16px"></div>
+<button class="btn" type="submit">Send tournament</button>
+</form>
+<script>if (new URLSearchParams(location.search).get('sent') === '1') { document.getElementById('listthanks').style.display = 'block'; }</script>"""))
+
     # robots + sitemap + readme
     write_raw("robots.txt",
               f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
@@ -1007,7 +1067,7 @@ def main():
 
     urls = ["index.html", "tournaments.html", "tournament-calendar.html", "slowpitch-calendar.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
-            "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "travel-teams.html", "cages.html",
+            "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "travel-teams.html", "list-tournament.html", "cages.html",
             "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "best-slowpitch-bats.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1277,7 +1337,8 @@ def tournament_script(events):
           '<p class="note">' + esc(e.org) + ' &middot; Divisions: ' + esc(e.ages) + '</p>' + note +
           '<div class="cardfoot"><span class="fee">' + esc(e.fee) + '</span>' +
           '<a class="afflink" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(e.label) + '</a>' +
-          '<a class="afflink" href="' + esc(e.hotel) + '">Hotels &rarr;</a></div></article>';
+          '<a class="afflink" href="' + esc(e.hotel) + '">Hotels &rarr;</a></div>' +
+          '<p class="note">Run this event? <a href="list-tournament.html">Claim or correct this listing</a> &mdash; free.</p></article>';
       }
       var ae = document.getElementById("tage"), re = document.getElementById("tregion"), se = document.getElementById("tsanction");
       function render() {
@@ -1365,12 +1426,13 @@ def tournament_body(events, title, lede, count_note, finder=False):
 FASTPITCH_PLAN = """<section class="block">
           <h2>Plan the weekend</h2>
           <p class="sub">A tournament is a weekend, not just a bracket. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms; and the <a href="cages.html">cages page</a> has where to get swings in before the first game. Wondering what the weekend costs? The <a href="tournament-cost-calculator.html">tournament cost calculator</a> adds it up &mdash; entry fee, hotel, driving, and food. Not sure which division she plays? The <a href="league-age-calculator.html">league age calculator</a> sorts it out from one birthdate.</p>
+          <p class="sub">Run an Indiana tournament that is not listed? <a href="list-tournament.html">List your tournament</a> &mdash; free, verified within 48 hours.</p>
         </section>"""
 
 SLOWPITCH_PLAN = """<section class="block">
           <h2>Plan the weekend</h2>
           <p class="sub">A slowpitch weekend is a road trip with a cooler. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; and the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms. Wondering what the weekend costs? The <a href="tournament-cost-calculator.html">tournament cost calculator</a> adds it up &mdash; entry fee, hotel, driving, and food. Youth fastpitch? See the <a href="tournament-calendar.html">fastpitch calendar</a>.</p>
-          <p class="sub">Run an Indiana tournament that is not listed? <a href="contact.html">Contact us</a> and we will add it.</p>
+          <p class="sub">Run an Indiana tournament that is not listed? <a href="list-tournament.html">List your tournament</a> &mdash; free, verified within 48 hours.</p>
         </section>"""
 
 def calendar_body(events, title, lede, data_note, plan_html):
@@ -1394,7 +1456,8 @@ def calendar_body(events, title, lede, data_note, plan_html):
                 '<p class="note">' + html.escape(e["org"]) + ' &middot; Divisions: ' + html.escape(e["ages"]) + '</p>' + note +
                 '<div class="cardfoot"><span class="fee">' + html.escape(e["fee"]) + '</span>' +
                 '<a class="afflink" href="' + html.escape(e["link"], quote=True) + '" target="_blank" rel="noopener">' + html.escape(e.get("link_label", "Register \u2192")) + '</a>' +
-                '<a class="afflink" href="' + hotel_link(e) + '">Hotels \u2192</a></div></article>')
+                '<a class="afflink" href="' + hotel_link(e) + '">Hotels \u2192</a></div>' +
+                '<p class="note">Run this event? <a href="list-tournament.html">Claim or correct this listing</a> &mdash; free.</p></article>')
         sections.append(
             '<section class="block" id="%s"><h2>%s 2027</h2><p class="sub">%d tournament%s</p><div class="grid">%s</div></section>'
             % (m.lower(), m, len(evs), "" if len(evs) == 1 else "s", "".join(cards)))
