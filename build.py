@@ -1539,6 +1539,13 @@ TRAVEL_TEAMS = [
     dict(county="Fountain", name="Illiana Thunder Softball", ages="16U",
          town="Covington \u2014 Trojan Complex Softball Field", coach="Travis Mitchell",
          link="https://facebook.com/people/Illiana-Thunder-Softball/61591907814903/", link_label="Facebook"),
+    # INDIANA SMOKE staleness note (Dec 9, 2026, Supervisor: keep listed):
+    # listed on a Jul 2025 flyer + a Feb 2025 Grand Park bracket appearance.
+    # Both USSSA team pages show tournament history 2019-2020 only, so these
+    # rows claim nothing beyond team/ages/town (coach Not published, no team
+    # page). MAY 1, 2027 REFRESH: check Smoke FIRST — look for a current team
+    # page, a current coach, and current USSSA activity; pull the rows if the
+    # org looks defunct.
     dict(county="Hendricks", name="Indiana Smoke 13U", ages="13U",
          town="Coatesville", coach="Not published",
          link=None, link_label=None),
