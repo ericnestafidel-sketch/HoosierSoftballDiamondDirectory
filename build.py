@@ -11,7 +11,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://hoosier-softball-diamond-directory.vercel.app"
 SITE = "Hoosier Softball Diamond Directory"
 EMAIL = "hoosierdiamonddirectory@gmail.com"
-TODAY = "2026-12-08"
+TODAY = "2026-12-09"
 # CJ property for this site's links: 101952818 "Hoosier Softball Diamond
 # Directory" (created Dec 7, 2026; per-site split, Eric-approved). The old
 # shared property 101943790 is no longer used on this site.
@@ -66,7 +66,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
-         "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "articles.html",
+         "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "best-slowpitch-bats.html", "glove-sizing.html", "packing-list.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "contact.html"}
 
 def header(current):
@@ -138,6 +138,9 @@ PAGE_PHOTOS = {
     "best-practice-softballs.html": ("photo-softball.webp",
         "A yellow 12-inch fastpitch softball with red seams",
         "Oknazevad via Wikimedia Commons (CC BY-SA 4.0)"),
+    "best-slowpitch-bats.html": ("photo-slowpitch-calendar.webp",
+        "An adult slowpitch team in orange jerseys on the bench at a tournament, bats and gear bags beside them",
+        "Daieuxetdailleurs via Wikimedia Commons (CC BY-SA 4.0)"),
     "tournaments.html": ("photo-tournament-field.webp",
         "A fastpitch tournament field during a game, seen from behind home plate",
         "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)"),
@@ -605,6 +608,10 @@ PAGES = [
      "title": "Best Practice Softballs (2026\u201327) | Hoosier Softball Diamond Directory",
      "blurb": "The best practice softballs by job: bucket-filling dozens, game-spec Dream Seam, 11-inch for 10U, and machine balls \u2014 prices and picks for Indiana fastpitch teams.",
      "keys": "practice softballs fastpitch practice balls practice softball dozen"},
+    {"id": "best-slowpitch-bats", "url": "best-slowpitch-bats.html", "label": "None",
+     "title": "Best Slowpitch Softball Bats 2027 | Hoosier Softball Diamond Directory",
+     "blurb": "The best slowpitch softball bats for Indiana adult leagues: USSSA and USA/ASA picks, endload vs balanced, and what each one costs \u2014 prices checked Dec 9, 2026.",
+     "keys": "best slowpitch bat slowpitch bats adult softball USSSA USA ASA endload"},
     {"id": "bat-sizing", "url": "bat-sizing.html", "label": "Bat Sizing",
      "title": "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
      "blurb": "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
@@ -945,6 +952,10 @@ def main():
          "Best Practice Softballs (2026\u201327) | Hoosier Softball Diamond Directory",
          "The best practice softballs by job: bucket-filling dozens, game-spec Dream Seam, 11-inch for 10U, and machine balls \u2014 prices and picks for Indiana fastpitch teams.",
          best_practice_softballs_body())
+    page("best-slowpitch-bats.html",
+         "Best Slowpitch Softball Bats 2027 | Hoosier Softball Diamond Directory",
+         "The best slowpitch softball bats for Indiana adult leagues: USSSA and USA/ASA picks, endload vs balanced, and what each one costs \u2014 prices checked Dec 9, 2026.",
+         best_slowpitch_bats_body())
     page("bat-sizing.html",
          "Fastpitch Bat Sizing Guide: Length, Drop & Weight by Age | Hoosier Softball Diamond Directory",
          "Size a fastpitch bat by age and height, understand drop weight, and pick the right length the first time.",
@@ -983,7 +994,7 @@ def main():
     urls = ["index.html", "tournaments.html", "tournament-calendar.html", "slowpitch-calendar.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "cages.html",
-            "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
+            "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "best-slowpitch-bats.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -2744,6 +2755,122 @@ def best_bat_11u_body():
           <p class="sub"><strong>Most 11-year-olds:</strong> 30&Prime; at -11 (29&Prime; if she is under 4&prime;8&Prime;, 31&Prime; if she is over 5&prime;2&Prime; and strong). <strong>Strong hitters:</strong> 30&Prime;&ndash;31&Prime; at -10. <strong>Smaller hitters:</strong> 29&Prime;&ndash;30&Prime; at -12. When between two lengths, go shorter &mdash; control beats reach. Full chart on the <a href="bat-sizing.html">bat sizing guide</a>. The rest of the age ladder is on the <a href="best-bat.html">main best-bat guide</a>.</p>
         </section>
         <p class="note">Written by a youth softball coach in Indiana &mdash; these are the bats Indiana 11U travel families actually buy, matched to the stamp their league requires and the drop rules coming next season. Sources: Bat Digest&rsquo;s 2026&ndash;27 fastpitch rankings, JustBats&rsquo; 2026&ndash;27 fastpitch guides, and Dick&rsquo;s Sporting Goods product pages. Prices checked Nov 30, 2026 (Aura Dec 6, 2026).</p>
+      </section>"""
+
+def best_slowpitch_bats_body():
+    # Supervisor-approved Dec 9, 2026: the next page after the league-age
+    # calculator. Prices checked Dec 9, 2026 on the linked retailer pages
+    # (Dick's product pages read directly; Uprising at Lifestyles Sports).
+    # Dick's links are plain shop links — the shared CJ application is
+    # still pending, so they earn nothing yet. No Amazon links on this page:
+    # no ASIN was verified for these slowpitch models. COMBAT Cookie Jar
+    # Cookie Monster was dropped — Dick's showed no price and the secondary
+    # retailers disagreed ($299.99 vs $319.99, sold out). Worth Bedlam,
+    # Easton Tantrum, and Miken KP23 were not listed at Dick's.
+    picks = [
+        dict(name="2026 Miken Freak 13.5\" Maxload 2-Piece USSSA",
+             specs="USSSA / ISA / NSA · 2-piece composite · 13.5\" V2 FLEX barrel · 0.5 oz Maxload · 34\"",
+             tag="Best USSSA power",
+             best="USSSA tournament players who want max distance — the power pick for Indiana's USSSA slowpitch events.",
+             bullets=["V2 FLEX barrel with a responsive sweet spot that rewards clean contact",
+                      "Half-ounce Maxload adds momentum through the zone; MID FLEX handle and A1 knob keep the swing controlled"],
+             keep="USSSA only — not legal in a USA Softball league. Like every composite it needs break-in hits before it peaks, and composites should stay out of cold weather.",
+             bottom="The USSSA tournament bat to buy if your league runs the 240 stamp.",
+             btn_url="https://www.dickssportinggoods.com/p/miken-freak-13-5-maxload-2-piece-usssa-slowpitch-bat-2026-26mikasoftztivc4mvyic/26mikasoftztivc4mvyic", btn_label="Check Price at Dick&rsquo;s",
+             btn_price="$219.99",
+             pricenote="Sale price; $299.99 list. Price checked Dec 9, 2026 at Dick&rsquo;s."),
+        dict(name="2026 Miken Freak 13.5\" Maxload 2-Piece USA",
+             specs="USA / ASA · 2-piece composite · 13.5\" MAX FLEX barrel · 0.5 oz Maxload · 34\"",
+             tag="Best USA/ASA power",
+             best="USA Softball league players who want the same Freak platform, tuned for the ASA stamp.",
+             bullets=["MAX FLEX barrel built for the USA/ASA standard, with the responsive, explosive sweet spot Miken is known for",
+                      "MID FLEX handle and A1 knob give a balanced mix of whip and stability through the swing"],
+             keep="USA/ASA only — not legal in USSSA. Same break-in and cold-weather rules as every composite.",
+             bottom="The same bat as the USSSA pick above, built for the stamp most Indiana rec leagues require.",
+             btn_url="https://www.dickssportinggoods.com/p/miken-freak-13-5-maxload-2-piece-usa-slowpitch-bat-2026-26mikasoftn85d8qpc27w/26mikasoftn85d8qpc27w", btn_label="Check Price at Dick&rsquo;s",
+             btn_price="$219.99",
+             pricenote="Sale price; $299.99 list. Price checked Dec 9, 2026 at Dick&rsquo;s."),
+        dict(name="Axe Dabacle Endloaded USA/USSSA",
+             specs="USA + USSSA · 2-piece composite · 13\" Hyperflex barrel · Endloaded · Flared handle · 26/27 oz · 34\"",
+             tag="Best dual-stamp",
+             best="Players who play in both a USSSA tournament team and a USA rec league and want one bat for both.",
+             bullets=["One bat legal in both USSSA and USA/ASA leagues — no second bat for the other night's league",
+                      "13-inch Hyperflex barrel with a broad, responsive sweet spot; the flared handle locks your hands in for leverage"],
+             keep="The priciest bat on this list, and the end-loaded swing is heavier through the zone — try 26 oz first if you are unsure.",
+             bottom="Buy it if you play both stamps and would rather own one bat than two.",
+             btn_url="https://www.dickssportinggoods.com/p/axe-dabacle-endloaded-usa-usssa-slowpitch-bat-25axeasoft2026dbclohw/25axeasoft2026dbclohw", btn_label="Check Price at Dick&rsquo;s",
+             btn_price="$319.99",
+             pricenote="Price checked Dec 9, 2026 at Dick&rsquo;s."),
+        dict(name="DeMarini Corndog Wood Composite USA/USSSA",
+             specs="USA + USSSA · Maple barrel, ParaFlex composite handle · End-loaded feel · 34\"",
+             tag="Best for wood-only leagues",
+             best="Wood-only leagues — the bat to buy when the rulebook says wood and nothing else.",
+             bullets=["Pro Maple barrel with a composite handle — real wood feel, legal where composites are banned",
+                      "End-loaded through the zone with a continuous taper"],
+             keep="A wood-only bat is a niche buy — do not buy it for a normal USSSA or USA league, where a composite hits farther for the same money.",
+             bottom="The answer when your league says wood only.",
+             btn_url="https://www.dickssportinggoods.com/p/demarini-corndog-wood-composite-usa-usssa-slowpitch-bat-26demasoftcrndgwdccws/26demasoftcrndgwdccws", btn_label="Check Price at Dick&rsquo;s",
+             btn_price="$249.99",
+             pricenote="Price checked Dec 9, 2026 at Dick&rsquo;s."),
+        dict(name="2027 DeMarini Uprising Slowpitch",
+             specs="USSSA / USA / NSA / ISA · 1-piece DX1 alloy · Single-wall · Slightly end-loaded · 34\" / 26–28 oz",
+             tag="Best budget",
+             best="First bats, backup bags, and team spares — the $110 bat that plays anywhere.",
+             bullets=["Single-wall alloy — legal in the broadest range of leagues, including single-wall-only rec leagues, and hot out of the wrapper with no break-in",
+                      "All-association stamps mean one bat covers USSSA nights and USA league nights"],
+             keep="Alloy will not match a broken-in composite for pop — this is the durable, do-everything bat, not the distance king.",
+             bottom="The sensible buy for a first bat, a cold-night backup, or the team bag.",
+             btn_url="https://lifestylessports.com/products/demarini-27-uprising-slowpitch-bat.html", btn_label="Check Price at Lifestyles Sports",
+             btn_price="$109.99",
+             pricenote="Price checked Dec 9, 2026 at Lifestyles Sports."),
+    ]
+    rows = ""
+    cards = ""
+    for p in picks:
+        rows += f"""            <tr><td>{p["tag"]}</td><td>{p["name"]}</td><td><a href="{p["btn_url"]}" target="_blank" rel="noopener sponsored">{p["btn_price"]}</a></td></tr>
+"""
+        bullets = "".join(f"            <li>{x}</li>\n" for x in p["bullets"])
+        cards += f"""<article class="card pick">
+          <div><span class="tag red">{p["tag"]}</span></div>
+          <h3>{p["name"]}</h3>
+          <p class="meta">Best for: {p["best"]}</p>
+          <p class="note">{p["specs"]}</p>
+          <ul class="why">
+{bullets}          </ul>
+          <p class="keep"><strong>Keep in mind:</strong> {p["keep"]}</p>
+          <p class="bottomline"><strong>Bottom line:</strong> {p["bottom"]}</p>
+          <a class="buybtn" href="{p["btn_url"]}" target="_blank" rel="noopener sponsored">{p["btn_label"]} &mdash; <span class="pr">{p["btn_price"]}</span></a>
+          <p class="pricenote">{p["pricenote"]}</p>
+        </article>
+"""
+    return f"""<section class="page active" data-page="best-slowpitch-bats">
+        <div class="crumb">Gear guides</div>
+        <h1 class="pagetitle">Best Slowpitch Softball Bats 2027</h1>
+        <p class="lede">Slowpitch is the adult game &mdash; 34-inch bats, 25 to 28 ounces, no drop weight to figure out. The one decision that matters before anything else is the <strong>stamp your league takes</strong>: a USSSA bat is not legal in a USA Softball league, and a USA/ASA bat is not legal in USSSA. Check the stamp first, then pick the swing weight. Prices checked Dec 9, 2026 &mdash; they move, so check the link before you buy.</p>
+        <p class="note"><strong>The short answer:</strong> if your league runs USSSA tournaments, buy the Miken Freak USSSA 2-piece at $219.99 on sale. If it runs USA Softball, buy the same Freak in the USA version for the same price. If you play both, the Axe Dabacle ($319.99) is the one bat legal in both. On a budget or in a single-wall league, the DeMarini Uprising ($109.99) plays anywhere. Playing in Indiana? The <a href="slowpitch-calendar.html">slowpitch calendar</a> has the 2027 adult tournaments, and the <a href="tournaments-adult.html">adult tournaments page</a> has the events by division.</p>
+        <p style="font-size:.9rem; margin-bottom:12px;">Dick&rsquo;s links are plain shop links for now while the site&rsquo;s CJ application is pending &mdash; they earn the site nothing yet. See our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        <h2>Quick picks</h2>
+        <table class="costs">
+          <thead><tr><th>Best for</th><th>Product</th><th>Price</th></tr></thead>
+          <tbody>
+{rows}          </tbody>
+        </table>
+        <div style="height:16px"></div>
+        <div class="grid">
+{cards}        </div>
+        <section class="block">
+          <h2>What makes a slowpitch bat different</h2>
+          <p class="sub">A fastpitch bat is sized by drop weight (&minus;10, &minus;11) for a growing player. A slowpitch bat is not: it is 34 inches long and 25 to 28 ounces, full stop, and the choice is swing weight, not length. <strong>End-loaded</strong> bats (the Freak Maxload, the Dabacle, the Corndog) put about half an ounce toward the barrel for distance &mdash; more pop, a heavier feel through the zone. <strong>Balanced</strong> bats swing faster and suit contact hitters. Barrels run 12 to 14 inches, longer than a fastpitch barrel, which is why the sweet spot feels enormous. <strong>One-piece</strong> bats are stiff and direct; <strong>two-piece</strong> bats flex at the connection and sting less on mishits. Composites need roughly 150&ndash;200 break-in hits before they peak, and they should stay out of cold weather &mdash; alloy and wood bats are hot out of the wrapper and do not care about the temperature. Senior leagues use a separate SSUSA 1.21 BPF stamp; none of the bats above carries it, so check your league before buying for a senior division. The full stamp guide is on the <a href="sanctions.html">sanctioning page</a>.</p>
+        </section>
+        <section class="block">
+          <h2>What size and weight</h2>
+          <p class="sub"><strong>Length:</strong> 34 inches is the standard for adult slowpitch &mdash; every bat above is 34 inches, and there is no reason to buy shorter. <strong>Weight:</strong> 26 oz is the common starting point. Go 25 oz if you want quicker hands and bat speed, 27&ndash;28 oz if you are strong and can control the barrel. <strong>The hold test:</strong> hold the bat by the handle with your bottom hand only, arm straight out to the side at shoulder height. If the barrel starts dipping before about 30 seconds, it is too heavy &mdash; drop an ounce. When between two weights, go lighter: bat speed beats barrel mass, and a bat you can whip through the zone is a bat you will hit with. The youth version of this test is on the <a href="bat-sizing.html">bat sizing guide</a>.</p>
+        </section>
+        <section class="block">
+          <h2>Which stamp does your league take?</h2>
+          <p class="sub">Indiana adult slowpitch runs both: USSSA tournaments (the bulk of the <a href="slowpitch-calendar.html">2027 slowpitch calendar</a>) and USA Softball rec leagues, plus church and park leagues that ban composites or multi-wall bats outright. The stamp is printed on the taper of the bat &mdash; check it before you buy, and if you are not sure, ask your league director. A dual-stamp or all-association bat (Dabacle, Uprising) is the safe buy when you play in more than one league. Never assume: a USSSA bat in a USA league is an illegal bat, and an illegal bat is an out.</p>
+        </section>
+        <p class="note">Sources: Dick&rsquo;s Sporting Goods product pages (Miken Freak USSSA and USA, Axe Dabacle, DeMarini Corndog) and Lifestyles Sports (DeMarini Uprising), all read Dec 9, 2026. Stamp and construction details come from the manufacturers&rsquo; own listings on those pages.</p>
       </section>"""
 
 def bat_size_calculator_body():
