@@ -1607,7 +1607,7 @@ def travel_teams_body():
         <h1 class="pagetitle">West Central Indiana Travel Softball Teams</h1>
         <p class="lede">Travel fastpitch teams based in west-central Indiana &mdash; Clay, Clinton, Fountain, Montgomery, Parke, Putnam, Tippecanoe, and Vermillion counties. Find a team near you, then follow its own page for the details.</p>
         <div style="height:16px"></div>
-        <p class="note"><strong>%d teams in %d counties, checked Dec 9, 2026.</strong> This is a static list of teams &mdash; no tryout dates or open roster spots are listed here. Coverage is partial: a team may have formed since this list was checked, and coaches change. A link goes to the team&rsquo;s own Facebook page or website; where a team has no public page, that is stated rather than guessed. If a link is wrong or a team is missing, <a href="contact.html">tell us</a> and it gets checked and added.</p>
+        <p class="note"><strong>Last updated Dec 9, 2026 &mdash; %d teams in %d counties.</strong> This is a static list of teams &mdash; no tryout dates or open roster spots are listed here. Coverage is partial: a team may have formed since this list was checked, and coaches change. A link goes to the team&rsquo;s own Facebook page or website; where a team has no public page, that is stated rather than guessed. If a link is wrong or a team is missing, <a href="contact.html">tell us</a> and it gets checked and added.</p>
 %s
         <section class="block">
           <h2>Is your team missing from this list?</h2>
