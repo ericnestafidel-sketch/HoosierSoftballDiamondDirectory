@@ -201,6 +201,9 @@ PAGE_PHOTOS = {
     "tryouts.html": ("photo-tryouts-slide.webp",
         "A fastpitch runner sliding into home plate as the catcher applies the tag, the ball loose on the dirt",
         "KeithJJ via Wikimedia Commons (CC0)"),
+    "travel-teams.html": ("photo-league-age.webp",
+        "Youth fastpitch players in tan and green jerseys raising their gloves together in a team huddle on the dirt",
+        "Aaron Hines via Wikimedia Commons (public domain)"),
     "first-season.html": ("photo-batter-catcher.webp",
         "A youth fastpitch batter at the plate with the catcher set behind her",
         "Terren Peterson via Wikimedia Commons (CC BY 2.0)"),
@@ -894,6 +897,12 @@ def main():
          "Indiana Fastpitch Softball Tryouts & Open Roster Spots | Hoosier Softball Diamond Directory",
          "Indiana fastpitch softball tryouts and open roster spots, verified on the team's own page, plus programs to watch for the next tryout cycle.",
          tryouts_body())
+    # DRAFT ONLY (Dec 9, 2026): travel-teams page is on a branch for Eric's
+    # review. No PAGES entry, no sitemap entry, no nav link until it publishes.
+    page("travel-teams.html",
+         "West Central Indiana Travel Softball Teams | Hoosier Softball Diamond Directory",
+         "Travel fastpitch softball teams in west-central Indiana by county \u2014 Putnam, Fountain, Tippecanoe, Parke, Clay, Clinton, Montgomery \u2014 with ages, home fields, coaches, and team links.",
+         travel_teams_body())
     page("hotels.html",
          "Hotels for Indiana Softball Tournaments | Hoosier Softball Diamond Directory",
          "Where to stay for an Indiana softball tournament weekend \u2014 mid-range hotels near the fields in Indianapolis, Fort Wayne, Evansville, South Bend, and Columbus.",
@@ -1496,6 +1505,115 @@ REC_LEAGUES = [
     dict(name="Seymour Youth League", city="Seymour", county="Jackson", org="Independent", ages="4\u201314", region="South", link="https://www.seymouryouthleague.com/"),
     dict(name="Evansville Angels Softball", city="Evansville", county="Vanderburgh", org="Independent", ages="5\u201314", region="South", link="https://clubs.bluesombrero.com/evansvilleangelssoftball"),
 ]
+
+# --- travel teams: West Central Indiana travel softball, by county ---------
+# Source: Sports Training Complex LOI research, Dec 9, 2026 (Putnam/Fountain/
+# S. Tippecanoe + Parke/Vermillion/Clay/Clinton files), plus Montgomery County
+# research Dec 9, 2026. Links verified Dec 9 from each org's own Facebook
+# page or website — never guessed. No emails or phone numbers on the page.
+# Rows with link=None have no public team page; the team is still listed
+# because the org, coach, and home town are verified. Groove softball is
+# 11U-B (not 13U — the seed's 13U mention was not supported by the org's
+# own July 2026 flyer). WCI Fusion's site (wcifusion.us) does not load, so
+# it is listed without a link. Indiana Thunder is baseball-only and is not
+# on this page. Static list only: no tryout dates, no roster openings, no
+# player search (Player Pool overlap screen).
+TRAVEL_TEAMS = [
+    dict(county="Clay", name="Clay City 14U Softball (C level)", ages="14U",
+         town="Clay City \u2014 Harrison Township Park", coach="Kristie Oliver",
+         link=None, link_label=None),
+    dict(county="Clinton", name="Groove Softball 11U-B (formerly Midwest Crush 10U-B)", ages="11U",
+         town="Frankfort \u2014 256 N Columbia St", coach="Ronnie Steward",
+         link="https://facebook.com/people/Groove-Athletics/100086466953670/", link_label="Facebook"),
+    dict(county="Fountain", name="Sweet Heat Softball", ages="8U, 9U",
+         town="Covington", coach="Alexis Marlene Bridgham",
+         link=None, link_label=None),
+    dict(county="Fountain", name="Illiana Thunder Softball", ages="16U",
+         town="Covington \u2014 Trojan Complex Softball Field", coach="Travis Mitchell",
+         link="https://facebook.com/people/Illiana-Thunder-Softball/61591907814903/", link_label="Facebook"),
+    dict(county="Montgomery", name="Indiana Revival Softball 12U", ages="12U",
+         town="Crawfordsville", coach="Kirstie Warner McClamroch",
+         link="https://www.facebook.com/IndianaRevival09", link_label="Facebook"),
+    dict(county="Montgomery", name="Indiana Revival Softball 14U B", ages="14U",
+         town="Crawfordsville", coach="Not published",
+         link="https://www.facebook.com/IndianaRevival09", link_label="Facebook"),
+    dict(county="Montgomery", name="Indiana Revival Softball 16U", ages="16U",
+         town="Crawfordsville", coach="Not published",
+         link="https://www.facebook.com/IndianaRevival09", link_label="Facebook"),
+    dict(county="Parke", name="Indiana Force 12U", ages="12U",
+         town="Montezuma \u2014 1318 Jackson St", coach="Kayla Benson",
+         link="https://www.facebook.com/profile.php?id=61592734015596", link_label="Facebook"),
+    dict(county="Parke", name="Indiana Force 14U", ages="14U",
+         town="Montezuma \u2014 1318 Jackson St", coach="Jared Salmon",
+         link=None, link_label=None),
+    dict(county="Parke", name="WCI Fusion 16U", ages="16U",
+         town="Rockville \u2014 Parke Heritage HS", coach="Ty Cheuvront",
+         link=None, link_label=None),
+    dict(county="Putnam", name="Lady Vipers 10U", ages="10U",
+         town="Greencastle \u2014 Big Walnut Sports Park", coach="Derrik Patterson",
+         link="https://facebook.com/people/Lady-Vipers-Softball/61589768397524/", link_label="Facebook"),
+    dict(county="Putnam", name="Lady Vipers 12U", ages="12U",
+         town="Greencastle \u2014 Big Walnut Sports Park", coach="Zac Remsburg",
+         link="https://facebook.com/people/Lady-Vipers-Softball/61589768397524/", link_label="Facebook"),
+    dict(county="Putnam", name="Bombers Premier 2012\u2013Doolin", ages="12U (2012 birth year)",
+         town="Greencastle", coach="Destiny Doolin",
+         link="https://play.bullpentournaments.com/public/team/details/d6255129-255e-4e50-91bb-4c428eb22e76", link_label="Team profile"),
+    dict(county="Tippecanoe", name="Indiana Magic 9U", ages="9U",
+         town="Lafayette \u2014 Mar Len Park", coach="Tony Schnepp",
+         link="https://www.facebook.com/indianamagic", link_label="Facebook"),
+    dict(county="Tippecanoe", name="Indiana Magic 10U", ages="10U",
+         town="Lafayette \u2014 Mar Len Park", coach="Beth Hess",
+         link="https://www.facebook.com/indianamagic", link_label="Facebook"),
+    dict(county="Tippecanoe", name="Indiana Shockwaves Ivey 11U", ages="11U",
+         town="Lafayette \u2014 Shadeland Park", coach="Scott Ivey",
+         link="https://www.indianashockwaves.com", link_label="Website"),
+    dict(county="Tippecanoe", name="Indiana Magic 16U", ages="16U",
+         town="Lafayette", coach="Blair Mathis",
+         link="https://www.facebook.com/indianamagic", link_label="Facebook"),
+    dict(county="Tippecanoe", name="Indiana Magic (8U, 12U, 18U)", ages="8U, 12U, 18U",
+         town="Lafayette", coach="Melissa Forrester (org); 8U Amber Antczak; 12U Corey Forrester; 18U Jerry Lewellen, Corey Forrester, Bill Cummings",
+         link="https://www.facebook.com/indianamagic", link_label="Facebook"),
+    dict(county="Tippecanoe", name="Tippy Explosion", ages="10U, 12U, 14U, 16U, 18U",
+         town="Lafayette", coach="Dustin Floyd (10U manager)",
+         link="https://www.facebook.com/TippyExplosion", link_label="Facebook"),
+]
+
+def travel_teams_body():
+    import html as _html
+    counties = ["Clay", "Clinton", "Fountain", "Montgomery", "Parke", "Putnam", "Tippecanoe", "Vermillion"]
+    sections = ""
+    for county in counties:
+        teams = [t for t in TRAVEL_TEAMS if t["county"] == county]
+        if not teams:
+            sections += ('<section class="block"><h2>%s County</h2>'
+                         '<p class="sub">No travel softball teams found in %s County yet. Know one? <a href="contact.html">Tell us</a>.</p></section>\n'
+                         % (county, county))
+            continue
+        rows = ""
+        for t in teams:
+            if t["link"]:
+                contact = ('<a href="%s" target="_blank" rel="noopener">%s &rarr;</a>'
+                           % (_html.escape(t["link"], quote=True), t["link_label"]))
+            else:
+                contact = "No team page found"
+            rows += ('<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>\n'
+                     % (_html.escape(t["name"]), _html.escape(t["ages"]),
+                        _html.escape(t["town"]), _html.escape(t["coach"]), contact))
+        sections += ('<section class="block"><h2>%s County</h2>'
+                     '<table class="costs"><thead><tr><th>Team</th><th>Ages</th><th>Home</th><th>Coach</th><th>Contact</th></tr></thead>'
+                     '<tbody>%s</tbody></table></section>\n' % (county, rows))
+    return """<section class="page active" data-page="travel-teams">
+        <div class="crumb">Parent guide</div>
+        <h1 class="pagetitle">West Central Indiana Travel Softball Teams</h1>
+        <p class="lede">Travel fastpitch teams based in west-central Indiana &mdash; Clay, Clinton, Fountain, Montgomery, Parke, Putnam, Tippecanoe, and Vermillion counties. Find a team near you, then follow its own page for the details.</p>
+        <div style="height:16px"></div>
+        <p class="note"><strong>%d teams in %d counties, checked Dec 9, 2026.</strong> This is a static list of teams &mdash; no tryout dates or open roster spots are listed here. Coverage is partial: a team may have formed since this list was checked, and coaches change. A link goes to the team&rsquo;s own Facebook page or website; where a team has no public page, that is stated rather than guessed. If a link is wrong or a team is missing, <a href="contact.html">tell us</a> and it gets checked and added.</p>
+%s
+        <section class="block">
+          <h2>More from the directory</h2>
+          <p class="sub">Playing a tournament weekend instead? See the <a href="tournament-calendar.html">2027 tournament calendar</a> and the <a href="cages.html">batting cages near you</a>.</p>
+        </section>
+      </section>""" % (len(TRAVEL_TEAMS), len({t["county"] for t in TRAVEL_TEAMS}), sections)
 
 def rec_leagues_body():
     import html as _html
