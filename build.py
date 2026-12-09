@@ -66,7 +66,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
-         "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "articles.html",
+         "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "contact.html"}
 
 def header(current):
@@ -120,6 +120,9 @@ PAGE_PHOTOS = {
     "tournament-cost-calculator.html": ("photo-tournament-field.webp",
         "A fastpitch tournament field during a game, seen from behind home plate",
         "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)"),
+    "league-age-calculator.html": ("photo-league-age.webp",
+        "Youth fastpitch players in tan and green jerseys raising their gloves together in a team huddle on the dirt",
+        "Aaron Hines via Wikimedia Commons (public domain)"),
     "best-batting-gloves.html": ("photo-batter-gloves.webp",
         "A fastpitch batter in a Rawlings helmet and batting gloves, bat on her shoulder",
         "2017 Canada Summer Games via Wikimedia Commons (CC BY 2.0)"),
@@ -614,6 +617,10 @@ PAGES = [
      "title": "Tournament Weekend Cost Calculator: What Does a Softball Weekend Really Cost? | Hoosier Softball Diamond Directory",
      "blurb": "Add up a tournament weekend before you book it — real entry fees from our tournament lists, plus your hotel, driving, and food.",
      "keys": "tournament cost calculator weekend cost how much tournament hotel cost"},
+    {"id": "league-age-calculator", "url": "league-age-calculator.html", "label": "None",
+     "title": "League Age Calculator: What Division Is My Daughter in 2027? | Hoosier Softball Diamond Directory",
+     "blurb": "One birthdate gives you her league age and division for the 2027 season — USSSA and USA Softball both use her age on August 31, 2026.",
+     "keys": "league age calculator what division age group 8U 10U 12U 14U 16U 18U age cutoff"},
     {"id": "glove-sizing", "url": "glove-sizing.html", "label": "Glove Sizing",
      "title": "Fastpitch Glove Sizing Guide: Size by Age & Position | Hoosier Softball Diamond Directory",
      "blurb": "Size a fastpitch glove by age and position, learn how gloves are measured, and pick youth vs adult patterns \u2014 with the gloves that fit each size.",
@@ -950,6 +957,10 @@ def main():
          "Tournament Weekend Cost Calculator: What Does a Softball Weekend Really Cost? | Hoosier Softball Diamond Directory",
          "Add up a tournament weekend before you book it — real entry fees from our tournament lists, plus your hotel, driving, and food.",
          tournament_cost_calculator_body())
+    page("league-age-calculator.html",
+         "League Age Calculator: What Division Is My Daughter in 2027? | Hoosier Softball Diamond Directory",
+         "One birthdate gives you her league age and division for the 2027 season — USSSA and USA Softball both use her age on August 31, 2026.",
+         league_age_calculator_body())
     page("glove-sizing.html",
          "Fastpitch Glove Sizing Guide: Size by Age & Position | Hoosier Softball Diamond Directory",
          "Size a fastpitch glove by age and position, learn how gloves are measured, and pick youth vs adult patterns \u2014 with the gloves that fit each size.",
@@ -972,7 +983,7 @@ def main():
     urls = ["index.html", "tournaments.html", "tournament-calendar.html", "slowpitch-calendar.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "cages.html",
-            "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
+            "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -1322,13 +1333,13 @@ def tournament_body(events, title, lede, count_note, finder=False):
         <p class="note" style="margin-top:10px;">{count_note}</p>
         <section class="block">
           <h2>How to pick a tournament</h2>
-          <p class="sub">Four questions before you enter: is it a qualifier or a state event (points matter for seeding), how many games are guaranteed, what does the gate cost a family for the weekend, and how far is the drive from your fields. A $450 entry with a $25 gate and a two-hour drive is a different weekend than a $450 entry with free gate ten minutes away.</p>
+          <p class="sub">Four questions before you enter: is it a qualifier or a state event (points matter for seeding), how many games are guaranteed, what does the gate cost a family for the weekend, and how far is the drive from your fields. A $450 entry with a $25 gate and a two-hour drive is a different weekend than a $450 entry with free gate ten minutes away. Not sure which division she plays? The <a href="league-age-calculator.html">league age calculator</a> gives it from one birthdate.</p>
         </section>
       </section>""" + tournament_script(events)
 
 FASTPITCH_PLAN = """<section class="block">
           <h2>Plan the weekend</h2>
-          <p class="sub">A tournament is a weekend, not just a bracket. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms; and the <a href="cages.html">cages page</a> has where to get swings in before the first game. Wondering what the weekend costs? The <a href="tournament-cost-calculator.html">tournament cost calculator</a> adds it up &mdash; entry fee, hotel, driving, and food.</p>
+          <p class="sub">A tournament is a weekend, not just a bracket. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms; and the <a href="cages.html">cages page</a> has where to get swings in before the first game. Wondering what the weekend costs? The <a href="tournament-cost-calculator.html">tournament cost calculator</a> adds it up &mdash; entry fee, hotel, driving, and food. Not sure which division she plays? The <a href="league-age-calculator.html">league age calculator</a> sorts it out from one birthdate.</p>
         </section>"""
 
 SLOWPITCH_PLAN = """<section class="block">
@@ -1664,7 +1675,7 @@ def tryouts_body():
         <h1 class="pagetitle">Indiana Fastpitch Softball Tryouts &amp; Open Roster Spots</h1>
         <p class="lede">Travel teams looking for players right now &mdash; and the programs to watch for the next tryout cycle. Every listing below was verified on the team&rsquo;s own page or form.</p>
         <div style="height:16px"></div>
-        <p class="note"><strong>Checked Dec 2, 2026.</strong> The 2027 tryout season is mostly over &mdash; most Indiana travel teams held tryouts July through October 2026 and rosters are set. What is open right now is private tryouts and interest forms, and that is all that is listed here. Tryouts move fast &mdash; confirm on the team&rsquo;s own page before you drive. New to the game? Start with a <a href="rec-leagues.html">rec league</a> &mdash; most girls play a season or two of rec before travel.</p>
+        <p class="note"><strong>Checked Dec 2, 2026.</strong> The 2027 tryout season is mostly over &mdash; most Indiana travel teams held tryouts July through October 2026 and rosters are set. What is open right now is private tryouts and interest forms, and that is all that is listed here. Tryouts move fast &mdash; confirm on the team&rsquo;s own page before you drive. New to the game? Start with a <a href="rec-leagues.html">rec league</a> &mdash; most girls play a season or two of rec before travel. Not sure which division she belongs in? The <a href="league-age-calculator.html">league age calculator</a> gives it from her birthdate.</p>
         <section class="block">
           <h2>Open now</h2>
           <p class="sub">Verified open routes as of Dec 2, 2026. Private tryouts and interest forms &mdash; no dated group tryout is currently open anywhere in Indiana that we could verify.</p>
@@ -2970,6 +2981,110 @@ def tournament_cost_calculator_body():
       })();
       </script>"""
     return body.replace("__OPTIONS__", opts).replace("__FIRST_FEE__", str(first_fee))
+
+def league_age_calculator_body():
+    # Supervisor-approved competitive move (Dec 8, 2026): a parent enters a
+    # birthdate and gets the 2027 league age + division. Rules verified Dec 8,
+    # 2026 from the organizations' own pages: USSSA fastpitch and USA Softball
+    # BOTH use the player's age on August 31, 2026 for the 2027 season
+    # (USA Softball changed from Dec 31 to Sept 1 for 2027). Little League
+    # Softball still uses Dec 31, 2026 — noted on the page, not calculated.
+    return """<section class="page active" data-page="league-age-calculator">
+        <div class="crumb">Tool &middot; Parents</div>
+        <h1 class="pagetitle">League Age Calculator: What Division Is My Daughter in 2027?</h1>
+        <p class="lede">One birthdate, one answer. Put in her date of birth and the calculator gives you her league age and her division for the 2027 season &mdash; the same answer under USSSA fastpitch and USA Softball, because both now use her age on <strong>August 31, 2026</strong>.</p>
+        <div style="height:16px"></div>
+        <h2>Find her division</h2>
+        <form id="calc" onsubmit="return false;" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px;">
+          <p style="margin-bottom:14px;"><label for="dob" style="font-weight:800;">Player&rsquo;s date of birth</label><br />
+          <input type="date" id="dob" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;min-width:220px;" /></p>
+          <button type="button" id="calcbtn" style="background:var(--navy);color:#f3efe3;border:0;border-radius:999px;padding:10px 22px;font-weight:800;cursor:pointer;">What division is she?</button>
+        </form>
+        <div id="result" style="display:none;background:var(--surface);border:2px solid var(--navy);border-radius:12px;padding:18px;margin-bottom:18px;"></div>
+        <h2>The rule, plainly</h2>
+        <p>For the 2027 season, <strong>USSSA fastpitch and USA Softball use the same date: her age on August 31, 2026.</strong> That age is her league age for the whole season, fall 2026 through summer 2027, even if she has a birthday in June. The season runs September 1, 2026 to August 31, 2027. Players may play up an age division, never down.</p>
+        <p>USA Softball changed the rule for 2027: the cutoff used to be December 31, and it is now September 1 &mdash; which is why older charts still say December 31 and are wrong for this season. A few programs are letting 11U&ndash;18U players use either cutoff for this one transition season, so if your daughter&rsquo;s birthday falls between September 1 and December 31, ask your league which one it follows before you register.</p>
+        <p><strong>Don&rsquo;t mix this up with Little League Softball.</strong> Little League still uses her age on December 31, 2026 for the 2027 season &mdash; a different date, and a girl with a fall birthday can be a different age in Little League than she is in USSSA or USA Softball. This calculator is for USSSA and USA Softball travel ball.</p>
+        <h2>2027 divisions by birthdate</h2>
+        <table class="costs">
+          <thead><tr><th>Division</th><th>League age</th><th>Born between</th></tr></thead>
+          <tbody>
+            <tr><td>18U</td><td class="amt">17&ndash;18</td><td class="amt">Sept 1, 2007 &ndash; Aug 31, 2009</td></tr>
+            <tr><td>16U</td><td class="amt">15&ndash;16</td><td class="amt">Sept 1, 2009 &ndash; Aug 31, 2011</td></tr>
+            <tr><td>14U</td><td class="amt">13&ndash;14</td><td class="amt">Sept 1, 2011 &ndash; Aug 31, 2013</td></tr>
+            <tr><td>12U</td><td class="amt">11&ndash;12</td><td class="amt">Sept 1, 2013 &ndash; Aug 31, 2015</td></tr>
+            <tr><td>10U</td><td class="amt">9&ndash;10</td><td class="amt">Sept 1, 2015 &ndash; Aug 31, 2017</td></tr>
+            <tr><td>8U</td><td class="amt">8 and under</td><td class="amt">Sept 1, 2017 and later</td></tr>
+          </tbody>
+        </table>
+        <p>USSSA also offers single-year divisions (9U, 11U, 13U, 15U, 17U) at some events &mdash; same league age, just a narrower bracket. And USSSA runs a 6U division for the youngest players.</p>
+        <h2>One day can change the division</h2>
+        <p>A girl born <strong>August 31, 2013</strong> is 13 on August 31, 2026, so she plays <strong>14U</strong>. A girl born one day later, <strong>September 1, 2013</strong>, is still 12 on August 31, 2026, so she plays <strong>12U</strong>. Same school grade, often the same classroom &mdash; different division. That is why the exact birthdate matters, and why guessing from the birth year alone gets it wrong.</p>
+        <p class="note">Rules checked Dec 8, 2026: <a href="https://orfastpitch.usssa.com/2027-season-age-chart/" target="_blank" rel="noopener">USSSA 2027 season age eligibility</a> (cutoff Sept 1, 2026; age on August 31 decides) and the <a href="https://www.usssa.com/fastpitch/ageCalculator" target="_blank" rel="noopener">USSSA age calculator</a>; <a href="https://drive.google.com/file/d/1hSygnHBP3uePvYSbxoCa9HNGmNCETu6d/view" target="_blank" rel="noopener">USA Softball 2027 age chart</a> (Sept 1, 2026 &ndash; Aug 31, 2027) and <a href="http://moundsview.softballsystems.com/page/show/6071798-2027-registration" target="_blank" rel="noopener">Minnesota Softball (USA Softball affiliate) on the cutoff change from December 31 to September 1</a>. Cutoffs change between seasons &mdash; always confirm with your league before you register.</p>
+        <p><a href="tournaments-10u.html">10U tournaments &rarr;</a> &middot; <a href="tournaments-12u.html">12U tournaments &rarr;</a> &middot; <a href="tournaments-14u.html">14U tournaments &rarr;</a> &middot; <a href="tournaments.html">All tournaments &rarr;</a> &middot; <a href="tryouts.html">Tryouts &rarr;</a> &middot; <a href="sanctions.html">Sanctioning guide &rarr;</a></p>
+      </section>
+      <script>
+      /* League age calculator — USSSA + USA Softball, 2027 season.
+         League age = age on August 31, 2026. Division is the even-U cap. */
+      (function () {
+        var btn = document.getElementById('calcbtn');
+        if (!btn) return;
+        function leagueAge(dob) {
+          var cutoff = new Date(2026, 7, 31);
+          var age = cutoff.getFullYear() - dob.getFullYear();
+          var m = cutoff.getMonth() - dob.getMonth();
+          if (m < 0 || (m === 0 && cutoff.getDate() < dob.getDate())) age--;
+          return age;
+        }
+        function divisionFor(age) {
+          if (age >= 19) return null;
+          if (age >= 17) return { div: '18U', link: 'tournaments.html', lname: 'All Indiana tournaments' };
+          if (age >= 15) return { div: '16U', link: 'tournaments.html', lname: 'All Indiana tournaments' };
+          if (age >= 13) return { div: '14U', link: 'tournaments-14u.html', lname: '14U tournaments' };
+          if (age >= 11) return { div: '12U', link: 'tournaments-12u.html', lname: '12U tournaments' };
+          if (age >= 9) return { div: '10U', link: 'tournaments-10u.html', lname: '10U tournaments' };
+          return { div: '8U', link: 'rec-leagues.html', lname: 'Rec leagues near you' };
+        }
+        btn.addEventListener('click', function () {
+          var v = document.getElementById('dob').value;
+          var box = document.getElementById('result');
+          box.style.display = 'block';
+          if (!v) {
+            box.innerHTML = '<h3 style="margin:0 0 8px;">Enter her birthdate first</h3><p>Pick the date from the calendar above, then press the button &mdash; the answer needs the exact day, not just the year.</p>';
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            return;
+          }
+          var dob = new Date(v + 'T12:00:00');
+          if (isNaN(dob.getTime())) {
+            box.innerHTML = '<h3 style="margin:0 0 8px;">That date didn&rsquo;t come through</h3><p>Try picking it from the calendar again.</p>';
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            return;
+          }
+          var cutoff = new Date(2026, 7, 31);
+          if (dob > cutoff) {
+            box.innerHTML = '<h3 style="margin:0 0 8px;">Not yet in a 2027 division</h3><p>She was born after August 31, 2026, so she has no league age for the 2027 season yet &mdash; check back next season, or ask your local league about its youngest (6U) teams.</p>';
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            return;
+          }
+          var age = leagueAge(dob);
+          var d = divisionFor(age);
+          if (!d) {
+            box.innerHTML = '<h3 style="margin:0 0 8px;">She has aged out of youth divisions</h3><p>Her league age for 2027 is ' + age + ' &mdash; 18U tops out at players who are 18 on August 31, 2026. High school ball and <a href="tournaments-adult.html">adult slowpitch</a> are the next step.</p>';
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            return;
+          }
+          var note = '';
+          if (age <= 8) note = ' USSSA also runs a 6U division for the youngest players &mdash; ask your league.';
+          if (dob.getMonth() === 8 && dob.getDate() === 1) note = ' A September 1 birthday puts her on the young side of her division &mdash; she is one of the youngest in ' + d.div + '.';
+          if (dob.getMonth() === 7 && dob.getDate() === 31) note = ' An August 31 birthday puts her on the old side of her division &mdash; she is one of the oldest in ' + d.div + '.';
+          box.innerHTML = '<h3 style="margin:0 0 8px;">She plays ' + d.div + ' in 2027</h3>'
+            + '<p style="font-size:1.15rem;">League age <strong>' + age + '</strong> (her age on August 31, 2026) &middot; Division <strong>' + d.div + '</strong></p>'
+            + '<p>The same answer under USSSA fastpitch and USA Softball &mdash; both use August 31, 2026 for the 2027 season. She can play up a division, never down.' + note + '</p>'
+            + '<p><a href="' + d.link + '">' + d.lname + ' &rarr;</a> &middot; <a href="tryouts.html">Tryouts &rarr;</a> &middot; <a href="bat-size-calculator.html">Bat size calculator &rarr;</a></p>';
+          box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      })();
+      </script>"""
 
 def bat_sizing_body():
     return """<section class="page active" data-page="bat-sizing">
