@@ -833,7 +833,7 @@ def main():
          "Privacy Policy | Hoosier Softball Diamond Directory",
          "What Hoosier Softball Diamond Directory collects (nothing, directly) and how to reach us.",
          prose_page("Site info", "Privacy Policy",
-                    "Last updated: November 30, 2026. Short version: this site does not collect your personal information directly, and it does not sell or share anything for marketing.",
+                    "Last updated: December 9, 2026. Short version: this site does not sell or share anything for marketing &mdash; the two forms collect only what you choose to give.",
                     PRIVACY_PROSE))
 
     page("disclosure.html",
