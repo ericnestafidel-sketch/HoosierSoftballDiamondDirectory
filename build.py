@@ -65,7 +65,7 @@ BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "privacy.html", "disclosure.html", "tournaments.html", "tournament-calendar.html", "slowpitch-calendar.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
-         "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html",
+         "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "travel-teams.html",
          "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "best-slowpitch-bats.html", "glove-sizing.html", "packing-list.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "contact.html"}
 
@@ -659,6 +659,10 @@ PAGES = [
      "title": "Indiana Fastpitch Softball Tryouts & Open Roster Spots | Hoosier Softball Diamond Directory",
      "blurb": "Indiana fastpitch softball tryouts and open roster spots, verified on the team's own page, plus programs to watch for the next tryout cycle.",
      "keys": "tryouts open roster spots travel team tryout"},
+    {"id": "travel-teams", "url": "travel-teams.html", "label": "None",
+     "title": "West Central Indiana Travel Softball Teams | Hoosier Softball Diamond Directory",
+     "blurb": "Travel fastpitch softball teams in west-central Indiana by county \u2014 Clay, Clinton, Fountain, Montgomery, Parke, Putnam, Tippecanoe, Vermillion \u2014 with ages, home fields, coaches, and team links.",
+     "keys": "travel teams travel softball teams near me west central indiana teams list"},
     {"id": "packing-list", "url": "packing-list.html", "label": "None",
      "title": "Tournament Packing List: What to Pack for an Indiana Fastpitch Weekend | Hoosier Softball Diamond Directory",
      "blurb": "The full tournament-weekend packing list for Indiana fastpitch families: gear bag, uniform, cooler, weather, and the night-before check.",
@@ -897,8 +901,9 @@ def main():
          "Indiana Fastpitch Softball Tryouts & Open Roster Spots | Hoosier Softball Diamond Directory",
          "Indiana fastpitch softball tryouts and open roster spots, verified on the team's own page, plus programs to watch for the next tryout cycle.",
          tryouts_body())
-    # DRAFT ONLY (Dec 9, 2026): travel-teams page is on a branch for Eric's
-    # review. No PAGES entry, no sitemap entry, no nav link until it publishes.
+    # PUBLISHED Dec 9, 2026 (Eric approved): travel-teams page is live on main,
+    # in the sitemap and homepage search. No nav link (nav/clutter rule); the
+    # tryouts page links to it as the related parent page.
     page("travel-teams.html",
          "West Central Indiana Travel Softball Teams | Hoosier Softball Diamond Directory",
          "Travel fastpitch softball teams in west-central Indiana by county \u2014 Putnam, Fountain, Tippecanoe, Parke, Clay, Clinton, Montgomery \u2014 with ages, home fields, coaches, and team links.",
@@ -1002,7 +1007,7 @@ def main():
 
     urls = ["index.html", "tournaments.html", "tournament-calendar.html", "slowpitch-calendar.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
-            "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "cages.html",
+            "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "travel-teams.html", "cages.html",
             "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "best-slowpitch-bats.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1809,7 +1814,7 @@ def tryouts_body():
         <h1 class="pagetitle">Indiana Fastpitch Softball Tryouts &amp; Open Roster Spots</h1>
         <p class="lede">Travel teams looking for players right now &mdash; and the programs to watch for the next tryout cycle. Every listing below was verified on the team&rsquo;s own page or form.</p>
         <div style="height:16px"></div>
-        <p class="note"><strong>Checked Dec 2, 2026.</strong> The 2027 tryout season is mostly over &mdash; most Indiana travel teams held tryouts July through October 2026 and rosters are set. What is open right now is private tryouts and interest forms, and that is all that is listed here. Tryouts move fast &mdash; confirm on the team&rsquo;s own page before you drive. New to the game? Start with a <a href="rec-leagues.html">rec league</a> &mdash; most girls play a season or two of rec before travel. Not sure which division she belongs in? The <a href="league-age-calculator.html">league age calculator</a> gives it from her birthdate.</p>
+        <p class="note"><strong>Checked Dec 2, 2026.</strong> The 2027 tryout season is mostly over &mdash; most Indiana travel teams held tryouts July through October 2026 and rosters are set. What is open right now is private tryouts and interest forms, and that is all that is listed here. Tryouts move fast &mdash; confirm on the team&rsquo;s own page before you drive. For the full list of west-central Indiana travel teams &mdash; every team by county, not just open spots &mdash; see <a href="travel-teams.html">West Central Indiana Travel Softball Teams</a>. New to the game? Start with a <a href="rec-leagues.html">rec league</a> &mdash; most girls play a season or two of rec before travel. Not sure which division she belongs in? The <a href="league-age-calculator.html">league age calculator</a> gives it from her birthdate.</p>
         <section class="block">
           <h2>Open now</h2>
           <p class="sub">Verified open routes as of Dec 2, 2026. Private tryouts and interest forms &mdash; no dated group tryout is currently open anywhere in Indiana that we could verify.</p>
