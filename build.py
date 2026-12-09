@@ -470,9 +470,9 @@ PRIVACY_PROSE = f"""<p>Last updated: December 9, 2026.</p>
 <h2>Short version</h2>
 <p>This site does not collect your personal information directly, and it does not sell or share anything for marketing.</p>
 <h2>What this site collects</h2>
-<p>Two forms on this site collect information you choose to give. The monthly email sign-up asks only for your email address; it goes to Buttondown, the email service that sends the monthly &ldquo;New Indiana tournaments&rdquo; email, and is used only for that email &mdash; never sold, never shared, and you can unsubscribe from any issue. The &ldquo;List your tournament&rdquo; form asks for tournament details and a contact email so the listing can be verified; it is sent to the directory&rsquo;s inbox, the contact email is never published, and it is never added to the mailing list. There are no accounts on this site, and the site does not set cookies of its own.</p>
+<p>One form on this site collects information you choose to give. The &ldquo;List your tournament&rdquo; form asks for tournament details and a contact email so the listing can be verified; it is sent to the directory&rsquo;s inbox, the contact email is never published, and it is never added to a mailing list. There are no accounts on this site, and the site does not set cookies of its own.</p>
 <h2>If you email us</h2>
-<p>Contact is by email at <a href="mailto:{EMAIL}">{EMAIL}</a>. If you write to us, we receive only what you send, and we use it only to reply to you. Writing to us does not add your address to the mailing list &mdash; only the sign-up form on the tournament pages does that, and only if you fill it in. We do not share your address.</p>
+<p>Contact is by email at <a href="mailto:{EMAIL}">{EMAIL}</a>. If you write to us, we receive only what you send, and we use it only to reply to you. We do not add your address to a mailing list and we do not share it.</p>
 <h2>Hosting and analytics</h2>
 <p>The site is hosted on Vercel. The hosting provider may keep standard server logs (pages visited, approximate location, browser type) to keep the site running and secure. The site runs Vercel&rsquo;s privacy-friendly analytics, which count page visits without cookies and without identifying you.</p>
 <h2>What we never do with your information</h2>
@@ -833,7 +833,7 @@ def main():
          "Privacy Policy | Hoosier Softball Diamond Directory",
          "What Hoosier Softball Diamond Directory collects (nothing, directly) and how to reach us.",
          prose_page("Site info", "Privacy Policy",
-                    "Last updated: December 9, 2026. Short version: this site does not sell or share anything for marketing &mdash; the two forms collect only what you choose to give.",
+                    "Last updated: December 9, 2026. Short version: this site does not sell or share anything for marketing &mdash; the tournament form collects only what you choose to give.",
                     PRIVACY_PROSE))
 
     page("disclosure.html",
