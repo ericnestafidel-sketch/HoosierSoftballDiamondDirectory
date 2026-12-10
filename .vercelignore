@@ -1,0 +1,7 @@
+# Internal files — never deploy to the live site (Dec 10, 2026 leak fix:
+# build.py, notes and research/*.md were publicly reachable at 200).
+build.py
+ADSENSE-READINESS.md
+FACEBOOK-GROUPS.md
+INDEXING-PLAN.md
+research/
