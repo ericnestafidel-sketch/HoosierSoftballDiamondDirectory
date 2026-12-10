@@ -933,7 +933,7 @@ def main():
         "Indiana Youth Softball Tournaments 2027",
         "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Filter by age, region, or sanction \u2014 or search by town.",
         "Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 39 tournaments listed now \u2014 December 2026 to October 2027, Fort Wayne to Evansville. Playing this weekend? See <a href=\"this-weekend.html\">This Weekend in Indiana Softball</a>. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>.",
-        finder=True)
+        finder=True, city_hotels=True)
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
          "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events and more \u2014 fees, ages, and formats.",
@@ -1358,12 +1358,31 @@ HOTEL_HUB = {
     "Jasper": "evansville",
     "Lebanon": "indianapolis-westfield",
     "Lafayette": "indianapolis-westfield",
+    "Whitestown": "indianapolis-westfield",
 }
 
 def hotel_link(e):
     first = e["city"].split("/")[0].split(",")[0].strip()
     hub = HOTEL_HUB.get(first)
     return "hotels.html#" + hub if hub else "hotels.html"
+
+# City-level tracked stay link for a tournament (Dec 10, 2026, Eric: one
+# short link per event on the tournaments page instead of the hotels-page
+# blocks). Uses the Expedia Group Creator program's city-level Vrbo links
+# from HOTEL_HUBS — the only city-level tracked links the program has here;
+# Expedia-proper city codes don't exist yet, swap them in when generated in
+# the Creator Hub. Cities with no hub (Dyer, Northwest Indiana) fall back
+# to hotels.html. HOTEL_HUBS is defined later in this file; resolved at
+# call time, after the module loads.
+def city_stay_link(e):
+    first = e["city"].split("/")[0].split(",")[0].strip()
+    hub = HOTEL_HUB.get(first)
+    if not hub:
+        return "hotels.html"
+    for h in HOTEL_HUBS:
+        if h["id"] == hub:
+            return h["vrbo"]
+    return "hotels.html"
 
 def _js_str(s):
     return s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
@@ -1404,14 +1423,21 @@ def sanction_of(org):
         return "Independent"
     return "Showcase"
 
-def tournament_script(events):
+def tournament_script(events, city_hotels=False):
+    def _hotel(e):
+        return city_stay_link(e) if city_hotels else hotel_link(e)
+    def _hlabel(e):
+        if not city_hotels:
+            return "Hotels \u2192"
+        first = e["city"].split("/")[0].split(",")[0].strip()
+        return ("Hotels near %s \u2192" % first) if HOTEL_HUB.get(first) else "Hotels \u2192"
     items = ",\n        ".join(
-        '{ name: "%s", dates: "%s", month: "%s", city: "%s", facility: "%s", ages: "%s", org: "%s", fee: "%s", link: "%s", label: "%s", note: "%s", hotel: "%s", tags: "%s", region: "%s", sanction: "%s" }'
+        '{ name: "%s", dates: "%s", month: "%s", city: "%s", facility: "%s", ages: "%s", org: "%s", fee: "%s", link: "%s", label: "%s", note: "%s", hotel: "%s", hlabel: "%s", tags: "%s", region: "%s", sanction: "%s" }'
         % (_js_str(e["name"]), _js_str(e["dates"]), e["month"], _js_str(e["city"]),
            _js_str(e["facility"]), _js_str(e["ages"]), _js_str(e["org"]),
            _js_str(e["fee"]), _js_str(e["link"]), _js_str(e.get("link_label", "Register \u2192")),
            _js_str(e.get("note", "")),
-           _js_str(hotel_link(e)), _js_str(" ".join(e.get("tags", []))),
+           _js_str(_hotel(e)), _js_str(_hlabel(e)), _js_str(" ".join(e.get("tags", []))),
            region_of(e["city"]), sanction_of(e["org"]))
         for e in events)
     return """
@@ -1427,7 +1453,7 @@ def tournament_script(events):
           '<p class="note">' + esc(e.org) + ' &middot; Divisions: ' + esc(e.ages) + '</p>' + note +
           '<div class="cardfoot"><span class="fee">' + esc(e.fee) + '</span>' +
           '<a class="afflink" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(e.label) + '</a>' +
-          '<a class="afflink" href="' + esc(e.hotel) + '">Hotels &rarr;</a></div>' +
+          '<a class="afflink" href="' + esc(e.hotel) + '"' + (e.hotel.indexOf("http") === 0 ? ' target="_blank" rel="noopener sponsored"' : '') + '>' + esc(e.hlabel) + '</a></div>' +
           '<p class="note">Run this event? <a href="list-tournament.html">Claim or correct this listing</a> &mdash; free.</p></article>';
       }
       var ae = document.getElementById("tage"), re = document.getElementById("tregion"), se = document.getElementById("tsanction");
@@ -1462,7 +1488,7 @@ def tournament_script(events):
       render();
     </script>""" % items
 
-def tournament_body(events, title, lede, count_note, finder=False):
+def tournament_body(events, title, lede, count_note, finder=False, city_hotels=False):
     opts = "".join('<option value="%s">%s</option>' % (m, m) for m in MONTHS)
     sel = 'style="border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--bg);color:var(--ink);font:inherit;min-height:40px;"'
     finder_html = ""
@@ -1511,7 +1537,7 @@ def tournament_body(events, title, lede, count_note, finder=False):
           <h2>How to pick a tournament</h2>
           <p class="sub">Four questions before you enter: is it a qualifier or a state event (points matter for seeding), how many games are guaranteed, what does the gate cost a family for the weekend, and how far is the drive from your fields. A $450 entry with a $25 gate and a two-hour drive is a different weekend than a $450 entry with free gate ten minutes away. Not sure which division she plays? The <a href="league-age-calculator.html">league age calculator</a> gives it from one birthdate.</p>
         </section>
-      </section>""" + tournament_script(events)
+      </section>""" + tournament_script(events, city_hotels=city_hotels)
 
 FASTPITCH_PLAN = """<section class="block">
           <h2>Plan the weekend</h2>
