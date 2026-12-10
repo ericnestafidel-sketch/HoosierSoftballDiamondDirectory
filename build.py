@@ -2136,7 +2136,7 @@ _BAT_PATTERN = {
 # Source: research Dec 1, 2026 — prices checked Dec 1, 2026 on the linked
 # retailer pages (Dick's, Wilson, SPC Sports) and Amazon via DealNews live
 # checks; ASINs verified against the product name before linking.
-# Non-Amazon prices re-checked Dec 7, 2026 — all four unchanged; Amazon
+# Non-Amazon prices re-checked Dec 10, 2026 — all four unchanged; Amazon
 # blocks automated checks, so the two Amazon-only prices stay at Dec 1.
 GLOVES = [
     dict(name="Rawlings Liberty Advanced 12\"",
@@ -2183,7 +2183,7 @@ GLOVES = [
 # Purchase-link pattern (baseball directory, Dec 1, 2026): Quick Picks table,
 # navy buy button with the price inside, award tag, 2 reason bullets, one
 # honest "Keep in mind", a "Bottom line" — all drawn from the research above.
-# Prices checked Dec 1, 2026; non-Amazon prices re-checked Dec 7, 2026
+# Prices checked Dec 1, 2026; non-Amazon prices re-checked Dec 10, 2026
 # (all unchanged); the Friday link-refresh moves dates forward only
 # after re-checking.
 _GLOVE_PATTERN = {
@@ -2194,7 +2194,7 @@ _GLOVE_PATTERN = {
         keep="At $229.99 it is real money for a glove she will outgrow &mdash; buy the size she needs now, not next year.",
         bottom="The default fastpitch glove &mdash; if you only buy one, buy this.",
         btn_price="$229.99",
-        pricenote="Price checked Dec 7, 2026. Also on <a href=\"https://www.amazon.com/dp/B0DP7GKWKL?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
+        pricenote="Price checked Dec 10, 2026. Also on <a href=\"https://www.amazon.com/dp/B0DP7GKWKL?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
     "Wilson A2000 Fastpitch 12\"": dict(
         qp="College-bound varsity players",
         bullets=["Pro Stock leather with a SuperSkin shell &mdash; lighter than full leather without giving up structure",
@@ -2202,7 +2202,7 @@ _GLOVE_PATTERN = {
         keep="Stiff out of the box &mdash; plan a real off-season break-in, and at $329.95 it is the most expensive glove on this page.",
         bottom="The flagship &mdash; buy it when her position and hand size are settled.",
         btn_price="$329.95",
-        pricenote="2027 list price at Wilson. Price checked Dec 7, 2026. Also on <a href=\"https://www.amazon.com/dp/B0GNDB5K36?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
+        pricenote="2027 list price at Wilson. Price checked Dec 10, 2026. Also on <a href=\"https://www.amazon.com/dp/B0GNDB5K36?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
     "Wilson A1000 IF12 12\"": dict(
         qp="High school infielders",
         bullets=["Full-grain leather made in Wilson&rsquo;s A2000 factory, at roughly half the A2000&rsquo;s price",
@@ -2210,7 +2210,7 @@ _GLOVE_PATTERN = {
         keep="Needs a real break-in, and the white in the colorway means it is a fielder&rsquo;s glove, not a pitcher&rsquo;s.",
         bottom="Most of the A2000&rsquo;s glove for about half the money.",
         btn_price="$139.87",
-        pricenote="2025 model, $199.95 list. Price checked Dec 7, 2026."),
+        pricenote="2025 model, $199.95 list. Price checked Dec 10, 2026 — only 8 left at SPC Sports."),
     "Mizuno MVP Prime 12.5\"": dict(
         qp="Outfielders on a budget",
         bullets=["Bio Soft leather with a Center Pocket design &mdash; game-ready fast, no long wrestling match",
@@ -2226,7 +2226,7 @@ _GLOVE_PATTERN = {
         keep="Still stiff at first &mdash; plan an off-season break-in &mdash; and $329.99 is the top of this page.",
         bottom="The glove that lasts through graduation.",
         btn_price="$329.99",
-        pricenote="Price checked Dec 7, 2026. Also on <a href=\"https://www.amazon.com/dp/B0FKB2ZBQT?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
+        pricenote="Price checked Dec 10, 2026. Also on <a href=\"https://www.amazon.com/dp/B0FKB2ZBQT?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
     "Rawlings Sure Catch Youth Softball 11.5\"": dict(
         qp="First-season 8U/10U players",
         bullets=["Heel cutout and cushioned finger linings &mdash; closes easily for small hands",
@@ -2468,7 +2468,7 @@ def best_glove_body():
     return f"""<section class="page active" data-page="best-glove">
         <div class="crumb">Gear guides</div>
         <h1 class="pagetitle">Best Fastpitch Softball Glove (2026&ndash;27)</h1>
-        <p class="lede">Six fastpitch gloves, from a $42 first glove to the $330 flagship. Prices re-checked Dec 7, 2026 at Dick&rsquo;s, Wilson and SPC Sports; the two Amazon-only prices were last checked Dec 1, 2026 &mdash; they move, so check the link before you buy.</p>
+        <p class="lede">Six fastpitch gloves, from a $42 first glove to the $330 flagship. Prices re-checked Dec 10, 2026 at Dick&rsquo;s, Wilson and SPC Sports; the two Amazon-only prices were last checked Dec 1, 2026 &mdash; they move, so check the link before you buy.</p>
         <p style="font-size:.9rem; margin-bottom:12px;">Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
         <h2>Quick picks</h2>
         <table class="costs">
@@ -3588,9 +3588,9 @@ def bat_sizing_body():
 # infield, 12-12.5" pitcher, 12-13" outfield) as documented at SizeMaven;
 # Mavtrax softball glove size chart (updated Nov 27, 2026) for age bands and
 # the USSSA 14-inch rule; Rawlings break-in method via The Mommy Team.
-# Prices below were re-checked Dec 7, 2026 on the linked retailer pages
+# Prices below were re-checked Dec 10, 2026 on the linked retailer pages
 # (Dick's, SPC Sports). Amazon-only picks are NOT repriced here — see the
-# best-glove page; non-Amazon prices re-checked Dec 7, 2026 (Liberty
+# best-glove page; non-Amazon prices re-checked Dec 10, 2026 (Liberty
 # Advanced back in stock at Dick's).
 _GLOVE_SIZING_PICKS = [
     dict(name="Rawlings Liberty Advanced 12\"",
@@ -3604,7 +3604,7 @@ _GLOVE_SIZING_PICKS = [
          btn_url="https://www.dickssportinggoods.com/p/rawlings-12-liberty-advanced-color-sync-series-fastpitch-glove-26rawwbase0m3lhqjxbb0/26rawwbase0m3lhqjxbb0?color=White/Berry/Gold",
          btn_label="Check Price at Dick&rsquo;s",
          btn_price="$229.99",
-         pricenote="Price checked Dec 7, 2026. In stock at Dick&rsquo;s &mdash; also on <a href=\"https://www.amazon.com/dp/B0DP7GKWKL?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
+         pricenote="Price checked Dec 10, 2026. In stock at Dick&rsquo;s &mdash; also on <a href=\"https://www.amazon.com/dp/B0DP7GKWKL?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
     dict(name="Wilson A1000 IF12 12\"",
          tag="Best value leather",
          best="High school infielders and utility players; JV moving up to varsity. 12U/14U in 12\".",
@@ -3616,7 +3616,7 @@ _GLOVE_SIZING_PICKS = [
          btn_url="https://spcsports.com/collections/wilson-baseball-fastpitch-softball-gloves/products/2025-wilson-a1000-12-if12-fastpitch-softball-glove-wbw10259112",
          btn_label="Check Price at SPC Sports",
          btn_price="$139.87",
-         pricenote="2025 model, $199.95 list. Price checked Dec 7, 2026."),
+         pricenote="2025 model, $199.95 list. Price checked Dec 10, 2026 — only 8 left at SPC Sports."),
     dict(name="Rawlings Heart of the Hide R2G 12.5\"",
          tag="Best pro leather",
          best="Varsity players who want pro-grade leather that holds its shape for years. 14U and high school in 12.5\".",
@@ -3628,7 +3628,7 @@ _GLOVE_SIZING_PICKS = [
          btn_url="https://www.dickssportinggoods.com/p/rawlings-12-5-heart-of-the-hide-r2g-fastpitch-glove-26rawwbasefogye1cbtta/26rawwbasefogye1cbtta",
          btn_label="Check Price at Dick&rsquo;s",
          btn_price="$329.99",
-         pricenote="Price checked Dec 7, 2026. Also on <a href=\"https://www.amazon.com/dp/B0FKB2ZBQT?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
+         pricenote="Price checked Dec 10, 2026. Also on <a href=\"https://www.amazon.com/dp/B0FKB2ZBQT?tag=hoosierdiamon-20\" target=\"_blank\" rel=\"noopener sponsored\">Amazon &rarr;</a>"),
 ]
 
 def glove_sizing_body():
@@ -3655,7 +3655,7 @@ def glove_sizing_body():
         <div class="crumb">Gear guides</div>
         <h1 class="pagetitle">Fastpitch Glove Sizing Guide</h1>
         <p class="lede">Size by age first, then by position &mdash; and when between two sizes, go smaller. A glove she can close beats a glove she has to fight. Sizes below come from Rawlings&rsquo; and Wilson&rsquo;s published fastpitch charts, not from a guess.</p>
-        <p style="font-size:.9rem; margin-bottom:12px;">Prices checked Dec 7, 2026. Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        <p style="font-size:.9rem; margin-bottom:12px;">Prices checked Dec 10, 2026. Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
         <div style="height:16px"></div>
         <div class="agegrid">
           <div class="agecard"><span class="age">8U</span><span class="level">Ages 7&ndash;8</span><dl><div><dt>Glove</dt><dd>10.5&ndash;11.5&Prime;</dd></div><div><dt>Ball</dt><dd>11&Prime;</dd></div></dl><p class="tip">Coach pitch and first kid pitch. Light and easy to close matters more than leather &mdash; most play an 11&Prime; glove.</p></div>
@@ -3710,7 +3710,7 @@ def glove_sizing_body():
         </section>
         <section class="block">
           <h2>Gloves that fit these sizes</h2>
-          <p class="sub">Three picks from our <a href="best-glove.html">best fastpitch gloves</a> page, matched to the sizes above. Prices re-checked Dec 7, 2026.</p>
+          <p class="sub">Three picks from our <a href="best-glove.html">best fastpitch gloves</a> page, matched to the sizes above. Prices re-checked Dec 10, 2026.</p>
           <h2>Quick picks</h2>
           <table class="costs">
             <thead><tr><th>Best for</th><th>Product</th><th>Price</th></tr></thead>
