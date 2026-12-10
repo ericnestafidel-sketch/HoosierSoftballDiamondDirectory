@@ -1366,22 +1366,69 @@ def hotel_link(e):
     hub = HOTEL_HUB.get(first)
     return "hotels.html#" + hub if hub else "hotels.html"
 
-# City-level tracked stay link for a tournament (Dec 10, 2026, Eric: one
+# Expedia city hotel searches (Dec 10, 2026, Eric: same setup as baseball).
+# Tracked Expedia Creator links, one per city — copied verbatim from the
+# baseball directory's live tournaments page HOTELS map (same shared
+# Creator account, camref 1100l6A87P / creativeref 1100l68075, one adref
+# per city). The landing page is an Expedia Hotel-Search for the city with
+# a sample Jun 4-5, 2027 weekend; families change dates on Expedia. No new
+# codes needed generating — baseball's 16 cover softball's geography
+# except Jasper (nearest codes ~1 hr away), which keeps the hotels.html
+# fallback.
+EXPEDIA_CITY_LINKS = {
+    "Brownsburg": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DBrownsburg%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D55072%26latLong%3D39.843374%252C-86.397781%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZHqLddVJt",
+    "Clarksville": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DClarksville%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D9727%26latLong%3D38.296733%252C-85.759929%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZ8TqyXOp8",
+    "Columbus": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DColumbus%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D6059773%26latLong%3D39.201441%252C-85.92138%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZNbaRM1CP",
+    "Covington": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DCovington%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D3000435899%26latLong%3D40.140335%252C-87.395691%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZANInzRlY",
+    "Crown Point": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DCrown%2BPoint%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D94141%26latLong%3D41.416981%252C-87.365313%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZVLtZc0DZ",
+    "Evansville": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DEvansville%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D1179%26latLong%3D37.971335%252C-87.56942%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZXLAyk_RS",
+    "Fort Wayne": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DFort%2BWayne%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D1268%26latLong%3D41.079273%252C-85.139351%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZdK3oi1tb",
+    "Greenwood": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DGreenwood%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D8046%26latLong%3D39.613659%252C-86.106651%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZTr0dRw2c",
+    "Indianapolis": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DIndianapolis%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D1598%26latLong%3D39.768402%252C-86.158066%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZqiS4ew0_",
+    "Kokomo": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DKokomo%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D6059761%26latLong%3D40.486427%252C-86.133606%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZ2S5gPBKv",
+    "Lafayette": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DLafayette%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D6059760%26latLong%3D40.416702%252C-86.87529%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZhRSuiD8T",
+    "Michigan City": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DMichigan%2BCity%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D8727%26latLong%3D41.707539%252C-86.895027%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZ8maRyNuo",
+    "North Vernon": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DNorth%2BVernon%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D55874%26latLong%3D39.006165%252C-85.623581%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZmRyIKmI_",
+    "South Bend": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DSouth%2BBend%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D6023340%26latLong%3D41.676365%252C-86.251953%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZuHTPVnp9",
+    "Warsaw": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DWarsaw%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D6212969%26latLong%3D41.238102%252C-85.853054%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZhxjcDRXs",
+    "Westfield": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DWestfield%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D6023663%26latLong%3D40.042816%252C-86.127487%26flexibility%3D0_DAY%26d1%3D2027-06-04%26startDate%3D2027-06-04%26d2%3D2027-06-05%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1&camref=1100l6A87P&creativeref=1100l68075&adref=PZMksWcXeV",
+}
+
+# Event city -> Expedia link city. Exact match where baseball has the city;
+# otherwise the nearest baseball city with a code (Dyer and Northwest
+# Indiana events play in/around Crown Point; Noblesville sits next to
+# Westfield; Lebanon/Whitestown sit nearest Brownsburg; Greensburg nearest
+# North Vernon; Seymour nearest Columbus; Shelbyville nearest Greenwood).
+EXPEDIA_CITY_FOR_EVENT_CITY = {
+    "Columbus": "Columbus",
+    "Dyer": "Crown Point",
+    "Evansville": "Evansville",
+    "Fort Wayne": "Fort Wayne",
+    "Greensburg": "North Vernon",
+    "Indianapolis": "Indianapolis",
+    "Lafayette": "Lafayette",
+    "Lebanon": "Brownsburg",
+    "Noblesville": "Westfield",
+    "Northwest Indiana": "Crown Point",
+    "Seymour": "Columbus",
+    "Shelbyville": "Greenwood",
+    "South Bend": "South Bend",
+    "Westfield": "Westfield",
+    "Whitestown": "Brownsburg",
+}
+
+def expedia_city_for(first):
+    return EXPEDIA_CITY_FOR_EVENT_CITY.get(first)
+
+# City-level tracked Expedia link for a tournament (Dec 10, 2026, Eric: one
 # short link per event on the tournaments page instead of the hotels-page
-# blocks). Uses the Expedia Group Creator program's city-level Vrbo links
-# from HOTEL_HUBS — the only city-level tracked links the program has here;
-# Expedia-proper city codes don't exist yet, swap them in when generated in
-# the Creator Hub. Cities with no hub (Dyer, Northwest Indiana) fall back
-# to hotels.html. HOTEL_HUBS is defined later in this file; resolved at
-# call time, after the module loads.
+# blocks). Falls back to hotels.html where no Expedia city code covers the
+# event city (Jasper).
 def city_stay_link(e):
     first = e["city"].split("/")[0].split(",")[0].strip()
-    hub = HOTEL_HUB.get(first)
-    if not hub:
-        return "hotels.html"
-    for h in HOTEL_HUBS:
-        if h["id"] == hub:
-            return h["vrbo"]
+    target = expedia_city_for(first)
+    if target and target in EXPEDIA_CITY_LINKS:
+        return EXPEDIA_CITY_LINKS[target]
     return "hotels.html"
 
 def _js_str(s):
@@ -1430,7 +1477,7 @@ def tournament_script(events, city_hotels=False):
         if not city_hotels:
             return "Hotels \u2192"
         first = e["city"].split("/")[0].split(",")[0].strip()
-        return ("Hotels near %s \u2192" % first) if HOTEL_HUB.get(first) else "Hotels \u2192"
+        return ("Hotels near %s \u2192" % first) if expedia_city_for(first) else "Hotels \u2192"
     items = ",\n        ".join(
         '{ name: "%s", dates: "%s", month: "%s", city: "%s", facility: "%s", ages: "%s", org: "%s", fee: "%s", link: "%s", label: "%s", note: "%s", hotel: "%s", hlabel: "%s", tags: "%s", region: "%s", sanction: "%s" }'
         % (_js_str(e["name"]), _js_str(e["dates"]), e["month"], _js_str(e["city"]),
