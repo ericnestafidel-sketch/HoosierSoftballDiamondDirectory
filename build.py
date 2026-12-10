@@ -871,9 +871,10 @@ def main():
 
     # List-your-tournament page (Eric approved Dec 9, 2026): free listings,
     # verified against the organizer's own page within 48 hours. Form posts
-    # to FormSubmit (free, no account) -> directory inbox; the first live
-    # submission triggers FormSubmit's activation email, after which the
-    # action URL swaps to the random-string alias it issues.
+    # to Web3Forms (free plan, 250 submissions/month, account
+    # hoosierdiamonddirectory@gmail.com, form "List Your Tournament") ->
+    # directory inbox. Swapped from FormSubmit Dec 10, 2026: FormSubmit
+    # never sent its activation email, so submissions were held.
     page("list-tournament.html",
          "List Your Tournament | Hoosier Softball Diamond Directory",
          "List your Indiana youth fastpitch or adult slowpitch tournament on the directory — free, verified within 48 hours.",
@@ -882,12 +883,12 @@ def main():
                     """<div id="listthanks" style="display:none;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:16px;"><strong>Thanks &mdash; your tournament is in.</strong> We verify every submission against the organizer&rsquo;s own page and reply within 48 hours.</div>
 <p>Listings are free, for youth fastpitch and adult slowpitch. Your contact email is only used to verify the listing &mdash; it is never published and never added to the monthly email list. See the <a href="privacy.html">Privacy Policy</a>.</p>
 <p>Correcting a listing? Choose &ldquo;Correction to a listed tournament&rdquo; below, put the event name in, and say what should change.</p>
-<form action="https://formsubmit.co/hoosierdiamonddirectory@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="New tournament listing for the directory">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="true">
-<input type="hidden" name="_next" value="https://hoosier-softball-diamond-directory.vercel.app/list-tournament.html?sent=1">
-<input type="text" name="_honey" style="display:none">
+<form action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="85b0a548-2e27-4c4f-bcf2-4698eb891802">
+<input type="hidden" name="subject" value="New tournament listing for the directory">
+<input type="hidden" name="from_name" value="Softball Directory form">
+<input type="hidden" name="redirect" value="https://hoosier-softball-diamond-directory.vercel.app/list-tournament.html?sent=1">
+<input type="checkbox" name="botcheck" style="display:none">
 <label style="display:block;font-weight:700;margin:14px 0 4px;">What are you sending?</label>
 <select name="submission_type" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box;min-height:40px;">
 <option>New tournament</option>
