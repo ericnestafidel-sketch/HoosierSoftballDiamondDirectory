@@ -64,7 +64,7 @@ NAV = [
 BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
          "privacy.html", "disclosure.html", "tournaments.html", "tournament-calendar.html", "slowpitch-calendar.html",
          "tournaments-10u.html", "tournaments-12u.html",
-         "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html",
+         "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html", "this-weekend.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "travel-teams.html", "list-tournament.html",
          "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "best-slowpitch-bats.html", "glove-sizing.html", "packing-list.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "contact.html"}
@@ -207,6 +207,9 @@ PAGE_PHOTOS = {
     "list-tournament.html": ("photo-tournament-field.webp",
         "A fastpitch tournament field during a game, seen from behind home plate",
         "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)"),
+    "this-weekend.html": ("photo-tournament-field.webp",
+        "A fastpitch tournament field during a game, seen from behind home plate",
+        "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)"),
     "first-season.html": ("photo-batter-catcher.webp",
         "A youth fastpitch batter at the plate with the catcher set behind her",
         "Terren Peterson via Wikimedia Commons (CC BY 2.0)"),
@@ -341,6 +344,7 @@ def home_body():
 
         <div class="quicklinks" aria-label="Popular searches">
           <span>Popular:</span>
+          <a href="this-weekend.html">This weekend</a>
           <a href="tournaments.html">Tournaments</a>
           <a href="tournaments-adult.html">Adult tournaments</a>
           <a href="best-bat.html">Best fastpitch bat</a>
@@ -369,7 +373,7 @@ def home_body():
         </section>
 
         <div class="stats" aria-label="Directory at a glance">
-          <div><strong>42</strong><span>2027 tournaments</span></div>
+          <div><strong>54</strong><span>tournaments listed</span></div>
           <div><strong>32</strong><span>cages &amp; facilities</span></div>
           <div><strong>27</strong><span>hotels near the fields</span></div>
           <div><strong>6</strong><span>metro areas covered</span></div>
@@ -666,6 +670,10 @@ PAGES = [
      "title": "West Central Indiana Travel Softball Teams | Hoosier Softball Diamond Directory",
      "blurb": "Travel fastpitch softball teams in west-central Indiana by county \u2014 Clay, Clinton, Fountain, Montgomery, Parke, Putnam, Tippecanoe, Vermillion, Boone, Hendricks \u2014 with ages, home fields, coaches, and team links.",
      "keys": "travel teams travel softball teams near me west central indiana teams list"},
+    {"id": "this-weekend", "url": "this-weekend.html", "label": "None",
+     "title": "This Weekend in Indiana Softball | Hoosier Softball Diamond Directory",
+     "blurb": "The Indiana softball tournaments playing this weekend \u2014 dates, cities, fees, registration and hotel links.",
+     "keys": "this weekend indiana softball tournaments this weekend weekend tournaments december"},
     {"id": "list-tournament", "url": "list-tournament.html", "label": "None",
      "title": "List Your Tournament | Hoosier Softball Diamond Directory",
      "blurb": "List your Indiana youth fastpitch or adult slowpitch tournament on the directory — free, verified within 48 hours.",
@@ -922,7 +930,7 @@ def main():
         TOURNAMENTS,
         "Indiana Youth Softball Tournaments 2027",
         "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Filter by age, region, or sanction \u2014 or search by town.",
-        "Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 27 tournaments listed now \u2014 January to October 2027, Fort Wayne to Evansville. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>.",
+        "Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 39 tournaments listed now \u2014 December 2026 to October 2027, Fort Wayne to Evansville. Playing this weekend? See <a href=\"this-weekend.html\">This Weekend in Indiana Softball</a>. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>.",
         finder=True)
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
@@ -933,9 +941,13 @@ def main():
          "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 dates, cities, fees, registration and hotel links.",
          calendar_body(TOURNAMENTS,
                        "2027 Indiana Fastpitch Tournament Calendar",
-                       "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 January to October, 27 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
-                       "27 tournaments listed now \u2014 January to October 2027. Dates and fees verified on host and organizer pages November 30, 2026, except the Little League Central Regional, verified against Little League's own announcement December 7, 2026; fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>.",
+                       "Every Indiana youth fastpitch tournament, month by month \u2014 December 2026 to October 2027, 39 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
+                       "39 tournaments listed now \u2014 December 2026 to October 2027. Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, and the Little League Central Regional, verified against Little League's own announcement December 7, 2026; fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>.",
                        FASTPITCH_PLAN))
+    page("this-weekend.html",
+         "This Weekend in Indiana Softball | Hoosier Softball Diamond Directory",
+         "The Indiana softball tournaments playing this weekend \u2014 dates, cities, fees, registration and hotel links.",
+         this_weekend_body())
     page("slowpitch-calendar.html",
          "2027 Indiana Slowpitch Tournament Calendar | Hoosier Softball Diamond Directory",
          "Every 2027 Indiana adult slowpitch tournament, month by month \u2014 dates, cities, fees, registration and hotel links.",
@@ -993,7 +1005,7 @@ def main():
             evs,
             "Indiana %s Softball Tournaments 2027" % label,
             "2027 Indiana %s fastpitch softball tournaments \u2014 dates, fees, and how to pick one." % label,
-            "%d %s tournaments listed now \u2014 verified on host and organizer pages Nov 30, 2026%s. Month-by-month view: <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a>." % (len(evs), label, "; the Little League Central Regional was verified Dec 7, 2026" if any(e["name"].startswith("Little League") for e in evs) else ""))
+            "%d %s tournaments listed now \u2014 verified on host and organizer pages Nov 30 and Dec 10, 2026%s. Month-by-month view: <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a>." % (len(evs), label, "; the Little League Central Regional was verified Dec 7, 2026" if any(e["name"].startswith("Little League") for e in evs) else ""))
         page("tournaments-%s.html" % age,
              "Indiana %s Softball Tournaments 2027 | Hoosier Softball Diamond Directory" % label,
              "2027 Indiana %s fastpitch softball tournaments: dates, fees, and how to pick one." % label,
@@ -1067,7 +1079,7 @@ def main():
 
     urls = ["index.html", "tournaments.html", "tournament-calendar.html", "slowpitch-calendar.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
-            "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "travel-teams.html", "list-tournament.html", "cages.html",
+            "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "travel-teams.html", "list-tournament.html", "this-weekend.html", "cages.html",
             "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "best-slowpitch-bats.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1090,22 +1102,94 @@ def main():
 # Source: research/tournaments.md (verified Nov 30, 2026 on host/org pages).
 # ages: display string. tags: which age pages include this event.
 TOURNAMENTS = [
+    dict(name="2nd Annual USSSA Santa Classic", dates="Dec 11\u201313, 2026", month="December",
+         city="Columbus", facility="Circle K Fieldhouse, 2224 25th St",
+         ages="10U, 12U, 14U, 18U", tags=["10u", "12u", "14u"],
+         org="USSSA (Qualifier)", fee="$475",
+         link="https://softballtourneys.com/tournaments/usssa-2nd-annual-usssa-santa-classic",
+         note="3 games guaranteed, pool to single elimination. Director: Tim Foster. Sold out \u2014 entry closed Nov 29, 2026."),
+    dict(name="Arctic Attack", dates="Dec 11\u201313, 2026", month="December",
+         city="Fort Wayne", facility="The Plex, 5702 Engle Rd",
+         ages="10U, 12U, 14U, 16U, 18U", tags=["10u", "12u", "14u"],
+         org="USSSA (Qualifier)", fee="$473\u2013$575",
+         link="https://www.truetourney.com/event/arctic-attack-418798",
+         note="10U $473; 12U\u201318U $575. 3 games guaranteed, pool to single elimination. Director: Mark Feller. 3 spots left as of Dec 8 (TrueTourney); 10U, 14U, 16U sold out."),
+    dict(name="CHILL FACTOR\u2013C ONLY", dates="Dec 11\u201313, 2026", month="December",
+         city="Lebanon", facility="Farmers Bank Fieldhouse, 645 Fieldhouse Way",
+         ages="8U, 10U, 12U, 14U", tags=["10u", "12u", "14u"],
+         org="USSSA (Qualifier)", fee="$263\u2013$394",
+         link="https://infastpitch.usssa.com/event/chill-factor-c-only/",
+         note="8U $263; 10U/12U/14U $394. 3 games guaranteed, pool to single elimination. Director: John Reynolds. Only 1 team entered as of Dec 8 (TrueTourney) \u2014 wide open."),
+    dict(name="WINTER BLAST", dates="Dec 11\u201313, 2026", month="December",
+         city="Noblesville", facility="Finch Creek Fieldhouse, 16289 Boden Rd",
+         ages="12U, 18U", tags=["12u"],
+         org="USSSA (Qualifier)", fee="$473\u2013$599",
+         link="https://www.traveltourney.com/tournaments/2026/winter-blast-noblesville-in/",
+         note="12U $473; 18U $599. 3 games guaranteed, pool to single elimination. Director: John Reynolds. Status unclear \u2014 sources disagree on whether divisions are sold out; check with the director before entering."),
+    dict(name="Christmas at Home Plate", dates="Dec 11\u201313, 2026", month="December",
+         city="Lafayette", facility="FSC Athletics, 3242 W. 250 N., West Lafayette",
+         ages="11U, 12U, 14U, 18U, HS", tags=["12u", "14u"],
+         org="USSSA (Qualifier)", fee="$460",
+         link="https://www.truetourney.com/event/christmas-at-home-plate-420012",
+         note="11U/12U/14U/18U C + HS Open, all $460. 3 games guaranteed. Director: Jason Kleber. Sold out \u2014 all 5 divisions full (TrueTourney, Dec 8)."),
+    dict(name="HOLIDAY CLASSIC\u2013C ONLY", dates="Dec 18\u201320, 2026", month="December",
+         city="Lebanon", facility="Farmers Bank Fieldhouse, 645 Fieldhouse Way",
+         ages="10U, 12U, 14U", tags=["10u", "12u", "14u"],
+         org="USSSA (Qualifier)", fee="$394",
+         link="https://www.truetourney.com/event/holiday-classic-c-only-419231",
+         note="10U/12U/14U C, $394. 3 games guaranteed, pool to single elimination. Director: John Reynolds. Entry closes Dec 12. 1 team entered, 35 spots open (TrueTourney)."),
+    dict(name="REINDEER GAMES", dates="Dec 18\u201320, 2026", month="December",
+         city="Noblesville", facility="Finch Creek Fieldhouse, 16289 Boden Rd",
+         ages="10U, 12U, 14U, 18U", tags=["10u", "12u", "14u"],
+         org="USSSA (Qualifier)", fee="$394\u2013$510",
+         link="https://www.truetourney.com/event/reindeer-games-419562",
+         note="10U/12U $394; 14U/18U $510. 3 games guaranteed, pool to single elimination. Director: John Reynolds. Entry closes Dec 12. 19\u201324 spots open."),
+    dict(name="3rd Annual Runs for Rudolph", dates="Dec 18\u201320, 2026", month="December",
+         city="Lafayette", facility="Legacy Sports Club, 2920 Conservation Club Rd",
+         ages="9U, 10U, 11U, 12U, 14U, 18U", tags=["10u", "12u", "14u"],
+         org="USSSA (Qualifier)", fee="$465",
+         link="https://www.truetourney.com/event/3rd-annual-runs-for-rudolph-420307",
+         note="9U/10U/11U/12U/14U/18U C + HS Open, $465. 3 games guaranteed. Director: Jason Kleber. Entry deadline was Dec 9 \u2014 confirm availability with the director before entering."),
+    dict(name="Candy Cane Classic", dates="Dec 18\u201320, 2026", month="December",
+         city="Fort Wayne", facility="The Plex, 5702 Engle Rd",
+         ages="10U, 12U, 14U, 16U, 18U", tags=["10u", "12u", "14u"],
+         org="USSSA (Qualifier)", fee="$604",
+         link="https://infastpitch.usssa.com",
+         note="10U/12U/14U/16U/18U, $604. 3 games guaranteed, pool to single elimination. Director: Mark Feller. Entry closes Dec 12. About 40 team openings."),
     dict(name="Confetti Classic", dates="Jan 2\u20133, 2027", month="January",
          city="Fort Wayne", facility="The Plex (Plex South)",
          ages="10U, 12U, 14U, 16U, 18U", tags=["10u", "12u", "14u"],
          org="USSSA (Qualifier)", fee="$575",
          link="https://www.commitbound.com/softball/tournaments/event/cw2myea3bamvk0ag3"),
+    dict(name="USSSA Winter Hitfest", dates="Jan 8\u201310, 2027", month="January",
+         city="Columbus", facility="Circle K Fieldhouse, 2224 25th St",
+         ages="10U, 11U, 12U, 14U", tags=["10u", "12u", "14u"],
+         org="USSSA (Qualifier)", fee="$475",
+         link="https://infastpitch.usssa.com",
+         note="3 games guaranteed, pool to single elimination. Sold out (TrueTourney + TravelTourney). Entry closes Dec 30, 2026."),
     dict(name="The Big Chill", dates="Jan 8\u201310, 2027", month="January",
          city="Fort Wayne", facility="The Plex (Plex South)",
          ages="10U, 12U, 14U, 16U, 18U", tags=["10u", "12u", "14u"],
          org="USSSA", fee="$680",
          link="https://www.facebook.com/MadDogSportsLLC/posts/pfbid028nhGaym38WoP7cCDyg7FKBCc53gkYMmXkoV1mLyB4uoqqp4tw6zV24viywRFVKTpl",
          note="Flyer lists all six Plex winter events; registration via usssa.com."),
+    dict(name="3rd Annual USSSA Freeze Out", dates="Jan 15\u201317, 2027", month="January",
+         city="Columbus", facility="Circle K Fieldhouse, 2224 25th St",
+         ages="11U, 13U, 16U, 18U", tags=[],
+         org="USSSA (Qualifier)", fee="$475",
+         link="https://infastpitch.usssa.com",
+         note="3 games guaranteed, pool to single elimination. Sold out (TrueTourney + TravelTourney). Entry closes Jan 3, 2027."),
     dict(name="Ice Breaker Invitational", dates="Jan 22\u201324, 2027", month="January",
          city="Fort Wayne", facility="The Plex",
          ages="12U, 14U, 16U, 18U", tags=["12u", "14u"],
          org="USSSA (Qualifier)", fee="$680",
          link="https://www.commitbound.com/softball/tournaments/event/cw2myea8kwmedm963"),
+    dict(name="USSSA Indoor Battle At Nexus", dates="Jan 22\u201324, 2027", month="January",
+         city="Columbus", facility="Circle K Fieldhouse, 2224 25th St",
+         ages="9U, 11U, 12U, 14U, 16U", tags=["12u", "14u"],
+         org="USSSA (Qualifier)", fee="$390",
+         link="https://infastpitch.usssa.com",
+         note="3 games guaranteed, pool to single elimination. Sold out (TrueTourney + TravelTourney + SoftballTourneys). Entry closes Jan 1, 2027."),
     dict(name="7th Annual Early Bird", dates="Feb 27\u201328, 2027", month="February",
          city="Columbus / Greensburg", facility="Ceraland Sports Complex & Decatur County Youth Sports Complex",
          ages="8U\u2013HS", tags=["10u", "12u", "14u"],
@@ -1249,7 +1333,9 @@ TOURNAMENTS = [
          note="5 showcase games, 90-minute finish-the-inning, college coaches in attendance. Limited to ~140 teams."),
 ]
 
-MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October"]
+MONTHS = ["December", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October"]
+# December events are 2026; every other month on the calendar is 2027.
+MONTH_YEAR = {"December": "2026"}
 
 # hotels page hubs: city -> anchor on hotels.html (nearest hub with listings)
 HOTEL_HUB = {
@@ -1268,6 +1354,8 @@ HOTEL_HUB = {
     "Greensburg": "columbus",
     "Seymour": "columbus",
     "Jasper": "evansville",
+    "Lebanon": "indianapolis-westfield",
+    "Lafayette": "indianapolis-westfield",
 }
 
 def hotel_link(e):
@@ -1426,6 +1514,7 @@ def tournament_body(events, title, lede, count_note, finder=False):
 FASTPITCH_PLAN = """<section class="block">
           <h2>Plan the weekend</h2>
           <p class="sub">A tournament is a weekend, not just a bracket. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms; and the <a href="cages.html">cages page</a> has where to get swings in before the first game. Wondering what the weekend costs? The <a href="tournament-cost-calculator.html">tournament cost calculator</a> adds it up &mdash; entry fee, hotel, driving, and food. Not sure which division she plays? The <a href="league-age-calculator.html">league age calculator</a> sorts it out from one birthdate.</p>
+          <p class="sub">Playing this weekend? <a href="this-weekend.html">This Weekend in Indiana Softball</a> has just the coming Friday\u2013Sunday\u2019s events.</p>
           <p class="sub">Run an Indiana tournament that is not listed? <a href="list-tournament.html">List your tournament</a> &mdash; free, verified within 48 hours.</p>
         </section>"""
 
@@ -1459,8 +1548,8 @@ def calendar_body(events, title, lede, data_note, plan_html):
                 '<a class="afflink" href="' + hotel_link(e) + '">Hotels \u2192</a></div>' +
                 '<p class="note">Run this event? <a href="list-tournament.html">Claim or correct this listing</a> &mdash; free.</p></article>')
         sections.append(
-            '<section class="block" id="%s"><h2>%s 2027</h2><p class="sub">%d tournament%s</p><div class="grid">%s</div></section>'
-            % (m.lower(), m, len(evs), "" if len(evs) == 1 else "s", "".join(cards)))
+            '<section class="block" id="%s"><h2>%s %s</h2><p class="sub">%d tournament%s</p><div class="grid">%s</div></section>'
+            % (m.lower(), m, MONTH_YEAR.get(m, "2027"), len(evs), "" if len(evs) == 1 else "s", "".join(cards)))
     return """<section class="page active" data-page="tournaments">
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">%s</h1>
@@ -1471,6 +1560,37 @@ def calendar_body(events, title, lede, data_note, plan_html):
         <p class="note" style="margin-top:10px;">%s</p>
         %s
       </section>""" % (title, lede, nav, "\n        ".join(sections), data_note, plan_html)
+
+# "This Weekend in Indiana Softball" (Dec 10, 2026, research round 2 application):
+# the current weekend's events, by name, looked up in TOURNAMENTS so the page
+# can never drift from the calendar. Update the label + names every Thursday;
+# in a week with no Indiana events, list the next weekend's events instead.
+THIS_WEEKEND_LABEL = "Dec 11\u201313, 2026"
+THIS_WEEKEND = ["2nd Annual USSSA Santa Classic", "Arctic Attack", "CHILL FACTOR\u2013C ONLY", "WINTER BLAST", "Christmas at Home Plate"]
+THIS_WEEKEND_NEXT = "Dec 18\u201320, 2026: Holiday Classic (Lebanon), Reindeer Games (Noblesville), Runs for Rudolph (Lafayette), Candy Cane Classic (Fort Wayne)"
+
+def this_weekend_body():
+    by_name = {e["name"]: e for e in TOURNAMENTS}
+    evs = [by_name[n] for n in THIS_WEEKEND if n in by_name]
+    cards = []
+    for e in evs:
+        note = '<p class="note">' + html.escape(e["note"]) + '</p>' if e.get("note") else ""
+        cards.append(
+            '<article class="card"><h3>' + html.escape(e["name"]) + '</h3>' +
+            '<p class="meta">' + html.escape(e["dates"]) + ' &middot; ' + html.escape(e["city"]) + ' &middot; ' + html.escape(e["facility"]) + '</p>' +
+            '<p class="note">' + html.escape(e["org"]) + ' &middot; Divisions: ' + html.escape(e["ages"]) + '</p>' + note +
+            '<div class="cardfoot"><span class="fee">' + html.escape(e["fee"]) + '</span>' +
+            '<a class="afflink" href="' + html.escape(e["link"], quote=True) + '" target="_blank" rel="noopener">' + html.escape(e.get("link_label", "Register \u2192")) + '</a>' +
+            '<a class="afflink" href="' + hotel_link(e) + '">Hotels \u2192</a></div>' +
+            '<p class="note">Run this event? <a href="list-tournament.html">Claim or correct this listing</a> &mdash; free.</p></article>')
+    return """<section class="page active" data-page="tournaments">
+        <div class="crumb">Directory</div>
+        <h1 class="pagetitle">This Weekend in Indiana Softball</h1>
+        <p class="lede">The Indiana tournaments playing this weekend &mdash; %s. Every card has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend. Sold-out and spots-left flags are as reported on Dec 10, 2026 &mdash; confirm on the registration page before you enter.</p>
+        <div style="height:16px"></div>
+        <div class="grid">%s</div>
+        <p class="note" style="margin-top:10px;">Next weekend (%s) is on the <a href="tournament-calendar.html">full calendar</a>. Running an Indiana tournament that is not listed? <a href="list-tournament.html">List your tournament</a> &mdash; free, verified within 48 hours. Every event on this page comes from the same verified list as the <a href="tournaments.html">tournaments page</a> and the <a href="tournament-calendar.html">calendar</a>, so the three never drift apart.</p>
+      </section>""" % (THIS_WEEKEND_LABEL, "".join(cards), THIS_WEEKEND_NEXT)
 
 # --- rec leagues: 85 verified Indiana youth softball rec leagues -----------
 # Sources: research/rec-leagues-north.md, rec-leagues-central.md,
