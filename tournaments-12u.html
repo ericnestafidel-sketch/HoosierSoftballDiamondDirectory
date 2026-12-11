@@ -326,6 +326,15 @@
   .photo { margin:0 0 18px; }
   .photo img { width:100%; height:auto; display:block; border-radius:10px; }
   .photo figcaption { font-size:.78rem; color:var(--muted); margin-top:6px; }
+  .nextstrip { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:14px 0 18px; }
+  .nextcard { display:block; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--ink); }
+  .nextcard:hover { border-color:var(--navy); }
+  .nextcard .t { display:block; font-weight:800; color:var(--navy); margin-bottom:3px; }
+  .nextcard .d { display:block; font-size:.88rem; color:var(--muted); line-height:1.4; }
+  .pathcards { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin:18px 0 20px; }
+  .pathcards .nextcard { padding:16px 18px; }
+  .pathcards .t { font-size:1.1rem; }
+  @media (max-width: 560px) { .nextstrip, .pathcards { grid-template-columns:1fr; } .nextcard { min-height:44px; } }
 </style>
   </head>
   <body>
@@ -346,7 +355,8 @@
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">Indiana 12U Softball Tournaments 2027</h1>
         <p class="lede">2027 Indiana 12U fastpitch softball tournaments — dates, fees, and how to pick one.</p>
-        <div style="height:16px"></div>
+        <nav class="nextstrip" aria-label="Plan the weekend"><a class="nextcard" href="this-weekend.html"><span class="t">This weekend</span><span class="d">The Indiana tournaments playing this Friday to Sunday.</span></a><a class="nextcard" href="hotels.html"><span class="t">Hotels near the fields</span><span class="d">Where to stay in the tournament towns, hub by hub.</span></a><a class="nextcard" href="tournament-cost-calculator.html"><span class="t">What the weekend costs</span><span class="d">Entry fee, hotel, driving, and food, added up honestly.</span></a><a class="nextcard" href="packing-list.html"><span class="t">Tournament packing list</span><span class="d">The night-before checklist, so nothing gets left at home.</span></a><a class="nextcard" href="league-age-calculator.html"><span class="t">Which division is she?</span><span class="d">Her league age and division from one birthdate.</span></a></nav>
+        <p class="sub">By age: <a href="tournaments-10u.html">10U tournaments</a> &middot; <a href="tournaments-12u.html">12U tournaments</a> &middot; <a href="tournaments-14u.html">14U tournaments</a></p>
         <div class="searchbar">
           <input type="search" id="tsearch" placeholder="Search by town or tournament &mdash; try &ldquo;Grand Park&rdquo;, &ldquo;USSSA&rdquo;, &ldquo;Evansville&rdquo;&hellip;" aria-label="Search tournaments" />
           <select id="tmonth" aria-label="Filter by month" style="border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--bg);color:var(--ink);font:inherit;min-height:40px;">
@@ -362,6 +372,7 @@
           <h2>How to pick a tournament</h2>
           <p class="sub">Four questions before you enter: is it a qualifier or a state event (points matter for seeding), how many games are guaranteed, what does the gate cost a family for the weekend, and how far is the drive from your fields. A $450 entry with a $25 gate and a two-hour drive is a different weekend than a $450 entry with free gate ten minutes away. Not sure which division she plays? The <a href="league-age-calculator.html">league age calculator</a> gives it from one birthdate.</p>
         </section>
+        <section class="block"><h2>Between tournaments</h2><p class="sub">The season is more than the bracket. Keep her swing alive, sort the gear, and know where the next roster spot is.</p><nav class="nextstrip" aria-label="Between tournaments"><a class="nextcard" href="article-winter-cages-training.html"><span class="t">Winter cage training</span><span class="d">Keep her swing alive between tournaments: lanes, memberships, lessons.</span></a><a class="nextcard" href="best-bat.html"><span class="t">Bat Finder</span><span class="d">Four questions, one bat matched to her division and budget.</span></a><a class="nextcard" href="travel-teams.html"><span class="t">Travel teams by county</span><span class="d">West-central Indiana travel teams, with contact links.</span></a><a class="nextcard" href="tryouts.html"><span class="t">Tryouts &amp; open spots</span><span class="d">Verified tryout dates and programs to watch.</span></a></nav></section>
       </section>
     <script>
       var EVENTS = [

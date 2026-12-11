@@ -326,6 +326,15 @@
   .photo { margin:0 0 18px; }
   .photo img { width:100%; height:auto; display:block; border-radius:10px; }
   .photo figcaption { font-size:.78rem; color:var(--muted); margin-top:6px; }
+  .nextstrip { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:14px 0 18px; }
+  .nextcard { display:block; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--ink); }
+  .nextcard:hover { border-color:var(--navy); }
+  .nextcard .t { display:block; font-weight:800; color:var(--navy); margin-bottom:3px; }
+  .nextcard .d { display:block; font-size:.88rem; color:var(--muted); line-height:1.4; }
+  .pathcards { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin:18px 0 20px; }
+  .pathcards .nextcard { padding:16px 18px; }
+  .pathcards .t { font-size:1.1rem; }
+  @media (max-width: 560px) { .nextstrip, .pathcards { grid-template-columns:1fr; } .nextcard { min-height:44px; } }
 </style>
   </head>
   <body>
@@ -464,7 +473,13 @@
             <p>A token cage at $3–$5 a round feels cheap until a 10U player burns eight rounds in 40 minutes. A $50–$80 monthly membership with unlimited or near-unlimited cage time pays for itself by the second visit of the month — and winter is exactly when reps compound. If a facility offers a team rental rate, splitting a two-hour tunnel block across a 12-player roster is usually the cheapest hitting your team will ever get.</p>
           </div>
         </section>
-      
+      </section>
+        <section class="block">
+          <h2>Make the cage time count</h2>
+          <div class="prose">
+            <p>Winter reps only help if the bat fits. Run the <a href="bat-size-calculator.html">bat size calculator</a> before you buy, then put the work on the calendar &mdash; the <a href="tournaments.html">2027 Indiana tournament list</a> is where those swings get tested.</p>
+          </div>
+        
     <script>
 var CAGES = [
         { name: "Grand Park Sports Campus", city: "Westfield", area: "Indianapolis area", meta: "Westfield · 711 E 191st St", kinds: ["cages","membership"], price: "Field & facility rentals", note: "The 400-acre complex is mostly outdoor diamonds, but the Community Health Network Events Center has indoor turf fields for team practice in winter. Field and facility rentals run through the campus — book ahead, because tournament weekends swallow the calendar.", tag: "Westfield · 26 diamonds", link: "http://www.grandpark.org/", linklabel: "Visit site →" },

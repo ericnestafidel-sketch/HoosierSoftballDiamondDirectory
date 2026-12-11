@@ -327,6 +327,15 @@
   .photo { margin:0 0 18px; }
   .photo img { width:100%; height:auto; display:block; border-radius:10px; }
   .photo figcaption { font-size:.78rem; color:var(--muted); margin-top:6px; }
+  .nextstrip { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:14px 0 18px; }
+  .nextcard { display:block; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--ink); }
+  .nextcard:hover { border-color:var(--navy); }
+  .nextcard .t { display:block; font-weight:800; color:var(--navy); margin-bottom:3px; }
+  .nextcard .d { display:block; font-size:.88rem; color:var(--muted); line-height:1.4; }
+  .pathcards { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin:18px 0 20px; }
+  .pathcards .nextcard { padding:16px 18px; }
+  .pathcards .t { font-size:1.1rem; }
+  @media (max-width: 560px) { .nextstrip, .pathcards { grid-template-columns:1fr; } .nextcard { min-height:44px; } }
 </style>
   </head>
   <body>

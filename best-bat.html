@@ -326,6 +326,15 @@
   .photo { margin:0 0 18px; }
   .photo img { width:100%; height:auto; display:block; border-radius:10px; }
   .photo figcaption { font-size:.78rem; color:var(--muted); margin-top:6px; }
+  .nextstrip { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:14px 0 18px; }
+  .nextcard { display:block; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--ink); }
+  .nextcard:hover { border-color:var(--navy); }
+  .nextcard .t { display:block; font-weight:800; color:var(--navy); margin-bottom:3px; }
+  .nextcard .d { display:block; font-size:.88rem; color:var(--muted); line-height:1.4; }
+  .pathcards { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin:18px 0 20px; }
+  .pathcards .nextcard { padding:16px 18px; }
+  .pathcards .t { font-size:1.1rem; }
+  @media (max-width: 560px) { .nextstrip, .pathcards { grid-template-columns:1fr; } .nextcard { min-height:44px; } }
 </style>
   </head>
   <body>
@@ -441,7 +450,8 @@
               '<p>' + p.why + '</p>' + note +
               '<a class="buybtn" href="' + p.url + '" target="_blank" rel="noopener sponsored">' + p.label + ' &mdash; <span class="pr">' + p.price + '</span></a>' +
               '<p class="pricenote">' + p.note + '</p>' +
-              '<p style="margin-top:12px;">Check the length before you buy &mdash; a bat she can swing fast beats a bigger bat she can&rsquo;t. <a href="bat-sizing.html">Bat sizing guide &rarr;</a></p>';
+              '<p style="margin-top:12px;">Check the length before you buy &mdash; a bat she can swing fast beats a bigger bat she can&rsquo;t. <a href="bat-sizing.html">Bat sizing guide &rarr;</a></p>' +
+              '<p style="margin-top:8px;">Next: the <a href="best-glove.html">best fastpitch glove guide</a> for the other half of her bag, and the <a href="tournaments.html">Indiana tournament calendar</a> to see where she&rsquo;ll swing it.</p>';
             box.style.display = 'block';
             box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           });
@@ -459,7 +469,7 @@
             <tr><td>Families who want flagship feel</td><td>2026 Rawlings Mantra</td><td><a href="https://www.amazon.com/dp/B0FFNY3GFG?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">$399.99</a></td></tr>
           </tbody>
         </table>
-        <div style="height:16px"></div>
+        <nav class="nextstrip" aria-label="After the bat"><a class="nextcard" href="bat-sizing.html"><span class="t">Check the length first</span><span class="d">Length and drop by age and height, before you spend.</span></a><a class="nextcard" href="best-glove.html"><span class="t">Best fastpitch glove</span><span class="d">Picks by age and position, sized right the first time.</span></a><a class="nextcard" href="best-catcher.html"><span class="t">Catcher&rsquo;s gear guide</span><span class="d">What a catcher actually needs, and what the team provides.</span></a><a class="nextcard" href="tournaments.html"><span class="t">See where she&rsquo;ll swing it</span><span class="d">166 Indiana tournaments, with registration and hotel links.</span></a></nav>
         <div class="grid">
 <article class="card pick">
           <div><span class="tag red">New flagship</span></div>
@@ -554,6 +564,7 @@
           <h2>What to buy by age</h2>
           <p class="sub"><strong>10U:</strong> Prism+ (-11), Aura (-12), Ghost Advanced -11, Kryo -11 &mdash; most play a 30&quot; at -11 or -12. <strong>11U:</strong> see the dedicated <a href="best-bat-11u.html">best bat for 11U</a> guide &mdash; the -11 to -10 transition year. <strong>12U:</strong> Ghost Advanced -10/-11, Kryo -11, LXT -10/-11, CF -11/-10, Mantra -11. <strong>14U:</strong> Ghost OG -10, Ghost Advanced -10, LXT -10, CF -10, Mantra -10, Kryo -10/-9. When between two lengths, go shorter &mdash; control beats reach. Full chart on the <a href="bat-sizing.html">bat sizing guide</a>.</p>
         </section>
+        <section class="block"><h2>Complete the bag</h2><p class="sub">A bat is one piece of the kit. The rest of the gear guides, sized and priced the same way.</p><nav class="nextstrip" aria-label="Complete the bag"><a class="nextcard" href="best-glove.html"><span class="t">Best fastpitch glove</span><span class="d">Picks by age and position.</span></a><a class="nextcard" href="glove-sizing.html"><span class="t">Glove sizing guide</span><span class="d">The right inches for her hand and position.</span></a><a class="nextcard" href="best-helmets.html"><span class="t">Best batting helmets</span><span class="d">Faceguard included, fit explained.</span></a><a class="nextcard" href="best-batting-gloves.html"><span class="t">Best batting gloves</span><span class="d">Grip without the blisters.</span></a><a class="nextcard" href="best-practice-softballs.html"><span class="t">Best practice softballs</span><span class="d">Buckets for tee work and soft toss.</span></a></nav></section>
       </section>
     </main>
 <footer class="site">

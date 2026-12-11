@@ -326,6 +326,15 @@
   .photo { margin:0 0 18px; }
   .photo img { width:100%; height:auto; display:block; border-radius:10px; }
   .photo figcaption { font-size:.78rem; color:var(--muted); margin-top:6px; }
+  .nextstrip { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:14px 0 18px; }
+  .nextcard { display:block; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--ink); }
+  .nextcard:hover { border-color:var(--navy); }
+  .nextcard .t { display:block; font-weight:800; color:var(--navy); margin-bottom:3px; }
+  .nextcard .d { display:block; font-size:.88rem; color:var(--muted); line-height:1.4; }
+  .pathcards { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin:18px 0 20px; }
+  .pathcards .nextcard { padding:16px 18px; }
+  .pathcards .t { font-size:1.1rem; }
+  @media (max-width: 560px) { .nextstrip, .pathcards { grid-template-columns:1fr; } .nextcard { min-height:44px; } }
 </style>
   </head>
   <body>
@@ -357,6 +366,7 @@
 <p>Slappers and contact hitters should look at the Louisville Slugger Kryo — $349.99 on sale, list $449.95 — and the -11 is its sweet spot for 10U and 12U. It's got the biggest sweet spot Louisville makes, and it forgives the mishits younger hitters still have. <a href="https://www.dickssportinggoods.com/p/louisville-slugger-kryo-fastpitch-bat-2026-11-25louwsoftkryfp112eti/25louwsoftkryfp112eti?recid=DS_PDP_YMAL_1" target="_blank" rel="noopener">Kryo at Dick's &rarr;</a></p>
 <p>Two things before you buy. First, get the size right — a $450 bat in the wrong length is worse than a $200 bat that fits. Our <a href="bat-sizing.html">bat sizing guide</a> walks through it by age and height. Second, the -11 drop isn't approved for college play, which doesn't matter for a 12U kid but is worth knowing if you're buying for a high schooler. And if she's playing winter ball — the Plex in Fort Wayne has <a href="tournaments.html">USSSA events running all winter</a> — that's the place to find out whether the bat fits before spring. Full picks, prices, and drops are on our <a href="best-bat.html">best fastpitch bats</a> page.</p>
         </div>
+        <section class="block"><h2>Your next step</h2><p class="sub">Where Indiana fastpitch families go from here.</p><nav class="nextstrip" aria-label="Your next step"><a class="nextcard" href="best-bat.html"><span class="t">Bat Finder</span><span class="d">Four questions, one of the six picks matched to her.</span></a><a class="nextcard" href="bat-sizing.html"><span class="t">Bat sizing guide</span><span class="d">Length and drop before you spend.</span></a><a class="nextcard" href="tournaments.html"><span class="t">2027 tournament calendar</span><span class="d">Where she will swing it this season.</span></a></nav></section>
         <p class="affnote">Prices as seen November 30, 2026; they change. Some links on this page may earn the site a small commission at no extra cost to you &mdash; see the <a href="disclosure.html">Affiliate Disclosure</a>. Dick&rsquo;s links are plain shop links for now while that application is pending.</p>
       </section>
     </main>

@@ -326,6 +326,15 @@
   .photo { margin:0 0 18px; }
   .photo img { width:100%; height:auto; display:block; border-radius:10px; }
   .photo figcaption { font-size:.78rem; color:var(--muted); margin-top:6px; }
+  .nextstrip { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:14px 0 18px; }
+  .nextcard { display:block; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--ink); }
+  .nextcard:hover { border-color:var(--navy); }
+  .nextcard .t { display:block; font-weight:800; color:var(--navy); margin-bottom:3px; }
+  .nextcard .d { display:block; font-size:.88rem; color:var(--muted); line-height:1.4; }
+  .pathcards { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin:18px 0 20px; }
+  .pathcards .nextcard { padding:16px 18px; }
+  .pathcards .t { font-size:1.1rem; }
+  @media (max-width: 560px) { .nextstrip, .pathcards { grid-template-columns:1fr; } .nextcard { min-height:44px; } }
 </style>
   </head>
   <body>
@@ -357,6 +366,7 @@
 <p>Stocking stuffers, all under $35: Franklin Digitek Youth batting gloves at $15.99 — light, flexible, the right first pair for ages 5 to 9 — and a Rawlings COOLFLO helmet at about $34, one vented shell that fits from 8U through 12U. Both are cheap enough to buy twice and useful enough that she'll actually use them. <a href="https://www.amazon.com/dp/B071KKN2J5?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Franklin gloves on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B010R04KSA?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">COOLFLO helmet on Amazon &rarr;</a></p>
 <p>One last thing: prices move, especially in December. Everything here was checked November 30, 2026, so check the link before you buy. And if she's between sizes, go shorter — control beats reach, and a bat she can swing fast is a bat she'll hit with. The full picks, prices, and drops are on our <a href="best-bat.html">best fastpitch bats</a> page, and the <a href="cages.html">cages page</a> has the winter training spots near you.</p>
         </div>
+        <section class="block"><h2>Your next step</h2><p class="sub">Where Indiana fastpitch families go from here.</p><nav class="nextstrip" aria-label="Your next step"><a class="nextcard" href="best-bat.html"><span class="t">Best fastpitch bats</span><span class="d">The six verified picks, with current prices.</span></a><a class="nextcard" href="best-glove.html"><span class="t">Best fastpitch glove</span><span class="d">Sized by age and position.</span></a><a class="nextcard" href="best-catcher.html"><span class="t">Catcher&rsquo;s gear guide</span><span class="d">For the player behind the plate.</span></a></nav></section>
         <p class="affnote">Prices as seen November 30, 2026; they change. Some links on this page may earn the site a small commission at no extra cost to you &mdash; see the <a href="disclosure.html">Affiliate Disclosure</a>. Dick&rsquo;s links are plain shop links for now while that application is pending.</p>
       </section>
     </main>

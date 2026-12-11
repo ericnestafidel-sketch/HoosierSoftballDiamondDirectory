@@ -41,6 +41,15 @@ STYLE = STYLE.replace("</style>", """  .buybtn { display:block; background:var(-
   .photo { margin:0 0 18px; }
   .photo img { width:100%; height:auto; display:block; border-radius:10px; }
   .photo figcaption { font-size:.78rem; color:var(--muted); margin-top:6px; }
+  .nextstrip { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:14px 0 18px; }
+  .nextcard { display:block; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--ink); }
+  .nextcard:hover { border-color:var(--navy); }
+  .nextcard .t { display:block; font-weight:800; color:var(--navy); margin-bottom:3px; }
+  .nextcard .d { display:block; font-size:.88rem; color:var(--muted); line-height:1.4; }
+  .pathcards { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin:18px 0 20px; }
+  .pathcards .nextcard { padding:16px 18px; }
+  .pathcards .t { font-size:1.1rem; }
+  @media (max-width: 560px) { .nextstrip, .pathcards { grid-template-columns:1fr; } .nextcard { min-height:44px; } }
 </style>""")
 
 _ni = _hdd_index.find("/* mobile nav toggle")
@@ -67,6 +76,67 @@ BUILT = {"index.html", "cages.html", "first-season.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "travel-teams.html", "list-tournament.html",
          "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "best-slowpitch-bats.html", "glove-sizing.html", "packing-list.html", "articles.html",
          "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "contact.html"}
+
+# --- next-click paths (bounce fix, Eric order Dec 11, 2026) -----------------
+# Most visitors land deep from a Facebook post, get one answer, and leave.
+# Every landing page gets an obvious, intent-matched next click: a compact
+# strip near the top and a block at the natural exit point. Internal links
+# only; hotel links stay on travel pages.
+def next_strip(items, cls="nextstrip", label="Your next step"):
+    cards = "".join(
+        '<a class="nextcard" href="%s"><span class="t">%s</span>'
+        '<span class="d">%s</span></a>' % (href, title, why)
+        for href, title, why in items)
+    return '<nav class="%s" aria-label="%s">%s</nav>' % (cls, label, cards)
+
+def next_block(title, sub, items):
+    return ('<section class="block"><h2>%s</h2><p class="sub">%s</p>%s</section>'
+            % (title, sub, next_strip(items, label=title)))
+
+YOUTH_PLAN_ITEMS = [
+    ("this-weekend.html", "This weekend",
+     "The Indiana tournaments playing this Friday to Sunday."),
+    ("hotels.html", "Hotels near the fields",
+     "Where to stay in the tournament towns, hub by hub."),
+    ("tournament-cost-calculator.html", "What the weekend costs",
+     "Entry fee, hotel, driving, and food, added up honestly."),
+    ("packing-list.html", "Tournament packing list",
+     "The night-before checklist, so nothing gets left at home."),
+    ("league-age-calculator.html", "Which division is she?",
+     "Her league age and division from one birthdate."),
+]
+
+ADULT_PLAN_ITEMS = [
+    ("hotels.html", "Hotels near the fields",
+     "Where to stay in the tournament towns, hub by hub."),
+    ("tournament-cost-calculator.html", "What the weekend costs",
+     "Entry fee, hotel, driving, and food, added up honestly."),
+    ("packing-list.html", "Tournament packing list",
+     "The night-before checklist, so nothing gets left at home."),
+    ("best-slowpitch-bats.html", "Best slowpitch bats",
+     "The bats worth swinging, with prices checked."),
+]
+
+YOUTH_BETWEEN_ITEMS = [
+    ("article-winter-cages-training.html", "Winter cage training",
+     "Keep her swing alive between tournaments: lanes, memberships, lessons."),
+    ("best-bat.html", "Bat Finder",
+     "Four questions, one bat matched to her division and budget."),
+    ("travel-teams.html", "Travel teams by county",
+     "West-central Indiana travel teams, with contact links."),
+    ("tryouts.html", "Tryouts &amp; open spots",
+     "Verified tryout dates and programs to watch."),
+]
+
+ADULT_BETWEEN_ITEMS = [
+    ("best-slowpitch-bats.html", "Best slowpitch bats",
+     "The bats worth swinging, with prices checked."),
+    ("slowpitch-calendar.html", "Slowpitch calendar",
+     "Every 2027 Indiana slowpitch date, month by month."),
+    ("hotels.html", "Hotels near the fields",
+     "Book the stay before the bracket fills the town."),
+]
+
 
 def header(current):
     links = "".join(
@@ -344,6 +414,12 @@ def home_body():
         </div>
           </div>
         </div>
+
+        <nav class="nextstrip pathcards" aria-label="Start here">
+          <a class="nextcard" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">166 Indiana youth tournaments listed, December to October &mdash; dates, fees, divisions, and a hotel link on every event.</span></a>
+          <a class="nextcard" href="cages.html"><span class="t">Cages near you &rarr;</span><span class="d">32 indoor cages and training facilities across Indiana, with hours and what each one costs.</span></a>
+          <a class="nextcard" href="best-bat.html"><span class="t">Gear that fits &rarr;</span><span class="d">The Bat Finder matches her to one of six verified picks by division, swing, and budget.</span></a>
+        </nav>
 
         <div class="quicklinks" aria-label="Popular searches">
           <span>Popular:</span>
@@ -776,8 +852,37 @@ ARTICLES = [
 <p>The plan that actually works is boring: pick one facility, book a standing slot on the same night every week, and protect it like a practice. Two half-hour sessions a week from now to March is roughly two dozen sessions — that's the difference between a kid who remembers how to hit and a kid who has to relearn it in April. The full list of facilities, prices, and hours is on our <a href="cages.html">cages page</a>, and the winter tournament dates are on the <a href="tournaments.html">tournaments page</a>. Pick the place, pick the night, and start this week.</p>"""),
 ]
 
+ARTICLE_NEXT = {
+    "article-winter-cages-training.html": [
+        ("cages.html", "Cages near you", "32 Indiana facilities, hours and prices."),
+        ("tournaments.html", "2027 tournament calendar", "166 events to aim the winter work at."),
+        ("best-bat.html", "Bat Finder", "Is the bat in her bag still the right one?"),
+    ],
+    "article-2027-fastpitch-bats.html": [
+        ("best-bat.html", "Bat Finder", "Four questions, one of the six picks matched to her."),
+        ("bat-sizing.html", "Bat sizing guide", "Length and drop before you spend."),
+        ("tournaments.html", "2027 tournament calendar", "Where she will swing it this season."),
+    ],
+    "article-christmas-gifts-fastpitch.html": [
+        ("best-bat.html", "Best fastpitch bats", "The six verified picks, with current prices."),
+        ("best-glove.html", "Best fastpitch glove", "Sized by age and position."),
+        ("best-catcher.html", "Catcher&rsquo;s gear guide", "For the player behind the plate."),
+    ],
+    "article-rv-tournament-weekend.html": [
+        ("hotels.html", "Hotels &amp; RV stays", "Where to stay near the Indiana fields."),
+        ("packing-list.html", "Tournament packing list", "The night-before checklist."),
+        ("tournaments.html", "2027 tournament calendar", "Pick the weekends worth the drive."),
+    ],
+}
+ARTICLE_NEXT_DEFAULT = [
+    ("tournaments.html", "2027 tournament calendar", "166 Indiana events, verified."),
+    ("cages.html", "Cages near you", "32 indoor facilities across Indiana."),
+    ("best-bat.html", "Bat Finder", "One bat matched to her division and budget."),
+]
+
 def article_body(a):
     pd = a.get("prices_date", a["date"])
+    next_items = ARTICLE_NEXT.get(a["slug"], ARTICLE_NEXT_DEFAULT)
     return f"""<section class="page active">
         <div class="crumb"><a href="articles.html">Articles</a></div>
         <h1 class="pagetitle">{a["title"]}</h1>
@@ -787,6 +892,7 @@ def article_body(a):
         <div class="prose">
 {a["body"]}
         </div>
+        {next_block("Your next step", "Where Indiana fastpitch families go from here.", next_items)}
         <p class="affnote">Prices as seen {pd}; they change. Some links on this page may earn the site a small commission at no extra cost to you &mdash; see the <a href="disclosure.html">Affiliate Disclosure</a>. Dick&rsquo;s links are plain shop links for now while that application is pending.</p>
       </section>"""
 
@@ -934,7 +1040,7 @@ def main():
          "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 dates, cities, fees, registration and hotel links.",
          calendar_body(TOURNAMENTS,
                        "2027 Indiana Fastpitch Tournament Calendar",
-                       "Every Indiana youth fastpitch tournament, month by month \u2014 December 2026 to October 2027, 39 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
+                       "Every Indiana youth fastpitch tournament, month by month \u2014 December 2026 to October 2027, 166 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
                        "166 tournaments listed now \u2014 December 2026 to October 2027. Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, the January\u2013February 2027 USSSA indoor events and the March\u2013July 2027 USSSA events added and verified December 11, 2026, and the Little League Central Regional, verified against Little League's own announcement December 7, 2026; fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>.",
                        FASTPITCH_PLAN))
     page("this-weekend.html",
@@ -948,12 +1054,12 @@ def main():
                        "2027 Indiana Slowpitch Tournament Calendar",
                        "Every 2027 Indiana adult slowpitch tournament, month by month \u2014 March to September, 15 events from Indianapolis to Evansville. Each entry has dates, city, fee, a registration link, and a hotel link for the weekend.",
                        "15 tournaments listed now \u2014 March to September 2027. Twelve of the fifteen come from the USSSA Indiana slowpitch calendar, which publishes dates, city, and fee only \u2014 event names, facilities, and divisions are not published there yet; those details land here once director Richard Foltz confirms them. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments-adult.html\">Adult Tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Youth fastpitch? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a>.",
-                       SLOWPITCH_PLAN))
+                       SLOWPITCH_PLAN, audience="adult"))
     adult = tournament_body(
         ADULT_TOURNAMENTS,
         "Indiana Adult Softball Tournaments 2027",
         "2027 Indiana adult slowpitch tournaments \u2014 USSSA dates, senior nationals, and Conference events. Fees, cities, and what the calendar does and doesn\u2019t say yet.",
-        "Prefer a month-by-month view? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 15 adult tournaments listed now \u2014 March to September 2027. Twelve of the fifteen come from the USSSA Indiana slowpitch calendar, which publishes dates, city, and fee only \u2014 no event names, facilities, or division splits yet. Those details land here once director Richard Foltz confirms them. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Youth fastpitch? See <a href=\"tournaments.html\">Youth Tournaments 2027</a>.")
+        "Prefer a month-by-month view? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 15 adult tournaments listed now \u2014 March to September 2027. Twelve of the fifteen come from the USSSA Indiana slowpitch calendar, which publishes dates, city, and fee only \u2014 no event names, facilities, or division splits yet. Those details land here once director Richard Foltz confirms them. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Youth fastpitch? See <a href=\"tournaments.html\">Youth Tournaments 2027</a>.", audience="adult")
     page("tournaments-adult.html",
          "Indiana Adult Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
          "2027 Indiana adult slowpitch tournaments: USSSA dates, senior nationals, and Conference events.",
@@ -2347,7 +2453,7 @@ def tournament_script(events, city_hotels=False):
       render();
     </script>""" % items
 
-def tournament_body(events, title, lede, count_note, finder=False, city_hotels=False):
+def tournament_body(events, title, lede, count_note, finder=False, city_hotels=False, audience="youth"):
     opts = "".join('<option value="%s">%s</option>' % (m, m) for m in MONTHS)
     sel = 'style="border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--bg);color:var(--ink);font:inherit;min-height:40px;"'
     finder_html = ""
@@ -2376,11 +2482,23 @@ def tournament_body(events, title, lede, count_note, finder=False, city_hotels=F
             <option value="Showcase">Showcase</option>
           </select>
 """
+    plan_items = YOUTH_PLAN_ITEMS if audience == "youth" else ADULT_PLAN_ITEMS
+    between = next_block(
+        "Between tournaments",
+        "The season is more than the bracket. Keep her swing alive, sort the gear, and know where the next roster spot is.",
+        YOUTH_BETWEEN_ITEMS) if audience == "youth" else next_block(
+        "Between tournaments",
+        "Gear up and line up the next weekend before the bracket fills.",
+        ADULT_BETWEEN_ITEMS)
+    age_line = ('<p class="sub">By age: <a href="tournaments-10u.html">10U tournaments</a> &middot; '
+                '<a href="tournaments-12u.html">12U tournaments</a> &middot; '
+                '<a href="tournaments-14u.html">14U tournaments</a></p>') if audience == "youth" else ""
     return f"""<section class="page active" data-page="tournaments">
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">{title}</h1>
         <p class="lede">{lede}</p>
-        <div style="height:16px"></div>
+        {next_strip(plan_items, label="Plan the weekend")}
+        {age_line}
         <div class="searchbar">
           <input type="search" id="tsearch" placeholder="Search by town or tournament &mdash; try &ldquo;Grand Park&rdquo;, &ldquo;USSSA&rdquo;, &ldquo;Evansville&rdquo;&hellip;" aria-label="Search tournaments" />
           <select id="tmonth" aria-label="Filter by month" style="border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--bg);color:var(--ink);font:inherit;min-height:40px;">
@@ -2396,6 +2514,7 @@ def tournament_body(events, title, lede, count_note, finder=False, city_hotels=F
           <h2>How to pick a tournament</h2>
           <p class="sub">Four questions before you enter: is it a qualifier or a state event (points matter for seeding), how many games are guaranteed, what does the gate cost a family for the weekend, and how far is the drive from your fields. A $450 entry with a $25 gate and a two-hour drive is a different weekend than a $450 entry with free gate ten minutes away. Not sure which division she plays? The <a href="league-age-calculator.html">league age calculator</a> gives it from one birthdate.</p>
         </section>
+        {between}
       </section>""" + tournament_script(events, city_hotels=city_hotels)
 
 FASTPITCH_PLAN = """<section class="block">
@@ -2411,7 +2530,7 @@ SLOWPITCH_PLAN = """<section class="block">
           <p class="sub">Run an Indiana tournament that is not listed? <a href="list-tournament.html">List your tournament</a> &mdash; free, verified within 48 hours.</p>
         </section>"""
 
-def calendar_body(events, title, lede, data_note, plan_html):
+def calendar_body(events, title, lede, data_note, plan_html, audience="youth"):
     # Month-by-month calendar view, built from the same verified list as the
     # matching tournaments page — one source of truth, so the two pages can
     # never drift apart. A tournament edit rebuilds both. Hotel link on
@@ -2437,16 +2556,25 @@ def calendar_body(events, title, lede, data_note, plan_html):
         sections.append(
             '<section class="block" id="%s"><h2>%s %s</h2><p class="sub">%d tournament%s</p><div class="grid">%s</div></section>'
             % (m.lower(), m, MONTH_YEAR.get(m, "2027"), len(evs), "" if len(evs) == 1 else "s", "".join(cards)))
+    plan_items = YOUTH_PLAN_ITEMS if audience == "youth" else ADULT_PLAN_ITEMS
+    between = next_block(
+        "Between tournaments",
+        "The season is more than the bracket. Keep her swing alive, sort the gear, and know where the next roster spot is.",
+        YOUTH_BETWEEN_ITEMS) if audience == "youth" else next_block(
+        "Between tournaments",
+        "Gear up and line up the next weekend before the bracket fills.",
+        ADULT_BETWEEN_ITEMS)
     return """<section class="page active" data-page="tournaments">
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">%s</h1>
         <p class="lede">%s</p>
-        <div style="height:16px"></div>
+        %s
         <p class="sub">Jump to a month: %s</p>
         %s
         <p class="note" style="margin-top:10px;">%s</p>
         %s
-      </section>""" % (title, lede, nav, "\n        ".join(sections), data_note, plan_html)
+        %s
+      </section>""" % (title, lede, next_strip(plan_items, label="Plan the weekend"), nav, "\n        ".join(sections), data_note, plan_html, between)
 
 # "This Weekend in Indiana Softball" (Dec 10, 2026, research round 2 application):
 # the current weekend's events, by name, looked up in TOURNAMENTS so the page
@@ -2474,10 +2602,15 @@ def this_weekend_body():
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">This Weekend in Indiana Softball</h1>
         <p class="lede">The Indiana tournaments playing this weekend &mdash; %s. Every card has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend. Sold-out and spots-left flags are as reported on Dec 10, 2026 &mdash; confirm on the registration page before you enter.</p>
+        %s
         <div style="height:16px"></div>
         <div class="grid">%s</div>
         <p class="note" style="margin-top:10px;">Next weekend (%s) is on the <a href="tournament-calendar.html">full calendar</a>. Running an Indiana tournament that is not listed? <a href="list-tournament.html">List your tournament</a> &mdash; free, verified within 48 hours. Every event on this page comes from the same verified list as the <a href="tournaments.html">tournaments page</a> and the <a href="tournament-calendar.html">calendar</a>, so the three never drift apart.</p>
-      </section>""" % (THIS_WEEKEND_LABEL, "".join(cards), THIS_WEEKEND_NEXT)
+        %s
+      </section>""" % (THIS_WEEKEND_LABEL, next_strip(YOUTH_PLAN_ITEMS, label="Plan the weekend"), "".join(cards), THIS_WEEKEND_NEXT,
+                        next_block("Between tournaments",
+                                   "The season is more than the bracket. Keep her swing alive, sort the gear, and know where the next roster spot is.",
+                                   YOUTH_BETWEEN_ITEMS))
 
 # --- rec leagues: 85 verified Indiana youth softball rec leagues -----------
 # Sources: research/rec-leagues-north.md, rec-leagues-central.md,
@@ -3963,7 +4096,8 @@ def best_bat_body():
               '<p>' + p.why + '</p>' + note +
               '<a class="buybtn" href="' + p.url + '" target="_blank" rel="noopener sponsored">' + p.label + ' &mdash; <span class="pr">' + p.price + '</span></a>' +
               '<p class="pricenote">' + p.note + '</p>' +
-              '<p style="margin-top:12px;">Check the length before you buy &mdash; a bat she can swing fast beats a bigger bat she can&rsquo;t. <a href="bat-sizing.html">Bat sizing guide &rarr;</a></p>';
+              '<p style="margin-top:12px;">Check the length before you buy &mdash; a bat she can swing fast beats a bigger bat she can&rsquo;t. <a href="bat-sizing.html">Bat sizing guide &rarr;</a></p>' +
+              '<p style="margin-top:8px;">Next: the <a href="best-glove.html">best fastpitch glove guide</a> for the other half of her bag, and the <a href="tournaments.html">Indiana tournament calendar</a> to see where she&rsquo;ll swing it.</p>';
             box.style.display = 'block';
             box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           });
@@ -3981,7 +4115,16 @@ def best_bat_body():
           <tbody>
 {rows}          </tbody>
         </table>
-        <div style="height:16px"></div>
+        {next_strip([
+            ("bat-sizing.html", "Check the length first",
+             "Length and drop by age and height, before you spend."),
+            ("best-glove.html", "Best fastpitch glove",
+             "Picks by age and position, sized right the first time."),
+            ("best-catcher.html", "Catcher&rsquo;s gear guide",
+             "What a catcher actually needs, and what the team provides."),
+            ("tournaments.html", "See where she&rsquo;ll swing it",
+             "166 Indiana tournaments, with registration and hotel links."),
+        ], label="After the bat")}
         <div class="grid">
 {cards}        </div>
         <section class="block">
@@ -3992,6 +4135,13 @@ def best_bat_body():
           <h2>What to buy by age</h2>
           <p class="sub"><strong>10U:</strong> Prism+ (-11), Aura (-12), Ghost Advanced -11, Kryo -11 &mdash; most play a 30&quot; at -11 or -12. <strong>11U:</strong> see the dedicated <a href="best-bat-11u.html">best bat for 11U</a> guide &mdash; the -11 to -10 transition year. <strong>12U:</strong> Ghost Advanced -10/-11, Kryo -11, LXT -10/-11, CF -11/-10, Mantra -11. <strong>14U:</strong> Ghost OG -10, Ghost Advanced -10, LXT -10, CF -10, Mantra -10, Kryo -10/-9. When between two lengths, go shorter &mdash; control beats reach. Full chart on the <a href="bat-sizing.html">bat sizing guide</a>.</p>
         </section>
+        {next_block("Complete the bag",
+                    "A bat is one piece of the kit. The rest of the gear guides, sized and priced the same way.",
+                    [("best-glove.html", "Best fastpitch glove", "Picks by age and position."),
+                     ("glove-sizing.html", "Glove sizing guide", "The right inches for her hand and position."),
+                     ("best-helmets.html", "Best batting helmets", "Faceguard included, fit explained."),
+                     ("best-batting-gloves.html", "Best batting gloves", "Grip without the blisters."),
+                     ("best-practice-softballs.html", "Best practice softballs", "Buckets for tee work and soft toss.")])}
       </section>"""
 
 def best_bat_11u_body():
