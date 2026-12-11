@@ -2095,7 +2095,7 @@ def tryouts_body():
 BATS = [
     dict(name="2027 Easton Ghost OG", drops="-10 / -11 (balanced); -9 / -8 (end-loaded)",
          price="$449.99", tag="New flagship",
-         why="Released June 2026 as the new Ghost flagship. Double Barrel construction, bigger sweet spot, less break-in sting than past Ghosts. BatReviews&rsquo; #1 2027 fastpitch bat (9.4/10). 4.9 stars / 38 reviews at Dick&rsquo;s.",
+         why="Released June 2026 as the new Ghost flagship. Double Barrel construction, bigger sweet spot, less break-in sting than past Ghosts. BatReviews&rsquo; #1 2027 fastpitch bat (9.4/10). 4.9 stars / 49 reviews at Dick&rsquo;s.",
          best="Power hitters; the most-hyped bat of the 2027 season. 12U/14U in -10/-11.",
          link="https://www.dickssportinggoods.com/p/easton-ghost-og-fastpitch-bat-2027-11-26easwsofttwllu8qcemy/26easwsofttwllu8qcemy"),
     dict(name="2026 Easton Ghost Advanced", drops="-11 / -10 (balanced); -9 / -8 (end-loaded)",
@@ -2131,17 +2131,17 @@ BATS = [
 # Purchase-link pattern (baseball directory, Dec 1, 2026): Quick Picks table,
 # navy buy button with the price inside, award tag, 2 reason bullets, one
 # honest "Keep in mind", a "Bottom line" — all drawn from the page's existing
-# copy. Prices checked Dec 9, 2026 at Dick's and Nov 30, 2026 on Amazon; the Friday link-refresh moves dates
+# copy. Prices checked Dec 11, 2026 at Dick's and Nov 30, 2026 on Amazon; the Friday link-refresh moves dates
 # forward only after re-checking.
 _BAT_PATTERN = {
     "2027 Easton Ghost OG": dict(
         qp="Power hitters",
         bullets=["Double Barrel construction with a bigger sweet spot and less break-in sting than past Ghosts",
-                 "BatReviews&rsquo; #1 2027 fastpitch bat (9.4/10); 4.9 stars from 38 reviews at Dick&rsquo;s"],
+                 "BatReviews&rsquo; #1 2027 fastpitch bat (9.4/10); 4.9 stars from 49 reviews at Dick&rsquo;s"],
         keep="Like every composite, it needs some break-in before it feels its best.",
         bottom="The most-hyped bat of the 2027 season \u2014 for power hitters who want the new flagship.",
         btn_price="$449.99",
-        pricenote="Price checked Dec 9, 2026."),
+        pricenote="Price checked Dec 11, 2026."),
     "2026 Easton Ghost Advanced": dict(
         qp="Serious travel players",
         bullets=["Third-generation Double Barrel 3 + Sonic Comp Max composite",
@@ -2157,7 +2157,7 @@ _BAT_PATTERN = {
         keep="Balanced bats trade a little power for bat speed \u2014 if she wants max pop, an end-loaded bat hits harder.",
         bottom="The safest pick across all three age groups.",
         btn_price="$399.99",
-        pricenote="Price checked Dec 9, 2026."),
+        pricenote="Price checked Dec 11, 2026."),
     "2026 Louisville Slugger Kryo": dict(
         qp="Slappers and contact hitters",
         bullets=["GO-EX1 gapped-wall barrel \u2014 Louisville&rsquo;s largest fastpitch sweet spot",
@@ -2165,7 +2165,7 @@ _BAT_PATTERN = {
         keep="Its sweet spot is the -11 \u2014 power hitters should look at the -9/-8 instead.",
         bottom="Slappers&rsquo; favorite \u2014 and the best -11 in the lineup.",
         btn_price="$349.99",
-        pricenote="Sale price; $449.99 was. Price checked Dec 9, 2026."),
+        pricenote="Sale price; $449.99 was. Price checked Dec 11, 2026."),
     "2026 DeMarini CF": dict(
         qp="Contact hitters and slappers",
         bullets=["Paraflex Plus composite barrel with the most consistent feel in the lineup year after year",
@@ -2979,6 +2979,32 @@ def best_practice_softballs_body():
       </section>"""
 
 def best_bat_body():
+    # Bat Finder (Dec 11, 2026, Eric-approved): four-question finder at the
+    # top of the page, lead story first, quiz underneath. Static JS only,
+    # same pattern as the calculators. Results point only to the six picks
+    # below, with their existing price links — the finder data is generated
+    # from BATS + _BAT_PATTERN so prices/links can never drift from the
+    # cards. Quick Picks + cards stay underneath as the static fallback.
+    # 14-day success/kill test Dec 11-25, 2026: best-bat.html visitors up
+    # and per-route bounce down vs the prior 14 days, Amazon clicks as a
+    # directional check; flat after 14 days = no second quiz.
+    _FINDER_SLUGS = {
+        "2027 Easton Ghost OG": "ghost-og",
+        "2026 Easton Ghost Advanced": "ghost-advanced",
+        "2027 Louisville Slugger LXT": "lxt",
+        "2026 Louisville Slugger Kryo": "kryo",
+        "2026 DeMarini CF": "cf",
+        "2026 Rawlings Mantra": "mantra",
+    }
+    _FINDER_WHY = {
+        "ghost-og": "The new flagship, and the most-hyped bat of the 2027 season. For a power hitter at 12U or 14U with no budget cap, this is the one &mdash; Double Barrel construction, a bigger sweet spot, and less break-in sting than past Ghosts.",
+        "ghost-advanced": "The exit-velocity benchmark in travel ball, high school, and NCAA dugouts, and JustBats&rsquo; #1 overall for 2026&ndash;27. The default recommendation for serious travel players.",
+        "lxt": "The safest pick across 10U, 12U, and 14U &mdash; balanced, forgiving, and fast through the zone. For contact hitters and all-around players who want pop without giving up bat speed.",
+        "kryo": "Louisville&rsquo;s largest fastpitch sweet spot, and Bat Digest&rsquo;s #1 of 70 bats at -11. Built for slappers and contact hitters who live on barrel control.",
+        "cf": "The most consistent feel in the lineup, year after year. DeMarini calls the -11 preferred by young contact hitters and slappers, and at 12U and 14U it is a staple.",
+        "mantra": "Flagship feel without the flagship price &mdash; a two-piece composite with a big sweet spot and strong gap power. The list price is $399.99, but street deals run $180&ndash;$230, so shop around before you buy.",
+    }
+    finder_data = {}
     cards = ""
     rows = ""
     for b in BATS:
@@ -2987,6 +3013,11 @@ def best_bat_body():
             btn_url, btn_label = b["amazon"], "Check Price on Amazon"
         else:
             btn_url, btn_label = b["link"], "Check Price at Dick&rsquo;s"
+        slug = _FINDER_SLUGS[b["name"]]
+        finder_data[slug] = dict(
+            name=b["name"], best=b["best"], drops=b["drops"],
+            url=btn_url, label=btn_label, price=p["btn_price"],
+            note=p["pricenote"], why=_FINDER_WHY[slug])
         rows += f"""            <tr><td>{p["qp"]}</td><td>{b["name"]}</td><td><a href="{btn_url}" target="_blank" rel="noopener sponsored">{p["btn_price"]}</a></td></tr>
 """
         bullets = "".join(f"            <li>{x}</li>\n" for x in p["bullets"])
@@ -3003,12 +3034,113 @@ def best_bat_body():
           <p class="pricenote">{p["pricenote"]}</p>
         </article>
 """
+    finder_html = """        <h2>Which bat should she swing?</h2>
+        <p>Ask around the fence and you&rsquo;ll get a brand name: Ghost, Kryo, CF. But the right bat isn&rsquo;t a brand &mdash; it&rsquo;s her division, how she hits, and what you want to spend. A 12U power hitter and a 12U slapper should not be swinging the same bat, and neither should a family spending under $250 and a family spending $450.</p>
+        <p>Answer four questions and the finder matches her to one of the six bats on this page &mdash; the same picks, prices, and links below, sorted for her instead of for everybody. Then check the length before you buy: a $450 bat in the wrong length is worse than a cheaper bat that fits.</p>
+        <style>
+          .batfinder { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:18px; }
+          .batfinder fieldset { border:0; margin:0 0 14px; padding:0; }
+          .batfinder legend { font-weight:800; margin-bottom:8px; padding:0; }
+          .batfinder label { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:9px 14px; margin:0 6px 8px 0; cursor:pointer; background:#fff; }
+          .batfinder label:has(input:checked) { background:var(--navy); color:#f3efe3; border-color:var(--navy); }
+          .batfinder input { accent-color:var(--navy); margin-right:6px; }
+          #bf-btn { background:var(--navy); color:#f3efe3; border:0; border-radius:999px; padding:12px 24px; font-weight:800; font-size:1rem; cursor:pointer; }
+        </style>
+        <form id="batfinder" class="batfinder" onsubmit="return false;">
+          <fieldset>
+            <legend>1. What division does she play?</legend>
+            <label><input type="radio" name="bf-div" value="8U" />8U</label>
+            <label><input type="radio" name="bf-div" value="10U" />10U</label>
+            <label><input type="radio" name="bf-div" value="11U" />11U</label>
+            <label><input type="radio" name="bf-div" value="12U" />12U</label>
+            <label><input type="radio" name="bf-div" value="14U" />14U+</label>
+          </fieldset>
+          <fieldset>
+            <legend>2. How does she hit?</legend>
+            <label><input type="radio" name="bf-style" value="power" />Power &mdash; drives it deep</label>
+            <label><input type="radio" name="bf-style" value="contact" />Contact &mdash; gap to gap</label>
+            <label><input type="radio" name="bf-style" value="slapper" />Slapper</label>
+          </fieldset>
+          <fieldset>
+            <legend>3. What&rsquo;s the budget?</legend>
+            <label><input type="radio" name="bf-budget" value="under250" />Under $250</label>
+            <label><input type="radio" name="bf-budget" value="under400" />Under $400</label>
+            <label><input type="radio" name="bf-budget" value="any" />Whatever it takes</label>
+          </fieldset>
+          <fieldset>
+            <legend>4. What matters most?</legend>
+            <label><input type="radio" name="bf-priority" value="pop" />Max pop</label>
+            <label><input type="radio" name="bf-priority" value="speed" />Bat speed and control</label>
+            <label><input type="radio" name="bf-priority" value="value" />Value for the money</label>
+          </fieldset>
+          <button type="button" id="bf-btn">Find her bat</button>
+          <p id="bf-error" style="display:none;margin-top:10px;font-weight:800;">Answer all four questions and the finder will match her to a bat.</p>
+        </form>
+        <div id="bf-result" style="display:none;background:var(--surface);border:2px solid var(--navy);border-radius:12px;padding:18px;margin-bottom:18px;"></div>
+        <script>
+        /* Bat Finder — results are the six picks on this page, generated
+           from the same data as the cards below. */
+        (function () {
+          var PICKS = __FINDER_DATA__;
+          function pickBat(div, style, budget, priority) {
+            if (budget === 'under250') return 'mantra';
+            if (div === '8U') return style === 'power' ? 'lxt' : 'kryo';
+            if (style === 'slapper') return div === '14U' ? 'cf' : 'kryo';
+            if (priority === 'value') return style === 'power' ? 'mantra' : 'kryo';
+            if (style === 'power') {
+              if (div === '10U') return 'lxt';
+              if (div === '11U') return 'ghost-advanced';
+              return budget === 'any' ? 'ghost-og' : 'ghost-advanced';
+            }
+            if (div === '14U') return priority === 'pop' ? 'ghost-advanced' : 'cf';
+            if (priority === 'pop' && div === '12U') return 'ghost-advanced';
+            return 'lxt';
+          }
+          function chosen(name) {
+            var el = document.querySelector('input[name="' + name + '"]:checked');
+            return el ? el.value : null;
+          }
+          var btn = document.getElementById('bf-btn');
+          if (!btn) return;
+          btn.addEventListener('click', function () {
+            var div = chosen('bf-div'), style = chosen('bf-style'),
+                budget = chosen('bf-budget'), priority = chosen('bf-priority');
+            var err = document.getElementById('bf-error');
+            var box = document.getElementById('bf-result');
+            if (!div || !style || !budget || !priority) {
+              err.style.display = 'block';
+              box.style.display = 'none';
+              return;
+            }
+            err.style.display = 'none';
+            var p = PICKS[pickBat(div, style, budget, priority)];
+            var note = '';
+            if (div === '8U') {
+              note = '<p><strong>One honest note:</strong> at 8U, don&rsquo;t buy the big bat yet. Start lighter &mdash; the younger-hitters picks below (Aura -12, Prism+) fit an 8U swing better. The bat above is the one to grow into when she moves to 10U travel.</p>';
+            } else if (div === '11U') {
+              note = '<p>11U is the -11 to -10 transition year &mdash; our <a href="best-bat-11u.html">best bat for 11U guide</a> walks through it.</p>';
+            }
+            box.innerHTML =
+              '<div class="crumb">Her match</div>' +
+              '<h3 style="margin-top:4px;">' + p.name + '</h3>' +
+              '<p class="meta">Best for: ' + p.best + '</p>' +
+              '<p class="note">Drops: ' + p.drops + '</p>' +
+              '<p>' + p.why + '</p>' + note +
+              '<a class="buybtn" href="' + p.url + '" target="_blank" rel="noopener sponsored">' + p.label + ' &mdash; <span class="pr">' + p.price + '</span></a>' +
+              '<p class="pricenote">' + p.note + '</p>' +
+              '<p style="margin-top:12px;">Check the length before you buy &mdash; a bat she can swing fast beats a bigger bat she can&rsquo;t. <a href="bat-sizing.html">Bat sizing guide &rarr;</a></p>';
+            box.style.display = 'block';
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        })();
+        </script>
+""".replace("__FINDER_DATA__", json.dumps(finder_data, ensure_ascii=False))
     return f"""<section class="page active" data-page="best-bat">
         <div class="crumb">Gear guides</div>
         <h1 class="pagetitle">Best Fastpitch Softball Bat (2026&ndash;27)</h1>
-        <p class="lede">Six bats, all 2 1/4-inch barrel two-piece composites with USA Softball and USSSA fastpitch stamps. Prices checked Dec 9, 2026 at Dick&rsquo;s; Amazon prices checked Nov 30, 2026 &mdash; they move, so check the link before you buy.</p>
+        <p class="lede">Six bats, all 2 1/4-inch barrel two-piece composites with USA Softball and USSSA fastpitch stamps. Prices checked Dec 11, 2026 at Dick&rsquo;s; Amazon prices checked Nov 30, 2026 &mdash; they move, so check the link before you buy.</p>
         <p style="font-size:.9rem; margin-bottom:12px;">Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
-        <h2>Quick picks</h2>
+{finder_html}        <h2>Quick picks</h2>
         <table class="costs">
           <thead><tr><th>Best for</th><th>Product</th><th>Price</th></tr></thead>
           <tbody>
