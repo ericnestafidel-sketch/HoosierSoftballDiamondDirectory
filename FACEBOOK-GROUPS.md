@@ -47,7 +47,6 @@ Joined Nov 30, 2026 as Eric (all confirmed — group page button reads "Joined")
   - Cages / where to train → /cages.html
   - Hotels for a tournament → /hotels.html
   - New to the sport → /first-season.html
-  - How the site works / who runs it → /how.html
 - Only reply when the page genuinely answers the question. Do not drop links on unrelated posts.
 - Original posts (max 1 per group per 15 days): share a genuinely useful page (e.g. new tournament list, sizing guide) — not a bare link drop.
 

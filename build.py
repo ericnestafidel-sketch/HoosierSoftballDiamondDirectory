@@ -56,12 +56,11 @@ NAV = [
     ("bat-sizing.html", "Bat Sizing"),
     ("hotels.html", "Hotels"),
     ("first-season.html", "First Season"),
-    ("how.html", "How It Works"),
     ("articles.html", "Articles"),
 ]
 
 # pages written by this build run; nav/search only link these
-BUILT = {"index.html", "cages.html", "first-season.html", "how.html",
+BUILT = {"index.html", "cages.html", "first-season.html",
          "privacy.html", "disclosure.html", "tournaments.html", "tournament-calendar.html", "slowpitch-calendar.html",
          "tournaments-10u.html", "tournaments-12u.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html", "this-weekend.html",
@@ -369,7 +368,7 @@ def home_body():
           <h2>Start here</h2>
           <p class="sub">The first pages of the softball directory &mdash; tournaments and gear guides are being added now, one verified page at a time.</p>
           <div class="tiles" id="hometiles"></div>
-          <p class="golinks">More: <a href="tournaments.html">Tournaments</a> &middot; <a href="tournaments-adult.html">Adult Tournaments</a> &middot; <a href="best-bat.html">Best Fastpitch Bat</a> &middot; <a href="bat-sizing.html">Bat Sizing</a> &middot; <a href="cages.html">Cages Near Me</a> &middot; <a href="hotels.html">Hotels</a> &middot; <a href="first-season.html">First Season</a> &middot; <a href="how.html">How It Works</a></p>
+          <p class="golinks">More: <a href="tournaments.html">Tournaments</a> &middot; <a href="tournaments-adult.html">Adult Tournaments</a> &middot; <a href="best-bat.html">Best Fastpitch Bat</a> &middot; <a href="bat-sizing.html">Bat Sizing</a> &middot; <a href="cages.html">Cages Near Me</a> &middot; <a href="hotels.html">Hotels</a> &middot; <a href="first-season.html">First Season</a></p>
         </section>
 
         <div class="stats" aria-label="Directory at a glance">
@@ -386,7 +385,7 @@ def home_script(pages):
         '{ id: "%s", url: "%s", label: "%s", title: "%s", blurb: "%s", keys: "%s" }'
         % (p["id"], p["url"], p["label"], p["title"], p["blurb"], p["keys"])
         for p in pages)
-    featured = ["cages", "tournaments", "bat-sizing", "best-bat", "first-season", "how"]
+    featured = ["cages", "tournaments", "bat-sizing", "best-bat", "first-season"]
     featured = [f for f in featured if any(p["id"] == f for p in pages)]
     fmeta = {
         "cages": ("Cages", "Indianapolis to Evansville \u00b7 Updated Nov 2026"),
@@ -394,7 +393,6 @@ def home_script(pages):
         "bat-sizing": ("Sizing", "Ages 8\u201314 \u00b7 Updated Dec 2026"),
         "best-bat": ("Bats", "Fastpitch picks \u00b7 Updated Nov 2026"),
         "first-season": ("First Season", "Rec vs travel \u00b7 Updated Nov 2026"),
-        "how": ("About", "How this site runs \u00b7 Updated Nov 2026"),
     }
     fmeta_js = ",\n        ".join(
         '"%s": { eyebrow: "%s", meta: "%s" }' % (fid, fmeta[fid][0], fmeta[fid][1])
@@ -459,16 +457,6 @@ def prose_page(crumb, title, lede, prose_html):
 {prose_html}
         </div>
       </section>"""
-
-HOW_PROSE = """<h2>One boring niche</h2>
-<p>Indiana youth softball &mdash; searched by parents every single day. A small directory that answers those searches a couple of pages at a time, and earns from the gear links on those pages.</p>
-<h2>The loop</h2>
-<p><strong>Pick the niche.</strong> One topic people search daily. Not &ldquo;sports&rdquo; &mdash; Indiana youth fastpitch softball: narrow enough to own, big enough to matter.</p>
-<p><strong>Ship pages.</strong> Each page answers one real search &mdash; a tournament roundup, a bat-sizing guide, a cage list. Pages don&rsquo;t expire; they stack up like rent.</p>
-<p><strong>Money from referrals.</strong> Gear picks carry shop links. The site is in Amazon Associates, so the Amazon links on the gear pages carry a tracking tag &mdash; a parent who buys a bat through a guide pays the same price; the retailer pays the site a cut. Dick&rsquo;s Sporting Goods via CJ Affiliate is still to come. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
-<h2>What it is not</h2>
-<p>It is not a team, a league, or a store. It does not run tournaments, sell gear, or take a cut from any event. Listings are picked for parents, not for whoever pays &mdash; nobody currently pays for a featured spot.</p>
-<p>This site is the sister of <a href="https://hoosier-diamond-directory.vercel.app/" target="_blank" rel="noopener">Hoosier Diamond Directory</a>, the Indiana youth baseball directory, run the same way.</p>"""
 
 PRIVACY_PROSE = f"""<p>Last updated: December 9, 2026.</p>
 <h2>Short version</h2>
@@ -686,10 +674,6 @@ PAGES = [
      "title": "Your Daughter's First Season: A Parent's Guide to Fastpitch | Hoosier Softball Diamond Directory",
      "blurb": "Rec vs travel, evaluations, and what she actually needs \u2014 a parent's guide to a first fastpitch season.",
      "keys": "first season"},
-    {"id": "how", "url": "how.html", "label": "How It Works",
-     "title": "How Hoosier Softball Diamond Directory Runs | Hoosier Softball Diamond Directory",
-     "blurb": "How this Indiana youth softball directory runs \u2014 the pages, the affiliate model, and the sister baseball site.",
-     "keys": "how"},
     {"id": "privacy", "url": "privacy.html", "label": "None",
      "title": "Privacy Policy | Hoosier Softball Diamond Directory",
      "blurb": "What Hoosier Softball Diamond Directory collects (nothing, directly) and how to reach us.",
@@ -829,13 +813,6 @@ def main():
          "Batting Cages & Training Facilities for Fastpitch Near Me | Hoosier Softball Diamond Directory",
          "Find a batting cage or training facility near you \u2014 Indianapolis, Fort Wayne, Evansville, South Bend and Goshen. Hours, prices, and what each one is good for.",
          cages)
-
-    page("how.html",
-         "How Hoosier Softball Diamond Directory Runs | Hoosier Softball Diamond Directory",
-         "How this Indiana youth softball directory runs \u2014 the pages, the affiliate model, and the sister baseball site.",
-         prose_page("Behind the curtain", "How this site runs",
-                    "One boring niche \u2014 Indiana youth softball \u2014 searched by parents every single day. A small directory that answers those searches a couple of pages at a time, and earns from the gear and booking links on those pages. Here\u2019s the whole machine, including the part that never runs without you.",
-                    HOW_PROSE))
 
     page("privacy.html",
          "Privacy Policy | Hoosier Softball Diamond Directory",
@@ -1082,7 +1059,7 @@ def main():
     urls = ["index.html", "tournaments.html", "tournament-calendar.html", "slowpitch-calendar.html", "tournaments-10u.html",
             "tournaments-12u.html", "tournaments-14u.html",
             "tournaments-adult.html", "hotels.html", "festivals.html", "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "travel-teams.html", "list-tournament.html", "this-weekend.html", "cages.html",
-            "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "best-slowpitch-bats.html", "glove-sizing.html", "packing-list.html", "how.html", "privacy.html",
+            "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "best-slowpitch-bats.html", "glove-sizing.html", "packing-list.html", "privacy.html",
             "disclosure.html", "first-season.html", "articles.html", "contact.html"] + [a["slug"] for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

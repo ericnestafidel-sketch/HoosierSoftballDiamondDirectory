@@ -32,9 +32,8 @@ Goal: get indexed from day one. Search traffic is what converts; do not leave th
   9. `/cages.html`
   10. `/hotels.html` (once live)
   11. `/first-season.html`
-  12. `/how.html`
-  13. `/articles.html`
-  14. `/article-2027-fastpitch-bats.html` (new articles join the queue after the core pages, 1–2 per day)
+  12. `/articles.html`
+  13. `/article-2027-fastpitch-bats.html` (new articles join the queue after the core pages, 1–2 per day)
 - Expect indexing to take weeks. Sitemap discovery does most of the work over time; manual requests just seed the top pages.
 
 ## Ongoing
