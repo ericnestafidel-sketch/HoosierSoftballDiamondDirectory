@@ -1454,6 +1454,8 @@ def city_stay_link(e):
                                 "startDate%3D" + dates[0])
             link = link.replace("endDate%3D2027-06-05",
                                 "endDate%3D" + dates[1])
+            link = link.replace("d1%3D2027-06-04", "d1%3D" + dates[0])
+            link = link.replace("d2%3D2027-06-05", "d2%3D" + dates[1])
         return link
     return "hotels.html"
 
