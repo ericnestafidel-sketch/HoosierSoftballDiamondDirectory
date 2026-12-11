@@ -1415,11 +1415,46 @@ def expedia_city_for(first):
 # short link per event on the tournaments page instead of the hotels-page
 # blocks). Falls back to hotels.html where no Expedia city code covers the
 # event city (Jasper).
+# Date-matched Dec 11, 2026 (Eric-approved): the city templates carry sample
+# dates (Jun 4-5, 2027); substitute each event's actual dates into the
+# landingPage so the search lands bookable. Tracking refs sit outside
+# landingPage and are preserved (verified live Dec 11: landing search shows
+# the event dates, prices load, refs transform into affcid/affdtl).
+_EVENT_MONTHS = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
+                 "June": 6, "Jul": 7, "July": 7, "Aug": 8, "Sep": 9,
+                 "Oct": 10, "Nov": 11, "Dec": 12}
+
+def _event_stay_dates(e):
+    import datetime
+    m = re.match(r"([A-Za-z]+) (\d+)[\u2013-](\d+), (\d{4})", e["dates"])
+    if not m:
+        return None
+    mon = _EVENT_MONTHS.get(m.group(1))
+    if not mon:
+        return None
+    start = datetime.date(int(m.group(4)), mon, int(m.group(2)))
+    end = datetime.date(int(m.group(4)), mon, int(m.group(3)))
+    today = datetime.date.today()
+    checkout = min(end, start + datetime.timedelta(days=7))
+    if checkout < today:
+        return None  # event over; leave template dates
+    checkin = max(start - datetime.timedelta(days=1), today)
+    if checkin >= checkout:
+        checkin = checkout - datetime.timedelta(days=1)
+    return checkin.isoformat(), checkout.isoformat()
+
 def city_stay_link(e):
     first = e["city"].split("/")[0].split(",")[0].strip()
     target = expedia_city_for(first)
     if target and target in EXPEDIA_CITY_LINKS:
-        return EXPEDIA_CITY_LINKS[target]
+        link = EXPEDIA_CITY_LINKS[target]
+        dates = _event_stay_dates(e)
+        if dates:
+            link = link.replace("startDate%3D2027-06-04",
+                                "startDate%3D" + dates[0])
+            link = link.replace("endDate%3D2027-06-05",
+                                "endDate%3D" + dates[1])
+        return link
     return "hotels.html"
 
 def _js_str(s):
