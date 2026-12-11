@@ -299,6 +299,10 @@ def cages_body():
         "Find a batting cage or training facility near you &mdash; Indianapolis, Fort Wayne, Evansville, South Bend, and everywhere in between. Search by town, filter by area, and check hours before you drive over. Memberships almost always beat walk-in tokens if your player goes twice a week or more.",
         "Find a batting cage or training facility near you &mdash; Indianapolis, Fort Wayne, Evansville, South Bend, and everywhere in between. Search by town, filter by area, and check hours before you drive over. Most of these tunnels run fastpitch machines alongside baseball &mdash; call ahead if your daughter needs a specific speed or a pitching lane. Memberships almost always beat walk-in tokens if your player goes twice a week or more.")
     section = section.replace("data-page=\"cages\"", "data-page=\"cages\"")
+    # baseball cages hero image file does not exist in this repo; strip it
+    # (this page's photo comes from PAGE_PHOTOS) so builds don't ship a 404 img
+    section = re.sub(r'\s*<div class="gearhero">.*?</div>', "", section, flags=re.S)
+    section = re.sub(r'\s*<p style="font-size:\.8rem;opacity:\.75[^>]*>Photo:.*?</p>', "", section, flags=re.S)
     # softball gear block: the baseball block's balls are baseballs; swap in
     # the fastpitch equivalent (JUGS Lite-Flite 12-inch softballs, ASIN
     # B001CF4YE0, verified Nov 30, 2026) and reword the intro.
@@ -353,6 +357,16 @@ def home_body():
           <a href="first-season.html">First season</a>
         </div>
         <div id="searchresults"></div>
+
+        <div class="feature" aria-label="Featured topic: winter training">
+          <div>
+            <h2>Featured: Winter training at Indiana cages</h2>
+            <p>The swing she brings to March is the swing she keeps alive all winter. Where Indiana fastpitch families actually train &mdash; walk-in cages, memberships, lessons, and what each one costs, from Indianapolis to Fort Wayne to Jeffersonville.</p>
+          </div>
+          <div class="cta">
+            <a class="btn light" href="article-winter-cages-training.html" style="text-decoration:none; display:inline-flex; align-items:center;">Read the winter training guide</a>
+          </div>
+        </div>
 
         <div class="feature" aria-label="Featured: sister site">
           <div>
