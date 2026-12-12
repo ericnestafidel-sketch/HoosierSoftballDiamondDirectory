@@ -49,7 +49,9 @@ STYLE = STYLE.replace("</style>", """  .buybtn { display:block; background:var(-
   .pathcards { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin:18px 0 20px; }
   .pathcards .nextcard { padding:16px 18px; }
   .pathcards .t { font-size:1.1rem; }
-  @media (max-width: 560px) { .nextstrip, .pathcards { grid-template-columns:1fr; } .nextcard { min-height:44px; } }
+  .cardfoot .afflink { display:inline-flex; align-items:center; min-height:44px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; text-decoration:none; }
+  .cardfoot .afflink:hover { border-color:var(--navy); }
+  @media (max-width: 560px) { .nextstrip, .pathcards { grid-template-columns:1fr; } .nextcard { min-height:44px; } .cardfoot .afflink { flex:1 1 42%; justify-content:center; text-align:center; } }
 </style>""")
 
 _ni = _hdd_index.find("/* mobile nav toggle")
@@ -1059,7 +1061,7 @@ def main():
         ADULT_TOURNAMENTS,
         "Indiana Adult Softball Tournaments 2027",
         "2027 Indiana adult slowpitch tournaments \u2014 USSSA dates, senior nationals, and Conference events. Fees, cities, and what the calendar does and doesn\u2019t say yet.",
-        "Prefer a month-by-month view? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 15 adult tournaments listed now \u2014 March to September 2027. Twelve of the fifteen come from the USSSA Indiana slowpitch calendar, which publishes dates, city, and fee only \u2014 no event names, facilities, or division splits yet. Those details land here once director Richard Foltz confirms them. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Youth fastpitch? See <a href=\"tournaments.html\">Youth Tournaments 2027</a>.", audience="adult")
+        "Prefer a month-by-month view? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 15 adult tournaments listed now \u2014 March to September 2027. Twelve of the fifteen come from the USSSA Indiana slowpitch calendar, which publishes dates, city, and fee only \u2014 no event names, facilities, or division splits yet. Those details land here once director Richard Foltz confirms them. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Youth fastpitch? See <a href=\"tournaments.html\">Youth Tournaments 2027</a>.", audience="adult", city_hotels=True)
     page("tournaments-adult.html",
          "Indiana Adult Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
          "2027 Indiana adult slowpitch tournaments: USSSA dates, senior nationals, and Conference events.",
@@ -1104,7 +1106,7 @@ def main():
             evs,
             "Indiana %s Softball Tournaments 2027" % label,
             "2027 Indiana %s fastpitch softball tournaments \u2014 dates, fees, and how to pick one." % label,
-            "%d %s tournaments listed now \u2014 verified on host and organizer pages Nov 30 and Dec 10, 2026%s. Month-by-month view: <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a>." % (len(evs), label, "; the Little League Central Regional was verified Dec 7, 2026" if any(e["name"].startswith("Little League") for e in evs) else ""))
+            "%d %s tournaments listed now \u2014 verified on host and organizer pages Nov 30 and Dec 10, 2026%s. Month-by-month view: <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a>." % (len(evs), label, "; the Little League Central Regional was verified Dec 7, 2026" if any(e["name"].startswith("Little League") for e in evs) else ""), city_hotels=True)
         page("tournaments-%s.html" % age,
              "Indiana %s Softball Tournaments 2027 | Hoosier Softball Diamond Directory" % label,
              "2027 Indiana %s fastpitch softball tournaments: dates, fees, and how to pick one." % label,
@@ -2345,6 +2347,18 @@ def city_stay_link(e):
         return link
     return "hotels.html"
 
+def hotel_card_link(e):
+    """(href, label, attrs) for an event card's hotel link: date-matched
+    tracked Expedia city search where a hub exists, hotels.html fallback
+    otherwise. Dec 12, 2026: calendar/this-weekend/age/adult cards used
+    generic hotels.html anchors while tournaments.html had the tracked
+    links -- same card, same intent, no click value. One helper now."""
+    href = city_stay_link(e)
+    first = e["city"].split("/")[0].split(",")[0].strip()
+    if href.startswith("http"):
+        return href, "Hotels near %s \u2192" % first, ' target="_blank" rel="noopener sponsored"'
+    return href, "Hotels \u2192", ""
+
 def _js_str(s):
     return s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
 
@@ -2545,13 +2559,14 @@ def calendar_body(events, title, lede, data_note, plan_html, audience="youth"):
         cards = []
         for e in evs:
             note = '<p class="note">' + html.escape(e["note"]) + '</p>' if e.get("note") else ""
+            hhref, hlabel, hattrs = hotel_card_link(e)
             cards.append(
                 '<article class="card"><h3>' + html.escape(e["name"]) + '</h3>' +
                 '<p class="meta">' + html.escape(e["dates"]) + ' &middot; ' + html.escape(e["city"]) + ' &middot; ' + html.escape(e["facility"]) + '</p>' +
                 '<p class="note">' + html.escape(e["org"]) + ' &middot; Divisions: ' + html.escape(e["ages"]) + '</p>' + note +
                 '<div class="cardfoot"><span class="fee">' + html.escape(e["fee"]) + '</span>' +
                 '<a class="afflink" href="' + html.escape(e["link"], quote=True) + '" target="_blank" rel="noopener">' + html.escape(e.get("link_label", "Register \u2192")) + '</a>' +
-                '<a class="afflink" href="' + hotel_link(e) + '">Hotels \u2192</a></div>' +
+                '<a class="afflink" href="' + html.escape(hhref, quote=True) + '"' + hattrs + '>' + html.escape(hlabel) + '</a></div>' +
                 '<p class="note">Run this event? <a href="list-tournament.html">Claim or correct this listing</a> &mdash; free.</p></article>')
         sections.append(
             '<section class="block" id="%s"><h2>%s %s</h2><p class="sub">%d tournament%s</p><div class="grid">%s</div></section>'
@@ -2590,13 +2605,14 @@ def this_weekend_body():
     cards = []
     for e in evs:
         note = '<p class="note">' + html.escape(e["note"]) + '</p>' if e.get("note") else ""
+        hhref, hlabel, hattrs = hotel_card_link(e)
         cards.append(
             '<article class="card"><h3>' + html.escape(e["name"]) + '</h3>' +
             '<p class="meta">' + html.escape(e["dates"]) + ' &middot; ' + html.escape(e["city"]) + ' &middot; ' + html.escape(e["facility"]) + '</p>' +
             '<p class="note">' + html.escape(e["org"]) + ' &middot; Divisions: ' + html.escape(e["ages"]) + '</p>' + note +
             '<div class="cardfoot"><span class="fee">' + html.escape(e["fee"]) + '</span>' +
             '<a class="afflink" href="' + html.escape(e["link"], quote=True) + '" target="_blank" rel="noopener">' + html.escape(e.get("link_label", "Register \u2192")) + '</a>' +
-            '<a class="afflink" href="' + hotel_link(e) + '">Hotels \u2192</a></div>' +
+            '<a class="afflink" href="' + html.escape(hhref, quote=True) + '"' + hattrs + '>' + html.escape(hlabel) + '</a></div>' +
             '<p class="note">Run this event? <a href="list-tournament.html">Claim or correct this listing</a> &mdash; free.</p></article>')
     return """<section class="page active" data-page="tournaments">
         <div class="crumb">Directory</div>
