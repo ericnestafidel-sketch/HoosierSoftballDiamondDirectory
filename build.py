@@ -2597,7 +2597,7 @@ def calendar_body(events, title, lede, data_note, plan_html, audience="youth"):
 # in a week with no Indiana events, list the next weekend's events instead.
 THIS_WEEKEND_LABEL = "Dec 11\u201313, 2026"
 THIS_WEEKEND = ["2nd Annual USSSA Santa Classic", "Arctic Attack", "CHILL FACTOR\u2013C ONLY", "WINTER BLAST", "Christmas at Home Plate"]
-THIS_WEEKEND_NEXT = "Dec 18\u201320, 2026: Holiday Classic (Lebanon), Reindeer Games (Noblesville), Runs for Rudolph (Lafayette), Candy Cane Classic (Fort Wayne)"
+THIS_WEEKEND_NEXT = "Dec 18\u201320, 2026: Holiday Classic C-only (Lebanon, $394), Reindeer Games (Noblesville, $394\u2013$510) and Candy Cane Classic (Fort Wayne, $604) \u2014 entry for all three closes Dec 12, 2026; Runs for Rudolph (Lafayette, $465) had a Dec 9 deadline, so confirm with the director"
 
 def this_weekend_body():
     by_name = {e["name"]: e for e in TOURNAMENTS}
