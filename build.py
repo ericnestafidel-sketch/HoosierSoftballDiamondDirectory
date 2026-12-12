@@ -400,6 +400,10 @@ def cages_body():
     section = section.replace(
         "The five things cage regulars actually buy \u2014 the same picks from the site's gear guides. A tee and a net turn a driveway into a cage; balls, gloves, and a helmet cover the rest.",
         "The five things cage regulars actually buy. A tee and a net turn a driveway into a cage; softballs, gloves, and a helmet cover the rest.")
+    # trend application Dec 12: winter-training guide link from cages intro
+    section = section.replace(
+        "Memberships almost always beat walk-in tokens if your player goes twice a week or more.",
+        "Memberships almost always beat walk-in tokens if your player goes twice a week or more. Planning the winter? Our <a href=\"article-winter-cages-training.html\">winter cage training guide</a> breaks down walk-in lanes vs memberships vs lessons, and what each one really costs.", 1)
     return section
 
 # --- page bodies -------------------------------------------------------------
