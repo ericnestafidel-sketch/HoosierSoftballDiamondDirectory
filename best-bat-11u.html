@@ -337,6 +337,23 @@
   .cardfoot .afflink { display:inline-flex; align-items:center; min-height:44px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; text-decoration:none; }
   .cardfoot .afflink:hover { border-color:var(--navy); }
   @media (max-width: 560px) { .nextstrip, .pathcards { grid-template-columns:1fr; } .nextcard { min-height:44px; } .cardfoot .afflink { flex:1 1 42%; justify-content:center; text-align:center; } }
+  /* Dec 13 mobile first-screen fix (overnight bounce study): sticky header +
+     full-height photo pushed H1/lede below the fold on every non-home page.
+     Compress header + photo on mobile so headline, lede and first action
+     land in the first screen; photo stays real, just cropped shorter. */
+  @media (max-width: 860px) {
+    .brandrow { padding:8px 0 2px; }
+    .ball { width:28px; height:28px; }
+    .brandname { font-size:1.08rem; }
+    .nav-toggle { min-height:44px; margin:2px 0 8px; }
+    nav.pages a { min-height:44px; }
+    .page { padding:14px 0 54px; }
+    .photo { margin-bottom:12px; }
+    .photo img { height:150px; object-fit:cover; }
+    .photo figcaption { font-size:.72rem; margin-top:4px; }
+    .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
+    .quicklinks a { min-height:44px; }
+  }
 </style>
   </head>
   <body>
@@ -353,7 +370,7 @@
     </header>
     <main class="wrap">
 <section class="page active" data-page="best-bat-11u">
-        <figure class="photo"><img src="photo-batter-catcher.webp" alt="A youth fastpitch batter at the plate with the catcher set behind her" loading="lazy" /><figcaption>Photo: Terren Peterson via Wikimedia Commons (CC BY 2.0)</figcaption></figure>
+        <figure class="photo"><img src="photo-batter-catcher.webp" alt="A youth fastpitch batter at the plate with the catcher set behind her" loading="eager" fetchpriority="high" /><figcaption>Photo: Terren Peterson via Wikimedia Commons (CC BY 2.0)</figcaption></figure>
         <div class="crumb">Gear guides</div>
         <h1 class="pagetitle">Best Fastpitch Bat for 11U (2026&ndash;27)</h1>
         <p class="lede">Eleven is the transition year. Most 11-year-olds swing <strong>29&ndash;31 inches at drop -11</strong> &mdash; and the strong ones are ready for <strong>drop -10</strong>, the drop most 12U players settle on. Buy the -10 now and it covers 11U and 12U; buy another -11 and you&rsquo;re shopping again next spring. Before you spend a dollar, answer one question: <strong>what stamp does your league require?</strong> Indiana travel ball runs USA Softball and USSSA fastpitch stamps &mdash; a baseball bat is not legal in softball. <a href="bat-sizing.html">Bat sizing guide</a> &middot; <a href="sanctions.html">Sanctioning guide</a></p>

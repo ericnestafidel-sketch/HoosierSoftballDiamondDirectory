@@ -337,6 +337,23 @@
   .cardfoot .afflink { display:inline-flex; align-items:center; min-height:44px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; text-decoration:none; }
   .cardfoot .afflink:hover { border-color:var(--navy); }
   @media (max-width: 560px) { .nextstrip, .pathcards { grid-template-columns:1fr; } .nextcard { min-height:44px; } .cardfoot .afflink { flex:1 1 42%; justify-content:center; text-align:center; } }
+  /* Dec 13 mobile first-screen fix (overnight bounce study): sticky header +
+     full-height photo pushed H1/lede below the fold on every non-home page.
+     Compress header + photo on mobile so headline, lede and first action
+     land in the first screen; photo stays real, just cropped shorter. */
+  @media (max-width: 860px) {
+    .brandrow { padding:8px 0 2px; }
+    .ball { width:28px; height:28px; }
+    .brandname { font-size:1.08rem; }
+    .nav-toggle { min-height:44px; margin:2px 0 8px; }
+    nav.pages a { min-height:44px; }
+    .page { padding:14px 0 54px; }
+    .photo { margin-bottom:12px; }
+    .photo img { height:150px; object-fit:cover; }
+    .photo figcaption { font-size:.72rem; margin-top:4px; }
+    .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
+    .quicklinks a { min-height:44px; }
+  }
 </style>
   </head>
   <body>
@@ -353,7 +370,7 @@
     </header>
     <main class="wrap">
 <section class="page active">
-        <figure class="photo"><img src="photo-gear-rack.webp" alt="Bats and helmets on a rolling gear rack at a youth softball tournament, players huddling behind it" loading="lazy" /><figcaption>Photo: Mitsutoshi Misawa via Wikimedia Commons (CC BY 2.0)</figcaption></figure>
+        <figure class="photo"><img src="photo-gear-rack.webp" alt="Bats and helmets on a rolling gear rack at a youth softball tournament, players huddling behind it" loading="eager" fetchpriority="high" /><figcaption>Photo: Mitsutoshi Misawa via Wikimedia Commons (CC BY 2.0)</figcaption></figure>
         <div class="crumb">Parents</div>
         <h1 class="pagetitle">Tournament packing list</h1>
         <p class="lede">Three games in two days, a hotel or a long drive, and weather that changes between the first pitch and the last. Here is the list that keeps a family from driving home for a forgotten glove.</p>

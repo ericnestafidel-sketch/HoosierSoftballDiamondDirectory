@@ -337,6 +337,23 @@
   .cardfoot .afflink { display:inline-flex; align-items:center; min-height:44px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; text-decoration:none; }
   .cardfoot .afflink:hover { border-color:var(--navy); }
   @media (max-width: 560px) { .nextstrip, .pathcards { grid-template-columns:1fr; } .nextcard { min-height:44px; } .cardfoot .afflink { flex:1 1 42%; justify-content:center; text-align:center; } }
+  /* Dec 13 mobile first-screen fix (overnight bounce study): sticky header +
+     full-height photo pushed H1/lede below the fold on every non-home page.
+     Compress header + photo on mobile so headline, lede and first action
+     land in the first screen; photo stays real, just cropped shorter. */
+  @media (max-width: 860px) {
+    .brandrow { padding:8px 0 2px; }
+    .ball { width:28px; height:28px; }
+    .brandname { font-size:1.08rem; }
+    .nav-toggle { min-height:44px; margin:2px 0 8px; }
+    nav.pages a { min-height:44px; }
+    .page { padding:14px 0 54px; }
+    .photo { margin-bottom:12px; }
+    .photo img { height:150px; object-fit:cover; }
+    .photo figcaption { font-size:.72rem; margin-top:4px; }
+    .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
+    .quicklinks a { min-height:44px; }
+  }
 </style>
   </head>
   <body>
@@ -353,7 +370,7 @@
     </header>
     <main class="wrap">
 <section class="page active" data-page="bat-size-calculator">
-        <figure class="photo"><img src="photo-bat-swing.webp" alt="A fastpitch batter mid-swing at home plate, catcher and umpire behind her" loading="lazy" /><figcaption>Photo: Rick Obst via Wikimedia Commons (CC BY 2.0)</figcaption></figure>
+        <figure class="photo"><img src="photo-bat-swing.webp" alt="A fastpitch batter mid-swing at home plate, catcher and umpire behind her" loading="eager" fetchpriority="high" /><figcaption>Photo: Rick Obst via Wikimedia Commons (CC BY 2.0)</figcaption></figure>
         <div class="crumb">Tool &middot; Gear guide</div>
         <h1 class="pagetitle">Fastpitch Bat Size Calculator: What Size Bat Does She Need?</h1>
         <p class="lede">Three answers decide the bat &mdash; <strong>age, height, and league</strong>. Put them in below and the calculator gives you the length, the drop weight, and the stamp your player&rsquo;s league actually requires, plus the guide that matches her age. Same numbers as our <a href="bat-sizing.html">Fastpitch Bat Sizing Guide</a> &mdash; this just does the looking-up for you.</p>

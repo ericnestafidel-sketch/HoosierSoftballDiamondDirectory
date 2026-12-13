@@ -337,6 +337,23 @@
   .cardfoot .afflink { display:inline-flex; align-items:center; min-height:44px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; text-decoration:none; }
   .cardfoot .afflink:hover { border-color:var(--navy); }
   @media (max-width: 560px) { .nextstrip, .pathcards { grid-template-columns:1fr; } .nextcard { min-height:44px; } .cardfoot .afflink { flex:1 1 42%; justify-content:center; text-align:center; } }
+  /* Dec 13 mobile first-screen fix (overnight bounce study): sticky header +
+     full-height photo pushed H1/lede below the fold on every non-home page.
+     Compress header + photo on mobile so headline, lede and first action
+     land in the first screen; photo stays real, just cropped shorter. */
+  @media (max-width: 860px) {
+    .brandrow { padding:8px 0 2px; }
+    .ball { width:28px; height:28px; }
+    .brandname { font-size:1.08rem; }
+    .nav-toggle { min-height:44px; margin:2px 0 8px; }
+    nav.pages a { min-height:44px; }
+    .page { padding:14px 0 54px; }
+    .photo { margin-bottom:12px; }
+    .photo img { height:150px; object-fit:cover; }
+    .photo figcaption { font-size:.72rem; margin-top:4px; }
+    .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
+    .quicklinks a { min-height:44px; }
+  }
 </style>
   </head>
   <body>
@@ -353,7 +370,7 @@
     </header>
     <main class="wrap">
 <section class="page active">
-        <figure class="photo"><img src="photo-tournament-field.webp" alt="A fastpitch tournament field during a game, seen from behind home plate" loading="lazy" /><figcaption>Photo: Michael Barera via Wikimedia Commons (CC BY-SA 4.0)</figcaption></figure>
+        <figure class="photo"><img src="photo-tournament-field.webp" alt="A fastpitch tournament field during a game, seen from behind home plate" loading="eager" fetchpriority="high" /><figcaption>Photo: Michael Barera via Wikimedia Commons (CC BY-SA 4.0)</figcaption></figure>
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">List Your Tournament</h1>
         <p class="lede">Run an Indiana softball tournament? List it here &mdash; free. Every submission is verified against the organizer&rsquo;s own page and answered within 48 hours.</p>

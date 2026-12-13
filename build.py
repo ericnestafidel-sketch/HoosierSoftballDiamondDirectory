@@ -52,6 +52,23 @@ STYLE = STYLE.replace("</style>", """  .buybtn { display:block; background:var(-
   .cardfoot .afflink { display:inline-flex; align-items:center; min-height:44px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; text-decoration:none; }
   .cardfoot .afflink:hover { border-color:var(--navy); }
   @media (max-width: 560px) { .nextstrip, .pathcards { grid-template-columns:1fr; } .nextcard { min-height:44px; } .cardfoot .afflink { flex:1 1 42%; justify-content:center; text-align:center; } }
+  /* Dec 13 mobile first-screen fix (overnight bounce study): sticky header +
+     full-height photo pushed H1/lede below the fold on every non-home page.
+     Compress header + photo on mobile so headline, lede and first action
+     land in the first screen; photo stays real, just cropped shorter. */
+  @media (max-width: 860px) {
+    .brandrow { padding:8px 0 2px; }
+    .ball { width:28px; height:28px; }
+    .brandname { font-size:1.08rem; }
+    .nav-toggle { min-height:44px; margin:2px 0 8px; }
+    nav.pages a { min-height:44px; }
+    .page { padding:14px 0 54px; }
+    .photo { margin-bottom:12px; }
+    .photo img { height:150px; object-fit:cover; }
+    .photo figcaption { font-size:.72rem; margin-top:4px; }
+    .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
+    .quicklinks a { min-height:44px; }
+  }
 </style>""")
 
 _ni = _hdd_index.find("/* mobile nav toggle")
@@ -294,7 +311,7 @@ def page(filename, title, description, body, extra_head=""):
     photo = PAGE_PHOTOS.get(filename)
     if photo:
         src, alt, credit = photo
-        fig = (f"""<figure class="photo"><img src="{src}" alt="{alt}" loading="lazy" />"""
+        fig = (f"""<figure class="photo"><img src="{src}" alt="{alt}" loading="eager" fetchpriority="high" />"""
                f"""<figcaption>Photo: {credit}</figcaption></figure>""")
         j = body.find("<section")
         k = body.find(">", j)
@@ -410,7 +427,7 @@ def cages_body():
 def home_body():
     return """<section class="page active" data-page="home">
         <div class="hero">
-          <img src="hero-softball-sunset.webp" alt="Painted illustration of a small-town Indiana youth softball diamond at sunset, empty bleachers and chalked baselines, a yellow fastpitch softball by home plate" />
+          <img src="hero-softball-sunset.webp" fetchpriority="high" alt="Painted illustration of a small-town Indiana youth softball diamond at sunset, empty bleachers and chalked baselines, a yellow fastpitch softball by home plate" />
           <div class="overlay">
             <h1>Every youth softball answer in Indiana, in one place.</h1>
             <p>Tournaments worth the drive, cages worth the money, gear that fits the rules &mdash; written for parents, not marketers.</p>
