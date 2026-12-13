@@ -304,11 +304,28 @@ PAGE_PHOTOS = {
     "article-2027-fastpitch-bats.html": ("photo-bat-on-dirt.webp",
         "A blue fastpitch bat lying on the dirt next to a catcher's shin guards",
         "Grunkcommons via Wikimedia Commons (CC BY-SA 3.0)"),
+    "articles.html": ("photo-rec-leagues.webp",
+        "Youth fastpitch players in a rec-league game, a runner sprinting as the first baseman waits for the throw",
+        "Rick Obst via Wikimedia Commons (CC BY 2.0)"),
+}
+
+# og:image-only photos (Dec 13, 2026 og:image audit): pages that already carry
+# a hero (index) or are utility pages (contact/privacy/disclosure) get no
+# extra visible figure, but their link card still carries a real, visually
+# verified photo from the pool above -- never the bare logo (Dec 7 rule).
+OG_PHOTOS = {
+    "index.html": "photo-tournament-field.webp",
+    "contact.html": "photo-league-age.webp",
+    "privacy.html": "photo-softball.webp",
+    "disclosure.html": "photo-gear-rack.webp",
 }
 
 def page(filename, title, description, body, extra_head=""):
     ld = json_ld(title, description, filename)
     photo = PAGE_PHOTOS.get(filename)
+    # og:image is the page's real photo (visible figure, or OG_PHOTOS for
+    # hero/utility pages); logo.webp is only a last-resort fallback.
+    og_image = photo[0] if photo else OG_PHOTOS.get(filename, "logo.webp")
     if photo:
         src, alt, credit = photo
         fig = (f"""<figure class="photo"><img src="{src}" alt="{alt}" loading="eager" fetchpriority="high" />"""
@@ -330,7 +347,7 @@ def page(filename, title, description, body, extra_head=""):
     <meta property="og:description" content="{description}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{DOMAIN}/{filename}" />
-    <meta property="og:image" content="{DOMAIN}/logo.webp" />
+    <meta property="og:image" content="{DOMAIN}/{og_image}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -349,10 +366,6 @@ def page(filename, title, description, body, extra_head=""):
 </body>
 </html>
 """
-    if photo:
-        html = html.replace(
-            f'<meta property="og:image" content="{DOMAIN}/logo.webp" />',
-            f'<meta property="og:image" content="{DOMAIN}/{src}" />')
     with open(os.path.join(OUT, filename), "w", encoding="utf-8") as f:
         f.write(html)
     print("wrote", filename, len(html), "bytes")
