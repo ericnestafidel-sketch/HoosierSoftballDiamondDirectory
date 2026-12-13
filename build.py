@@ -2643,17 +2643,27 @@ def calendar_body(events, title, lede, data_note, plan_html, audience="youth"):
         "Between tournaments",
         "Gear up and line up the next weekend before the bracket fills.",
         ADULT_BETWEEN_ITEMS)
+    # Education round 3 (Dec 13, 2026): real indoor deadlines were buried in
+    # card notes, so calendar traffic saw no reason to act now. One honest
+    # strip (no countdown, no invented scarcity) + cages cross-sell for
+    # families not playing that weekend. Update/expire with the dates.
+    deadline_strip = """<section class="block">
+          <h2>Indoor deadlines to know</h2>
+          <p class="sub">Entry for the Dec 18&ndash;20 indoor weekend (Holiday Classic in Lebanon, Reindeer Games in Noblesville, Candy Cane Classic in Fort Wayne) closed Dec 12 &mdash; confirm with the director before counting on a spot. Next real deadlines: Ring in the Swing (Jan 2&ndash;3, Lebanon) closes Dec 30, 2026; the sold-out Winter Hitfest (Jan 8&ndash;10, Columbus) closes Dec 30; the sold-out Indoor Battle at Nexus (Jan 22&ndash;24, Columbus) closes Jan 1, 2027. Sold out means ask about a waitlist, not that a spot is waiting.</p>
+          <p class="sub">Not playing indoors this month? Winter reps still count &mdash; the <a href="cages.html">cages page</a> lists 32 Indiana indoor facilities with hours and prices, and the <a href="article-winter-cages-training.html">winter cage training guide</a> sorts lanes, memberships, and lessons.</p>
+        </section>""" if audience == "youth" else ""
     return """<section class="page active" data-page="tournaments">
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">%s</h1>
         <p class="lede">%s</p>
+        %s
         %s
         <p class="sub">Jump to a month: %s</p>
         %s
         <p class="note" style="margin-top:10px;">%s</p>
         %s
         %s
-      </section>""" % (title, lede, next_strip(plan_items, label="Plan the weekend"), nav, "\n        ".join(sections), data_note, plan_html, between)
+      </section>""" % (title, lede, next_strip(plan_items, label="Plan the weekend"), deadline_strip, nav, "\n        ".join(sections), data_note, plan_html, between)
 
 # "This Weekend in Indiana Softball" (Dec 10, 2026, research round 2 application):
 # the current weekend's events, by name, looked up in TOURNAMENTS so the page
@@ -2661,7 +2671,7 @@ def calendar_body(events, title, lede, data_note, plan_html, audience="youth"):
 # in a week with no Indiana events, list the next weekend's events instead.
 THIS_WEEKEND_LABEL = "Dec 11\u201313, 2026"
 THIS_WEEKEND = ["2nd Annual USSSA Santa Classic", "Arctic Attack", "CHILL FACTOR\u2013C ONLY", "WINTER BLAST", "Christmas at Home Plate"]
-THIS_WEEKEND_NEXT = "Dec 18\u201320, 2026: Holiday Classic C-only (Lebanon, $394), Reindeer Games (Noblesville, $394\u2013$510) and Candy Cane Classic (Fort Wayne, $604) \u2014 entry for all three closes Dec 12, 2026; Runs for Rudolph (Lafayette, $465) had a Dec 9 deadline, so confirm with the director"
+THIS_WEEKEND_NEXT = "Dec 18\u201320, 2026: Holiday Classic C-only (Lebanon, $394), Reindeer Games (Noblesville, $394\u2013$510) and Candy Cane Classic (Fort Wayne, $604) \u2014 entry for all three closed Dec 12, 2026, so confirm with the director; Runs for Rudolph (Lafayette, $465) had a Dec 9 deadline, so confirm with the director"
 
 def this_weekend_body():
     by_name = {e["name"]: e for e in TOURNAMENTS}
