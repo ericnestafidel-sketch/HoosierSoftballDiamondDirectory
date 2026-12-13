@@ -452,7 +452,7 @@ def home_body():
         </div>
 
         <nav class="nextstrip pathcards" aria-label="Start here">
-          <a class="nextcard" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">166 Indiana youth tournaments listed, December to October &mdash; dates, fees, divisions, and a hotel link on every event.</span></a>
+          <a class="nextcard" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">171 Indiana youth tournaments listed, December to October &mdash; dates, fees, divisions, and a hotel link on every event.</span></a>
           <a class="nextcard" href="cages.html"><span class="t">Cages near you &rarr;</span><span class="d">32 indoor cages and training facilities across Indiana, with hours and what each one costs.</span></a>
           <a class="nextcard" href="best-bat.html"><span class="t">Gear that fits &rarr;</span><span class="d">The Bat Finder matches her to one of six verified picks by division, swing, and budget.</span></a>
         </nav>
@@ -891,7 +891,7 @@ ARTICLES = [
 ARTICLE_NEXT = {
     "article-winter-cages-training.html": [
         ("cages.html", "Cages near you", "32 Indiana facilities, hours and prices."),
-        ("tournaments.html", "2027 tournament calendar", "166 events to aim the winter work at."),
+        ("tournaments.html", "2027 tournament calendar", "171 events to aim the winter work at."),
         ("best-bat.html", "Bat Finder", "Is the bat in her bag still the right one?"),
     ],
     "article-2027-fastpitch-bats.html": [
@@ -911,7 +911,7 @@ ARTICLE_NEXT = {
     ],
 }
 ARTICLE_NEXT_DEFAULT = [
-    ("tournaments.html", "2027 tournament calendar", "166 Indiana events, verified."),
+    ("tournaments.html", "2027 tournament calendar", "171 Indiana events, verified."),
     ("cages.html", "Cages near you", "32 indoor facilities across Indiana."),
     ("best-bat.html", "Bat Finder", "One bat matched to her division and budget."),
 ]
@@ -1065,7 +1065,7 @@ def main():
         TOURNAMENTS,
         "Indiana Youth Softball Tournaments 2027",
         "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Filter by age, region, or sanction \u2014 or search by town.",
-        "Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 166 tournaments listed now \u2014 December 2026 to October 2027, Fort Wayne to Evansville. Playing this weekend? See <a href=\"this-weekend.html\">This Weekend in Indiana Softball</a>. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>.",
+        "Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 171 tournaments listed now \u2014 December 2026 to October 2027, Fort Wayne to Evansville. Playing this weekend? See <a href=\"this-weekend.html\">This Weekend in Indiana Softball</a>. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>.",
         finder=True, city_hotels=True)
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
@@ -1076,8 +1076,8 @@ def main():
          "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 dates, cities, fees, registration and hotel links.",
          calendar_body(TOURNAMENTS,
                        "2027 Indiana Fastpitch Tournament Calendar",
-                       "Every Indiana youth fastpitch tournament, month by month \u2014 December 2026 to October 2027, 166 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
-                       "166 tournaments listed now \u2014 December 2026 to October 2027. Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, the January\u2013February 2027 USSSA indoor events and the March\u2013July 2027 USSSA events added and verified December 11, 2026, and the Little League Central Regional, verified against Little League's own announcement December 7, 2026; fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>.",
+                       "Every Indiana youth fastpitch tournament, month by month \u2014 December 2026 to October 2027, 171 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
+                       "171 tournaments listed now \u2014 December 2026 to October 2027. Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, the January\u2013February 2027 USSSA indoor events and the March\u2013July 2027 USSSA events added and verified December 11, 2026, the Little League Central Regional, verified against Little League's own announcement December 7, 2026, and five Northern Indiana USFA events added and verified December 13, 2026; fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>.",
                        FASTPITCH_PLAN))
     page("this-weekend.html",
          "This Weekend in Indiana Softball | Hoosier Softball Diamond Directory",
@@ -1308,6 +1308,12 @@ TOURNAMENTS = [
          ages="10U, 12U, 14U, 16U, 18U", tags=["10u", "12u", "14u"],
          org="USSSA (Qualifier)", fee="$575",
          link="https://www.commitbound.com/softball/tournaments/event/cw2myea3bamvk0ag3"),
+    dict(name="Ring in the Swing (USFA)", dates="Jan 2\u20133, 2027", month="January",
+         city="Lebanon", facility="Facility on registration page",
+         ages="8U\u201318U", tags=["10u", "12u", "14u"],
+         org="USFA (Northern Indiana)", fee="Check the registration page",
+         link="https://usfaevents.com/details.aspx?tid=USFA46069&tab=1",
+         note="4 games guaranteed, 2 pool to double elimination, ring event. Team gate fee $300. Entry deadline Dec 30, 2026. Directors: Brian and Lori Knipp. Verified Dec 13, 2026 on the USFA event page."),
     dict(name="WINTER CHAMPIONSHIP\u2013C ONLY", dates="Jan 8\u201310, 2027", month="January",
          city="Lebanon", facility="Farmers Bank Fieldhouse, 645 Fieldhouse Way",
          ages="8U\u2013HS", tags=["10u", "12u", "14u"],
@@ -1553,6 +1559,18 @@ TOURNAMENTS = [
          org="USSSA (Qualifier)", fee="$175\u2013$450",
          link="https://infastpitch.usssa.com/event/11th-annual-softball-madness-in-march/",
          note="Director: Jason Kleber."),
+    dict(name="March Mayhem (USFA, free event)", dates="Mar 20\u201321, 2027", month="March",
+         city="Logansport", facility="Facility on registration page",
+         ages="8U\u201314U", tags=["10u", "12u", "14u"],
+         org="USFA (Northern Indiana)", fee="Free ($105 deposit)",
+         link="https://softballtourneys.com/tournaments/usfa-march-mayhem-free-event",
+         note="3 games guaranteed, ring awards. $105 deposit becomes credit to a future Northern Indiana USFA event. Registration deadline Mar 17, 2027. Director: Brian Knipp. Verified Dec 13, 2026."),
+    dict(name="Bunny Bash (USFA, free event)", dates="Mar 27, 2027", month="March",
+         city="Logansport", facility="Facility on registration page",
+         ages="8U\u201314U", tags=["10u", "12u", "14u"],
+         org="USFA (Northern Indiana)", fee="Free ($105 deposit)",
+         link="https://softballtourneys.com/tournaments/usfa-bunny-bash-free-event-saturday-only-logansport-in",
+         note="Saturday only, 3 games guaranteed, ring awards. $105 deposit becomes credit to a future Northern Indiana USFA event. Registration deadline Mar 24, 2027. Director: Brian Knipp. Verified Dec 13, 2026."),
     dict(name="SWING INTO SPRING \u2013 SATURDAY", dates="Mar 20, 2027", month="March",
          city="Yorktown", facility="Yorktown Sports Park, S. 600 W. Rd.",
          ages="8U\u201314U", tags=["10u", "12u", "14u"],
@@ -1761,6 +1779,18 @@ TOURNAMENTS = [
          org="USSSA (Qualifier)", fee="$460",
          link="https://infastpitch.usssa.com/event/11th-annual-2x-points-battle-of-the-rings-c-only-2/",
          note="C-only ring event. Director: Jason Kleber."),
+    dict(name="Fastpitch Fever \u2013 Class C Only (USFA)", dates="Apr 23\u201325, 2027", month="April",
+         city="Logansport", facility="Facility on registration page",
+         ages="8U\u201314U (Class C)", tags=["10u", "12u", "14u"],
+         org="USFA (Northern Indiana)", fee="Check the registration page",
+         link="https://softballtourneys.com/tournaments/usfa-fastpitch-fever-class-c-only",
+         note="Class C only, 2 pool to double elimination, ring awards. Registration deadline Apr 20, 2027. Directors: Brian and Lori Knipp. Verified Dec 13, 2026."),
+    dict(name="Springtide 7 (USFA)", dates="Apr 23\u201325, 2027", month="April",
+         city="Highland / Dyer", facility="Two venues \u2014 see registration page",
+         ages="9U\u201314U", tags=["10u", "12u", "14u"],
+         org="USFA (Northern Indiana)", fee="Check the registration page",
+         link="https://softballtourneys.com/tournaments/usfa-springtide-7-7gg",
+         note="7 games guaranteed, ring awards. Team gate fee $300. Registration deadline Apr 20, 2027. Director: Brian Knipp. Verified Dec 13, 2026."),
     dict(name="SOFTBALL DE MAYO 4GG", dates="May 1\u20132, 2027", month="May",
          city="Boonville", facility="Boonville Youth Park & Newburgh Sports Complex",
          ages="8U\u201314U", tags=["10u", "12u", "14u"],
@@ -4173,7 +4203,7 @@ def best_bat_body():
             ("best-catcher.html", "Catcher&rsquo;s gear guide",
              "What a catcher actually needs, and what the team provides."),
             ("tournaments.html", "See where she&rsquo;ll swing it",
-             "166 Indiana tournaments, with registration and hotel links."),
+             "171 Indiana tournaments, with registration and hotel links."),
         ], label="After the bat")}
         <div class="grid">
 {cards}        </div>
