@@ -11,7 +11,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://hoosier-softball-diamond-directory.vercel.app"
 SITE = "Hoosier Softball Diamond Directory"
 EMAIL = "hoosierdiamonddirectory@gmail.com"
-TODAY = "2026-12-09"
+TODAY = "2026-12-13"  # sitemap lastmod; bump on content changes (was stale at Dec 9)
 # CJ property for this site's links: 101952818 "Hoosier Softball Diamond
 # Directory" (created Dec 7, 2026; per-site split, Eric-approved). The old
 # shared property 101943790 is no longer used on this site.
@@ -159,7 +159,8 @@ ADULT_BETWEEN_ITEMS = [
 
 def header(current):
     links = "".join(
-        '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if u == current else "", label)
+        '<a href="%s"%s>%s</a>' % ("./" if u == "index.html" else u,
+                                   ' aria-current="page"' if u == current else "", label)
         for u, label in NAV if u in BUILT
     )
     return f"""<header class="site">
@@ -184,12 +185,45 @@ FOOTER = f"""<footer class="site">
 
 ADSENSE_SNIPPET = '    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227007751752536" crossorigin="anonymous"></script>\n'
 
-def json_ld(title, description, filename):
-    data = {"@context": "https://schema.org", "@type": "WebPage",
-            "name": title, "description": description,
-            "url": DOMAIN + "/" + filename,
-            "isPartOf": {"@type": "WebSite", "name": SITE, "url": DOMAIN + "/"}}
-    return '    <script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
+CALC_PAGES = {"bat-size-calculator.html", "tournament-cost-calculator.html",
+              "league-age-calculator.html"}
+
+def json_ld(title, description, filename, image_url, canonical):
+    # SEO audit Dec 13, 2026: was bare WebPage on every page. Articles and
+    # calculators now carry their real type; every non-home page gets a
+    # BreadcrumbList; image + language included. No dates/authors invented
+    # (site is anonymous; publisher is the site itself).
+    org = {"@type": "Organization", "name": SITE, "url": DOMAIN + "/"}
+    if filename.startswith("article-"):
+        data = {"@context": "https://schema.org", "@type": "Article",
+                "headline": title, "description": description,
+                "image": image_url, "url": canonical,
+                "mainEntityOfPage": canonical,
+                "author": org, "publisher": org, "inLanguage": "en"}
+    elif filename in CALC_PAGES:
+        data = {"@context": "https://schema.org", "@type": "WebApplication",
+                "name": title, "description": description,
+                "url": canonical, "image": image_url,
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Web", "isAccessibleForFree": True,
+                "inLanguage": "en",
+                "isPartOf": {"@type": "WebSite", "name": SITE, "url": DOMAIN + "/"}}
+    else:
+        data = {"@context": "https://schema.org", "@type": "WebPage",
+                "name": title, "description": description,
+                "url": canonical, "image": image_url, "inLanguage": "en",
+                "isPartOf": {"@type": "WebSite", "name": SITE, "url": DOMAIN + "/"}}
+    out = '    <script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
+    if filename != "index.html":
+        crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+                  "itemListElement": [
+                      {"@type": "ListItem", "position": 1, "name": "Home",
+                       "item": DOMAIN + "/"},
+                      {"@type": "ListItem", "position": 2, "name": title,
+                       "item": canonical}]}
+        out += '    <script type="application/ld+json">' + json.dumps(crumbs, ensure_ascii=False) + '</script>\n'
+    return out
+
 
 # --- page photos (real, visually verified Wikimedia Commons photos) -----------
 # Standing rule (Dec 7, 2026, Supervisor): no page gets pinned or posted until
@@ -320,12 +354,64 @@ OG_PHOTOS = {
     "disclosure.html": "photo-gear-rack.webp",
 }
 
+# SEO audit Dec 13, 2026: core titles/descriptions that were too long for
+# search results (>~62 title / >160 description chars) or too thin (<~110
+# description chars on money pages). Overrides replace the passed strings
+# for <title>/meta/og/schema only; visible H1s are unchanged.
+TITLE_OVERRIDES = {
+    "index.html": "Hoosier Softball Diamond Directory: Indiana Tournaments & Gear",
+    "article-winter-cages-training.html": "Winter Fastpitch Training in Indiana: Cages, Costs & Lessons",
+    "article-2027-fastpitch-bats.html": "2027 Fastpitch Bats Indiana Travel-Ball Parents Are Buying",
+    "sanctions.html": "USSSA vs USA Softball vs NSA, PGF & Alliance Guide",
+    "tournament-cost-calculator.html": "Softball Tournament Weekend Cost Calculator",
+    "packing-list.html": "Fastpitch Tournament Packing List for Indiana Weekends",
+}
+DESC_OVERRIDES = {
+    "article-winter-cages-training.html": "Where Indiana fastpitch families train all winter: indoor cages, lane and membership prices, lessons, and the setup that keeps her swing alive until March.",
+    "article-2027-fastpitch-bats.html": "What Indiana travel-ball parents are actually buying for 2027: the fastpitch bats selling now, what they cost, and where the money gets wasted.",
+    "exposure.html": "Indiana events college coaches actually attend \u2014 AFCS, PGF Top 50 at Notre Dame, USSSA Nationals in Evansville \u2014 plus winter prospect camps at IU and more.",
+    "travel-teams.html": "Travel fastpitch teams in west-central Indiana by county \u2014 Montgomery, Tippecanoe, Boone, Hendricks and more \u2014 with ages, home fields, coaches, and team links.",
+    "festivals.html": "Five 2027 weekends where an Indiana youth softball tournament and a town festival share a town \u2014 Seymour, South Bend, Noblesville, Kokomo, Northwest Indiana.",
+    "best-helmets.html": "The best fastpitch batting helmets with face guards by age: Easton ALPHA, Rawlings COOLFLO Highlighter, and Rawlings MACH Hi-Viz \u2014 plus sizing help.",
+    "best-practice-softballs.html": "The best practice softballs by job: bucket-filling dozens, game-spec Dream Seam, 11-inch for 10U, and machine balls \u2014 prices and picks for Indiana teams.",
+    "tournaments-10u.html": "2027 Indiana 10U fastpitch softball tournaments: dates, cities, entry fees and formats, plus how to pick the right weekend for her team.",
+    "tournaments-12u.html": "2027 Indiana 12U fastpitch softball tournaments: dates, cities, entry fees and formats, plus how to pick the right weekend for her team.",
+    "tournaments-14u.html": "2027 Indiana 14U fastpitch softball tournaments: dates, cities, entry fees and formats, plus how to pick the right weekend for her team.",
+    "best-bat.html": "The best fastpitch softball bats by age and division: drop -10 and -11 picks, real prices, sizing help, and which bats to skip this season.",
+    "rec-leagues.html": "Indiana youth softball rec leagues by county, with registration links, ages, and seasons \u2014 a first-season starting point for new families.",
+    "first-season.html": "Rec vs travel, evaluations, gear, and costs: a parent\u2019s guide to a daughter\u2019s first fastpitch softball season in Indiana, step by step.",
+    "bat-sizing.html": "Size a fastpitch bat by age, height, and division: length, drop weight, and barrel rules, so you pick the right bat the first time.",
+    "this-weekend.html": "The Indiana softball tournaments playing this weekend: dates, cities, entry fees, registration links, and hotels near the fields.",
+    "tournaments-adult.html": "2027 Indiana adult slowpitch softball tournaments: USSSA dates, senior nationals, Conference events, entry fees, and how to enter your team.",
+    "articles.html": "One article a week on Indiana youth fastpitch softball: bats and gear, tournaments, winter training, and tournament travel for parents.",
+}
+BRAND_SUFFIX = " | " + SITE
+SHORT_SUFFIX = " | Hoosier Softball"
+
+def seo_title(filename, title):
+    """Keyword-first core title; full brand suffix only when it fits,
+    short suffix when that fits, bare core otherwise (Google appends the
+    site name itself). Dec 13 audit: 37 of 41 titles ran 69-116 chars."""
+    core = TITLE_OVERRIDES.get(filename)
+    if core is None:
+        core = title[:-len(BRAND_SUFFIX)] if title.endswith(BRAND_SUFFIX) else title
+    if len(core + BRAND_SUFFIX) <= 65:
+        return core + BRAND_SUFFIX, core
+    if len(core + SHORT_SUFFIX) <= 62:
+        return core + SHORT_SUFFIX, core
+    return core, core
+
 def page(filename, title, description, body, extra_head=""):
-    ld = json_ld(title, description, filename)
+    title, core_title = seo_title(filename, title)
+    description = DESC_OVERRIDES.get(filename, description)
+    # canonical/og:url: home is the root URL, matching the sitemap
+    # (was /index.html, splitting signals from /).
+    canonical = DOMAIN + ("/" if filename == "index.html" else "/" + filename)
     photo = PAGE_PHOTOS.get(filename)
     # og:image is the page's real photo (visible figure, or OG_PHOTOS for
     # hero/utility pages); logo.webp is only a last-resort fallback.
     og_image = photo[0] if photo else OG_PHOTOS.get(filename, "logo.webp")
+    ld = json_ld(core_title, description, filename, DOMAIN + "/" + og_image, canonical)
     if photo:
         src, alt, credit = photo
         fig = (f"""<figure class="photo"><img src="{src}" alt="{alt}" loading="eager" fetchpriority="high" />"""
@@ -342,12 +428,18 @@ def page(filename, title, description, body, extra_head=""):
     <link rel="icon" href="logo.webp" />
     <title>{title}</title>
     <meta name="description" content="{description}" />
-    <link rel="canonical" href="{DOMAIN}/{filename}" />
+    <link rel="canonical" href="{canonical}" />
     <meta property="og:title" content="{title}" />
     <meta property="og:description" content="{description}" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="{DOMAIN}/{filename}" />
+    <meta property="og:type" content="{"article" if filename.startswith("article-") else "website"}" />
+    <meta property="og:url" content="{canonical}" />
+    <meta property="og:site_name" content="{SITE}" />
     <meta property="og:image" content="{DOMAIN}/{og_image}" />
+    <meta property="og:image:alt" content="{core_title}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{title}" />
+    <meta name="twitter:description" content="{description}" />
+    <meta name="twitter:image" content="{DOMAIN}/{og_image}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
