@@ -20,6 +20,28 @@ def read(p):
     with open(p, encoding="utf-8") as f:
         return f.read()
 
+def webp_size(path):
+    """(width, height) from a WebP header (VP8/VP8L/VP8X), no PIL needed.
+    Dec 13 night SEO/speed pass: heroes shipped with no width/height
+    (layout shift) and og:image had no dimensions."""
+    with open(path, "rb") as f:
+        head = f.read(40)
+    assert head[:4] == b"RIFF" and head[8:12] == b"WEBP", path
+    chunk = head[12:16]
+    if chunk == b"VP8X":
+        w = int.from_bytes(head[24:27], "little") + 1
+        h = int.from_bytes(head[27:30], "little") + 1
+    elif chunk == b"VP8L":
+        bits = int.from_bytes(head[21:25], "little")
+        w = (bits & 0x3FFF) + 1
+        h = ((bits >> 14) & 0x3FFF) + 1
+    elif chunk == b"VP8 ":
+        w = int.from_bytes(head[26:28], "little") & 0x3FFF
+        h = int.from_bytes(head[28:30], "little") & 0x3FFF
+    else:
+        raise ValueError("unknown webp chunk %r in %s" % (chunk, path))
+    return w, h
+
 # --- template parts extracted from the baseball directory -------------------
 _hdd_index = read(os.path.join(HDD, "index.html"))
 _si = _hdd_index.find("<style>")
@@ -200,6 +222,14 @@ def json_ld(title, description, filename, image_url, canonical):
                 "image": image_url, "url": canonical,
                 "mainEntityOfPage": canonical,
                 "author": org, "publisher": org, "inLanguage": "en"}
+        # Dec 13 night: real publish dates exist in ARTICLES; the audit
+        # left them out rather than invent any. Emit the real one.
+        for a in ARTICLES:
+            if a["slug"] == filename:
+                from datetime import datetime
+                data["datePublished"] = datetime.strptime(
+                    a["date"], "%B %d, %Y").strftime("%Y-%m-%d")
+                break
     elif filename in CALC_PAGES:
         data = {"@context": "https://schema.org", "@type": "WebApplication",
                 "name": title, "description": description,
@@ -209,11 +239,30 @@ def json_ld(title, description, filename, image_url, canonical):
                 "inLanguage": "en",
                 "isPartOf": {"@type": "WebSite", "name": SITE, "url": DOMAIN + "/"}}
     else:
-        data = {"@context": "https://schema.org", "@type": "WebPage",
+        # Dec 13 night: listing/index pages are CollectionPage, not bare
+        # WebPage. No ItemList/Product schema: picks and prices move and
+        # a stale structured price is worse than none.
+        collection = {"articles.html", "tournaments.html",
+                      "tournament-calendar.html", "slowpitch-calendar.html",
+                      "tournaments-10u.html", "tournaments-12u.html",
+                      "tournaments-14u.html", "tournaments-adult.html",
+                      "cages.html", "hotels.html", "festivals.html",
+                      "rec-leagues.html", "travel-teams.html",
+                      "this-weekend.html"}
+        data = {"@context": "https://schema.org",
+                "@type": "CollectionPage" if filename in collection else "WebPage",
                 "name": title, "description": description,
                 "url": canonical, "image": image_url, "inLanguage": "en",
                 "isPartOf": {"@type": "WebSite", "name": SITE, "url": DOMAIN + "/"}}
     out = '    <script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>\n'
+    if filename == "index.html":
+        # WebSite entity for the home page (no SearchAction: the home
+        # search is client-side only, there is no query URL to point at).
+        site = {"@context": "https://schema.org", "@type": "WebSite",
+                "name": SITE, "url": DOMAIN + "/",
+                "description": description, "inLanguage": "en",
+                "publisher": org}
+        out += '    <script type="application/ld+json">' + json.dumps(site, ensure_ascii=False) + '</script>\n'
     if filename != "index.html":
         crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList",
                   "itemListElement": [
@@ -412,9 +461,17 @@ def page(filename, title, description, body, extra_head=""):
     # hero/utility pages); logo.webp is only a last-resort fallback.
     og_image = photo[0] if photo else OG_PHOTOS.get(filename, "logo.webp")
     ld = json_ld(core_title, description, filename, DOMAIN + "/" + og_image, canonical)
+    og_w, og_h = webp_size(os.path.join(OUT, og_image))
+    # preload the visible hero only (home hero / page photo); utility
+    # pages have no visible hero, so nothing to preload there.
+    hero_src = photo[0] if photo else ("hero-softball-sunset.webp"
+                                       if filename == "index.html" else None)
+    preload = (f'    <link rel="preload" as="image" href="{hero_src}" fetchpriority="high" />\n'
+               if hero_src else "")
     if photo:
         src, alt, credit = photo
-        fig = (f"""<figure class="photo"><img src="{src}" alt="{alt}" loading="eager" fetchpriority="high" />"""
+        img_w, img_h = webp_size(os.path.join(OUT, src))
+        fig = (f"""<figure class="photo"><img src="{src}" alt="{alt}" width="{img_w}" height="{img_h}" loading="eager" fetchpriority="high" />"""
                f"""<figcaption>Photo: {credit}</figcaption></figure>""")
         j = body.find("<section")
         k = body.find(">", j)
@@ -426,7 +483,7 @@ def page(filename, title, description, body, extra_head=""):
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="logo.webp" />
-    <title>{title}</title>
+{preload}    <title>{title}</title>
     <meta name="description" content="{description}" />
     <link rel="canonical" href="{canonical}" />
     <meta property="og:title" content="{title}" />
@@ -435,6 +492,9 @@ def page(filename, title, description, body, extra_head=""):
     <meta property="og:url" content="{canonical}" />
     <meta property="og:site_name" content="{SITE}" />
     <meta property="og:image" content="{DOMAIN}/{og_image}" />
+    <meta property="og:image:width" content="{og_w}" />
+    <meta property="og:image:height" content="{og_h}" />
+    <meta property="og:image:type" content="image/webp" />
     <meta property="og:image:alt" content="{core_title}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{title}" />
@@ -522,6 +582,12 @@ def cages_body():
     section = section.replace(
         "The five things cage regulars actually buy \u2014 the same picks from the site's gear guides. A tee and a net turn a driveway into a cage; balls, gloves, and a helmet cover the rest.",
         "The five things cage regulars actually buy. A tee and a net turn a driveway into a cage; softballs, gloves, and a helmet cover the rest.")
+    # Dec 13 night internal-link pass: the cage gear block names softballs,
+    # gloves, and a helmet but linked none of the guides (each had 1 inbound
+    # link site-wide, from best-bat). Link all three from this strong page.
+    section = section.replace(
+        "The five things cage regulars actually buy. A tee and a net turn a driveway into a cage; softballs, gloves, and a helmet cover the rest.",
+        'The five things cage regulars actually buy. A tee and a net turn a driveway into a cage; softballs, gloves, and a helmet cover the rest. Full guides: <a href="best-practice-softballs.html">best practice softballs</a>, <a href="best-batting-gloves.html">best batting gloves</a>, and <a href="best-helmets.html">best batting helmets</a>.', 1)
     # trend application Dec 12: winter-training guide link from cages intro
     section = section.replace(
         "Memberships almost always beat walk-in tokens if your player goes twice a week or more.",
@@ -532,7 +598,7 @@ def cages_body():
 def home_body():
     return """<section class="page active" data-page="home">
         <div class="hero">
-          <img src="hero-softball-sunset.webp" fetchpriority="high" alt="Painted illustration of a small-town Indiana youth softball diamond at sunset, empty bleachers and chalked baselines, a yellow fastpitch softball by home plate" />
+          <img src="hero-softball-sunset.webp" width="1200" height="800" fetchpriority="high" alt="Painted illustration of a small-town Indiana youth softball diamond at sunset, empty bleachers and chalked baselines, a yellow fastpitch softball by home plate" />
           <div class="overlay">
             <h1>Every youth softball answer in Indiana, in one place.</h1>
             <p>Tournaments worth the drive, cages worth the money, gear that fits the rules &mdash; written for parents, not marketers.</p>
@@ -565,7 +631,7 @@ def home_body():
         <div class="feature" aria-label="Featured topic: winter training">
           <div>
             <h2>Featured: Winter training at Indiana cages</h2>
-            <p>The swing she brings to March is the swing she keeps alive all winter. Where Indiana fastpitch families actually train &mdash; walk-in cages, memberships, lessons, and what each one costs, from Indianapolis to Fort Wayne to Jeffersonville.</p>
+            <p>The swing she brings to March is the swing she keeps alive all winter. Where Indiana fastpitch families actually train &mdash; walk-in cages, memberships, lessons, and what each one costs, from Indianapolis to Fort Wayne to Jeffersonville. Shopping for Christmas first? Our <a href="article-christmas-gifts-fastpitch.html">Christmas gifts for fastpitch players</a> guide covers the bat she wants, the backyard setup that gets used, and stocking stuffers under $35.</p>
           </div>
           <div class="cta">
             <a class="btn light" href="article-winter-cages-training.html" style="text-decoration:none; display:inline-flex; align-items:center;">Read the winter training guide</a>
@@ -714,7 +780,7 @@ FIRST_SEASON_PROSE = """<h2>Rec or travel?</h2>
 <ul>
 <li><strong>Bat:</strong> fastpitch bats are drop -10 to -13 and lighter than baseball bats. For a first season, a -11 or -12 in the right length beats an expensive -10 she can&rsquo;t swing.</li>
 <li><strong>Glove:</strong> 11 to 12 inches for most 8U&ndash;12U players; 12 to 12.5 for 14U. A fielder&rsquo;s glove, not a first-base mitt, unless she catches or plays first. See the <a href="best-glove.html">best fastpitch glove guide</a> for picks by age and position.</li>
-<li><strong>Helmet:</strong> a batting helmet with a faceguard &mdash; required in youth fastpitch. Most leagues require the faceguard; buy the helmet with it attached.</li>
+<li><strong>Helmet:</strong> a batting helmet with a faceguard &mdash; required in youth fastpitch. Most leagues require the faceguard; buy the helmet with it attached. Picks by age are in our <a href="best-helmets.html">best fastpitch helmets guide</a>.</li>
 <li><strong>Cleats:</strong> molded plastic cleats for 8U&ndash;12U. Metal cleats are not allowed until 14U in most sanctioning bodies.</li>
 <li><strong>Bag and pants:</strong> any bat bag that fits her gear; sliding shorts under the pants are worth it from day one.</li>
 </ul>
@@ -732,11 +798,11 @@ PACKING_PROSE = """<p>Checked December 3, 2026. A travel tournament weekend in I
 <ul>
 <li><strong>Bat:</strong> her game bat, sized right &mdash; and a backup if she has one. If you are still deciding, the <a href="best-bat.html">best fastpitch bats</a> page has the picks by age, and the <a href="bat-sizing.html">bat sizing guide</a> walks through length and drop.</li>
 <li><strong>Glove:</strong> her fielder&rsquo;s glove, broken in. A second glove only if she plays first or catches. The <a href="best-glove.html">best fastpitch glove guide</a> and the <a href="glove-sizing.html">glove sizing guide</a> cover size by age and position.</li>
-<li><strong>Helmet with faceguard:</strong> required in youth fastpitch &mdash; check the faceguard is attached and the screws are tight before you leave.</li>
+<li><strong>Helmet with faceguard:</strong> required in youth fastpitch &mdash; check the faceguard is attached and the screws are tight before you leave. Replacing one? See the <a href="best-helmets.html">best fastpitch helmets</a> guide.</li>
 <li><strong>Cleats:</strong> molded plastic for 8U&ndash;12U; metal only from 14U, where the sanctioning body allows it. Pack a second pair of socks.</li>
-<li><strong>Batting gloves:</strong> one pair in the bag, one spare in the car. They wear out mid-tournament more often than anyone expects.</li>
+<li><strong>Batting gloves:</strong> one pair in the bag, one spare in the car. They wear out mid-tournament more often than anyone expects. The <a href="best-batting-gloves.html">best batting gloves</a> guide has picks by age and how to size them.</li>
 <li><strong>Catcher&rsquo;s gear:</strong> only if she catches and the team doesn&rsquo;t provide it &mdash; ask the coach first; most teams supply the set.</li>
-<li><strong>Practice softballs:</strong> two or three for warmups. Game balls are provided by the tournament.</li>
+<li><strong>Practice softballs:</strong> two or three for warmups. Game balls are provided by the tournament. Stocking the bucket? See <a href="best-practice-softballs.html">best practice softballs</a> by job &mdash; dozens, game-spec, and machine balls.</li>
 <li><strong>Bat bag:</strong> one that actually fits the bat, glove, helmet, and cleats &mdash; if the helmet rides on the outside, it gets rained on.</li>
 </ul>
 <h2>Uniform and extras</h2>
@@ -936,7 +1002,7 @@ ARTICLES = [
          title="The 2027 fastpitch bats Indiana travel-ball parents are actually buying",
          date="November 30, 2026",
          blurb="Tryouts are done and the bat she swung last spring is either outgrown or dead. Here's what's actually selling for 2027, what it costs, and where the money is wasted.",
-         body="""<p>It's the last weekend of November. Tryouts are over, the winter schedule is out, and every travel-ball parent in Indiana is doing the same math. The bat she swung last spring is either outgrown or dead, and Christmas is coming. So here's what's actually selling for 2027, what it costs, and where the money gets wasted.</p>
+         body="""<p>It's the last weekend of November. Tryouts are over, the winter schedule is out, and every travel-ball parent in Indiana is doing the same math. The bat she swung last spring is either outgrown or dead, and <a href="article-christmas-gifts-fastpitch.html">Christmas is coming</a>. So here's what's actually selling for 2027, what it costs, and where the money gets wasted.</p>
 <p>The bat everyone asks about first is the 2027 Easton Ghost OG, $449.99. Easton brought back the original Ghost recipe — Double Barrel, Sonic Comp, the sound that made the Ghost the Ghost. If your daughter is 14U and hits for power, this is the bat she wants, and there's nothing wrong with that. But $450 is $450, and most families don't need to spend it. <a href="https://www.dickssportinggoods.com/p/easton-ghost-og-fastpitch-bat-2027-11-26easwsofttwllu8qcemy/26easwsofttwllu8qcemy" target="_blank" rel="noopener">Ghost OG at Dick's &rarr;</a></p>
 <p>The buy most families should actually make is the 2026 Ghost Advanced. Same Ghost pop, third-generation Double Barrel 3, and it's $399.98 on sale right now — list is $499.99. It's the default pick for serious travel players at 12U and 14U, and it's the bat we'd hand a kid who needs one bat for the whole year. <a href="https://www.amazon.com/dp/B0CS12QSXZ?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Ghost Advanced on Amazon &rarr;</a></p>
 <p>For 10U and 12U, or any hitter who needs something lighter and more forgiving, the Louisville Slugger LXT at $399.99 is the safest pick in the whole lineup — balanced, fast through the zone, and it fits more kids than any other bat on this list. The DeMarini CF, also $399.99, is the most consistent-feeling bat year after year, and here's the trick nobody tells you: the 2025 CF is a closeout at about $125 in some shops right now. Same feel, a third of the price. <a href="https://www.dickssportinggoods.com/p/louisville-slugger-lxt-fastpitch-bat-2027-11-26louwsoft9izb1i6fsfu/26louwsoft9izb1i6fsfu" target="_blank" rel="noopener">LXT at Dick's &rarr;</a> <a href="https://www.amazon.com/dp/B0FJJNQK5Z?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">CF on Amazon &rarr;</a></p>
@@ -975,7 +1041,7 @@ ARTICLES = [
 <p>Around Indianapolis, the D-BATs in Zionsville and Avon are the default: climate-controlled machine lanes with real balls, pitching lanes, and team cages from $30 a half hour. If you want cheaper reps, Raker's Hitting and Pitching in Greenwood rents a lane for $20 an hour, and Samp's Hack Shack in Brownsburg runs memberships from $30. Down in Bloomington, Diamond Dynamics has cages from $15 a half hour and memberships from $50 a month — that's the cheapest unlimited-style setup in the Indy area if you're willing to drive south. Prices are what each facility lists on our <a href="cages.html">cages page</a>; call ahead, because winter hours and rates move.</p>
 <p>Fort Wayne is the winter capital, and not just for cages. The Plex runs USSSA indoor tournaments all winter — the Confetti Classic January 2–3 ($575), the Big Chill January 8–10 ($680), and the Ice Breaker January 22–24 ($680) — so a Fort Wayne family can train and play without leaving town. For pure reps, Upper Deck on State Boulevard is the easiest first stop in the city: walk-in cages, open 8am to 10pm every day, no membership, no lesson, just swings. And World Baseball Academy's small-group training runs $225 for six weeks, which is the right shape for a kid who needs structure more than she needs another bucket of balls. All three are on the <a href="tournaments.html">tournaments page</a> and the <a href="cages.html">cages page</a>.</p>
 <p>Elsewhere in the state, the numbers stay friendly. D-BAT Schererville rents a cage for $25 a half hour with a Gold membership at $48 a month; McKee's Baseball &amp; Softball Academy in Goshen is $40 an hour; Southern Indiana Batting Cages in Jeffersonville still runs tokens from $2, with lane rentals at $30 a half hour; Tier Ten Sports Campus in Spencer is $25 an hour with free cage use built into memberships. And don't sleep on the cheapest hitting in Indiana: a lot of high schools and rec departments open their fieldhouse cages in winter, often free to $10 a session. Ask your rec league director first — that lane is how a lot of families afford a whole winter of swings.</p>
-<p>Lessons are the other half of the equation, and the honest math is this: one lesson a month plus cage reps beats weekly lessons with no reps. Private hitting instructors across Indiana typically run $30 to $60 a half hour — Batting Champs in Crown Point lists lessons at $50 a half hour — and a good instructor's real job in winter is to give her one thing to work on, then send her to the cages to work on it. Before you spend a dollar on winter training, get the bat size right: a winter of reps with a bat that's too long grooves a slow swing. Our <a href="bat-sizing.html">bat sizing guide</a> walks through it by age and height, and the <a href="best-bat.html">best fastpitch bats</a> page has the picks if she's outgrown last year's.</p>
+<p>Lessons are the other half of the equation, and the honest math is this: one lesson a month plus cage reps beats weekly lessons with no reps. Private hitting instructors across Indiana typically run $30 to $60 a half hour — Batting Champs in Crown Point lists lessons at $50 a half hour — and a good instructor's real job in winter is to give her one thing to work on, then send her to the cages to work on it. Before you spend a dollar on winter training, get the bat size right: a winter of reps with a bat that's too long grooves a slow swing. Our <a href="bat-sizing.html">bat sizing guide</a> walks through it by age and height, and the <a href="best-bat.html">best fastpitch bats</a> page has the picks if she's outgrown last year's. Buying new for 2027? Start with <a href="article-2027-fastpitch-bats.html">the 2027 bats Indiana parents are actually buying</a>.</p>
 <p>And if the house has a garage or a basement, the home setup is the cheapest winter training there is. A Tanner Tee at $99.99 and a SKLZ Quickster 7&prime; &times; 7&prime; net at $169.99 turn a driveway into a cage, and a 12-pack of JUGS Lite-Flite softballs for about $55 means she can hit without leaving the house on the nights you can't get to a facility. <a href="https://www.amazon.com/dp/B00D3PNZB0?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Tanner Tee on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B0047YQ2JS?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">SKLZ net on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B001CF4YE0?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">JUGS softballs on Amazon &rarr;</a></p>
 <p>The plan that actually works is boring: pick one facility, book a standing slot on the same night every week, and protect it like a practice. Two half-hour sessions a week from now to March is roughly two dozen sessions — that's the difference between a kid who remembers how to hit and a kid who has to relearn it in April. The full list of facilities, prices, and hours is on our <a href="cages.html">cages page</a>, and the winter tournament dates are on the <a href="tournaments.html">tournaments page</a>. Pick the place, pick the night, and start this week.</p>"""),
 ]
@@ -1169,7 +1235,7 @@ def main():
          calendar_body(TOURNAMENTS,
                        "2027 Indiana Fastpitch Tournament Calendar",
                        "Every Indiana youth fastpitch tournament, month by month \u2014 December 2026 to October 2027, 171 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
-                       "171 tournaments listed now \u2014 December 2026 to October 2027. Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, the January\u2013February 2027 USSSA indoor events and the March\u2013July 2027 USSSA events added and verified December 11, 2026, the Little League Central Regional, verified against Little League's own announcement December 7, 2026, and five Northern Indiana USFA events added and verified December 13, 2026; fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>.",
+                       "171 tournaments listed now \u2014 December 2026 to October 2027. Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, the January\u2013February 2027 USSSA indoor events and the March\u2013July 2027 USSSA events added and verified December 11, 2026, the Little League Central Regional, verified against Little League's own announcement December 7, 2026, and five Northern Indiana USFA events added and verified December 13, 2026; fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>. Making a weekend of it? Five 2027 weekends pair a tournament with a town festival &mdash; see <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a>.",
                        FASTPITCH_PLAN))
     page("this-weekend.html",
          "This Weekend in Indiana Softball | Hoosier Softball Diamond Directory",
@@ -4311,7 +4377,7 @@ def best_bat_body():
 {cards}        </div>
         <section class="block">
           <h2>Younger or smaller hitters</h2>
-          <p class="sub">If she is 8U&ndash;10U or still building swing speed, start lighter: the 2026 DeMarini Prism+ (-11, $399.99 list, 2025 closeouts ~$180) is the best first composite for 8U&ndash;12U; the 2027 Louisville Slugger Aura (-12, $249.95) is the best youth pick under $250; the 2026 DeMarini Zenith (-13) is the lightest drop in the line for the youngest players; and the 2026 Rawlings Eclipse (-12) is a one-piece alloy starter for a first season. New for 2027 and worth a look once prices settle: Rawlings Halo ($399.99), DeMarini Future ($449), Louisville Slugger Kryo 2, and Marucci Asura Lux/Rise ($380&ndash;$399).</p>
+          <p class="sub">If she is 8U&ndash;10U or still building swing speed, start lighter: the 2026 DeMarini Prism+ (-11, $399.99 list, 2025 closeouts ~$180) is the best first composite for 8U&ndash;12U; the 2027 Louisville Slugger Aura (-12, $249.95) is the best youth pick under $250; the 2026 DeMarini Zenith (-13) is the lightest drop in the line for the youngest players; and the 2026 Rawlings Eclipse (-12) is a one-piece alloy starter for a first season. New for 2027 and worth a look once prices settle: Rawlings Halo ($399.99), DeMarini Future ($449), Louisville Slugger Kryo 2, and Marucci Asura Lux/Rise ($380&ndash;$399). Wondering what Indiana travel-ball parents are actually buying for 2027 &mdash; and where the money gets wasted? Read <a href="article-2027-fastpitch-bats.html">the 2027 fastpitch bats parents are buying</a>.</p>
         </section>
         <section class="block">
           <h2>What to buy by age</h2>
@@ -5415,7 +5481,7 @@ def hotels_body():
         <div style="height:16px"></div>
         <section class="block">
           <h2>Staying in an RV?</h2>
-          <p class="sub">Some families rent an RV for tournament weekends instead of booking hotel rooms &mdash; one rig sleeps the whole family, the kitchen saves on eating out, and there&rsquo;s no 11 AM checkout on game day. RV rentals in Indiana average $171 a night on RVShare (checked December 6, 2026). Our <a href="article-rv-tournament-weekend.html">RV tournament weekend guide</a> walks through how it works. <a href="https://www.tkqlhce.com/click-101952818-15734916?url=https%3A%2F%2Frvshare.com%2Frv-rental%2Findiana" target="_blank" rel="noopener sponsored">Browse RV rentals in Indiana on RVShare &rarr;</a></p>
+          <p class="sub">Some families rent an RV for tournament weekends instead of booking hotel rooms &mdash; one rig sleeps the whole family, the kitchen saves on eating out, and there&rsquo;s no 11 AM checkout on game day. RV rentals in Indiana average $171 a night on RVShare (checked December 6, 2026). Our <a href="article-rv-tournament-weekend.html">RV tournament weekend guide</a> walks through how it works. Planning the trip around more than softball? Five 2027 weekends pair a tournament with a town festival in the same place &mdash; see <a href="festivals.html">Tournaments &amp; Town Festivals 2027</a> before you book the room. <a href="https://www.tkqlhce.com/click-101952818-15734916?url=https%3A%2F%2Frvshare.com%2Frv-rental%2Findiana" target="_blank" rel="noopener sponsored">Browse RV rentals in Indiana on RVShare &rarr;</a></p>
         </section>
         <div style="height:16px"></div>
 {sections}      </section>"""
