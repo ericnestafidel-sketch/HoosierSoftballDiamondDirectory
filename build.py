@@ -592,6 +592,30 @@ def cages_body():
     section = section.replace(
         "Memberships almost always beat walk-in tokens if your player goes twice a week or more.",
         "Memberships almost always beat walk-in tokens if your player goes twice a week or more. Planning the winter? Our <a href=\"article-winter-cages-training.html\">winter cage training guide</a> breaks down walk-in lanes vs memberships vs lessons, and what each one really costs.", 1)
+    # Dec 14 FAQ content (Supervisor go-ahead; research_notes/
+    # softball-nightly-20261213-cages-seo): visible Q&As after "The winter
+    # math", facts only from the facility cards / winter-math copy already
+    # on this page. NO FAQPage schema (Google deprecated FAQ rich results
+    # for non-authoritative sites; feature removed May 2026) and NO
+    # LocalBusiness schema (anonymous directory, no address/phone of its own).
+    faq = """
+        <section class="block">
+          <h2>Batting cage questions, answered</h2>
+          <div class="prose">
+            <h3>How much does a batting cage cost in Indiana?</h3>
+            <p>It depends on how you buy the swings. On this page, token rounds start at $2 at Southern Indiana Batting Cages in Jeffersonville (outdoor and seasonal &mdash; closed for winter, reopening spring 2027), a lane at Raker&rsquo;s in Greenwood rents for $20 an hour, and the D-BATs run $25 per 30 minutes for a cage rental in Schererville and from $30 per half hour for team cages in Zionsville. Hours and prices change, so confirm with the facility before you drive over.</p>
+            <h3>Walk-in or membership?</h3>
+            <p>If she goes once in a while, walk in and pay by the round or the half hour. If she goes twice a week or more, a membership usually wins: a $50&ndash;$80 monthly membership with unlimited or near-unlimited cage time pays for itself by the second visit of the month. For a whole team, splitting a tunnel block across the roster is usually cheaper still. Our <a href="article-winter-cages-training.html">winter cage training guide</a> breaks down walk-in lanes vs memberships vs lessons in full.</p>
+            <h3>Where are the cages near Indianapolis and Fort Wayne?</h3>
+            <p>Ten of the 32 facilities listed here are in the Indianapolis area and six are in Fort Wayne, with the rest spread across Northwest Indiana, Bloomington, Evansville, Jeffersonville, South Bend, Goshen, Columbus, and statewide options. Use the town search or the area filter at the top of this page to narrow the list to your drive.</p>
+            <h3>Do I need to book ahead?</h3>
+            <p>For team blocks, yes &mdash; D-BAT Zionsville&rsquo;s machine cages are first-come, first-served, so call ahead for a team block, and Grand Park&rsquo;s indoor space in Westfield books up around tournament weekends. Walk-ins vary by facility: Upper Deck in Fort Wayne is walk-in daily, 8am&ndash;10pm, with no membership needed. When in doubt, call the facility first &mdash; especially if she needs a fastpitch machine speed or a pitching lane. And before a winter of reps, make sure the bat fits with the <a href="bat-size-calculator.html">bat size calculator</a>.</p>
+          </div>
+        </section>
+"""
+    anchor = '        <section class="block">\n          <h2>Make the cage time count</h2>'
+    assert anchor in section, "cages FAQ anchor missing - baseball cages.html changed"
+    section = section.replace(anchor, faq + anchor, 1)
     return section
 
 # --- page bodies -------------------------------------------------------------
