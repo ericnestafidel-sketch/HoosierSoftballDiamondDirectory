@@ -455,6 +455,18 @@ def seo_title(filename, title):
         return core + SHORT_SUFFIX, core
     return core, core
 
+def srcset_attrs(src):
+    """Responsive hero attrs (Dec 14 PSI: image-delivery 64-226 KiB/page).
+    768w variant generated q78 beside each 960-1200w hero; sizes = .wrap
+    (max 1060px, 18px padding). Empty when no variant exists."""
+    variant = src[:-5] + "-768.webp"
+    if not os.path.exists(os.path.join(OUT, variant)):
+        return "", ""
+    w, _ = webp_size(os.path.join(OUT, src))
+    ss = f"{variant} 768w, {src} {w}w"
+    sizes = "(max-width: 1060px) calc(100vw - 36px), 1024px"
+    return ss, sizes
+
 def page(filename, title, description, body, extra_head=""):
     title, core_title = seo_title(filename, title)
     description = DESC_OVERRIDES.get(filename, description)
@@ -471,12 +483,18 @@ def page(filename, title, description, body, extra_head=""):
     # pages have no visible hero, so nothing to preload there.
     hero_src = photo[0] if photo else ("hero-softball-sunset.webp"
                                        if filename == "index.html" else None)
-    preload = (f'    <link rel="preload" as="image" href="{hero_src}" fetchpriority="high" />\n'
-               if hero_src else "")
+    if hero_src:
+        _ss, _sizes = srcset_attrs(hero_src)
+        _resp = f' imagesrcset="{_ss}" imagesizes="{_sizes}"' if _ss else ""
+        preload = f'    <link rel="preload" as="image" href="{hero_src}"{_resp} fetchpriority="high" />\n'
+    else:
+        preload = ""
     if photo:
         src, alt, credit = photo
         img_w, img_h = webp_size(os.path.join(OUT, src))
-        fig = (f"""<figure class="photo"><img src="{src}" alt="{alt}" width="{img_w}" height="{img_h}" loading="eager" fetchpriority="high" />"""
+        _ss, _sizes = srcset_attrs(src)
+        _resp = f' srcset="{_ss}" sizes="{_sizes}"' if _ss else ""
+        fig = (f"""<figure class="photo"><img src="{src}"{_resp} alt="{alt}" width="{img_w}" height="{img_h}" loading="eager" fetchpriority="high" />"""
                f"""<figcaption>Photo: {credit}</figcaption></figure>""")
         j = body.find("<section")
         k = body.find(">", j)
@@ -487,7 +505,7 @@ def page(filename, title, description, body, extra_head=""):
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <link rel="icon" href="logo.webp" />
+    <link rel="icon" href="favicon-192.webp" />
 {preload}    <title>{title}</title>
     <meta name="description" content="{description}" />
     <link rel="canonical" href="{canonical}" />
@@ -558,6 +576,10 @@ def cages_body():
         "Find a batting cage or training facility near you &mdash; Indianapolis, Fort Wayne, Evansville, South Bend, and everywhere in between. Search by town, filter by area, and check hours before you drive over. Memberships almost always beat walk-in tokens if your player goes twice a week or more.",
         "Find a batting cage or training facility near you &mdash; Indianapolis, Fort Wayne, Evansville, South Bend, and everywhere in between. Search by town, filter by area, and check hours before you drive over. Most of these tunnels run fastpitch machines alongside baseball &mdash; call ahead if your daughter needs a specific speed or a pitching lane. Memberships almost always beat walk-in tokens if your player goes twice a week or more.")
     section = section.replace("data-page=\"cages\"", "data-page=\"cages\"")
+    # Dec 14 PSI a11y 99: facility cards are h3 directly under the h1.
+    section = section.replace(
+        '<div class="searchbar">',
+        '<h2>Indiana batting cages and training facilities</h2>\n        <div class="searchbar">', 1)
     # baseball cages hero image file does not exist in this repo; strip it
     # (this page's photo comes from PAGE_PHOTOS) so builds don't ship a 404 img
     section = re.sub(r'\s*<div class="gearhero">.*?</div>', "", section, flags=re.S)
@@ -627,7 +649,7 @@ def cages_body():
 def home_body():
     return """<section class="page active" data-page="home">
         <div class="hero">
-          <img src="hero-softball-sunset.webp" width="1200" height="800" fetchpriority="high" alt="Painted illustration of a small-town Indiana youth softball diamond at sunset, empty bleachers and chalked baselines, a yellow fastpitch softball by home plate" />
+          <img src="hero-softball-sunset.webp" srcset="hero-softball-sunset-768.webp 768w, hero-softball-sunset.webp 1200w" sizes="(max-width: 1060px) calc(100vw - 36px), 1024px" width="1200" height="800" fetchpriority="high" alt="Painted illustration of a small-town Indiana youth softball diamond at sunset, empty bleachers and chalked baselines, a yellow fastpitch softball by home plate" />
           <div class="overlay">
             <h1>Every youth softball answer in Indiana, in one place.</h1>
             <p>Tournaments worth the drive, cages worth the money, gear that fits the rules &mdash; written for parents, not marketers.</p>
