@@ -1268,6 +1268,8 @@ def main():
     # robots + sitemap + readme
     write_raw("robots.txt",
               f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+    # IndexNow (free, Bing/Yandex/etc.) — key file must stay at site root.
+    write_raw("ec74ea4eeeeaff8153388f5ccbcc403f.txt", "ec74ea4eeeeaff8153388f5ccbcc403f")
     # tournament + gear pages
     hub = tournament_body(
         TOURNAMENTS,
