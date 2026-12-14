@@ -11,7 +11,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://hoosier-softball-diamond-directory.vercel.app"
 SITE = "Hoosier Softball Diamond Directory"
 EMAIL = "hoosierdiamonddirectory@gmail.com"
-TODAY = "2026-12-13"  # sitemap lastmod; bump on content changes (was stale at Dec 9)
+TODAY = "2026-12-14"  # sitemap lastmod; bump on content changes (was stale at Dec 9)
 # CJ property for this site's links: 101952818 "Hoosier Softball Diamond
 # Directory" (created Dec 7, 2026; per-site split, Eric-approved). The old
 # shared property 101943790 is no longer used on this site.
@@ -116,7 +116,7 @@ BUILT = {"index.html", "cages.html", "first-season.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html", "this-weekend.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "travel-teams.html", "list-tournament.html",
          "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "best-slowpitch-bats.html", "glove-sizing.html", "packing-list.html", "articles.html",
-         "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "contact.html"}
+         "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "article-indiana-winter-indoor-tournaments.html", "contact.html"}
 
 # --- next-click paths (bounce fix, Eric order Dec 11, 2026) -----------------
 # Most visitors land deep from a Facebook post, get one answer, and leave.
@@ -387,6 +387,9 @@ PAGE_PHOTOS = {
     "article-2027-fastpitch-bats.html": ("photo-bat-on-dirt.webp",
         "A blue fastpitch bat lying on the dirt next to a catcher's shin guards",
         "Grunkcommons via Wikimedia Commons (CC BY-SA 3.0)"),
+    "article-indiana-winter-indoor-tournaments.html": ("photo-14u-batter.webp",
+        "A youth fastpitch batter at the plate after a swing, with the catcher and umpire behind her",
+        "Rick Obst via Wikimedia Commons (CC BY 2.0)"),
     "articles.html": ("photo-rec-leagues.webp",
         "Youth fastpitch players in a rec-league game, a runner sprinting as the first baseman waits for the throw",
         "Rick Obst via Wikimedia Commons (CC BY 2.0)"),
@@ -414,6 +417,7 @@ TITLE_OVERRIDES = {
     "sanctions.html": "USSSA vs USA Softball vs NSA, PGF & Alliance Guide",
     "tournament-cost-calculator.html": "Softball Tournament Weekend Cost Calculator",
     "packing-list.html": "Fastpitch Tournament Packing List for Indiana Weekends",
+    "article-indiana-winter-indoor-tournaments.html": "Indiana Indoor Softball Tournaments: January 2027 Guide",
 }
 DESC_OVERRIDES = {
     "article-winter-cages-training.html": "Where Indiana fastpitch families train all winter: indoor cages, lane and membership prices, lessons, and the setup that keeps her swing alive until March.",
@@ -428,6 +432,7 @@ DESC_OVERRIDES = {
     "tournaments-14u.html": "2027 Indiana 14U fastpitch softball tournaments: dates, cities, entry fees and formats, plus how to pick the right weekend for her team.",
     "best-bat.html": "The best fastpitch softball bats by age and division: drop -10 and -11 picks, real prices, sizing help, and which bats to skip this season.",
     "rec-leagues.html": "Indiana youth softball rec leagues by county, with registration links, ages, and seasons \u2014 a first-season starting point for new families.",
+    "article-indiana-winter-indoor-tournaments.html": "January indoor fastpitch in Indiana: Fort Wayne, Noblesville, Lebanon, Lafayette and Columbus weekends, entry fees checked Dec 14, and how to pick one.",
     "first-season.html": "Rec vs travel, evaluations, gear, and costs: a parent\u2019s guide to a daughter\u2019s first fastpitch softball season in Indiana, step by step.",
     "bat-sizing.html": "Size a fastpitch bat by age, height, and division: length, drop weight, and barrel rules, so you pick the right bat the first time.",
     "this-weekend.html": "The Indiana softball tournaments playing this weekend: dates, cities, entry fees, registration links, and hotels near the fields.",
@@ -1010,6 +1015,10 @@ PAGES = [
      "title": "Winter training in Indiana: where to hit, what it costs, and how to pick a cage | Hoosier Softball Diamond Directory",
      "blurb": "The season's over, the garage is freezing, and her swing is going to rust by March if nothing happens. Here's where Indiana fastpitch families actually train all winter — the cages, the prices, and the setup that works.",
      "keys": "winter training cages batting cages indoor hitting lessons"},
+    {"id": "article-winter-indoor", "url": "article-indiana-winter-indoor-tournaments.html", "label": "None",
+     "title": "Indiana's Indoor Tournament Season: The January Weekends Worth Entering | Hoosier Softball Diamond Directory",
+     "blurb": "Twenty January indoor events across five Indiana cities, entry fees checked December 14 \u2014 which weekends fit which teams, and why the good brackets fill before Christmas.",
+     "keys": "indoor tournaments january winter fastpitch fort wayne plex noblesville lebanon columbus lafayette"},
     {"id": "contact", "url": "contact.html", "label": "None",
      "title": "Contact | Hoosier Softball Diamond Directory",
      "blurb": "How to reach the Hoosier Softball Diamond Directory — corrections, missing tournaments, gear questions.",
@@ -1068,6 +1077,18 @@ ARTICLES = [
 <p>Lessons are the other half of the equation, and the honest math is this: one lesson a month plus cage reps beats weekly lessons with no reps. Private hitting instructors across Indiana typically run $30 to $60 a half hour — Batting Champs in Crown Point lists lessons at $50 a half hour — and a good instructor's real job in winter is to give her one thing to work on, then send her to the cages to work on it. Before you spend a dollar on winter training, get the bat size right: a winter of reps with a bat that's too long grooves a slow swing. Our <a href="bat-sizing.html">bat sizing guide</a> walks through it by age and height, and the <a href="best-bat.html">best fastpitch bats</a> page has the picks if she's outgrown last year's. Buying new for 2027? Start with <a href="article-2027-fastpitch-bats.html">the 2027 bats Indiana parents are actually buying</a>.</p>
 <p>And if the house has a garage or a basement, the home setup is the cheapest winter training there is. A Tanner Tee at $99.99 and a SKLZ Quickster 7&prime; &times; 7&prime; net at $169.99 turn a driveway into a cage, and a 12-pack of JUGS Lite-Flite softballs for about $55 means she can hit without leaving the house on the nights you can't get to a facility. <a href="https://www.amazon.com/dp/B00D3PNZB0?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Tanner Tee on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B0047YQ2JS?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">SKLZ net on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B001CF4YE0?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">JUGS softballs on Amazon &rarr;</a></p>
 <p>The plan that actually works is boring: pick one facility, book a standing slot on the same night every week, and protect it like a practice. Two half-hour sessions a week from now to March is roughly two dozen sessions — that's the difference between a kid who remembers how to hit and a kid who has to relearn it in April. The full list of facilities, prices, and hours is on our <a href="cages.html">cages page</a>, and the winter tournament dates are on the <a href="tournaments.html">tournaments page</a>. Pick the place, pick the night, and start this week.</p>"""),
+    dict(slug="article-indiana-winter-indoor-tournaments.html",
+         title="Indiana's indoor tournament season is here: the January weekends worth entering",
+         date="December 14, 2026",
+         prices_date="December 14, 2026",
+         blurb="Twenty January indoor events across five Indiana cities, entry fees checked December 14 \u2014 which weekends fit which teams, and why the good brackets fill before Christmas.",
+         body="""<p>It's mid-December, the fields are frozen, and most parents think softball is done until March. It isn't. Indiana's indoor season starts January 1, and there are 20 January events on our <a href="tournaments.html">tournaments page</a> across five cities \u2014 Fort Wayne, Noblesville, Lebanon, Lafayette, and Columbus. The catch is timing: the weekends worth entering fill before Christmas, not after it. If your daughter's team is even thinking about playing in January, this is the week to decide.</p>
+<p>Fort Wayne is the center of it, like it is all winter. The Plex runs the Confetti Classic January 2\u20133 for 10U through 18U at $575 a team, then the Big Chill January 8\u201310 at $680, and the Ice Breaker Invitational January 22\u201324 for 12U through 18U. Those are USSSA qualifiers with real brackets, not glorified scrimmages, and they're the weekends the stronger northern Indiana and Ohio teams circle. If her team wants to find out where it stands before spring, Fort Wayne in January will tell them honestly.</p>
+<p>Closer to Indianapolis, the choice is Noblesville or Lebanon, and they're different products. Finch Creek Fieldhouse in Noblesville opens the year with the 8th Annual Holiday Classic January 1\u20133, 8U through high school, $340 to $590 depending on division, then Battle at the Creek January 8\u201310 at $499 to $625. Lebanon's Farmers Bank Fieldhouse runs the C-only weekends \u2014 the Winter Championship January 8\u201310 is $445 to $499 \u2014 which is exactly where a newer travel team or a first-year 10U group belongs. Same indoor game, gentler bracket, and nobody's season gets wrecked by running into a national-level 12U team in pool play.</p>
+<p>Two more January options are worth knowing about. Lafayette hosts the C Winter State event January 2\u20133 at $475, 8U through high school, and it's a 4x points weekend, which matters if her team chases USSSA points. And in Lebanon that same weekend, USFA's Ring in the Swing runs January 2\u20133 as a four-game guarantee \u2014 two pool games into a double-elimination bracket, 70-minute games, Saturday afternoon through Sunday noon \u2014 with a $300 team gate fee due at check-in. That Saturday-to-Sunday-noon shape is the friendliest schedule in indoor ball: no Friday night drive, no Sunday evening bracket, home for dinner.</p>
+<p>Columbus is the warning label. Circle K Fieldhouse weekends are popular enough that the January 8\u201310 Winter Hitfest ($475, 10U\u201314U) is already listed sold out on our calendar, and the late-January Columbus dates were in the same shape when we checked. That's the pattern everywhere, just faster there: indoor fieldhouses hold a fraction of the teams an outdoor complex does, so a bracket that looks wide open in November is full by the time school lets out for Christmas. Entry fees and dates here were checked December 14, 2026 on the USSSA Indiana and USFA event pages; confirm on the registration link before you enter, because spots and fees both move.</p>
+<p>How to pick: match the bracket to the team, not the trophy. A C-only Lebanon weekend for a developing team, a Plex qualifier for a team that wants a measuring stick, and one January weekend total for most 10U and 12U families \u2014 two is plenty, three is how kids burn out before April. Budget the whole weekend, not just the entry fee: our <a href="tournament-cost-calculator.html">tournament cost calculator</a> adds hotel, driving, and food to the entry fee, and the <a href="hotels.html">hotels page</a> has where to stay near each fieldhouse. Indoor ball also means turf shoes instead of cleats at most facilities and a bag packed for a building, not a ballpark \u2014 the <a href="packing-list.html">packing list</a> covers the difference.</p>
+<p>And if January tournaments aren't in the plan, the winter still counts. Our <a href="article-winter-cages-training.html">winter cage training guide</a> and the <a href="cages.html">cages page</a> cover where to hit until March, and the full month-by-month slate \u2014 all 182 events \u2014 is on the <a href="tournament-calendar.html">2027 tournament calendar</a>. Either way, don't wait for spring to think about spring. The teams that play one good indoor weekend in January show up in April already knowing how to play together.</p>"""),
 ]
 
 ARTICLE_NEXT = {
@@ -1085,6 +1106,11 @@ ARTICLE_NEXT = {
         ("best-bat.html", "Best fastpitch bats", "The six verified picks, with current prices."),
         ("best-glove.html", "Best fastpitch glove", "Sized by age and position."),
         ("best-catcher.html", "Catcher&rsquo;s gear guide", "For the player behind the plate."),
+    ],
+    "article-indiana-winter-indoor-tournaments.html": [
+        ("tournament-calendar.html", "2027 tournament calendar", "All 182 Indiana events, month by month."),
+        ("hotels.html", "Hotels near the fields", "Where to stay in the tournament towns."),
+        ("cages.html", "Cages near you", "Keep hitting between January weekends."),
     ],
     "article-rv-tournament-weekend.html": [
         ("hotels.html", "Hotels &amp; RV stays", "Where to stay near the Indiana fields."),
