@@ -610,7 +610,7 @@ def home_body():
         </div>
 
         <nav class="nextstrip pathcards" aria-label="Start here">
-          <a class="nextcard" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">171 Indiana youth tournaments listed, December to October &mdash; dates, fees, divisions, and a hotel link on every event.</span></a>
+          <a class="nextcard" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">182 Indiana youth tournaments listed, December to October &mdash; dates, fees, divisions, and a hotel link on every event.</span></a>
           <a class="nextcard" href="cages.html"><span class="t">Cages near you &rarr;</span><span class="d">32 indoor cages and training facilities across Indiana, with hours and what each one costs.</span></a>
           <a class="nextcard" href="best-bat.html"><span class="t">Gear that fits &rarr;</span><span class="d">The Bat Finder matches her to one of six verified picks by division, swing, and budget.</span></a>
         </nav>
@@ -1049,7 +1049,7 @@ ARTICLES = [
 ARTICLE_NEXT = {
     "article-winter-cages-training.html": [
         ("cages.html", "Cages near you", "32 Indiana facilities, hours and prices."),
-        ("tournaments.html", "2027 tournament calendar", "171 events to aim the winter work at."),
+        ("tournaments.html", "2027 tournament calendar", "182 events to aim the winter work at."),
         ("best-bat.html", "Bat Finder", "Is the bat in her bag still the right one?"),
     ],
     "article-2027-fastpitch-bats.html": [
@@ -1069,7 +1069,7 @@ ARTICLE_NEXT = {
     ],
 }
 ARTICLE_NEXT_DEFAULT = [
-    ("tournaments.html", "2027 tournament calendar", "171 Indiana events, verified."),
+    ("tournaments.html", "2027 tournament calendar", "182 Indiana events, verified."),
     ("cages.html", "Cages near you", "32 indoor facilities across Indiana."),
     ("best-bat.html", "Bat Finder", "One bat matched to her division and budget."),
 ]
@@ -1223,7 +1223,7 @@ def main():
         TOURNAMENTS,
         "Indiana Youth Softball Tournaments 2027",
         "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Filter by age, region, or sanction \u2014 or search by town.",
-        "Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 171 tournaments listed now \u2014 December 2026 to October 2027, Fort Wayne to Evansville. Playing this weekend? See <a href=\"this-weekend.html\">This Weekend in Indiana Softball</a>. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>.",
+        "Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 182 tournaments listed now \u2014 December 2026 to October 2027, Fort Wayne to Evansville. Playing this weekend? See <a href=\"this-weekend.html\">This Weekend in Indiana Softball</a>. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>.",
         finder=True, city_hotels=True)
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
@@ -1234,8 +1234,8 @@ def main():
          "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 dates, cities, fees, registration and hotel links.",
          calendar_body(TOURNAMENTS,
                        "2027 Indiana Fastpitch Tournament Calendar",
-                       "Every Indiana youth fastpitch tournament, month by month \u2014 December 2026 to October 2027, 171 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
-                       "171 tournaments listed now \u2014 December 2026 to October 2027. Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, the January\u2013February 2027 USSSA indoor events and the March\u2013July 2027 USSSA events added and verified December 11, 2026, the Little League Central Regional, verified against Little League's own announcement December 7, 2026, and five Northern Indiana USFA events added and verified December 13, 2026; fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>. Making a weekend of it? Five 2027 weekends pair a tournament with a town festival &mdash; see <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a>.",
+                       "Every Indiana youth fastpitch tournament, month by month \u2014 December 2026 to October 2027, 182 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
+                       "182 tournaments listed now \u2014 December 2026 to October 2027. Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, the January\u2013February 2027 USSSA indoor events and the March\u2013July 2027 USSSA events added and verified December 11, 2026, the Little League Central Regional, verified against Little League's own announcement December 7, 2026, five Northern Indiana USFA events added and verified December 13, 2026, and eight Indiana NSA indoor events and three PGF Indiana showcases added and verified December 13, 2026 against official NSA and PGF pages (the NSA Northern World Series and PGF Top 50 were already listed and were re-confirmed the same day); fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>. Making a weekend of it? Five 2027 weekends pair a tournament with a town festival &mdash; see <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a>.",
                        FASTPITCH_PLAN))
     page("this-weekend.html",
          "This Weekend in Indiana Softball | Hoosier Softball Diamond Directory",
@@ -1496,6 +1496,12 @@ TOURNAMENTS = [
          org="USSSA", fee="$680",
          link="https://www.facebook.com/MadDogSportsLLC/posts/pfbid028nhGaym38WoP7cCDyg7FKBCc53gkYMmXkoV1mLyB4uoqqp4tw6zV24viywRFVKTpl",
          note="Flyer lists all six Plex winter events; registration via usssa.com."),
+    dict(name="Mr Freeze Tournament (NSA)", dates="Jan 15\u201317, 2027", month="January",
+         city="Fort Wayne", facility="Plex South (The Plex), 5702 Engle Rd",
+         ages="13U/14U, 16U, 18U", tags=["14u"],
+         org="NSA (Indiana)", fee="$500 + $200 team gate fee",
+         link="https://nationalsoftballassociation.com/pages/event/6840735728",
+         note="Indoor, limited availability \u2014 call for entry. 3 games guaranteed, 2 pool to single elimination. 14U/16U shown closed Nov 16, 2026 on the NSA page; 18U sign-up by Jan 14, 2027. Director: Karl Swihart. Verified Dec 13, 2026 on official NSA pages."),
     dict(name="WINTER CLASSIC\u2013C ONLY", dates="Jan 15\u201317, 2027", month="January",
          city="Lebanon", facility="Farmers Bank Fieldhouse, 645 Fieldhouse Way",
          ages="8U\u201314U", tags=["10u", "12u", "14u"],
@@ -1543,6 +1549,12 @@ TOURNAMENTS = [
          org="USSSA (Qualifier)", fee="$390",
          link="https://infastpitch.usssa.com",
          note="3 games guaranteed, pool to single elimination. Sold out (TrueTourney + TravelTourney + SoftballTourneys). Entry closes Jan 1, 2027."),
+    dict(name="Blizzard Bash (NSA, Indoor)", dates="Jan 29\u201331, 2027", month="January",
+         city="Fort Wayne", facility="Plex South (The Plex), 5702 Engle Rd",
+         ages="9U/10U, 11U/12U, 13U/14U, 16U, 18U", tags=["10u", "12u", "14u"],
+         org="NSA (Indiana)", fee="$475\u2013$500 + $200 team gate fee (fee differs by page \u2014 see note)",
+         link="https://nationalsoftballassociation.com/pages/event/6840800332",
+         note="Indoor. 3 games guaranteed, 2 pool to single elimination. Sign up by Jan 22, 2027. Fee discrepancy flagged: Indiana NSA page lists $475, NSA national page lists $500 \u2014 confirm with the director before paying. Indiana page lists 10U\u201314U only; national page also lists 16U/18U. Director: Karl Swihart. Verified Dec 13, 2026 on official NSA pages."),
     dict(name="USSSA Winter Blast", dates="Jan 29, 2027", month="January",
          city="Columbus", facility="Circle K Fieldhouse, 2224 25th St",
          ages="14U\u201318U", tags=["14u"],
@@ -1555,6 +1567,18 @@ TOURNAMENTS = [
          org="USSSA (Qualifier)", fee="$489",
          link="https://infastpitch.usssa.com/events/",
          note="Indoor C-division event. Director: John Reynolds."),
+    dict(name="NSA Cabin Fever", dates="Feb 5\u20137, 2027", month="February",
+         city="Fort Wayne", facility="Plex South (The Plex), 5702 Engle Rd",
+         ages="13U/14U, 16U, 18U", tags=["14u"],
+         org="NSA (Indiana)", fee="$500 + $200 team gate fee",
+         link="https://nationalsoftballassociation.com/pages/event/6840864228",
+         note="Indoor, limited \u2014 call for entry. 2 pool to single elimination; NSA pages disagree on the guarantee (3gg in the format text, 4 in the minimum-games column) \u2014 confirm with the director. All divisions shown closed Nov 5, 2026 on the NSA page. Director: Karl Swihart. Verified Dec 13, 2026 on official NSA pages."),
+    dict(name="NSA Winter Walk Off", dates="Feb 6\u20137, 2027", month="February",
+         city="Columbus", facility="Circle K Fieldhouse, 2224 25th St",
+         ages="13U/14U, 16U, 18U", tags=["14u"],
+         org="NSA (Indiana)", fee="$500 + $200 team gate fee",
+         link="https://nationalsoftballassociation.com/pages/event/6840913872",
+         note="Indoor, limited \u2014 call for entry. 2 pool to single elimination; NSA pages disagree on the guarantee (3gg in the format text, 4 in the minimum-games column) \u2014 confirm with the director. All divisions shown closed Nov 17, 2026 on the NSA page. Director: Karl Swihart. Verified Dec 13, 2026 on official NSA pages."),
     dict(name="Mardi Gras Madness 4GG", dates="Feb 5\u20137, 2027", month="February",
          city="Lebanon", facility="Farmers Bank Fieldhouse, 645 Fieldhouse Way",
          ages="10U\u201314U", tags=["10u", "12u", "14u"],
@@ -1633,6 +1657,18 @@ TOURNAMENTS = [
          org="USSSA (Qualifier)", fee="$477",
          link="https://www.commitbound.com/softball/tournaments/event/cw3qydttb0hhvo0oe",
          note="Indoor event. Director: Jason Kleber."),
+    dict(name="NSA March Madness", dates="Mar 5\u20137, 2027", month="March",
+         city="Fort Wayne", facility="Plex South (The Plex), 5702 Engle Rd",
+         ages="9U/10U, 11U/12U, 13U/14U", tags=["10u", "12u", "14u"],
+         org="NSA (Indiana)", fee="$500 + $200 team gate fee",
+         link="https://nationalsoftballassociation.com/pages/event/6840950943",
+         note="Indoor. 3 games guaranteed, 2 pool to single elimination. Sign up by Feb 26, 2027. Director: Karl Swihart. Verified Dec 13, 2026 on official NSA pages."),
+    dict(name="NSA Pot-O-Gold Tournament", dates="Mar 6\u20137, 2027", month="March",
+         city="Columbus", facility="Circle K Fieldhouse, 2224 25th St",
+         ages="9U/10U, 11U/12U, 13U/14U, HS Open", tags=["10u", "12u", "14u"],
+         org="NSA (Indiana)", fee="$500 + $200 team gate fee",
+         link="https://nationalsoftballassociation.com/pages/event/6841003606",
+         note="Indoor. 3 games guaranteed, 2 pool to single elimination. Sign up by Feb 27, 2027. Indiana NSA page lists 10U\u201314U; NSA national page also lists HS Open \u2014 confirm divisions with the director. Director: Karl Swihart. Verified Dec 13, 2026 on official NSA pages."),
     dict(name="Sandlot Slugfest", dates="Mar 5\u20137, 2027", month="March",
          city="Lafayette", facility="FSC Athletics, 3242 W. 250 N., West Lafayette",
          ages="10U\u2013HS", tags=["10u", "12u", "14u"],
@@ -1675,6 +1711,12 @@ TOURNAMENTS = [
          org="USSSA (Qualifier)", fee="$205\u2013$310",
          link="https://infastpitch.usssa.com/event/cabin-fever-sunday/",
          note="One-day event. Director: John Reynolds."),
+    dict(name="NSA Shamrock Classic", dates="Mar 12\u201314, 2027", month="March",
+         city="Fort Wayne", facility="Plex South (The Plex), 5702 Engle Rd",
+         ages="9U/10U, 11U/12U, 13U/14U", tags=["10u", "12u", "14u"],
+         org="NSA (Indiana)", fee="$500 + $200 team gate fee",
+         link="https://nationalsoftballassociation.com/pages/event/6841058383",
+         note="Indoor. 3 games guaranteed, 2 pool to single elimination. Sign up by Mar 5, 2027. Director: Karl Swihart. Verified Dec 13, 2026 on official NSA pages."),
     dict(name="Softball Madness 4GG", dates="Mar 13\u201314, 2027", month="March",
          city="Evansville", facility="Deaconess Sports Park",
          ages="8U\u201314U", tags=["10u", "12u", "14u"],
@@ -1699,6 +1741,12 @@ TOURNAMENTS = [
          org="USSSA (Qualifier)", fee="$263\u2013$420",
          link="https://infastpitch.usssa.com/event/kryo-me-a-river-win-a-kryo/",
          note="Director: John Reynolds."),
+    dict(name="NSA Dinger in the Dome", dates="Mar 19\u201321, 2027", month="March",
+         city="Fort Wayne", facility="Plex South (The Plex), 5702 Engle Rd",
+         ages="9U/10U, 11U/12U, 13U/14U, HS Open", tags=["10u", "12u", "14u"],
+         org="NSA (Indiana)", fee="$500 + $200 team gate fee",
+         link="https://nationalsoftballassociation.com/pages/event/6841092111",
+         note="Indoor. 3 games guaranteed, 2 pool to single elimination. Sign up by Mar 5, 2027. Indiana NSA page lists 10U\u201314U; NSA national page also lists HS Open \u2014 confirm divisions with the director. Director: Karl Swihart. Verified Dec 13, 2026 on official NSA pages."),
     dict(name="USSSA Friendly Friday", dates="Mar 19, 2027", month="March",
          city="Columbus", facility="Circle K Fieldhouse, 2224 25th St",
          ages="10U\u201311U", tags=["10u"],
@@ -1991,6 +2039,12 @@ TOURNAMENTS = [
          org="USSSA (Qualifier)", fee="$310\u2013$494",
          link="https://infastpitch.usssa.com/event/queen-of-diamonds-5gg/",
          note="5 games guaranteed. Director: John Reynolds."),
+    dict(name="PGF Spring Showdown", dates="May 8\u20139, 2027", month="May",
+         city="Crown Point", facility="Crown Point Sports Complex, 1313 E North St",
+         ages="10U, 12U", tags=["10u", "12u"],
+         org="PGF (Premier Girls Fastpitch)", fee="$850",
+         link="https://softball.tournamentconnect.premiergirlsfastpitch.com/events/register/tournaments/provider/premiergirlsfastpitch",
+         note="4+ games guaranteed, 3 pool to single elimination. Entry deadline Apr 30, 2027. Gate: adults $15/day or $25 tournament pass; students/seniors $10/$15. Register on the official PGF list (PGF publishes no per-event page). Verified Dec 13, 2026 on the official PGF registration list."),
     dict(name="7th Annual Mother\u2019s Day Runs-N-Roses", dates="May 8, 2027", month="May",
          city="Terre Haute", facility="Wabash Valley Girls Softball League, 2601 North 19th Street",
          ages="8U\u201314U", tags=["10u", "12u", "14u"],
@@ -2224,6 +2278,12 @@ TOURNAMENTS = [
          org="USSSA (Qualifier)", fee="$250\u2013$425",
          link="https://infastpitch.usssa.com/event/dingers-for-dad-sat-only/",
          note="4 games guaranteed. Director: Clint Sefton (Prime Time FP)."),
+    dict(name="PGF Midwest Sparkler Showcase", dates="June 25\u201327, 2027", month="June",
+         city="Evansville", facility="Evansville Sports Complex (Deaconess), 4300 Heckel Rd",
+         ages="12U, 14U, 16U, 18U", tags=["12u", "14u"],
+         org="PGF (Premier Girls Fastpitch)", fee="12U $525; 14U/16U/18U $895",
+         link="https://softball.tournamentconnect.premiergirlsfastpitch.com/events/register/tournaments/provider/premiergirlsfastpitch",
+         note="4th annual. 5+ games guaranteed; bracket format not published on the PGF listing. Entry deadline June 20, 2027. Gate: $15/day or $30 pass; seniors $10/$20; kids 10 and under free. Stay-to-play event. Register on the official PGF list (PGF publishes no per-event page). Verified Dec 13, 2026 on the official PGF registration list."),
     dict(name="Bash Championships (BT Bash Tournaments)", dates="June 25\u201327, 2027", month="June",
          city="South Bend / Granger", facility="Multiple fields",
          ages="8U\u201318U", tags=["10u", "12u", "14u"],
@@ -2333,6 +2393,12 @@ TOURNAMENTS = [
          link="https://www.littleleague.org/news/2027-little-league-u-s-region-and-world-series-tournament-dates-announced/",
          tags=["10u", "12u"], link_label="Details \u2192",
          note="Regional championship \u2014 not an open registration event; teams qualify by winning their state tournament. Winner advances to the Little League Softball World Series, Aug 1\u20138, 2027, in Greenville, North Carolina. Dates are anticipated and subject to change (Little League, Aug 31, 2026)."),
+    dict(name="PGF Super 7 Elite Showcase", dates="July 16\u201318, 2027", month="July",
+         city="Evansville", facility="Evansville Sports Complex (Deaconess), 4300 Heckel Rd",
+         ages="14U, 16U, 18U", tags=["14u"],
+         org="PGF (Premier Girls Fastpitch)", fee="$925",
+         link="https://softball.tournamentconnect.premiergirlsfastpitch.com/events/register/tournaments/provider/premiergirlsfastpitch",
+         note="8th annual. 4+ games guaranteed; bracket format not published on the PGF listing. Entry deadline July 11, 2027. Gate: $15/day or $30 pass; students/seniors $10/$20. Stay-to-play event. Register on the official PGF list (PGF publishes no per-event page). Verified Dec 13, 2026 on the official PGF registration list."),
     dict(name="3rd Annual Summer Blast", dates="July 16\u201318, 2027", month="July",
          city="Greensburg", facility="Decatur County Youth Sports Complex",
          ages="Check the registration page", tags=[],
@@ -4371,7 +4437,7 @@ def best_bat_body():
             ("best-catcher.html", "Catcher&rsquo;s gear guide",
              "What a catcher actually needs, and what the team provides."),
             ("tournaments.html", "See where she&rsquo;ll swing it",
-             "171 Indiana tournaments, with registration and hotel links."),
+             "182 Indiana tournaments, with registration and hotel links."),
         ], label="After the bat")}
         <div class="grid">
 {cards}        </div>
@@ -5762,7 +5828,7 @@ SANCTIONS_PROSE = """<h2>The quick answer</h2>
 <h2>NSA</h2>
 <p>The National Softball Association works like USSSA: a membership-based sanctioning body running its own tournament series and national championship, with a smaller national footprint. Its presence is noticeably stronger in some regions than others — in Indiana, its flagship is the NSA Northern World Series in Crown Point. If NSA has an active, well-run circuit near you, it can be a solid, less-crowded alternative to USSSA.</p>
 <h2>PGF</h2>
-<p>Premier Girls Fastpitch is an elite, invitation- and qualifier-driven circuit, not an open-membership body. Teams do not simply register; they compete their way into PGF-sanctioned events. The flagship, PGF Nationals in Huntington Beach, California, draws one of the highest concentrations of Division I college coaches of any youth event in the country. PGF matters most for older, highly competitive teams (typically 14U and up) where college exposure is the goal. In Indiana, the PGF event is the Top 50 Showcase at Notre Dame — see the <a href="exposure.html">exposure page</a>.</p>
+<p>Premier Girls Fastpitch is an elite, invitation- and qualifier-driven circuit, not an open-membership body. Teams do not simply register; they compete their way into PGF-sanctioned events. The flagship, PGF Nationals in Huntington Beach, California, draws one of the highest concentrations of Division I college coaches of any youth event in the country. PGF matters most for older, highly competitive teams (typically 14U and up) where college exposure is the goal. In Indiana, PGF runs four 2027 events \u2014 the Spring Showdown in Crown Point, the Top 50 Showcase at Notre Dame, and the Midwest Sparkler and Super 7 showcases in Evansville — see the <a href="exposure.html">exposure page</a>.</p>
 <h2>Alliance Fastpitch</h2>
 <p>The Alliance is a national organizing body for travel softball, formed in summer 2020, built around nine regional member leagues. Play starts in the member leagues and leads to national events, headlined by the Alliance Fastpitch Championship Series (AFCS) — now hosted in Westfield and Kokomo, Indiana. The AFCS format follows the NCAA postseason: Regionals, Supers, an Elite 8, and a best-of-3 championship series. Alliance age eligibility follows USA Softball’s rules: a player’s age as of August 31 determines her division. Alliance events accept USA Softball or USSSA-stamped bats.</p>
 <h2>Triple Crown</h2>
