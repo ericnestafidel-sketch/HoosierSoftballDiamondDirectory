@@ -527,6 +527,7 @@ def page(filename, title, description, body, extra_head=""):
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
     <script defer src="/_vercel/insights/script.js"></script>
+    <script type="text/javascript">(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window, document, "clarity", "script", "zt4oh2dgz1");</script>
 {extra_head}{ADSENSE_SNIPPET}{ld}{STYLE}
   </head>
   <body>
@@ -793,15 +794,15 @@ def prose_page(crumb, title, lede, prose_html):
         </div>
       </section>"""
 
-PRIVACY_PROSE = f"""<p>Last updated: December 9, 2026.</p>
+PRIVACY_PROSE = f"""<p>Last updated: December 14, 2026.</p>
 <h2>Short version</h2>
 <p>This site does not collect your personal information directly, and it does not sell or share anything for marketing.</p>
 <h2>What this site collects</h2>
-<p>One form on this site collects information you choose to give. The &ldquo;List your tournament&rdquo; form asks for tournament details and a contact email so the listing can be verified; it is sent to the directory&rsquo;s inbox, the contact email is never published, and it is never added to a mailing list. There are no accounts on this site, and the site does not set cookies of its own.</p>
+<p>One form on this site collects information you choose to give. The &ldquo;List your tournament&rdquo; form asks for tournament details and a contact email so the listing can be verified; it is sent to the directory&rsquo;s inbox, the contact email is never published, and it is never added to a mailing list. There are no accounts on this site.</p>
 <h2>If you email us</h2>
 <p>Contact is by email at <a href="mailto:{EMAIL}">{EMAIL}</a>. If you write to us, we receive only what you send, and we use it only to reply to you. We do not add your address to a mailing list and we do not share it.</p>
 <h2>Hosting and analytics</h2>
-<p>The site is hosted on Vercel. The hosting provider may keep standard server logs (pages visited, approximate location, browser type) to keep the site running and secure. The site runs Vercel&rsquo;s privacy-friendly analytics, which count page visits without cookies and without identifying you.</p>
+<p>The site is hosted on Vercel. The hosting provider may keep standard server logs (pages visited, approximate location, browser type) to keep the site running and secure. The site runs Vercel&rsquo;s privacy-friendly analytics, which count page visits without cookies and without identifying you. It also runs Microsoft Clarity, which uses cookies to record anonymous, aggregated usage patterns (such as clicks, scrolling, and heatmaps) so we can see which pages are confusing and fix them; Clarity masks text you type and does not identify you by name.</p>
 <h2>What we never do with your information</h2>
 <p>We do not sell, rent or share personal information for marketing, and we do not run ads that track you across other sites.</p>
 <h2>Children&rsquo;s privacy</h2>
