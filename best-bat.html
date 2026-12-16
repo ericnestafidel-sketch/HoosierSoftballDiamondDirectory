@@ -365,7 +365,21 @@
     .photo figcaption { font-size:.72rem; margin-top:4px; }
     .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
     .quicklinks a { min-height:44px; }
+    .photo img { height:110px; }
+    .hero img { height:110px; }
+    .hero .overlay { padding:14px 16px 16px; }
   }
+  /* Dec 16 bounce fixes (Eric approved; judge Dec 30 vs 94-100% per-landing
+     baseline): desktop photo/hero filled the first screen and pushed the
+     H1 + next-step CTA below the fold. Cap at ~32vh so headline, lede and
+     the first next-step card land in the first screen; photo stays real. */
+  .photo img { height:clamp(160px, 32vh, 280px); object-fit:cover; }
+  .hero img { height:clamp(190px, 34vh, 290px); }
+  .gearhero img { height:clamp(150px, 28vh, 230px); }
+  .nextcard.primary { background:var(--navy); border-color:var(--navy); }
+  .nextcard.primary .t { color:#e8b23a; }
+  .nextcard.primary .d { color:#d8dee8; }
+  .nextcard.primary:hover { border-color:#e8b23a; }
 </style>
   </head>
   <body>
@@ -500,7 +514,7 @@
             <tr><td>Families who want flagship feel</td><td>2026 Rawlings Mantra</td><td><a href="https://www.amazon.com/dp/B0FFNY3GFG?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">$399.99</a></td></tr>
           </tbody>
         </table>
-        <nav class="nextstrip" aria-label="After the bat"><a class="nextcard" href="bat-sizing.html"><span class="t">Check the length first</span><span class="d">Length and drop by age and height, before you spend.</span></a><a class="nextcard" href="best-glove.html"><span class="t">Best fastpitch glove</span><span class="d">Picks by age and position, sized right the first time.</span></a><a class="nextcard" href="best-catcher.html"><span class="t">Catcher&rsquo;s gear guide</span><span class="d">What a catcher actually needs, and what the team provides.</span></a><a class="nextcard" href="tournaments.html"><span class="t">See where she&rsquo;ll swing it</span><span class="d">182 Indiana tournaments, with registration and hotel links.</span></a></nav>
+        <nav class="nextstrip" aria-label="After the bat"><a class="nextcard" href="bat-sizing.html"><span class="t">Check the length first</span><span class="d">Length and drop by age and height, before you spend.</span></a><a class="nextcard" href="best-glove.html"><span class="t">Best fastpitch glove</span><span class="d">Picks by age and position, sized right the first time.</span></a><a class="nextcard" href="best-catcher.html"><span class="t">Catcher&rsquo;s gear guide</span><span class="d">What a catcher actually needs, and what the team provides.</span></a><a class="nextcard" href="tournaments.html"><span class="t">See where she&rsquo;ll swing it</span><span class="d">177 Indiana tournaments, with registration and hotel links.</span></a></nav>
         <div class="grid">
 <article class="card pick">
           <div><span class="tag red">New flagship</span></div>

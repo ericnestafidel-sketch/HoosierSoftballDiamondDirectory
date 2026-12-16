@@ -365,7 +365,21 @@
     .photo figcaption { font-size:.72rem; margin-top:4px; }
     .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
     .quicklinks a { min-height:44px; }
+    .photo img { height:110px; }
+    .hero img { height:110px; }
+    .hero .overlay { padding:14px 16px 16px; }
   }
+  /* Dec 16 bounce fixes (Eric approved; judge Dec 30 vs 94-100% per-landing
+     baseline): desktop photo/hero filled the first screen and pushed the
+     H1 + next-step CTA below the fold. Cap at ~32vh so headline, lede and
+     the first next-step card land in the first screen; photo stays real. */
+  .photo img { height:clamp(160px, 32vh, 280px); object-fit:cover; }
+  .hero img { height:clamp(190px, 34vh, 290px); }
+  .gearhero img { height:clamp(150px, 28vh, 230px); }
+  .nextcard.primary { background:var(--navy); border-color:var(--navy); }
+  .nextcard.primary .t { color:#e8b23a; }
+  .nextcard.primary .d { color:#d8dee8; }
+  .nextcard.primary:hover { border-color:#e8b23a; }
 </style>
   </head>
   <body>

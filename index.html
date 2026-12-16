@@ -366,7 +366,21 @@
     .photo figcaption { font-size:.72rem; margin-top:4px; }
     .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
     .quicklinks a { min-height:44px; }
+    .photo img { height:110px; }
+    .hero img { height:110px; }
+    .hero .overlay { padding:14px 16px 16px; }
   }
+  /* Dec 16 bounce fixes (Eric approved; judge Dec 30 vs 94-100% per-landing
+     baseline): desktop photo/hero filled the first screen and pushed the
+     H1 + next-step CTA below the fold. Cap at ~32vh so headline, lede and
+     the first next-step card land in the first screen; photo stays real. */
+  .photo img { height:clamp(160px, 32vh, 280px); object-fit:cover; }
+  .hero img { height:clamp(190px, 34vh, 290px); }
+  .gearhero img { height:clamp(150px, 28vh, 230px); }
+  .nextcard.primary { background:var(--navy); border-color:var(--navy); }
+  .nextcard.primary .t { color:#e8b23a; }
+  .nextcard.primary .d { color:#d8dee8; }
+  .nextcard.primary:hover { border-color:#e8b23a; }
 </style>
   </head>
   <body>
@@ -396,9 +410,9 @@
         </div>
 
         <nav class="nextstrip pathcards" aria-label="Start here">
-          <a class="nextcard" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">182 Indiana youth tournaments listed, December to October &mdash; dates, fees, divisions, and a hotel link on every event.</span></a>
+          <a class="nextcard primary" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">177 upcoming Indiana youth tournaments listed, December to October &mdash; dates, fees, divisions, and a hotel link on every event.</span></a>
           <a class="nextcard" href="cages.html"><span class="t">Cages near you &rarr;</span><span class="d">32 indoor cages and training facilities across Indiana, with hours and what each one costs.</span></a>
-          <a class="nextcard" href="best-bat.html"><span class="t">Gear that fits &rarr;</span><span class="d">The Bat Finder matches her to one of six verified picks by division, swing, and budget.</span></a>
+          <a class="nextcard" href="best-bat.html"><span class="t">Best bats &amp; Bat Finder &rarr;</span><span class="d">Six verified fastpitch bat picks by division, swing, and budget &mdash; start with the Bat Finder.</span></a>
         </nav>
 
         <div class="quicklinks" aria-label="Popular searches">
@@ -436,16 +450,16 @@
 
         <section class="block">
           <h2>Start here</h2>
-          <p class="sub">The first pages of the softball directory &mdash; tournaments and gear guides are being added now, one verified page at a time.</p>
+          <p class="sub">Tournaments, cages, hotels, and gear guides &mdash; verified on host, facility, and retailer pages before anything goes public.</p>
           <div class="tiles" id="hometiles"></div>
           <p class="golinks">More: <a href="tournaments.html">Tournaments</a> &middot; <a href="tournaments-adult.html">Adult Tournaments</a> &middot; <a href="best-bat.html">Best Fastpitch Bat</a> &middot; <a href="bat-sizing.html">Bat Sizing</a> &middot; <a href="cages.html">Cages Near Me</a> &middot; <a href="hotels.html">Hotels</a> &middot; <a href="first-season.html">First Season</a></p>
         </section>
 
         <div class="stats" aria-label="Directory at a glance">
-          <div><strong>181</strong><span>tournaments listed</span></div>
+          <div><strong>177</strong><span>upcoming tournaments</span></div>
           <div><strong>32</strong><span>cages &amp; facilities</span></div>
           <div><strong>27</strong><span>hotels near the fields</span></div>
-          <div><strong>6</strong><span>metro areas covered</span></div>
+          <div><strong>5</strong><span>hotel hubs covered</span></div>
         </div>
 
       </section>

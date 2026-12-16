@@ -365,7 +365,21 @@
     .photo figcaption { font-size:.72rem; margin-top:4px; }
     .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
     .quicklinks a { min-height:44px; }
+    .photo img { height:110px; }
+    .hero img { height:110px; }
+    .hero .overlay { padding:14px 16px 16px; }
   }
+  /* Dec 16 bounce fixes (Eric approved; judge Dec 30 vs 94-100% per-landing
+     baseline): desktop photo/hero filled the first screen and pushed the
+     H1 + next-step CTA below the fold. Cap at ~32vh so headline, lede and
+     the first next-step card land in the first screen; photo stays real. */
+  .photo img { height:clamp(160px, 32vh, 280px); object-fit:cover; }
+  .hero img { height:clamp(190px, 34vh, 290px); }
+  .gearhero img { height:clamp(150px, 28vh, 230px); }
+  .nextcard.primary { background:var(--navy); border-color:var(--navy); }
+  .nextcard.primary .t { color:#e8b23a; }
+  .nextcard.primary .d { color:#d8dee8; }
+  .nextcard.primary:hover { border-color:#e8b23a; }
 </style>
   </head>
   <body>
@@ -392,11 +406,6 @@
           <p style="margin-bottom:12px;"><label for="tourney" style="font-weight:800;">Tournament</label><br />
           <select id="tourney" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;min-width:220px;max-width:100%;">
             <optgroup label="Youth fastpitch — 2027">
-            <option value="475">2nd Annual USSSA Santa Classic &mdash; Dec 11–13, 2026 (Columbus)</option>
-            <option value="473">Arctic Attack &mdash; Dec 11–13, 2026 (Fort Wayne)</option>
-            <option value="263">CHILL FACTOR–C ONLY &mdash; Dec 11–13, 2026 (Lebanon)</option>
-            <option value="473">WINTER BLAST &mdash; Dec 11–13, 2026 (Noblesville)</option>
-            <option value="460">Christmas at Home Plate &mdash; Dec 11–13, 2026 (Lafayette)</option>
             <option value="394">HOLIDAY CLASSIC–C ONLY &mdash; Dec 18–20, 2026 (Lebanon)</option>
             <option value="394">REINDEER GAMES &mdash; Dec 18–20, 2026 (Noblesville)</option>
             <option value="465">3rd Annual Runs for Rudolph &mdash; Dec 18–20, 2026 (Lafayette)</option>
@@ -453,7 +462,7 @@
             <option value="500">NSA Dinger in the Dome &mdash; Mar 19–21, 2027 (Fort Wayne)</option>
             <option value="390">USSSA Friendly Friday &mdash; Mar 19, 2027 (Columbus)</option>
             <option value="">USSSA Fastpitch Spring Fling &mdash; Mar 19–21, 2027 (Columbus)</option>
-            <option value="175">11th Annual softball Madness in March &mdash; Mar 19–21, 2027 (Greensburg)</option>
+            <option value="175">11th Annual Softball Madness in March &mdash; Mar 19–21, 2027 (Greensburg)</option>
             <option value="105">March Mayhem (USFA, free event) &mdash; Mar 20–21, 2027 (Logansport)</option>
             <option value="105">Bunny Bash (USFA, free event) &mdash; Mar 27, 2027 (Logansport)</option>
             <option value="210">SWING INTO SPRING – SATURDAY &mdash; Mar 20, 2027 (Yorktown)</option>
@@ -546,7 +555,7 @@
             <option value="">Game Day USA &mdash; June 25–27, 2027 (Warsaw)</option>
             <option value="">Mid Summer Classic (Central Park) &mdash; June 25–27, 2027 (Dyer)</option>
             <option value="175">USSSA 9th Annual Firecracker Spectacular &mdash; June 25–27, 2027 (Greenwood / Shelbyville)</option>
-            <option value="">USSSA looney Toon Classics &mdash; June 25, 2027 (Fishers)</option>
+            <option value="">USSSA Looney Toon Classics &mdash; June 25, 2027 (Fishers)</option>
             <option value="250">BE A LEGEND (VISIT HOLIDAY WORLD) &mdash; June 26–27, 2027 (Jasper)</option>
             <option value="473">Liberty Bell Bash &mdash; July 2–4, 2027 (Syracuse)</option>
             <option value="175">11th Annual Summer Sizzler (C-ONLY) &mdash; July 3, 2027 (Columbus)</option>
@@ -568,7 +577,7 @@
             <option value="">19th Annual Back 2 School Bash &mdash; July 18, 2027 (Seymour)</option>
             <option value="395">REC All Star State Championship &mdash; July 23–25, 2027 (Columbus)</option>
             <option value="450">USSSA Circle City Classic &mdash; July 23–25, 2027 (Brownsburg)</option>
-            <option value="175">5th annual Farewell to Summer 2026 &mdash; July 23–25, 2027 (Seymour)</option>
+            <option value="175">5th Annual Farewell to Summer 2027 &mdash; July 23–25, 2027 (Seymour)</option>
             <option value="175">6th Annual USSSA OFF The wall &mdash; July 23–25, 2027 (Shelbyville)</option>
             <option value="250">LAST BATS &mdash; July 24–25, 2027 (Evansville)</option>
             <option value="667">Toon Town Throwdown (Looney Tunes Ring event) &mdash; July 30–Aug 1, 2027 (Crown Point)</option>
@@ -595,7 +604,7 @@
             <option value="">A different tournament &mdash; I&rsquo;ll enter the fee myself</option>
           </select><br /><span id="feehint" style="font-size:0.9rem;"></span></p>
           <p style="margin-bottom:12px;"><label for="fee" style="font-weight:800;">Entry fee ($)</label><br />
-          <input id="fee" type="number" min="0" step="1" value="475" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;width:140px;" /></p>
+          <input id="fee" type="number" min="0" step="1" value="394" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;width:140px;" /></p>
           <p style="margin-bottom:12px;"><label for="nights" style="font-weight:800;">Nights away</label><br />
           <input id="nights" type="number" min="0" step="1" value="2" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;width:100px;" /></p>
           <p style="margin-bottom:12px;"><label for="rooms" style="font-weight:800;">Hotel rooms</label><br />

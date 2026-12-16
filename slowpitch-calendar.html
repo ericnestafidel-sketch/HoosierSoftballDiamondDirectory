@@ -365,7 +365,21 @@
     .photo figcaption { font-size:.72rem; margin-top:4px; }
     .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
     .quicklinks a { min-height:44px; }
+    .photo img { height:110px; }
+    .hero img { height:110px; }
+    .hero .overlay { padding:14px 16px 16px; }
   }
+  /* Dec 16 bounce fixes (Eric approved; judge Dec 30 vs 94-100% per-landing
+     baseline): desktop photo/hero filled the first screen and pushed the
+     H1 + next-step CTA below the fold. Cap at ~32vh so headline, lede and
+     the first next-step card land in the first screen; photo stays real. */
+  .photo img { height:clamp(160px, 32vh, 280px); object-fit:cover; }
+  .hero img { height:clamp(190px, 34vh, 290px); }
+  .gearhero img { height:clamp(150px, 28vh, 230px); }
+  .nextcard.primary { background:var(--navy); border-color:var(--navy); }
+  .nextcard.primary .t { color:#e8b23a; }
+  .nextcard.primary .d { color:#d8dee8; }
+  .nextcard.primary:hover { border-color:#e8b23a; }
 </style>
   </head>
   <body>
@@ -386,7 +400,7 @@
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">2027 Indiana Slowpitch Tournament Calendar</h1>
         <p class="lede">Every 2027 Indiana adult slowpitch tournament, month by month — March to September, 15 events from Indianapolis to Evansville. Each entry has dates, city, fee, a registration link, and a hotel link for the weekend.</p>
-        <nav class="nextstrip" aria-label="Plan the weekend"><a class="nextcard" href="hotels.html"><span class="t">Hotels near the fields</span><span class="d">Where to stay in the tournament towns, hub by hub.</span></a><a class="nextcard" href="tournament-cost-calculator.html"><span class="t">What the weekend costs</span><span class="d">Entry fee, hotel, driving, and food, added up honestly.</span></a><a class="nextcard" href="packing-list.html"><span class="t">Tournament packing list</span><span class="d">The night-before checklist, so nothing gets left at home.</span></a><a class="nextcard" href="best-slowpitch-bats.html"><span class="t">Best slowpitch bats</span><span class="d">The bats worth swinging, with prices checked.</span></a></nav>
+        <nav class="nextstrip" aria-label="Plan the weekend"><a class="nextcard primary" href="hotels.html"><span class="t">Hotels near the fields</span><span class="d">Where to stay in the tournament towns, hub by hub.</span></a><a class="nextcard" href="tournament-cost-calculator.html"><span class="t">What the weekend costs</span><span class="d">Entry fee, hotel, driving, and food, added up honestly.</span></a><a class="nextcard" href="packing-list.html"><span class="t">Tournament packing list</span><span class="d">The night-before checklist, so nothing gets left at home.</span></a><a class="nextcard" href="best-slowpitch-bats.html"><span class="t">Best slowpitch bats</span><span class="d">The bats worth swinging, with prices checked.</span></a></nav>
         
         <p class="sub">Jump to a month: <a href="#march">March (2)</a> &middot; <a href="#april">April (3)</a> &middot; <a href="#may">May (3)</a> &middot; <a href="#june">June (2)</a> &middot; <a href="#july">July (3)</a> &middot; <a href="#august">August (1)</a> &middot; <a href="#september">September (1)</a></p>
         <section class="block" id="march"><h2>March 2027</h2><p class="sub">2 tournaments</p><div class="grid"><article class="card"><h3>USSSA Indiana Slowpitch — Indianapolis</h3><p class="meta">Mar 5–7, 2027 &middot; Indianapolis &middot; Facility not published on the calendar page</p><p class="note">USSSA Slowpitch (USSSA Indiana) &middot; Divisions: Not published on the calendar page</p><p class="note">USSSA Indiana slowpitch calendar publishes dates, city, and fee only — event name, facility, and divisions are not published there yet.</p><div class="cardfoot"><span class="fee">$420</span><a class="afflink" href="https://inslowpitch.usssa.com/event-details/upcoming-events/" target="_blank" rel="noopener">Register →</a><a class="afflink" href="https://expedia.com/affiliate?siteid=1&amp;landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DIndianapolis%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D1598%26latLong%3D39.768402%252C-86.158066%26startDate%3D2027-03-04%26endDate%3D2027-03-07%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&amp;camref=1100l6A87P&amp;creativeref=1100l68075&amp;adref=PZqiS4ew0_" target="_blank" rel="noopener sponsored">Hotels near Indianapolis →</a></div><p class="note">Run this event? <a href="list-tournament.html">Claim or correct this listing</a> &mdash; free.</p></article><article class="card"><h3>USSSA Indiana Slowpitch (1-day) — Indianapolis</h3><p class="meta">Mar 20, 2027 &middot; Indianapolis &middot; Facility not published on the calendar page</p><p class="note">USSSA Slowpitch (USSSA Indiana) &middot; Divisions: Not published on the calendar page</p><p class="note">USSSA Indiana slowpitch calendar publishes dates, city, and fee only — event name, facility, and divisions are not published there yet.</p><div class="cardfoot"><span class="fee">$420</span><a class="afflink" href="https://inslowpitch.usssa.com/event-details/upcoming-events/" target="_blank" rel="noopener">Register →</a><a class="afflink" href="https://expedia.com/affiliate?siteid=1&amp;landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DIndianapolis%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D1598%26latLong%3D39.768402%252C-86.158066%26startDate%3D2027-03-19%26endDate%3D2027-03-20%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&amp;camref=1100l6A87P&amp;creativeref=1100l68075&amp;adref=PZqiS4ew0_" target="_blank" rel="noopener sponsored">Hotels near Indianapolis →</a></div><p class="note">Run this event? <a href="list-tournament.html">Claim or correct this listing</a> &mdash; free.</p></article></div></section>

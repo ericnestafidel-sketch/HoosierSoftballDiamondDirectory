@@ -365,7 +365,21 @@
     .photo figcaption { font-size:.72rem; margin-top:4px; }
     .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
     .quicklinks a { min-height:44px; }
+    .photo img { height:110px; }
+    .hero img { height:110px; }
+    .hero .overlay { padding:14px 16px 16px; }
   }
+  /* Dec 16 bounce fixes (Eric approved; judge Dec 30 vs 94-100% per-landing
+     baseline): desktop photo/hero filled the first screen and pushed the
+     H1 + next-step CTA below the fold. Cap at ~32vh so headline, lede and
+     the first next-step card land in the first screen; photo stays real. */
+  .photo img { height:clamp(160px, 32vh, 280px); object-fit:cover; }
+  .hero img { height:clamp(190px, 34vh, 290px); }
+  .gearhero img { height:clamp(150px, 28vh, 230px); }
+  .nextcard.primary { background:var(--navy); border-color:var(--navy); }
+  .nextcard.primary .t { color:#e8b23a; }
+  .nextcard.primary .d { color:#d8dee8; }
+  .nextcard.primary:hover { border-color:#e8b23a; }
 </style>
   </head>
   <body>
@@ -387,7 +401,8 @@
         <h1 class="pagetitle">Hotels for Indiana Softball Tournaments</h1>
         <p class="lede">Where to stay for an Indiana softball tournament weekend &mdash; mid-range hotels near the fields in Indianapolis/Westfield, Fort Wayne, Evansville, South Bend, and Columbus. Prices are starting figures from the named source, not guaranteed tournament-weekend rates &mdash; tournament weekends run higher, especially in Westfield and on Notre Dame football weekends in South Bend.</p>
         <div style="height:16px"></div>
-        <p class="note">Hotel links below are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. The site&rsquo;s Priceline application (via the shared CJ account) was declined December 8, 2026, and Booking.com was declined December 4, 2026. RVShare was approved December 6, 2026 &mdash; see the RV section below for a tracked link to Indiana RV rentals. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        <p class="note">Hotel links below are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        <nav class="nextstrip" aria-label="Plan the weekend"><a class="nextcard primary" href="this-weekend.html"><span class="t">This weekend</span><span class="d">The Indiana tournaments playing this Friday to Sunday.</span></a><a class="nextcard" href="tournament-calendar.html"><span class="t">Full tournament calendar</span><span class="d">All 177 upcoming Indiana events, month by month.</span></a></nav>
         <div style="height:16px"></div>
         <section class="block">
           <h2>Staying in an RV?</h2>
@@ -461,7 +476,7 @@
         </article>
 <article class="card pick">
           <h3>Holiday Inn Express & Suites Fort Wayne</h3>
-          <p class="meta">Southwest Fort Wayne, near The Plex South &middot; ~3.6 km to The Plex South</p>
+          <p class="meta">Southwest Fort Wayne, near The Plex South &middot; ~2.2 miles to The Plex South</p>
 <p class="meta">5915 Ellison Rd</p>          <p class="why">Free breakfast, pool.</p>
           <div class="cardfoot"><span class="price">Price not published in sources checked</span><a class="afflink" href="https://expedia.com/affiliate/7aQiLWV" target="_blank" rel="noopener">Check rates on Expedia →</a></div>
         </article>
@@ -591,6 +606,7 @@
           </div>
           <p class="sub">Prefer a whole home? <a href="https://vrbo.com/affiliate/xYpDge5" target="_blank" rel="noopener sponsored">Browse Vrbo rentals near Columbus &rarr;</a></p>
         </section>
+        <section class="block"><h2>Plan the rest of the weekend</h2><p class="sub">Booked the room? Line up the rest of the trip.</p><nav class="nextstrip" aria-label="Plan the rest of the weekend"><a class="nextcard primary" href="packing-list.html"><span class="t">Tournament packing list</span><span class="d">The night-before checklist, so nothing gets left at home.</span></a><a class="nextcard" href="tournament-cost-calculator.html"><span class="t">What the weekend costs</span><span class="d">Entry fee, hotel, driving, and food, added up honestly.</span></a><a class="nextcard" href="article-rv-tournament-weekend.html"><span class="t">RV instead of a hotel?</span><span class="d">Renting a rig for the weekend, worked through honestly.</span></a><a class="nextcard" href="festivals.html"><span class="t">Tournaments &amp; town festivals</span><span class="d">Five 2027 weekends where a festival lands on a tournament.</span></a></nav></section>
       </section>
     </main>
 <footer class="site">

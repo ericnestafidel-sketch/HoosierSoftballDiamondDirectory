@@ -365,7 +365,21 @@
     .photo figcaption { font-size:.72rem; margin-top:4px; }
     .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
     .quicklinks a { min-height:44px; }
+    .photo img { height:110px; }
+    .hero img { height:110px; }
+    .hero .overlay { padding:14px 16px 16px; }
   }
+  /* Dec 16 bounce fixes (Eric approved; judge Dec 30 vs 94-100% per-landing
+     baseline): desktop photo/hero filled the first screen and pushed the
+     H1 + next-step CTA below the fold. Cap at ~32vh so headline, lede and
+     the first next-step card land in the first screen; photo stays real. */
+  .photo img { height:clamp(160px, 32vh, 280px); object-fit:cover; }
+  .hero img { height:clamp(190px, 34vh, 290px); }
+  .gearhero img { height:clamp(150px, 28vh, 230px); }
+  .nextcard.primary { background:var(--navy); border-color:var(--navy); }
+  .nextcard.primary .t { color:#e8b23a; }
+  .nextcard.primary .d { color:#d8dee8; }
+  .nextcard.primary:hover { border-color:#e8b23a; }
 </style>
   </head>
   <body>
@@ -387,7 +401,7 @@
         <h1 class="pagetitle">Fastpitch Glove Sizing Guide</h1>
         <p class="lede">Size by age first, then by position &mdash; and when between two sizes, go smaller. A glove she can close beats a glove she has to fight. Sizes below come from Rawlings&rsquo; and Wilson&rsquo;s published fastpitch charts, not from a guess.</p>
         <p style="font-size:.9rem; margin-bottom:12px;">Prices checked Dec 10, 2026. Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
-        <div style="height:16px"></div>
+        <nav class="nextstrip" aria-label="Your next step"><a class="nextcard primary" href="best-glove.html"><span class="t">Best fastpitch gloves</span><span class="d">Six picks matched to these sizes, with prices checked.</span></a><a class="nextcard" href="bat-sizing.html"><span class="t">Bat sizing guide</span><span class="d">Length and drop weight by age, height, and division.</span></a><a class="nextcard" href="first-season.html"><span class="t">First season guide</span><span class="d">Rec vs travel, gear, and costs for a new fastpitch family.</span></a></nav>
         <div class="agegrid">
           <div class="agecard"><span class="age">8U</span><span class="level">Ages 7&ndash;8</span><dl><div><dt>Glove</dt><dd>10.5&ndash;11.5&Prime;</dd></div><div><dt>Ball</dt><dd>11&Prime;</dd></div></dl><p class="tip">Coach pitch and first kid pitch. Light and easy to close matters more than leather &mdash; most play an 11&Prime; glove.</p></div>
           <div class="agecard"><span class="age">10U</span><span class="level">Ages 9&ndash;10</span><dl><div><dt>Glove</dt><dd>11&ndash;12&Prime;</dd></div><div><dt>Ball</dt><dd>11&Prime;</dd></div></dl><p class="tip">11.5&Prime; fits most hands. First real kid-pitch division, 35-foot distance. Positions still rotate, so one all-purpose glove does it.</p></div>
@@ -496,11 +510,12 @@
           <p class="pricenote">Price checked Dec 10, 2026. Also on <a href="https://www.amazon.com/dp/B0FKB2ZBQT?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Amazon &rarr;</a></p>
         </article>
           </div>
-          <p class="sub" style="margin-top:12px;">For a first-season 8U/10U player, start with the Rawlings Sure Catch Youth 11.5&Prime; (about $42) &mdash; and for an outfielder on a budget, the Mizuno MVP Prime 12.5&Prime; ($99.99 list $130). Both are on the <a href="best-glove.html">best fastpitch gloves</a> page, with prices checked Dec 1, 2026.</p>
+          <p class="sub" style="margin-top:12px;">For a first-season 8U/10U player, start with the Rawlings Sure Catch Youth 11.5&Prime; (about $42) &mdash; and for an outfielder on a budget, the Mizuno MVP Prime 12.5&Prime; ($99.99 list $130). Both are on the <a href="best-glove.html">best fastpitch gloves</a> page, with prices and check dates shown there.</p>
         </section>
+        <section class="block"><h2>Complete the bag</h2><p class="sub">Glove sorted? The rest of the gear, sized the same honest way.</p><nav class="nextstrip" aria-label="Complete the bag"><a class="nextcard primary" href="bat-sizing.html"><span class="t">Bat sizing guide</span><span class="d">Length and drop weight by age, height, and division.</span></a><a class="nextcard" href="best-bat.html"><span class="t">Best bats &amp; Bat Finder</span><span class="d">Six verified picks by division, swing, and budget.</span></a><a class="nextcard" href="first-season.html"><span class="t">First season guide</span><span class="d">Rec vs travel, gear, and costs for a new fastpitch family.</span></a></nav></section>
         <section class="block">
           <h2>Sources</h2>
-          <p class="sub">Size bands: <a href="https://images.recreationid.com/rawlings/info/pdf/size-chart.pdf" target="_blank" rel="noopener">Rawlings glove sizing chart (PDF)</a> &mdash; youth fastpitch infield 10.5&ndash;11&Prime;, outfield 11&ndash;11.5&Prime;; adult fastpitch infield 11.5&ndash;12&Prime;, outfield and first base 12&ndash;13&Prime;. Wilson fastpitch chart (ages 8&ndash;11 and 12+) as documented at <a href="http://sizemaven.com/baseball-glove-size/softball" target="_blank" rel="noopener">SizeMaven&rsquo;s softball glove size chart</a>. Age bands and the USSSA 14-inch rule: <a href="https://mavtrax.com/blog/softball-glove-size-chart" target="_blank" rel="noopener">Mavtrax softball glove size chart</a> (updated Nov 27, 2026). Measuring and fit checks: <a href="https://www.uplaay.com/how-to-measure-glove-size/" target="_blank" rel="noopener">Uplaay: How to measure glove size</a> and <a href="https://thealliancefastpitch.com/blog/2026/04/22/fastpitch-softball-glove-sizing-guide/" target="_blank" rel="noopener">The Alliance Fastpitch glove guide</a>. Break-in: Rawlings&rsquo; five-step method as summarized at <a href="https://Themommyteam.com/posts/how-to-break-in-a-baseball-glove/" target="_blank" rel="noopener">The Mommy Team: How to break in a baseball glove</a>. Prices: Dick&rsquo;s Sporting Goods and SPC Sports product pages, checked Dec 2, 2026.</p>
+          <p class="sub">Size bands: <a href="https://images.recreationid.com/rawlings/info/pdf/size-chart.pdf" target="_blank" rel="noopener">Rawlings glove sizing chart (PDF)</a> &mdash; youth fastpitch infield 10.5&ndash;11&Prime;, outfield 11&ndash;11.5&Prime;; adult fastpitch infield 11.5&ndash;12&Prime;, outfield and first base 12&ndash;13&Prime;. Wilson fastpitch chart (ages 8&ndash;11 and 12+) as documented at <a href="http://sizemaven.com/baseball-glove-size/softball" target="_blank" rel="noopener">SizeMaven&rsquo;s softball glove size chart</a>. Age bands and the USSSA 14-inch rule: <a href="https://mavtrax.com/blog/softball-glove-size-chart" target="_blank" rel="noopener">Mavtrax softball glove size chart</a> (updated Nov 27, 2026). Measuring and fit checks: <a href="https://www.uplaay.com/how-to-measure-glove-size/" target="_blank" rel="noopener">Uplaay: How to measure glove size</a> and <a href="https://thealliancefastpitch.com/blog/2026/04/22/fastpitch-softball-glove-sizing-guide/" target="_blank" rel="noopener">The Alliance Fastpitch glove guide</a>. Break-in: Rawlings&rsquo; five-step method as summarized at <a href="https://Themommyteam.com/posts/how-to-break-in-a-baseball-glove/" target="_blank" rel="noopener">The Mommy Team: How to break in a baseball glove</a>. Prices: Dick&rsquo;s Sporting Goods and SPC Sports product pages, checked Dec 2&ndash;10, 2026.</p>
         </section>
       </section>
     </main>

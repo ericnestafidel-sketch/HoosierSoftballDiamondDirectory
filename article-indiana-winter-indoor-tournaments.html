@@ -365,7 +365,21 @@
     .photo figcaption { font-size:.72rem; margin-top:4px; }
     .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
     .quicklinks a { min-height:44px; }
+    .photo img { height:110px; }
+    .hero img { height:110px; }
+    .hero .overlay { padding:14px 16px 16px; }
   }
+  /* Dec 16 bounce fixes (Eric approved; judge Dec 30 vs 94-100% per-landing
+     baseline): desktop photo/hero filled the first screen and pushed the
+     H1 + next-step CTA below the fold. Cap at ~32vh so headline, lede and
+     the first next-step card land in the first screen; photo stays real. */
+  .photo img { height:clamp(160px, 32vh, 280px); object-fit:cover; }
+  .hero img { height:clamp(190px, 34vh, 290px); }
+  .gearhero img { height:clamp(150px, 28vh, 230px); }
+  .nextcard.primary { background:var(--navy); border-color:var(--navy); }
+  .nextcard.primary .t { color:#e8b23a; }
+  .nextcard.primary .d { color:#d8dee8; }
+  .nextcard.primary:hover { border-color:#e8b23a; }
 </style>
   </head>
   <body>
@@ -395,9 +409,9 @@
 <p>Two more January options are worth knowing about. Lafayette hosts the C Winter State event January 2–3 at $475, 8U through high school, and it's a 4x points weekend, which matters if her team chases USSSA points. And in Lebanon that same weekend, USFA's Ring in the Swing runs January 2–3 as a four-game guarantee — two pool games into a double-elimination bracket, 70-minute games, Saturday afternoon through Sunday noon — with a $300 team gate fee due at check-in. That Saturday-to-Sunday-noon shape is the friendliest schedule in indoor ball: no Friday night drive, no Sunday evening bracket, home for dinner.</p>
 <p>Columbus is the warning label. Circle K Fieldhouse weekends are popular enough that the January 8–10 Winter Hitfest ($475, 10U–14U) is already listed sold out on our calendar, and the late-January Columbus dates were in the same shape when we checked. That's the pattern everywhere, just faster there: indoor fieldhouses hold a fraction of the teams an outdoor complex does, so a bracket that looks wide open in November is full by the time school lets out for Christmas. Entry fees and dates here were checked December 14, 2026 on the USSSA Indiana and USFA event pages; confirm on the registration link before you enter, because spots and fees both move.</p>
 <p>How to pick: match the bracket to the team, not the trophy. A C-only Lebanon weekend for a developing team, a Plex qualifier for a team that wants a measuring stick, and one January weekend total for most 10U and 12U families — two is plenty, three is how kids burn out before April. Budget the whole weekend, not just the entry fee: our <a href="tournament-cost-calculator.html">tournament cost calculator</a> adds hotel, driving, and food to the entry fee, and the <a href="hotels.html">hotels page</a> has where to stay near each fieldhouse. Indoor ball also means turf shoes instead of cleats at most facilities and a bag packed for a building, not a ballpark — the <a href="packing-list.html">packing list</a> covers the difference.</p>
-<p>And if January tournaments aren't in the plan, the winter still counts. Our <a href="article-winter-cages-training.html">winter cage training guide</a> and the <a href="cages.html">cages page</a> cover where to hit until March, and the full month-by-month slate — all 182 events — is on the <a href="tournament-calendar.html">2027 tournament calendar</a>. Either way, don't wait for spring to think about spring. The teams that play one good indoor weekend in January show up in April already knowing how to play together.</p>
+<p>And if January tournaments aren't in the plan, the winter still counts. Our <a href="article-winter-cages-training.html">winter cage training guide</a> and the <a href="cages.html">cages page</a> cover where to hit until March, and the full month-by-month slate — all 177 events — is on the <a href="tournament-calendar.html">2027 tournament calendar</a>. Either way, don't wait for spring to think about spring. The teams that play one good indoor weekend in January show up in April already knowing how to play together.</p>
         </div>
-        <section class="block"><h2>Your next step</h2><p class="sub">Where Indiana fastpitch families go from here.</p><nav class="nextstrip" aria-label="Your next step"><a class="nextcard" href="tournament-calendar.html"><span class="t">2027 tournament calendar</span><span class="d">All 182 Indiana events, month by month.</span></a><a class="nextcard" href="hotels.html"><span class="t">Hotels near the fields</span><span class="d">Where to stay in the tournament towns.</span></a><a class="nextcard" href="cages.html"><span class="t">Cages near you</span><span class="d">Keep hitting between January weekends.</span></a></nav></section>
+        <section class="block"><h2>Your next step</h2><p class="sub">Where Indiana fastpitch families go from here.</p><nav class="nextstrip" aria-label="Your next step"><a class="nextcard" href="tournament-calendar.html"><span class="t">2027 tournament calendar</span><span class="d">All 177 Indiana events, month by month.</span></a><a class="nextcard" href="hotels.html"><span class="t">Hotels near the fields</span><span class="d">Where to stay in the tournament towns.</span></a><a class="nextcard" href="cages.html"><span class="t">Cages near you</span><span class="d">Keep hitting between January weekends.</span></a></nav></section>
         <p class="affnote">Prices as seen December 14, 2026; they change. Some links on this page may earn the site a small commission at no extra cost to you &mdash; see the <a href="disclosure.html">Affiliate Disclosure</a>. Dick&rsquo;s links are plain shop links for now while that application is pending.</p>
       </section>
     </main>

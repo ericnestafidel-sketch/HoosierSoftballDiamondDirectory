@@ -365,7 +365,21 @@
     .photo figcaption { font-size:.72rem; margin-top:4px; }
     .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
     .quicklinks a { min-height:44px; }
+    .photo img { height:110px; }
+    .hero img { height:110px; }
+    .hero .overlay { padding:14px 16px 16px; }
   }
+  /* Dec 16 bounce fixes (Eric approved; judge Dec 30 vs 94-100% per-landing
+     baseline): desktop photo/hero filled the first screen and pushed the
+     H1 + next-step CTA below the fold. Cap at ~32vh so headline, lede and
+     the first next-step card land in the first screen; photo stays real. */
+  .photo img { height:clamp(160px, 32vh, 280px); object-fit:cover; }
+  .hero img { height:clamp(190px, 34vh, 290px); }
+  .gearhero img { height:clamp(150px, 28vh, 230px); }
+  .nextcard.primary { background:var(--navy); border-color:var(--navy); }
+  .nextcard.primary .t { color:#e8b23a; }
+  .nextcard.primary .d { color:#d8dee8; }
+  .nextcard.primary:hover { border-color:#e8b23a; }
 </style>
   </head>
   <body>
@@ -526,7 +540,7 @@
           <div class="prose">
             <p>Winter reps only help if the bat fits. Run the <a href="bat-size-calculator.html">bat size calculator</a> before you buy, then put the work on the calendar &mdash; the <a href="tournaments.html">2027 Indiana tournament list</a> is where those swings get tested.</p>
           </div>
-        
+        <section class="block"><h2>Keep training</h2><p class="sub">Cage picked? Plan the winter and the next tournament around it.</p><nav class="nextstrip" aria-label="Keep training"><a class="nextcard primary" href="article-winter-cages-training.html"><span class="t">Winter cage training</span><span class="d">Lanes, memberships, and lessons, and what each one really costs.</span></a><a class="nextcard" href="bat-sizing.html"><span class="t">Bat sizing guide</span><span class="d">Length and drop weight by age, height, and division.</span></a><a class="nextcard" href="tournament-calendar.html"><span class="t">Full tournament calendar</span><span class="d">All 177 upcoming Indiana events, month by month.</span></a></nav></section></section>
     <script>
 var CAGES = [
         { name: "Grand Park Sports Campus", city: "Westfield", area: "Indianapolis area", meta: "Westfield · 711 E 191st St", kinds: ["cages","membership"], price: "Field & facility rentals", note: "The 400-acre complex is mostly outdoor diamonds, but the Community Health Network Events Center has indoor turf fields for team practice in winter. Field and facility rentals run through the campus — book ahead, because tournament weekends swallow the calendar.", tag: "Westfield · 26 diamonds", link: "http://www.grandpark.org/", linklabel: "Visit site →" },

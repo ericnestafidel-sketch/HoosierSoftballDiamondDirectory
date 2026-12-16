@@ -11,7 +11,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://hoosier-softball-diamond-directory.vercel.app"
 SITE = "Hoosier Softball Diamond Directory"
 EMAIL = "hoosierdiamonddirectory@gmail.com"
-TODAY = "2026-12-14"  # sitemap lastmod; bump on content changes (was stale at Dec 9)
+TODAY = "2026-12-16"  # sitemap lastmod; bump on content changes (was stale at Dec 9)
 # CJ property for this site's links: 101952818 "Hoosier Softball Diamond
 # Directory" (created Dec 7, 2026; per-site split, Eric-approved). The old
 # shared property 101943790 is no longer used on this site.
@@ -90,7 +90,21 @@ STYLE = STYLE.replace("</style>", """  .buybtn { display:block; background:var(-
     .photo figcaption { font-size:.72rem; margin-top:4px; }
     .hero .searchbar input[type="search"], .searchbar input[type="search"] { min-height:44px; }
     .quicklinks a { min-height:44px; }
+    .photo img { height:110px; }
+    .hero img { height:110px; }
+    .hero .overlay { padding:14px 16px 16px; }
   }
+  /* Dec 16 bounce fixes (Eric approved; judge Dec 30 vs 94-100% per-landing
+     baseline): desktop photo/hero filled the first screen and pushed the
+     H1 + next-step CTA below the fold. Cap at ~32vh so headline, lede and
+     the first next-step card land in the first screen; photo stays real. */
+  .photo img { height:clamp(160px, 32vh, 280px); object-fit:cover; }
+  .hero img { height:clamp(190px, 34vh, 290px); }
+  .gearhero img { height:clamp(150px, 28vh, 230px); }
+  .nextcard.primary { background:var(--navy); border-color:var(--navy); }
+  .nextcard.primary .t { color:#e8b23a; }
+  .nextcard.primary .d { color:#d8dee8; }
+  .nextcard.primary:hover { border-color:#e8b23a; }
 </style>""")
 
 _ni = _hdd_index.find("/* mobile nav toggle")
@@ -123,16 +137,16 @@ BUILT = {"index.html", "cages.html", "first-season.html",
 # Every landing page gets an obvious, intent-matched next click: a compact
 # strip near the top and a block at the natural exit point. Internal links
 # only; hotel links stay on travel pages.
-def next_strip(items, cls="nextstrip", label="Your next step"):
+def next_strip(items, cls="nextstrip", label="Your next step", primary=None):
     cards = "".join(
-        '<a class="nextcard" href="%s"><span class="t">%s</span>'
-        '<span class="d">%s</span></a>' % (href, title, why)
+        '<a class="nextcard%s" href="%s"><span class="t">%s</span>'
+        '<span class="d">%s</span></a>' % (" primary" if href == primary else "", href, title, why)
         for href, title, why in items)
     return '<nav class="%s" aria-label="%s">%s</nav>' % (cls, label, cards)
 
-def next_block(title, sub, items):
+def next_block(title, sub, items, primary=None):
     return ('<section class="block"><h2>%s</h2><p class="sub">%s</p>%s</section>'
-            % (title, sub, next_strip(items, label=title)))
+            % (title, sub, next_strip(items, label=title, primary=primary)))
 
 YOUTH_PLAN_ITEMS = [
     ("this-weekend.html", "This weekend",
@@ -649,6 +663,17 @@ def cages_body():
     anchor = '        <section class="block">\n          <h2>Make the cage time count</h2>'
     assert anchor in section, "cages FAQ anchor missing - baseball cages.html changed"
     section = section.replace(anchor, faq + anchor, 1)
+    # Dec 16 bounce fix: cages was a dead end at the bottom.
+    section += next_block(
+        "Keep training",
+        "Cage picked? Plan the winter and the next tournament around it.",
+        [("article-winter-cages-training.html", "Winter cage training",
+          "Lanes, memberships, and lessons, and what each one really costs."),
+         ("bat-sizing.html", "Bat sizing guide",
+          "Length and drop weight by age, height, and division."),
+         ("tournament-calendar.html", "Full tournament calendar",
+          "All 177 upcoming Indiana events, month by month.")],
+        primary="article-winter-cages-training.html") + "</section>"
     return section
 
 # --- page bodies -------------------------------------------------------------
@@ -667,9 +692,9 @@ def home_body():
         </div>
 
         <nav class="nextstrip pathcards" aria-label="Start here">
-          <a class="nextcard" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">182 Indiana youth tournaments listed, December to October &mdash; dates, fees, divisions, and a hotel link on every event.</span></a>
+          <a class="nextcard primary" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">177 upcoming Indiana youth tournaments listed, December to October &mdash; dates, fees, divisions, and a hotel link on every event.</span></a>
           <a class="nextcard" href="cages.html"><span class="t">Cages near you &rarr;</span><span class="d">32 indoor cages and training facilities across Indiana, with hours and what each one costs.</span></a>
-          <a class="nextcard" href="best-bat.html"><span class="t">Gear that fits &rarr;</span><span class="d">The Bat Finder matches her to one of six verified picks by division, swing, and budget.</span></a>
+          <a class="nextcard" href="best-bat.html"><span class="t">Best bats &amp; Bat Finder &rarr;</span><span class="d">Six verified fastpitch bat picks by division, swing, and budget &mdash; start with the Bat Finder.</span></a>
         </nav>
 
         <div class="quicklinks" aria-label="Popular searches">
@@ -707,16 +732,16 @@ def home_body():
 
         <section class="block">
           <h2>Start here</h2>
-          <p class="sub">The first pages of the softball directory &mdash; tournaments and gear guides are being added now, one verified page at a time.</p>
+          <p class="sub">Tournaments, cages, hotels, and gear guides &mdash; verified on host, facility, and retailer pages before anything goes public.</p>
           <div class="tiles" id="hometiles"></div>
           <p class="golinks">More: <a href="tournaments.html">Tournaments</a> &middot; <a href="tournaments-adult.html">Adult Tournaments</a> &middot; <a href="best-bat.html">Best Fastpitch Bat</a> &middot; <a href="bat-sizing.html">Bat Sizing</a> &middot; <a href="cages.html">Cages Near Me</a> &middot; <a href="hotels.html">Hotels</a> &middot; <a href="first-season.html">First Season</a></p>
         </section>
 
         <div class="stats" aria-label="Directory at a glance">
-          <div><strong>181</strong><span>tournaments listed</span></div>
+          <div><strong>177</strong><span>upcoming tournaments</span></div>
           <div><strong>32</strong><span>cages &amp; facilities</span></div>
           <div><strong>27</strong><span>hotels near the fields</span></div>
-          <div><strong>6</strong><span>metro areas covered</span></div>
+          <div><strong>5</strong><span>hotel hubs covered</span></div>
         </div>
 
       </section>"""
@@ -1116,13 +1141,13 @@ ARTICLES = [
 <p>Two more January options are worth knowing about. Lafayette hosts the C Winter State event January 2\u20133 at $475, 8U through high school, and it's a 4x points weekend, which matters if her team chases USSSA points. And in Lebanon that same weekend, USFA's Ring in the Swing runs January 2\u20133 as a four-game guarantee \u2014 two pool games into a double-elimination bracket, 70-minute games, Saturday afternoon through Sunday noon \u2014 with a $300 team gate fee due at check-in. That Saturday-to-Sunday-noon shape is the friendliest schedule in indoor ball: no Friday night drive, no Sunday evening bracket, home for dinner.</p>
 <p>Columbus is the warning label. Circle K Fieldhouse weekends are popular enough that the January 8\u201310 Winter Hitfest ($475, 10U\u201314U) is already listed sold out on our calendar, and the late-January Columbus dates were in the same shape when we checked. That's the pattern everywhere, just faster there: indoor fieldhouses hold a fraction of the teams an outdoor complex does, so a bracket that looks wide open in November is full by the time school lets out for Christmas. Entry fees and dates here were checked December 14, 2026 on the USSSA Indiana and USFA event pages; confirm on the registration link before you enter, because spots and fees both move.</p>
 <p>How to pick: match the bracket to the team, not the trophy. A C-only Lebanon weekend for a developing team, a Plex qualifier for a team that wants a measuring stick, and one January weekend total for most 10U and 12U families \u2014 two is plenty, three is how kids burn out before April. Budget the whole weekend, not just the entry fee: our <a href="tournament-cost-calculator.html">tournament cost calculator</a> adds hotel, driving, and food to the entry fee, and the <a href="hotels.html">hotels page</a> has where to stay near each fieldhouse. Indoor ball also means turf shoes instead of cleats at most facilities and a bag packed for a building, not a ballpark \u2014 the <a href="packing-list.html">packing list</a> covers the difference.</p>
-<p>And if January tournaments aren't in the plan, the winter still counts. Our <a href="article-winter-cages-training.html">winter cage training guide</a> and the <a href="cages.html">cages page</a> cover where to hit until March, and the full month-by-month slate \u2014 all 182 events \u2014 is on the <a href="tournament-calendar.html">2027 tournament calendar</a>. Either way, don't wait for spring to think about spring. The teams that play one good indoor weekend in January show up in April already knowing how to play together.</p>"""),
+<p>And if January tournaments aren't in the plan, the winter still counts. Our <a href="article-winter-cages-training.html">winter cage training guide</a> and the <a href="cages.html">cages page</a> cover where to hit until March, and the full month-by-month slate \u2014 all 177 events \u2014 is on the <a href="tournament-calendar.html">2027 tournament calendar</a>. Either way, don't wait for spring to think about spring. The teams that play one good indoor weekend in January show up in April already knowing how to play together.</p>"""),
 ]
 
 ARTICLE_NEXT = {
     "article-winter-cages-training.html": [
         ("cages.html", "Cages near you", "32 Indiana facilities, hours and prices."),
-        ("tournaments.html", "2027 tournament calendar", "182 events to aim the winter work at."),
+        ("tournaments.html", "2027 tournament calendar", "177 events to aim the winter work at."),
         ("best-bat.html", "Bat Finder", "Is the bat in her bag still the right one?"),
     ],
     "article-2027-fastpitch-bats.html": [
@@ -1136,7 +1161,7 @@ ARTICLE_NEXT = {
         ("best-catcher.html", "Catcher&rsquo;s gear guide", "For the player behind the plate."),
     ],
     "article-indiana-winter-indoor-tournaments.html": [
-        ("tournament-calendar.html", "2027 tournament calendar", "All 182 Indiana events, month by month."),
+        ("tournament-calendar.html", "2027 tournament calendar", "All 177 Indiana events, month by month."),
         ("hotels.html", "Hotels near the fields", "Where to stay in the tournament towns."),
         ("cages.html", "Cages near you", "Keep hitting between January weekends."),
     ],
@@ -1147,7 +1172,7 @@ ARTICLE_NEXT = {
     ],
 }
 ARTICLE_NEXT_DEFAULT = [
-    ("tournaments.html", "2027 tournament calendar", "182 Indiana events, verified."),
+    ("tournaments.html", "2027 tournament calendar", "177 Indiana events, verified."),
     ("cages.html", "Cages near you", "32 indoor facilities across Indiana."),
     ("best-bat.html", "Bat Finder", "One bat matched to her division and budget."),
 ]
@@ -1303,7 +1328,7 @@ def main():
         TOURNAMENTS,
         "Indiana Youth Softball Tournaments 2027",
         "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Filter by age, region, or sanction \u2014 or search by town.",
-        "Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 182 tournaments listed now \u2014 December 2026 to October 2027, Fort Wayne to Evansville. Playing this weekend? See <a href=\"this-weekend.html\">This Weekend in Indiana Softball</a>. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>. Playing indoors this winter? Our <a href=\"article-indiana-winter-indoor-tournaments.html\">Indiana indoor tournament guide</a> walks through the January weekends worth entering, with entry fees checked December 14.",
+        "Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 177 upcoming tournaments listed now \u2014 December 2026 to October 2027, Fort Wayne to Evansville. Playing this weekend? See <a href=\"this-weekend.html\">This Weekend in Indiana Softball</a>. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>. Playing indoors this winter? Our <a href=\"article-indiana-winter-indoor-tournaments.html\">Indiana indoor tournament guide</a> walks through the January weekends worth entering, with entry fees checked December 14.",
         finder=True, city_hotels=True)
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
@@ -1314,8 +1339,8 @@ def main():
          "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 dates, cities, fees, registration and hotel links.",
          calendar_body(TOURNAMENTS,
                        "2027 Indiana Fastpitch Tournament Calendar",
-                       "Every Indiana youth fastpitch tournament, month by month \u2014 December 2026 to October 2027, 182 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
-                       "182 tournaments listed now \u2014 December 2026 to October 2027. Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, the January\u2013February 2027 USSSA indoor events and the March\u2013July 2027 USSSA events added and verified December 11, 2026, the Little League Central Regional, verified against Little League's own announcement December 7, 2026, five Northern Indiana USFA events added and verified December 13, 2026, and eight Indiana NSA indoor events and three PGF Indiana showcases added and verified December 13, 2026 against official NSA and PGF pages (the NSA Northern World Series and PGF Top 50 were already listed and were re-confirmed the same day); fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>. Making a weekend of it? Five 2027 weekends pair a tournament with a town festival &mdash; see <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a>. Choosing a January indoor weekend? Start with our <a href=\"article-indiana-winter-indoor-tournaments.html\">guide to Indiana&rsquo;s indoor tournament season</a> &mdash; which weekends are worth entering and what they cost.",
+                       "Every Indiana youth fastpitch tournament, month by month \u2014 December 2026 to October 2027, 177 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
+                       "177 upcoming tournaments listed now \u2014 December 2026 to October 2027 (the five Dec 11\u201313 events have been played and are off the calendar). Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, the January\u2013February 2027 USSSA indoor events and the March\u2013July 2027 USSSA events added and verified December 11, 2026, the Little League Central Regional, verified against Little League's own announcement December 7, 2026, five Northern Indiana USFA events added and verified December 13, 2026, and eight Indiana NSA indoor events and three PGF Indiana showcases added and verified December 13, 2026 against official NSA and PGF pages (the NSA Northern World Series and PGF Top 50 were already listed and were re-confirmed the same day); fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>. Making a weekend of it? Five 2027 weekends pair a tournament with a town festival &mdash; see <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a>. Choosing a January indoor weekend? Start with our <a href=\"article-indiana-winter-indoor-tournaments.html\">guide to Indiana&rsquo;s indoor tournament season</a> &mdash; which weekends are worth entering and what they cost.",
                        FASTPITCH_PLAN))
     page("this-weekend.html",
          "This Weekend in Indiana Softball | Hoosier Softball Diamond Directory",
@@ -1839,7 +1864,7 @@ TOURNAMENTS = [
          org="USSSA (Qualifier)", fee="Check the registration page",
          link="https://infastpitch.usssa.com/event/usssa-fastpitch-spring-fling/",
          note="Director: Tim Foster."),
-    dict(name="11th Annual softball Madness in March", dates="Mar 19\u201321, 2027", month="March",
+    dict(name="11th Annual Softball Madness in March", dates="Mar 19\u201321, 2027", month="March",
          city="Greensburg", facility="Decatur County Youth Sports Complex",
          ages="8U\u201314U", tags=["10u", "12u", "14u"],
          org="USSSA (Qualifier)", fee="$175\u2013$450",
@@ -2394,7 +2419,7 @@ TOURNAMENTS = [
          org="USSSA (Qualifier)", fee="$175\u2013$450",
          link="https://infastpitch.usssa.com/event/usssa-9th-annual-firecracker-spectacular/",
          note="Director: Jason Kleber."),
-    dict(name="USSSA looney Toon Classics", dates="June 25, 2027", month="June",
+    dict(name="USSSA Looney Toon Classics", dates="June 25, 2027", month="June",
          city="Fishers", facility="Fishers",
          ages="Check the registration page", tags=[],
          org="USSSA (Qualifier)", fee="Check the registration page",
@@ -2527,7 +2552,7 @@ TOURNAMENTS = [
          org="USSSA (Qualifier)", fee="$450",
          link="https://infastpitch.usssa.com/event/usssa-circle-city-classic/",
          note="Director: Tim Foster."),
-    dict(name="5th annual Farewell to Summer 2026", dates="July 23\u201325, 2027", month="July",
+    dict(name="5th Annual Farewell to Summer 2027", dates="July 23\u201325, 2027", month="July",
          city="Seymour", facility="Kasting Park, 800 Kasting Road",
          ages="8U\u2013HS", tags=["10u", "12u", "14u"],
          org="USSSA (Qualifier)", fee="$175\u2013$450",
@@ -2564,6 +2589,11 @@ TOURNAMENTS = [
          link="https://www.prepfastpitchtournaments.com/page/show/9492246-great-lakes-fall-showcase",
          note="5 showcase games, 90-minute finish-the-inning, college coaches in attendance. Limited to ~140 teams."),
 ]
+
+# Dec 16, 2026 bounce/stale fix: the five Dec 11-13 events have been played;
+# drop them so the calendar/tournaments pages lead with upcoming events
+# (177 upcoming; copy below says 177).
+TOURNAMENTS = [e for e in TOURNAMENTS if not e["dates"].startswith("Dec 11")]
 
 MONTHS = ["December", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October"]
 # December events are 2026; every other month on the calendar is 2027.
@@ -2879,7 +2909,7 @@ def tournament_body(events, title, lede, count_note, finder=False, city_hotels=F
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">{title}</h1>
         <p class="lede">{lede}</p>
-        {next_strip(plan_items, label="Plan the weekend")}
+        {next_strip(plan_items, label="Plan the weekend", primary="this-weekend.html" if audience == "youth" else "hotels.html")}
         {age_line}
         <div class="searchbar">
           <input type="search" id="tsearch" placeholder="Search by town or tournament &mdash; try &ldquo;Grand Park&rdquo;, &ldquo;USSSA&rdquo;, &ldquo;Evansville&rdquo;&hellip;" aria-label="Search tournaments" />
@@ -2967,7 +2997,7 @@ def calendar_body(events, title, lede, data_note, plan_html, audience="youth"):
         <p class="note" style="margin-top:10px;">%s</p>
         %s
         %s
-      </section>""" % (title, lede, next_strip(plan_items, label="Plan the weekend"), deadline_strip, nav, "\n        ".join(sections), data_note, plan_html, between)
+      </section>""" % (title, lede, next_strip(plan_items, label="Plan the weekend", primary="this-weekend.html" if audience == "youth" else "hotels.html"), deadline_strip, nav, "\n        ".join(sections), data_note, plan_html, between)
 
 # "This Weekend in Indiana Softball" (Dec 10, 2026, research round 2 application):
 # the current weekend's events, by name, looked up in TOURNAMENTS so the page
@@ -2984,12 +3014,13 @@ def this_weekend_body():
     for e in evs:
         note = '<p class="note">' + html.escape(e["note"]) + '</p>' if e.get("note") else ""
         hhref, hlabel, hattrs = hotel_card_link(e)
+        closed = ("Entry closed" in e.get("note", "") or "Entry deadline was" in e.get("note", ""))
         cards.append(
             '<article class="card"><h3>' + html.escape(e["name"]) + '</h3>' +
             '<p class="meta">' + html.escape(e["dates"]) + ' &middot; ' + html.escape(e["city"]) + ' &middot; ' + html.escape(e["facility"]) + '</p>' +
             '<p class="note">' + html.escape(e["org"]) + ' &middot; Divisions: ' + html.escape(e["ages"]) + '</p>' + note +
             '<div class="cardfoot"><span class="fee">' + html.escape(e["fee"]) + '</span>' +
-            '<a class="afflink" href="' + html.escape(e["link"], quote=True) + '" target="_blank" rel="noopener">' + html.escape(e.get("link_label", "Register \u2192")) + '</a>' +
+            '<a class="afflink" href="' + html.escape(e["link"], quote=True) + '" target="_blank" rel="noopener">' + html.escape("Check with director \u2192" if closed else e.get("link_label", "Register \u2192")) + '</a>' +
             '<a class="afflink" href="' + html.escape(hhref, quote=True) + '"' + hattrs + '>' + html.escape(hlabel) + '</a></div>' +
             '<p class="note">Run this event? <a href="list-tournament.html">Claim or correct this listing</a> &mdash; free.</p></article>')
     return """<section class="page active" data-page="tournaments">
@@ -2999,9 +3030,9 @@ def this_weekend_body():
         %s
         <div style="height:16px"></div>
         <div class="grid">%s</div>
-        <p class="note" style="margin-top:10px;">Next weekend (%s) is on the <a href="tournament-calendar.html">full calendar</a>. Running an Indiana tournament that is not listed? <a href="list-tournament.html">List your tournament</a> &mdash; free, verified within 48 hours. Every event on this page comes from the same verified list as the <a href="tournaments.html">tournaments page</a> and the <a href="tournament-calendar.html">calendar</a>, so the three never drift apart.</p>
+        <p class="note" style="margin-top:10px;">No Indiana events are listed for Christmas weekend (Dec 25&ndash;27), so the next weekend after this one is %s, on the <a href="tournament-calendar.html">full calendar</a>. Running an Indiana tournament that is not listed? <a href="list-tournament.html">List your tournament</a> &mdash; free, verified within 48 hours. Every event on this page comes from the same verified list as the <a href="tournaments.html">tournaments page</a> and the <a href="tournament-calendar.html">calendar</a>, so the three never drift apart.</p>
         %s
-      </section>""" % (THIS_WEEKEND_LABEL, next_strip(YOUTH_PLAN_ITEMS, label="Plan the weekend"), "".join(cards), THIS_WEEKEND_NEXT,
+      </section>""" % (THIS_WEEKEND_LABEL, next_strip([i for i in YOUTH_PLAN_ITEMS if i[0] != "this-weekend.html"] + [("tournament-calendar.html", "Full tournament calendar", "All 177 upcoming Indiana events, month by month.")], label="Plan the weekend", primary="hotels.html"), "".join(cards), THIS_WEEKEND_NEXT,
                         next_block("Between tournaments",
                                    "The season is more than the bracket. Keep her swing alive, sort the gear, and know where the next roster spot is.",
                                    YOUTH_BETWEEN_ITEMS))
@@ -3624,7 +3655,7 @@ _GLOVE_PATTERN = {
         keep="Needs a real break-in, and the white in the colorway means it is a fielder&rsquo;s glove, not a pitcher&rsquo;s.",
         bottom="Most of the A2000&rsquo;s glove for about half the money.",
         btn_price="$139.87",
-        pricenote="2025 model, $199.95 list. Price checked Dec 10, 2026 — only 8 left at SPC Sports."),
+        pricenote="2025 model, $199.95 list. Price checked Dec 10, 2026 at SPC Sports."),
     "Mizuno MVP Prime 12.5\"": dict(
         qp="Outfielders on a budget",
         bullets=["Bio Soft leather with a Center Pocket design &mdash; game-ready fast, no long wrestling match",
@@ -4517,7 +4548,7 @@ def best_bat_body():
             ("best-catcher.html", "Catcher&rsquo;s gear guide",
              "What a catcher actually needs, and what the team provides."),
             ("tournaments.html", "See where she&rsquo;ll swing it",
-             "182 Indiana tournaments, with registration and hotel links."),
+             "177 Indiana tournaments, with registration and hotel links."),
         ], label="After the bat")}
         <div class="grid">
 {cards}        </div>
@@ -5219,7 +5250,7 @@ def glove_sizing_body():
         <h1 class="pagetitle">Fastpitch Glove Sizing Guide</h1>
         <p class="lede">Size by age first, then by position &mdash; and when between two sizes, go smaller. A glove she can close beats a glove she has to fight. Sizes below come from Rawlings&rsquo; and Wilson&rsquo;s published fastpitch charts, not from a guess.</p>
         <p style="font-size:.9rem; margin-bottom:12px;">Prices checked Dec 10, 2026. Links earn us a small commission at no extra cost to you &mdash; see our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
-        <div style="height:16px"></div>
+        {next_strip([("best-glove.html", "Best fastpitch gloves", "Six picks matched to these sizes, with prices checked."), ("bat-sizing.html", "Bat sizing guide", "Length and drop weight by age, height, and division."), ("first-season.html", "First season guide", "Rec vs travel, gear, and costs for a new fastpitch family.")], label="Your next step", primary="best-glove.html")}
         <div class="agegrid">
           <div class="agecard"><span class="age">8U</span><span class="level">Ages 7&ndash;8</span><dl><div><dt>Glove</dt><dd>10.5&ndash;11.5&Prime;</dd></div><div><dt>Ball</dt><dd>11&Prime;</dd></div></dl><p class="tip">Coach pitch and first kid pitch. Light and easy to close matters more than leather &mdash; most play an 11&Prime; glove.</p></div>
           <div class="agecard"><span class="age">10U</span><span class="level">Ages 9&ndash;10</span><dl><div><dt>Glove</dt><dd>11&ndash;12&Prime;</dd></div><div><dt>Ball</dt><dd>11&Prime;</dd></div></dl><p class="tip">11.5&Prime; fits most hands. First real kid-pitch division, 35-foot distance. Positions still rotate, so one all-purpose glove does it.</p></div>
@@ -5283,11 +5314,12 @@ def glove_sizing_body():
           <div style="height:16px"></div>
           <div class="grid">
 {cards}          </div>
-          <p class="sub" style="margin-top:12px;">For a first-season 8U/10U player, start with the Rawlings Sure Catch Youth 11.5&Prime; (about $42) &mdash; and for an outfielder on a budget, the Mizuno MVP Prime 12.5&Prime; ($99.99 list $130). Both are on the <a href="best-glove.html">best fastpitch gloves</a> page, with prices checked Dec 1, 2026.</p>
+          <p class="sub" style="margin-top:12px;">For a first-season 8U/10U player, start with the Rawlings Sure Catch Youth 11.5&Prime; (about $42) &mdash; and for an outfielder on a budget, the Mizuno MVP Prime 12.5&Prime; ($99.99 list $130). Both are on the <a href="best-glove.html">best fastpitch gloves</a> page, with prices and check dates shown there.</p>
         </section>
+        {next_block("Complete the bag", "Glove sorted? The rest of the gear, sized the same honest way.", [("bat-sizing.html", "Bat sizing guide", "Length and drop weight by age, height, and division."), ("best-bat.html", "Best bats &amp; Bat Finder", "Six verified picks by division, swing, and budget."), ("first-season.html", "First season guide", "Rec vs travel, gear, and costs for a new fastpitch family.")], primary="bat-sizing.html")}
         <section class="block">
           <h2>Sources</h2>
-          <p class="sub">Size bands: <a href="https://images.recreationid.com/rawlings/info/pdf/size-chart.pdf" target="_blank" rel="noopener">Rawlings glove sizing chart (PDF)</a> &mdash; youth fastpitch infield 10.5&ndash;11&Prime;, outfield 11&ndash;11.5&Prime;; adult fastpitch infield 11.5&ndash;12&Prime;, outfield and first base 12&ndash;13&Prime;. Wilson fastpitch chart (ages 8&ndash;11 and 12+) as documented at <a href="http://sizemaven.com/baseball-glove-size/softball" target="_blank" rel="noopener">SizeMaven&rsquo;s softball glove size chart</a>. Age bands and the USSSA 14-inch rule: <a href="https://mavtrax.com/blog/softball-glove-size-chart" target="_blank" rel="noopener">Mavtrax softball glove size chart</a> (updated Nov 27, 2026). Measuring and fit checks: <a href="https://www.uplaay.com/how-to-measure-glove-size/" target="_blank" rel="noopener">Uplaay: How to measure glove size</a> and <a href="https://thealliancefastpitch.com/blog/2026/04/22/fastpitch-softball-glove-sizing-guide/" target="_blank" rel="noopener">The Alliance Fastpitch glove guide</a>. Break-in: Rawlings&rsquo; five-step method as summarized at <a href="https://Themommyteam.com/posts/how-to-break-in-a-baseball-glove/" target="_blank" rel="noopener">The Mommy Team: How to break in a baseball glove</a>. Prices: Dick&rsquo;s Sporting Goods and SPC Sports product pages, checked Dec 2, 2026.</p>
+          <p class="sub">Size bands: <a href="https://images.recreationid.com/rawlings/info/pdf/size-chart.pdf" target="_blank" rel="noopener">Rawlings glove sizing chart (PDF)</a> &mdash; youth fastpitch infield 10.5&ndash;11&Prime;, outfield 11&ndash;11.5&Prime;; adult fastpitch infield 11.5&ndash;12&Prime;, outfield and first base 12&ndash;13&Prime;. Wilson fastpitch chart (ages 8&ndash;11 and 12+) as documented at <a href="http://sizemaven.com/baseball-glove-size/softball" target="_blank" rel="noopener">SizeMaven&rsquo;s softball glove size chart</a>. Age bands and the USSSA 14-inch rule: <a href="https://mavtrax.com/blog/softball-glove-size-chart" target="_blank" rel="noopener">Mavtrax softball glove size chart</a> (updated Nov 27, 2026). Measuring and fit checks: <a href="https://www.uplaay.com/how-to-measure-glove-size/" target="_blank" rel="noopener">Uplaay: How to measure glove size</a> and <a href="https://thealliancefastpitch.com/blog/2026/04/22/fastpitch-softball-glove-sizing-guide/" target="_blank" rel="noopener">The Alliance Fastpitch glove guide</a>. Break-in: Rawlings&rsquo; five-step method as summarized at <a href="https://Themommyteam.com/posts/how-to-break-in-a-baseball-glove/" target="_blank" rel="noopener">The Mommy Team: How to break in a baseball glove</a>. Prices: Dick&rsquo;s Sporting Goods and SPC Sports product pages, checked Dec 2&ndash;10, 2026.</p>
         </section>
       </section>"""
 
@@ -5457,7 +5489,7 @@ HOTEL_HUBS = [
                  link_label="Check rates on Expedia \u2192"),
             dict(name="Holiday Inn Express & Suites Fort Wayne",
                  area="Southwest Fort Wayne, near The Plex South", address="5915 Ellison Rd",
-                 dist="~3.6 km to The Plex South",
+                 dist="~2.2 miles to The Plex South",
                  amenities="Free breakfast, pool.",
                  price="Price not published in sources checked",
                  link="https://expedia.com/affiliate/7aQiLWV",
@@ -5623,14 +5655,16 @@ def hotels_body():
         <h1 class="pagetitle">Hotels for Indiana Softball Tournaments</h1>
         <p class="lede">Where to stay for an Indiana softball tournament weekend &mdash; mid-range hotels near the fields in Indianapolis/Westfield, Fort Wayne, Evansville, South Bend, and Columbus. Prices are starting figures from the named source, not guaranteed tournament-weekend rates &mdash; tournament weekends run higher, especially in Westfield and on Notre Dame football weekends in South Bend.</p>
         <div style="height:16px"></div>
-        <p class="note">Hotel links below are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. The site&rsquo;s Priceline application (via the shared CJ account) was declined December 8, 2026, and Booking.com was declined December 4, 2026. RVShare was approved December 6, 2026 &mdash; see the RV section below for a tracked link to Indiana RV rentals. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        <p class="note">Hotel links below are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        {next_strip([("this-weekend.html", "This weekend", "The Indiana tournaments playing this Friday to Sunday."), ("tournament-calendar.html", "Full tournament calendar", "All 177 upcoming Indiana events, month by month.")], label="Plan the weekend", primary="this-weekend.html")}
         <div style="height:16px"></div>
         <section class="block">
           <h2>Staying in an RV?</h2>
           <p class="sub">Some families rent an RV for tournament weekends instead of booking hotel rooms &mdash; one rig sleeps the whole family, the kitchen saves on eating out, and there&rsquo;s no 11 AM checkout on game day. RV rentals in Indiana average $171 a night on RVShare (checked December 6, 2026). Our <a href="article-rv-tournament-weekend.html">RV tournament weekend guide</a> walks through how it works. Planning the trip around more than softball? Five 2027 weekends pair a tournament with a town festival in the same place &mdash; see <a href="festivals.html">Tournaments &amp; Town Festivals 2027</a> before you book the room. <a href="https://www.tkqlhce.com/click-101952818-15734916?url=https%3A%2F%2Frvshare.com%2Frv-rental%2Findiana" target="_blank" rel="noopener sponsored">Browse RV rentals in Indiana on RVShare &rarr;</a></p>
         </section>
         <div style="height:16px"></div>
-{sections}      </section>"""
+{sections}        {next_block("Plan the rest of the weekend", "Booked the room? Line up the rest of the trip.", [("packing-list.html", "Tournament packing list", "The night-before checklist, so nothing gets left at home."), ("tournament-cost-calculator.html", "What the weekend costs", "Entry fee, hotel, driving, and food, added up honestly."), ("article-rv-tournament-weekend.html", "RV instead of a hotel?", "Renting a rig for the weekend, worked through honestly."), ("festivals.html", "Tournaments &amp; town festivals", "Five 2027 weekends where a festival lands on a tournament.")], primary="packing-list.html")}
+      </section>"""
 
 
 # --- festivals + tournaments pairings ---------------------------------------
