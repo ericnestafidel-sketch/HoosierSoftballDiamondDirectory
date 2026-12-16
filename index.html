@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="favicon-192.webp" />
-    <link rel="preload" as="image" href="hero-softball-sunset.webp" imagesrcset="hero-softball-sunset-768.webp 768w, hero-softball-sunset.webp 1200w" imagesizes="(max-width: 1060px) calc(100vw - 36px), 1024px" fetchpriority="high" />
+    <link rel="preload" as="image" href="photo-batter-contact.webp" imagesrcset="photo-batter-contact-768.webp 768w, photo-batter-contact.webp 1200w" imagesizes="(max-width: 1060px) calc(100vw - 36px), 1024px" fetchpriority="high" />
     <title>Hoosier Softball Diamond Directory: Indiana Tournaments & Gear</title>
     <meta name="description" content="Indiana youth softball in one place: 2027 tournaments, batting cages, bat and glove sizing guides, and gear picks for parents and coaches." />
     <link rel="canonical" href="https://hoosier-softball-diamond-directory.vercel.app/" />
@@ -383,6 +383,43 @@
   .nextcard.primary .t { color:#e8b23a; }
   .nextcard.primary .d { color:#d8dee8; }
   .nextcard.primary:hover { border-color:#e8b23a; }
+  /* Dec 16 v2 front page (Eric approved mockup v2): Picture of the Day hero
+     + Featured Item of the Day, both rotating automatically by weekday in
+     home_script. Rest of the front page unchanged. Judge bounce/clicks
+     Dec 30 vs the 94-100% per-landing baseline. */
+  .dailyhero { position:relative; border-radius:14px; overflow:hidden; background:var(--navy); box-shadow:0 10px 28px rgba(15,42,74,.22); }
+  .dailyhero img { width:100%; height:clamp(330px,52vh,440px); object-fit:cover; display:block; }
+  .dailyhero .shade { position:absolute; inset:auto 0 0 0; padding:56px 22px 18px; background:linear-gradient(transparent,rgba(10,24,43,.88)); color:#fff; }
+  .dailyhero .badge { display:inline-block; background:#e8b23a; color:#231a04; font-weight:900; font-size:.72rem; letter-spacing:.09em; padding:6px 11px; border-radius:999px; text-transform:uppercase; }
+  .dailyhero h1 { font-size:clamp(1.6rem,3.8vw,2.4rem); line-height:1.08; margin:10px 0 6px; max-width:680px; color:#fff; }
+  .dailyhero .shade p { margin:0; max-width:620px; color:#eef2f7; }
+  .dailyhero .datechip { position:absolute; top:14px; right:14px; background:rgba(255,253,247,.95); border-radius:12px; padding:8px 13px; text-align:center; line-height:1.1; }
+  .dailyhero .datechip span { display:block; font-size:.68rem; font-weight:800; letter-spacing:.08em; color:#b23a26; text-transform:uppercase; }
+  .dailyhero .datechip b { font-size:1.15rem; color:var(--navy); }
+  .dailycaption { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:9px 2px 0; font-size:.85rem; color:var(--muted); }
+  .homesearchrow { margin:14px 0 2px; }
+  .featureditem { margin-top:22px; background:#fffdf7; border:2px solid #e8b23a; border-radius:14px; overflow:hidden; display:grid; grid-template-columns:1.05fr 1fr; box-shadow:0 8px 22px rgba(15,42,74,.12); }
+  .featureditem .fimg { position:relative; min-height:280px; }
+  .featureditem .fimg img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .featureditem .fcredit { position:absolute; left:10px; bottom:8px; background:rgba(10,24,43,.72); color:#fff; font-size:.68rem; padding:3px 8px; border-radius:999px; }
+  .featureditem .fbody { padding:22px 24px; }
+  .featureditem .eyebrow2 { font-size:.72rem; font-weight:900; letter-spacing:.11em; color:#b23a26; text-transform:uppercase; }
+  .featureditem h2 { font-size:1.7rem; line-height:1.12; margin:8px 0; color:var(--navy); }
+  .featureditem .price { font-size:1.45rem; font-weight:900; color:#2e6b34; }
+  .featureditem .price small { font-size:.8rem; color:var(--muted); font-weight:600; }
+  .featureditem .fbody p { line-height:1.5; }
+  .featureditem .fbtn { display:inline-block; background:var(--navy); color:#fff; font-weight:800; text-decoration:none; padding:12px 17px; border-radius:10px; margin:6px 8px 0 0; min-height:44px; }
+  .featureditem .fbtn.alt { background:#fff; color:var(--navy); border:2px solid var(--navy); }
+  .featureditem .week { display:flex; gap:7px; flex-wrap:wrap; margin-top:16px; }
+  .featureditem .week span { font-size:.72rem; font-weight:700; background:#efe9da; border-radius:999px; padding:6px 10px; color:var(--muted); }
+  .featureditem .week span.on { background:var(--navy); color:#fff; }
+  @media (max-width:720px) {
+    .dailyhero img { height:360px; }
+    .dailyhero .shade { padding:44px 16px 14px; }
+    .featureditem { grid-template-columns:1fr; }
+    .featureditem .fimg { min-height:210px; }
+    .featureditem .fbody { padding:18px; }
+  }
 </style>
   </head>
   <body>
@@ -399,17 +436,34 @@
     </header>
     <main class="wrap">
 <section class="page active" data-page="home">
-        <div class="hero">
-          <img src="hero-softball-sunset.webp" srcset="hero-softball-sunset-768.webp 768w, hero-softball-sunset.webp 1200w" sizes="(max-width: 1060px) calc(100vw - 36px), 1024px" width="1200" height="800" fetchpriority="high" alt="Painted illustration of a small-town Indiana youth softball diamond at sunset, empty bleachers and chalked baselines, a yellow fastpitch softball by home plate" />
-          <div class="overlay">
+        <section class="dailyhero" aria-label="Picture of the day">
+          <img id="dailyimg" src="photo-batter-contact.webp" srcset="photo-batter-contact-768.webp 768w, photo-batter-contact.webp 1200w" sizes="(max-width: 1060px) calc(100vw - 36px), 1024px" width="1200" height="730" fetchpriority="high" alt="A fastpitch batter making contact with a yellow softball, catcher reaching for the pitch" />
+          <div class="datechip"><span id="dailyday">Wednesday</span><b id="dailydate">Dec 16</b></div>
+          <div class="shade">
+            <span class="badge">Picture of the day &mdash; new every morning</span>
             <h1>Every youth softball answer in Indiana, in one place.</h1>
             <p>Tournaments worth the drive, cages worth the money, gear that fits the rules &mdash; written for parents, not marketers.</p>
-        <div class="searchbar" role="search">
+          </div>
+        </section>
+        <div class="dailycaption"><span id="dailycap"><strong>Today:</strong> Contact. The swing she brings to March is built in winter.</span><span id="dailycredit">Photo: dave_hensley via Wikimedia Commons (CC BY-SA 2.0)</span></div>
+
+        <div class="searchbar homesearchrow" role="search">
           <input type="search" id="homesearch" placeholder="Search the directory &mdash; try &ldquo;bats&rdquo;, &ldquo;cages&rdquo;, &ldquo;first season&rdquo;&hellip;" aria-label="Search the directory" />
           <button class="btn" id="homesearchbtn" type="button">Search</button>
         </div>
+
+        <section class="featureditem" aria-label="Featured item of the day">
+          <div class="fimg"><img id="featimg" src="photo-glove-wall.webp" srcset="photo-glove-wall-768.webp 768w, photo-glove-wall.webp 1200w" sizes="(max-width: 720px) calc(100vw - 36px), 520px" width="1200" height="800" loading="lazy" alt="Rows of gloves in many colors and sizes hanging on a shop display wall" /><span class="fcredit" id="featcredit">Photo: hairyeggg via Wikimedia Commons (CC BY-SA 2.0)</span></div>
+          <div class="fbody">
+            <div class="eyebrow2" id="feateyebrow">Featured item of the day &mdash; Wednesday</div>
+            <h2 id="featname">Rawlings Liberty Advanced 12&Prime;</h2>
+            <div class="price"><span id="featprice">$229.99</span> <small id="featchecked">&middot; price checked Dec 10, 2026</small></div>
+            <p id="featblurb">Our best-overall glove for most travel players &mdash; game-ready feel without the flagship price. See how it stacks up against the other five gloves we checked, from a $42 first glove to the $330 top end.</p>
+            <a class="fbtn" id="featlink" href="best-glove.html">See today&rsquo;s featured item &rarr;</a><a class="fbtn alt" id="featalt" href="glove-sizing.html">Glove sizing first</a>
+            <div class="week" id="featweek" aria-label="Featured item rotation by weekday"><span>Mon &middot; Bat</span><span>Tue &middot; Helmet</span><span class="on">Wed &middot; Glove</span><span>Thu &middot; Catcher</span><span>Fri &middot; Batting gloves</span><span>Sat &middot; Practice balls</span><span>Sun &middot; Bat</span></div>
+            <p style="font-size:.82rem;color:var(--muted);margin:10px 0 0">One item a day, pulled from the gear guides already verified on this site &mdash; with the price-checked date showing, so it never looks stale.</p>
           </div>
-        </div>
+        </section>
 
         <nav class="nextstrip pathcards" aria-label="Start here">
           <a class="nextcard primary" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">177 upcoming Indiana youth tournaments listed, December to October &mdash; dates, fees, divisions, and a hotel link on every event.</span></a>
@@ -579,6 +633,65 @@
       }
       document.getElementById("homesearchbtn").addEventListener("click", runSearch);
       document.getElementById("homesearch").addEventListener("keydown", function (e) { if (e.key === "Enter") runSearch(); });
+    </script>
+    <script>
+      /* Dec 16 v2 front page: Picture of the Day + Featured Item of the Day
+         rotate by the visitor's weekday (0=Sunday). No daily hand-editing.
+         Featured prices/dates copied from the linked gear guides. */
+      (function () {
+        var DAILY = [
+          { img: "photo-bat-swing", alt: "A fastpitch batter mid-swing at home plate, catcher and umpire behind her", cap: "Full swing. Size the bat to her swing, not her age group alone.", credit: "Rick Obst via Wikimedia Commons (CC BY 2.0)" },
+          { img: "photo-league-age", alt: "Youth fastpitch players in tan and green jerseys raising their gloves together in a team huddle on the dirt", cap: "Team first. Winter is when next season’s roster starts to take shape.", credit: "Aaron Hines via Wikimedia Commons (public domain)" },
+          { img: "photo-gear-rack", alt: "Bats and helmets on a rolling gear rack at a youth softball tournament, players huddling behind it", cap: "Gear check. The bag she packs the night before is the game she plays.", credit: "Mitsutoshi Misawa via Wikimedia Commons (CC BY 2.0)" },
+          { img: "photo-batter-contact", alt: "A fastpitch batter making contact with a yellow softball, catcher reaching for the pitch", cap: "Contact. The swing she brings to March is built in winter.", credit: "dave_hensley via Wikimedia Commons (CC BY-SA 2.0)" },
+          { img: "photo-catcher", alt: "A youth fastpitch catcher in full gear, mitt ready at home plate", cap: "Behind the plate. Catcher gear that actually fits — sized by age, not guesswork.", credit: "KeithJJ via Wikimedia Commons (CC0)" },
+          { img: "photo-tournament-field", alt: "A fastpitch tournament field during a game, seen from behind home plate", cap: "Tournament morning. 177 Indiana events listed, December to October.", credit: "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)" },
+          { img: "photo-fielder", alt: "A youth fastpitch infielder in ready position, glove on her left hand", cap: "Ready in the field. First-season answers for new fastpitch families.", credit: "Kirt Edblom via Wikimedia Commons (CC BY-SA 2.0)" }
+        ];
+        var FEAT = [
+          { name: "2027 Louisville Slugger LXT", price: "$399.99", checked: "Dec 11, 2026", blurb: "One of the six verified fastpitch bat picks in our guide, by division, swing, and budget — with the bats to skip named too.", link: "best-bat.html", alt: "bat-sizing.html", altlabel: "Bat sizing first", img: "photo-bat-swing", imgalt: "A fastpitch batter mid-swing at home plate, catcher and umpire behind her", credit: "Rick Obst via Wikimedia Commons (CC BY 2.0)" },
+          { name: "2027 Easton Ghost OG", price: "$449.99", checked: "Dec 11, 2026", blurb: "The first pick in our best fastpitch bat guide. Six verified picks by division, swing, and budget — start with the Bat Finder if you are not sure.", link: "best-bat.html", alt: "bat-sizing.html", altlabel: "Bat sizing first", img: "photo-bat-swing", imgalt: "A fastpitch batter mid-swing at home plate, catcher and umpire behind her", credit: "Rick Obst via Wikimedia Commons (CC BY 2.0)" },
+          { name: "Easton ALPHA Fastpitch Batting Helmet with Facemask", price: "About $44", checked: "Dec 4, 2026", blurb: "The first pick in our helmet guide — a batting helmet with the face guard attached, the way youth fastpitch requires it, plus how to size one.", link: "best-helmets.html", alt: "best-batting-gloves.html", altlabel: "Batting gloves next", img: "photo-helmet", imgalt: "A fastpitch player in a batting helmet with a face mask", credit: "Osmium_Dog via Wikimedia Commons (CC BY-SA 3.0)" },
+          { name: "Rawlings Liberty Advanced 12″", price: "$229.99", checked: "Dec 10, 2026", blurb: "Our best-overall glove for most travel players — game-ready feel without the flagship price. See how it stacks up against the other five gloves we checked, from a $42 first glove to the $330 top end.", link: "best-glove.html", alt: "glove-sizing.html", altlabel: "Glove sizing first", img: "photo-glove-wall", imgalt: "Rows of gloves in many colors and sizes hanging on a shop display wall", credit: "hairyeggg via Wikimedia Commons (CC BY-SA 2.0)" },
+          { name: "Easton Jen Schro The Very Best Fastpitch Catcher’s Set", price: "$349.99", checked: "Dec 3, 2026", blurb: "The first pick in our catcher’s gear guide — full sets by age, from first sets under $200 to the top end, and how to size them.", link: "best-catcher.html", alt: "best-glove.html", altlabel: "Best gloves next", img: "photo-catcher", imgalt: "A youth fastpitch catcher in full gear, mitt ready at home plate", credit: "KeithJJ via Wikimedia Commons (CC0)" },
+          { name: "Franklin Youth Grow to Pro Batting Gloves", price: "About $20", checked: "Dec 4, 2026", blurb: "The first pick in our batting gloves guide — picks by age, how to size them, and how they should fit before she steps in.", link: "best-batting-gloves.html", alt: "bat-sizing.html", altlabel: "Bat sizing first", img: "photo-batter-gloves", imgalt: "A fastpitch batter in a Rawlings helmet and batting gloves, bat on her shoulder", credit: "2017 Canada Summer Games via Wikimedia Commons (CC BY 2.0)" },
+          { name: "Champro 12″ Recreational Fastpitch Softballs (12 Pack)", price: "About $74", checked: "Dec 5, 2026", blurb: "The first pick in our practice softballs guide — bucket-filling dozens, game-spec balls, 11-inch for 10U, and machine balls, by job.", link: "best-practice-softballs.html", alt: "packing-list.html", altlabel: "Tournament packing list", img: "photo-softball", imgalt: "A yellow 12-inch fastpitch softball with red seams", credit: "Oknazevad via Wikimedia Commons (CC BY-SA 4.0)" }
+        ];
+        var now = new Date();
+        var day = now.getDay();
+        var dayName = now.toLocaleDateString("en-US", { weekday: "long" });
+        var d = DAILY[day], f = FEAT[day];
+        var img = document.getElementById("dailyimg");
+        img.src = d.img + ".webp";
+        img.srcset = d.img + "-768.webp 768w, " + d.img + ".webp " + (d.img === "photo-gear-rack" ? "960w" : "1200w");
+        img.alt = d.alt;
+        document.getElementById("dailyday").textContent = dayName;
+        document.getElementById("dailydate").textContent =
+          now.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        document.getElementById("dailycap").innerHTML = "<strong>Today:</strong> ";
+        document.getElementById("dailycap").appendChild(document.createTextNode(d.cap));
+        document.getElementById("dailycredit").textContent = "Photo: " + d.credit;
+        var fimg = document.getElementById("featimg");
+        fimg.src = f.img + ".webp";
+        fimg.srcset = f.img + "-768.webp 768w, " + f.img + ".webp 1200w";
+        fimg.alt = f.imgalt;
+        document.getElementById("featcredit").textContent = "Photo: " + f.credit;
+        document.getElementById("feateyebrow").textContent =
+          "Featured item of the day — " + dayName;
+        document.getElementById("featname").textContent = f.name;
+        document.getElementById("featprice").textContent = f.price;
+        document.getElementById("featchecked").textContent =
+          "· price checked " + f.checked;
+        document.getElementById("featblurb").textContent = f.blurb;
+        document.getElementById("featlink").href = f.link;
+        var alt = document.getElementById("featalt");
+        alt.href = f.alt;
+        alt.textContent = f.altlabel;
+        var chips = document.getElementById("featweek").children;
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].className = i === (day + 6) % 7 ? "on" : "";
+        }
+      })();
     </script>
 </body>
 </html>
