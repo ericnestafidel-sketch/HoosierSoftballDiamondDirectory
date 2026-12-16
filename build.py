@@ -831,7 +831,7 @@ FIRST_SEASON_PROSE = """<h2>Rec or travel?</h2>
 <h2>What she actually needs</h2>
 <ul>
 <li><strong>Bat:</strong> fastpitch bats are drop -10 to -13 and lighter than baseball bats. For a first season, a -11 or -12 in the right length beats an expensive -10 she can&rsquo;t swing.</li>
-<li><strong>Glove:</strong> 11 to 12 inches for most 8U&ndash;12U players; 12 to 12.5 for 14U. A fielder&rsquo;s glove, not a first-base mitt, unless she catches or plays first. See the <a href="best-glove.html">best fastpitch glove guide</a> for picks by age and position.</li>
+<li><strong>Glove:</strong> 11 to 12 inches for most 8U&ndash;12U players; 12 to 12.5 for 14U. A fielder&rsquo;s glove, not a first-base mitt, unless she catches or plays first. See the <a href="best-glove.html">best fastpitch glove guide</a> for picks by age and position, and the <a href="glove-sizing.html">glove sizing guide</a> for the size chart by age before you buy.</li>
 <li><strong>Helmet:</strong> a batting helmet with a faceguard &mdash; required in youth fastpitch. Most leagues require the faceguard; buy the helmet with it attached. Picks by age are in our <a href="best-helmets.html">best fastpitch helmets guide</a>.</li>
 <li><strong>Cleats:</strong> molded plastic cleats for 8U&ndash;12U. Metal cleats are not allowed until 14U in most sanctioning bodies.</li>
 <li><strong>Bag and pants:</strong> any bat bag that fits her gear; sliding shorts under the pants are worth it from day one.</li>
@@ -2968,9 +2968,9 @@ def calendar_body(events, title, lede, data_note, plan_html, audience="youth"):
 # the current weekend's events, by name, looked up in TOURNAMENTS so the page
 # can never drift from the calendar. Update the label + names every Thursday;
 # in a week with no Indiana events, list the next weekend's events instead.
-THIS_WEEKEND_LABEL = "Dec 11\u201313, 2026"
-THIS_WEEKEND = ["2nd Annual USSSA Santa Classic", "Arctic Attack", "CHILL FACTOR\u2013C ONLY", "WINTER BLAST", "Christmas at Home Plate"]
-THIS_WEEKEND_NEXT = "Dec 18\u201320, 2026: Holiday Classic C-only (Lebanon, $394), Reindeer Games (Noblesville, $394\u2013$510) and Candy Cane Classic (Fort Wayne, $604) \u2014 entry for all three closed Dec 12, 2026, so confirm with the director; Runs for Rudolph (Lafayette, $465) had a Dec 9 deadline, so confirm with the director"
+THIS_WEEKEND_LABEL = "Dec 18\u201320, 2026"
+THIS_WEEKEND = ["HOLIDAY CLASSIC\u2013C ONLY", "REINDEER GAMES", "3rd Annual Runs for Rudolph", "Candy Cane Classic"]
+THIS_WEEKEND_NEXT = "Jan 1\u20133, 2027: 8th Annual Holiday Classic (Noblesville, $340\u2013$590), C Winter State (Lafayette, $475), Confetti Classic (Fort Wayne, $575) and Ring in the Swing USFA (Lebanon, entry deadline Dec 30, 2026)"
 
 def this_weekend_body():
     by_name = {e["name"]: e for e in TOURNAMENTS}
@@ -2990,7 +2990,7 @@ def this_weekend_body():
     return """<section class="page active" data-page="tournaments">
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">This Weekend in Indiana Softball</h1>
-        <p class="lede">The Indiana tournaments playing this weekend &mdash; %s. Every card has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend. Sold-out and spots-left flags are as reported on Dec 10, 2026 &mdash; confirm on the registration page before you enter.</p>
+        <p class="lede">The Indiana tournaments playing this weekend &mdash; %s. Every card has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend. Entry-closed and spots-left flags are as in the calendar notes, checked Dec 14-16, 2026 &mdash; confirm on the registration page before you enter.</p>
         %s
         <div style="height:16px"></div>
         <div class="grid">%s</div>
