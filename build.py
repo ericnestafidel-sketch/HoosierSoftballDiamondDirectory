@@ -139,6 +139,7 @@ STYLE = STYLE.replace("</style>", """  .buybtn { display:block; background:var(-
   .featureditem .week span.on { background:var(--navy); color:#fff; }
   @media (max-width:720px) {
     .dailyhero img { height:360px; }
+    .dailyhero .badge { font-size:.62rem; letter-spacing:.05em; white-space:nowrap; }
     .dailyhero .shade { padding:44px 16px 14px; }
     .featureditem { grid-template-columns:1fr; }
     .featureditem .fimg { min-height:210px; }
@@ -733,7 +734,7 @@ def home_body():
     # gear guides they link to -- update them there first, then here.
     return """<section class="page active" data-page="home">
         <section class="dailyhero" aria-label="Picture of the day">
-          <img id="dailyimg" src="photo-batter-contact.webp" srcset="photo-batter-contact-768.webp 768w, photo-batter-contact.webp 1200w" sizes="(max-width: 1060px) calc(100vw - 36px), 1024px" width="1200" height="730" fetchpriority="high" alt="A fastpitch batter making contact with a yellow softball, catcher reaching for the pitch" />
+          <img id="dailyimg" src="photo-batter-contact.webp" srcset="photo-batter-contact-768.webp 768w, photo-batter-contact.webp 1200w" sizes="(max-width: 1060px) calc(100vw - 36px), 1024px" width="1200" height="730" fetchpriority="high" style="object-position:72% center" alt="A fastpitch batter making contact with a yellow softball, catcher reaching for the pitch" />
           <div class="datechip"><span id="dailyday">Wednesday</span><b id="dailydate">Dec 16</b></div>
           <div class="shade">
             <span class="badge">Picture of the day &mdash; new every morning</span>
@@ -744,7 +745,7 @@ def home_body():
         <div class="dailycaption"><span id="dailycap"><strong>Today:</strong> Contact. The swing she brings to March is built in winter.</span><span id="dailycredit">Photo: dave_hensley via Wikimedia Commons (CC BY-SA 2.0)</span></div>
 
         <div class="searchbar homesearchrow" role="search">
-          <input type="search" id="homesearch" placeholder="Search the directory &mdash; try &ldquo;bats&rdquo;, &ldquo;cages&rdquo;, &ldquo;first season&rdquo;&hellip;" aria-label="Search the directory" />
+          <input type="search" id="homesearch" placeholder="Search &mdash; try &ldquo;bats&rdquo; or &ldquo;cages&rdquo;&hellip;" aria-label="Search the directory" />
           <button class="btn" id="homesearchbtn" type="button">Search</button>
         </div>
 
@@ -888,13 +889,13 @@ def home_script(pages):
          Featured prices/dates copied from the linked gear guides. */
       (function () {{
         var DAILY = [
-          {{ img: "photo-bat-swing", alt: "A fastpitch batter mid-swing at home plate, catcher and umpire behind her", cap: "Full swing. Size the bat to her swing, not her age group alone.", credit: "Rick Obst via Wikimedia Commons (CC BY 2.0)" }},
-          {{ img: "photo-league-age", alt: "Youth fastpitch players in tan and green jerseys raising their gloves together in a team huddle on the dirt", cap: "Team first. Winter is when next season\u2019s roster starts to take shape.", credit: "Aaron Hines via Wikimedia Commons (public domain)" }},
-          {{ img: "photo-gear-rack", alt: "Bats and helmets on a rolling gear rack at a youth softball tournament, players huddling behind it", cap: "Gear check. The bag she packs the night before is the game she plays.", credit: "Mitsutoshi Misawa via Wikimedia Commons (CC BY 2.0)" }},
-          {{ img: "photo-batter-contact", alt: "A fastpitch batter making contact with a yellow softball, catcher reaching for the pitch", cap: "Contact. The swing she brings to March is built in winter.", credit: "dave_hensley via Wikimedia Commons (CC BY-SA 2.0)" }},
-          {{ img: "photo-catcher", alt: "A youth fastpitch catcher in full gear, mitt ready at home plate", cap: "Behind the plate. Catcher gear that actually fits \u2014 sized by age, not guesswork.", credit: "KeithJJ via Wikimedia Commons (CC0)" }},
-          {{ img: "photo-tournament-field", alt: "A fastpitch tournament field during a game, seen from behind home plate", cap: "Tournament morning. 177 Indiana events listed, December to October.", credit: "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)" }},
-          {{ img: "photo-fielder", alt: "A youth fastpitch infielder in ready position, glove on her left hand", cap: "Ready in the field. First-season answers for new fastpitch families.", credit: "Kirt Edblom via Wikimedia Commons (CC BY-SA 2.0)" }}
+          {{ img: "photo-bat-swing", pos: "68% center", alt: "A fastpitch batter mid-swing at home plate, catcher and umpire behind her", cap: "Full swing. Size the bat to her swing, not her age group alone.", credit: "Rick Obst via Wikimedia Commons (CC BY 2.0)" }},
+          {{ img: "photo-league-age", pos: "50% center", alt: "Youth fastpitch players in tan and green jerseys raising their gloves together in a team huddle on the dirt", cap: "Team first. Winter is when next season\u2019s roster starts to take shape.", credit: "Aaron Hines via Wikimedia Commons (public domain)" }},
+          {{ img: "photo-gear-rack", pos: "38% center", alt: "Bats and helmets on a rolling gear rack at a youth softball tournament, players huddling behind it", cap: "Gear check. The bag she packs the night before is the game she plays.", credit: "Mitsutoshi Misawa via Wikimedia Commons (CC BY 2.0)" }},
+          {{ img: "photo-batter-contact", pos: "72% center", alt: "A fastpitch batter making contact with a yellow softball, catcher reaching for the pitch", cap: "Contact. The swing she brings to March is built in winter.", credit: "dave_hensley via Wikimedia Commons (CC BY-SA 2.0)" }},
+          {{ img: "photo-catcher", pos: "50% 30%", alt: "A youth fastpitch catcher in full gear, mitt ready at home plate", cap: "Behind the plate. Catcher gear that actually fits \u2014 sized by age, not guesswork.", credit: "KeithJJ via Wikimedia Commons (CC0)" }},
+          {{ img: "photo-tournament-field", pos: "50% center", alt: "A fastpitch tournament field during a game, seen from behind home plate", cap: "Tournament morning. 177 Indiana events listed, December to October.", credit: "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)" }},
+          {{ img: "photo-fielder", pos: "62% center", alt: "A youth fastpitch infielder in ready position, glove on her left hand", cap: "Ready in the field. First-season answers for new fastpitch families.", credit: "Kirt Edblom via Wikimedia Commons (CC BY-SA 2.0)" }}
         ];
         var FEAT = [
           {{ name: "2027 Louisville Slugger LXT", price: "$399.99", checked: "Dec 11, 2026", blurb: "One of the six verified fastpitch bat picks in our guide, by division, swing, and budget \u2014 with the bats to skip named too.", link: "best-bat.html", alt: "bat-sizing.html", altlabel: "Bat sizing first", img: "photo-bat-swing", imgalt: "A fastpitch batter mid-swing at home plate, catcher and umpire behind her", credit: "Rick Obst via Wikimedia Commons (CC BY 2.0)" }},
@@ -913,6 +914,7 @@ def home_script(pages):
         img.src = d.img + ".webp";
         img.srcset = d.img + "-768.webp 768w, " + d.img + ".webp " + (d.img === "photo-gear-rack" ? "960w" : "1200w");
         img.alt = d.alt;
+        img.style.objectPosition = d.pos;
         document.getElementById("dailyday").textContent = dayName;
         document.getElementById("dailydate").textContent =
           now.toLocaleDateString("en-US", {{ month: "short", day: "numeric" }});
