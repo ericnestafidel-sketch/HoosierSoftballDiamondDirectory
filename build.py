@@ -98,8 +98,10 @@ STYLE = STYLE.replace("</style>", """  .buybtn { display:block; background:var(-
      baseline): desktop photo/hero filled the first screen and pushed the
      H1 + next-step CTA below the fold. Cap at ~32vh so headline, lede and
      the first next-step card land in the first screen; photo stays real. */
-  .photo img { height:clamp(160px, 32vh, 280px); object-fit:cover; }
-  .hero img { height:clamp(190px, 34vh, 290px); }
+  .photo img { height:clamp(140px, 26vh, 240px); object-fit:cover; }
+  .hero img { height:clamp(250px, 40vh, 310px); }
+  .hero .overlay { padding:16px 20px; }
+  .hero h1 { font-size:clamp(1.6rem, 4vw, 2.2rem); }
   .gearhero img { height:clamp(150px, 28vh, 230px); }
   .nextcard.primary { background:var(--navy); border-color:var(--navy); }
   .nextcard.primary .t { color:#e8b23a; }
@@ -5210,7 +5212,7 @@ _GLOVE_SIZING_PICKS = [
          btn_url="https://spcsports.com/collections/wilson-baseball-fastpitch-softball-gloves/products/2025-wilson-a1000-12-if12-fastpitch-softball-glove-wbw10259112",
          btn_label="Check Price at SPC Sports",
          btn_price="$139.87",
-         pricenote="2025 model, $199.95 list. Price checked Dec 10, 2026 — only 8 left at SPC Sports."),
+         pricenote="2025 model, $199.95 list. Price checked Dec 10, 2026 at SPC Sports."),
     dict(name="Rawlings Heart of the Hide R2G 12.5\"",
          tag="Best pro leather",
          best="Varsity players who want pro-grade leather that holds its shape for years. 14U and high school in 12.5\".",
@@ -5655,8 +5657,8 @@ def hotels_body():
         <h1 class="pagetitle">Hotels for Indiana Softball Tournaments</h1>
         <p class="lede">Where to stay for an Indiana softball tournament weekend &mdash; mid-range hotels near the fields in Indianapolis/Westfield, Fort Wayne, Evansville, South Bend, and Columbus. Prices are starting figures from the named source, not guaranteed tournament-weekend rates &mdash; tournament weekends run higher, especially in Westfield and on Notre Dame football weekends in South Bend.</p>
         <div style="height:16px"></div>
-        <p class="note">Hotel links below are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
         {next_strip([("this-weekend.html", "This weekend", "The Indiana tournaments playing this Friday to Sunday."), ("tournament-calendar.html", "Full tournament calendar", "All 177 upcoming Indiana events, month by month.")], label="Plan the weekend", primary="this-weekend.html")}
+        <p class="note">Hotel links below are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
         <div style="height:16px"></div>
         <section class="block">
           <h2>Staying in an RV?</h2>

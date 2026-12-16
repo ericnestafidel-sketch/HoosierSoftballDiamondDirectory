@@ -374,8 +374,10 @@
      baseline): desktop photo/hero filled the first screen and pushed the
      H1 + next-step CTA below the fold. Cap at ~32vh so headline, lede and
      the first next-step card land in the first screen; photo stays real. */
-  .photo img { height:clamp(160px, 32vh, 280px); object-fit:cover; }
-  .hero img { height:clamp(190px, 34vh, 290px); }
+  .photo img { height:clamp(140px, 26vh, 240px); object-fit:cover; }
+  .hero img { height:clamp(250px, 40vh, 310px); }
+  .hero .overlay { padding:16px 20px; }
+  .hero h1 { font-size:clamp(1.6rem, 4vw, 2.2rem); }
   .gearhero img { height:clamp(150px, 28vh, 230px); }
   .nextcard.primary { background:var(--navy); border-color:var(--navy); }
   .nextcard.primary .t { color:#e8b23a; }
