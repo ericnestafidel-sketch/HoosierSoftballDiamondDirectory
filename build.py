@@ -616,6 +616,11 @@ def cages_body():
     section = section.replace(
         "The five things cage regulars actually buy. A tee and a net turn a driveway into a cage; softballs, gloves, and a helmet cover the rest.",
         'The five things cage regulars actually buy. A tee and a net turn a driveway into a cage; softballs, gloves, and a helmet cover the rest. Full guides: <a href="best-practice-softballs.html">best practice softballs</a>, <a href="best-batting-gloves.html">best batting gloves</a>, and <a href="best-helmets.html">best batting helmets</a>.', 1)
+    # Dec 16 audit: baseball cages.html added a winter-training-indiana.html
+    # link (page does not exist on softball) - rewrite to softball article.
+    section = section.replace(
+        '<p>Planning the whole off-season? Our <a href="winter-training-indiana.html">winter training guide</a> rounds up eight indoor spots across Indiana plus the holiday camps on the calendar right now.</p>',
+        '<p>Planning the whole off-season? Our <a href="article-winter-cages-training.html">winter cage training guide</a> breaks down lanes, memberships, and lessons across Indiana.</p>', 1)
     # trend application Dec 12: winter-training guide link from cages intro
     section = section.replace(
         "Memberships almost always beat walk-in tokens if your player goes twice a week or more.",
