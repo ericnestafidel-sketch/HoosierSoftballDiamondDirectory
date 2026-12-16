@@ -99,9 +99,9 @@ STYLE = STYLE.replace("</style>", """  .buybtn { display:block; background:var(-
      H1 + next-step CTA below the fold. Cap at ~32vh so headline, lede and
      the first next-step card land in the first screen; photo stays real. */
   .photo img { height:clamp(140px, 26vh, 240px); object-fit:cover; }
-  .hero img { height:clamp(250px, 40vh, 310px); }
-  .hero .overlay { padding:16px 20px; }
-  .hero h1 { font-size:clamp(1.6rem, 4vw, 2.2rem); }
+  .hero img { height:clamp(295px, 42vh, 320px); }
+  .hero .overlay { padding:14px 20px; }
+  .hero h1 { font-size:clamp(1.55rem, 3.6vw, 2rem); }
   .gearhero img { height:clamp(150px, 28vh, 230px); }
   .nextcard.primary { background:var(--navy); border-color:var(--navy); }
   .nextcard.primary .t { color:#e8b23a; }
@@ -664,7 +664,13 @@ def cages_body():
 """
     anchor = '        <section class="block">\n          <h2>Make the cage time count</h2>'
     assert anchor in section, "cages FAQ anchor missing - baseball cages.html changed"
-    section = section.replace(anchor, faq + anchor, 1)
+    # Dec 16 bounce fix: Own-a-facility callout sat between lede and search,
+    # pushing the search below the first screen; move it to the bottom.
+    _m = re.search(r'\s*<div class="callout"><strong>Own a facility\?</strong>.*?</div>\s*<div style="height:16px"></div>', section, flags=re.S)
+    assert _m, "cages own-facility callout missing"
+    _callout = _m.group(0)
+    section = section.replace(_callout, "\n", 1)
+    section = section.replace(anchor, faq + _callout + "\n" + anchor, 1)
     # Dec 16 bounce fix: cages was a dead end at the bottom.
     section += next_block(
         "Keep training",
