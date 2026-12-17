@@ -1047,6 +1047,16 @@ PACKING_PROSE = """<p>Checked December 3, 2026. A travel tournament weekend in I
 <li><strong>Chairs and a canopy at the site:</strong> the same folding chairs and canopy from the fields list, plus a camp mat for the rig&rsquo;s door.</li>
 </ul>
 <p>Our <a href="article-rv-tournament-weekend.html">RV tournament weekend guide</a> walks through how it works and what it costs (Indiana rentals average $171 a night), and the <a href="hotels.html">hotels page</a> has the RV rental link.</p>
+<h2>Playing indoors this winter? Pack for a building, not a ballpark</h2>
+<p>Updated December 17, 2026, ahead of the December 18&ndash;20 indoor weekend &mdash; four Indiana events in Lebanon, Noblesville, Lafayette, and Fort Wayne, all entry-closed. Indoor ball changes the bag in five ways:</p>
+<ul>
+<li><strong>Turf shoes, not cleats:</strong> most Indiana fieldhouses bar metal and many bar molded cleats on the turf &mdash; pack turf shoes or clean trainers, and check your facility&rsquo;s rule before you leave.</li>
+<li><strong>Layers you can shed:</strong> fieldhouses run warm on the turf and cold in the stands. A hoodie over the uniform beats a heavy coat she has to play in.</li>
+<li><strong>Leave the canopy and cooler plan at home:</strong> seating is bleachers, shade is not a problem, and many buildings limit outside food &mdash; bring water and small snacks, and plan on the concession stand between games.</li>
+<li><strong>A change of socks and a small towel:</strong> indoor turf dust and sweat, not mud &mdash; same fix, different reason.</li>
+<li><strong>Gate money and a charged phone:</strong> indoor weekends still charge gate passes, and brackets move fast when games run on a clock.</li>
+</ul>
+<div class="callout"><strong>Your next steps this weekend</strong>See who is playing where on <a href="this-weekend.html">This Weekend in Indiana Softball</a>, run the full <a href="article-indiana-winter-indoor-tournaments.html">indoor-weekend checklist</a> before you zip the bag, and if you are staying over, the <a href="hotels.html">hotels page</a> has where to stay near each fieldhouse.</div>
 <h2>Paperwork and the night before</h2>
 <ul>
 <li><strong>Hotel confirmation and field address:</strong> if it is an away weekend, the <a href="hotels.html">hotels page</a> has where to stay near the Indiana fields, and each event on the <a href="tournaments.html">tournaments page</a> links to its registration page with the facility.</li>
