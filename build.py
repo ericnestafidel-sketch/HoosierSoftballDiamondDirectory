@@ -11,7 +11,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://hoosier-softball-diamond-directory.vercel.app"
 SITE = "Hoosier Softball Diamond Directory"
 EMAIL = "hoosierdiamonddirectory@gmail.com"
-TODAY = "2026-12-16"  # sitemap lastmod; bump on content changes (was stale at Dec 9)
+TODAY = "2026-12-17"  # sitemap lastmod; bump on content changes (was stale at Dec 9)
 # CJ property for this site's links: 101952818 "Hoosier Softball Diamond
 # Directory" (created Dec 7, 2026; per-site split, Eric-approved). The old
 # shared property 101943790 is no longer used on this site.
@@ -713,6 +713,23 @@ def cages_body():
     _callout = _m.group(0)
     section = section.replace(_callout, "\n", 1)
     section = section.replace(anchor, faq + _callout + "\n" + anchor, 1)
+    # Dec 17 nightly education (cage facility value): the value math was
+    # buried in "The winter math" below 32 cards + gear. Compact value
+    # check above the search so a parent can judge a price before picking.
+    # Facts only from cards on this page + CageAtlas Aug 2026 median
+    # ($55/hr across 120 facilities publishing an hourly rate).
+    value_check = """
+        <div class="callout"><strong>The 10-second value check &mdash; before you pick a cage</strong>
+          <ul style="margin:6px 0 0;padding-left:20px;">
+            <li><strong>Do the break-even:</strong> membership &divide; walk-in price = visits to pay off. Diamond Dynamics (Bloomington) is $50/mo vs $15 per 30 minutes &mdash; the membership wins on the 4th half-hour visit. D-BAT Schererville&rsquo;s $48 Gold membership vs $25 per 30 minutes wins on the 2nd. Confirm what each membership actually includes before you buy.</li>
+            <li><strong>Ask what&rsquo;s included:</strong> Batting Champs (Crown Point, $55/90 min) includes JUGS machines, Tanner tees and a soft-toss machine; Tier Ten (Spencer, $25/hour) includes balls, tees and a machine. A cheaper lane that is cage-only can cost more once the machine and balls are added.</li>
+            <li><strong>Judge Indiana prices against Indiana:</strong> the national median cage rental is $55 an hour (CageAtlas, Aug 2026), while lanes below start at $20 an hour at Raker&rsquo;s in Greenwood. Hours and prices change &mdash; confirm with the facility before you drive over.</li>
+          </ul>
+        </div>
+"""
+    _anchor = "<h2>Indiana batting cages and training facilities</h2>"
+    assert _anchor in section, "cages h2 anchor missing for value check"
+    section = section.replace(_anchor, value_check + "        " + _anchor, 1)
     # Dec 16 bounce fix: cages was a dead end at the bottom.
     section += next_block(
         "Keep training",
