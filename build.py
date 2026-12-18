@@ -739,7 +739,7 @@ def cages_body():
          ("bat-sizing.html", "Bat sizing guide",
           "Length and drop weight by age, height, and division."),
          ("tournament-calendar.html", "Full tournament calendar",
-          "All 177 upcoming Indiana events, month by month.")],
+          "All 178 upcoming Indiana events, month by month.")],
         primary="article-winter-cages-training.html") + "</section>"
     return section
 
@@ -782,7 +782,7 @@ def home_body():
         </section>
 
         <nav class="nextstrip pathcards" aria-label="Start here">
-          <a class="nextcard primary" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">177 upcoming Indiana youth tournaments listed, December to October &mdash; dates, fees, divisions, and a hotel link on every event.</span></a>
+          <a class="nextcard primary" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">178 upcoming Indiana youth tournaments listed, December to October &mdash; dates, fees, divisions, and a hotel link on every event.</span></a>
           <a class="nextcard" href="cages.html"><span class="t">Cages near you &rarr;</span><span class="d">32 indoor cages and training facilities across Indiana, with hours and what each one costs.</span></a>
           <a class="nextcard" href="best-bat.html"><span class="t">Best bats &amp; Bat Finder &rarr;</span><span class="d">Six verified fastpitch bat picks by division, swing, and budget &mdash; start with the Bat Finder.</span></a>
         </nav>
@@ -828,7 +828,7 @@ def home_body():
         </section>
 
         <div class="stats" aria-label="Directory at a glance">
-          <div><strong>177</strong><span>upcoming tournaments</span></div>
+          <div><strong>178</strong><span>upcoming tournaments</span></div>
           <div><strong>32</strong><span>cages &amp; facilities</span></div>
           <div><strong>27</strong><span>hotels near the fields</span></div>
           <div><strong>5</strong><span>hotel hubs covered</span></div>
@@ -913,7 +913,7 @@ def home_script(pages):
           {{ img: "photo-gear-rack", pos: "38% center", alt: "Bats and helmets on a rolling gear rack at a youth softball tournament, players huddling behind it", cap: "Gear check. The bag she packs the night before is the game she plays.", credit: "Mitsutoshi Misawa via Wikimedia Commons (CC BY 2.0)" }},
           {{ img: "photo-batter-contact", pos: "72% center", alt: "A fastpitch batter making contact with a yellow softball, catcher reaching for the pitch", cap: "Contact. The swing she brings to March is built in winter.", credit: "dave_hensley via Wikimedia Commons (CC BY-SA 2.0)" }},
           {{ img: "photo-catcher", pos: "50% 30%", alt: "A youth fastpitch catcher in full gear, mitt ready at home plate", cap: "Behind the plate. Catcher gear that actually fits \u2014 sized by age, not guesswork.", credit: "KeithJJ via Wikimedia Commons (CC0)" }},
-          {{ img: "photo-tournament-field", pos: "50% center", alt: "A fastpitch tournament field during a game, seen from behind home plate", cap: "Tournament morning. 177 Indiana events listed, December to October.", credit: "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)" }},
+          {{ img: "photo-tournament-field", pos: "50% center", alt: "A fastpitch tournament field during a game, seen from behind home plate", cap: "Tournament morning. 178 Indiana events listed, December to October.", credit: "Michael Barera via Wikimedia Commons (CC BY-SA 4.0)" }},
           {{ img: "photo-fielder", pos: "62% center", alt: "A youth fastpitch infielder in ready position, glove on her left hand", cap: "Ready in the field. First-season answers for new fastpitch families.", credit: "Kirt Edblom via Wikimedia Commons (CC BY-SA 2.0)" }}
         ];
         var FEAT = [
@@ -1315,13 +1315,13 @@ ARTICLES = [
 <li><strong>Roster paperwork the event requires</strong> &mdash; birth certificate or roster card if the sanction asks for it, in the bag, not the car.</li>
 </ul>
 <div class="callout"><strong>The indoor rule</strong>Pack for a building, not a ballpark. If it is on this list and in the bag Friday night, Saturday morning is just driving.</div>
-<p>And if January tournaments aren't in the plan, the winter still counts. Our <a href="article-winter-cages-training.html">winter cage training guide</a> and the <a href="cages.html">cages page</a> cover where to hit until March, and the full month-by-month slate \u2014 all 177 events \u2014 is on the <a href="tournament-calendar.html">2027 tournament calendar</a>. Either way, don't wait for spring to think about spring. The teams that play one good indoor weekend in January show up in April already knowing how to play together.</p>"""),
+<p>And if January tournaments aren't in the plan, the winter still counts. Our <a href="article-winter-cages-training.html">winter cage training guide</a> and the <a href="cages.html">cages page</a> cover where to hit until March, and the full month-by-month slate \u2014 all 178 events \u2014 is on the <a href="tournament-calendar.html">2027 tournament calendar</a>. Either way, don't wait for spring to think about spring. The teams that play one good indoor weekend in January show up in April already knowing how to play together.</p>"""),
 ]
 
 ARTICLE_NEXT = {
     "article-winter-cages-training.html": [
         ("cages.html", "Cages near you", "32 Indiana facilities, hours and prices."),
-        ("tournaments.html", "2027 tournament calendar", "177 events to aim the winter work at."),
+        ("tournaments.html", "2027 tournament calendar", "178 events to aim the winter work at."),
         ("best-bat.html", "Bat Finder", "Is the bat in her bag still the right one?"),
     ],
     "article-2027-fastpitch-bats.html": [
@@ -1335,7 +1335,7 @@ ARTICLE_NEXT = {
         ("best-catcher.html", "Catcher&rsquo;s gear guide", "For the player behind the plate."),
     ],
     "article-indiana-winter-indoor-tournaments.html": [
-        ("tournament-calendar.html", "2027 tournament calendar", "All 177 Indiana events, month by month."),
+        ("tournament-calendar.html", "2027 tournament calendar", "All 178 Indiana events, month by month."),
         ("hotels.html", "Hotels near the fields", "Where to stay in the tournament towns."),
         ("cages.html", "Cages near you", "Keep hitting between January weekends."),
     ],
@@ -1346,7 +1346,7 @@ ARTICLE_NEXT = {
     ],
 }
 ARTICLE_NEXT_DEFAULT = [
-    ("tournaments.html", "2027 tournament calendar", "177 Indiana events, verified."),
+    ("tournaments.html", "2027 tournament calendar", "178 Indiana events, verified."),
     ("cages.html", "Cages near you", "32 indoor facilities across Indiana."),
     ("best-bat.html", "Bat Finder", "One bat matched to her division and budget."),
 ]
@@ -1502,7 +1502,7 @@ def main():
         TOURNAMENTS,
         "Indiana Youth Softball Tournaments 2027",
         "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Filter by age, region, or sanction \u2014 or search by town.",
-        "Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 177 upcoming tournaments listed now \u2014 December 2026 to October 2027, Fort Wayne to Evansville. Playing this weekend? See <a href=\"this-weekend.html\">This Weekend in Indiana Softball</a>. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>. Playing indoors this winter? Our <a href=\"article-indiana-winter-indoor-tournaments.html\">Indiana indoor tournament guide</a> walks through the January weekends worth entering, with entry fees checked December 14.",
+        "Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 178 upcoming tournaments listed now \u2014 December 2026 to October 2027, Fort Wayne to Evansville. Playing this weekend? See <a href=\"this-weekend.html\">This Weekend in Indiana Softball</a>. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>. Playing indoors this winter? Our <a href=\"article-indiana-winter-indoor-tournaments.html\">Indiana indoor tournament guide</a> walks through the January weekends worth entering, with entry fees checked December 14.",
         finder=True, city_hotels=True)
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
@@ -1513,8 +1513,8 @@ def main():
          "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 dates, cities, fees, registration and hotel links.",
          calendar_body(TOURNAMENTS,
                        "2027 Indiana Fastpitch Tournament Calendar",
-                       "Every Indiana youth fastpitch tournament, month by month \u2014 December 2026 to October 2027, 177 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
-                       "177 upcoming tournaments listed now \u2014 December 2026 to October 2027 (the five Dec 11\u201313 events have been played and are off the calendar). Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, the January\u2013February 2027 USSSA indoor events and the March\u2013July 2027 USSSA events added and verified December 11, 2026, the Little League Central Regional, verified against Little League's own announcement December 7, 2026, five Northern Indiana USFA events added and verified December 13, 2026, and eight Indiana NSA indoor events and three PGF Indiana showcases added and verified December 13, 2026 against official NSA and PGF pages (the NSA Northern World Series and PGF Top 50 were already listed and were re-confirmed the same day); fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>. Making a weekend of it? Five 2027 weekends pair a tournament with a town festival &mdash; see <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a>. Choosing a January indoor weekend? Start with our <a href=\"article-indiana-winter-indoor-tournaments.html\">guide to Indiana&rsquo;s indoor tournament season</a> &mdash; which weekends are worth entering and what they cost.",
+                       "Every Indiana youth fastpitch tournament, month by month \u2014 December 2026 to October 2027, 178 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
+                       "178 upcoming tournaments listed now \u2014 December 2026 to October 2027 (the five Dec 11\u201313 events have been played and are off the calendar). Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, the January\u2013February 2027 USSSA indoor events and the March\u2013July 2027 USSSA events added and verified December 11, 2026, the Little League Central Regional, verified against Little League's own announcement December 7, 2026, five Northern Indiana USFA events added and verified December 13, 2026, and eight Indiana NSA indoor events and three PGF Indiana showcases added and verified December 13, 2026 against official NSA and PGF pages (the NSA Northern World Series and PGF Top 50 were already listed and were re-confirmed the same day); fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>. Making a weekend of it? Five 2027 weekends pair a tournament with a town festival &mdash; see <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a>. Choosing a January indoor weekend? Start with our <a href=\"article-indiana-winter-indoor-tournaments.html\">guide to Indiana&rsquo;s indoor tournament season</a> &mdash; which weekends are worth entering and what they cost.",
                        FASTPITCH_PLAN))
     page("this-weekend.html",
          "This Weekend in Indiana Softball | Hoosier Softball Diamond Directory",
@@ -1526,13 +1526,13 @@ def main():
          calendar_body(ADULT_TOURNAMENTS,
                        "2027 Indiana Slowpitch Tournament Calendar",
                        "Every 2027 Indiana adult slowpitch tournament, month by month \u2014 March to September, 15 events from Indianapolis to Evansville. Each entry has dates, city, fee, a registration link, and a hotel link for the weekend.",
-                       "15 tournaments listed now \u2014 March to September 2027. Twelve of the fifteen come from the USSSA Indiana slowpitch calendar, which publishes dates, city, and fee only \u2014 event names, facilities, and divisions are not published there yet; those details land here once director Richard Foltz confirms them. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments-adult.html\">Adult Tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Youth fastpitch? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a>.",
+                       "17 tournaments listed now \u2014 March to September 2027. Fourteen of the seventeen come from the USSSA Indiana slowpitch calendar; as of Dec 18, 2026 director Richard Foltz has published names, facilities, and divisions for some of them (Ice Breaker NIT, Title on the Turf, Blue Berry Festival NIT, D and Low E/Rec State), and the rest still list dates, city, and fee only until he publishes more. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments-adult.html\">Adult Tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Youth fastpitch? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a>.",
                        SLOWPITCH_PLAN, audience="adult"))
     adult = tournament_body(
         ADULT_TOURNAMENTS,
         "Indiana Adult Softball Tournaments 2027",
         "2027 Indiana adult slowpitch tournaments \u2014 USSSA dates, senior nationals, and Conference events. Fees, cities, and what the calendar does and doesn\u2019t say yet.",
-        "Prefer a month-by-month view? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 15 adult tournaments listed now \u2014 March to September 2027. Twelve of the fifteen come from the USSSA Indiana slowpitch calendar, which publishes dates, city, and fee only \u2014 no event names, facilities, or division splits yet. Those details land here once director Richard Foltz confirms them. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Youth fastpitch? See <a href=\"tournaments.html\">Youth Tournaments 2027</a>.", audience="adult", city_hotels=True)
+        "Prefer a month-by-month view? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 17 adult tournaments listed now \u2014 March to September 2027. Fourteen of the seventeen come from the USSSA Indiana slowpitch calendar; names, facilities, and divisions are now published for some (verified Dec 18, 2026) and land here as director Richard Foltz publishes the rest. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Youth fastpitch? See <a href=\"tournaments.html\">Youth Tournaments 2027</a>.", audience="adult", city_hotels=True)
     page("tournaments-adult.html",
          "Indiana Adult Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
          "2027 Indiana adult slowpitch tournaments: USSSA dates, senior nationals, and Conference events.",
@@ -2282,6 +2282,12 @@ TOURNAMENTS = [
          org="USSSA (Qualifier)", fee="$250\u2013$425",
          link="https://infastpitch.usssa.com/event/softball-de-mayo-3x-points-4gg/",
          note="4 games guaranteed. Director: Clint Sefton (Prime Time FP)."),
+    dict(name="Bases Loaded", dates="May 1\u20132, 2027", month="May",
+         city="Elkhart", facility="Riverview Park, 340 Riverview Ave",
+         ages="8U\u201315U", tags=["10u", "12u", "14u"],
+         org="USSSA (Qualifier)", fee="$125\u2013$275",
+         link="https://infastpitch.usssa.com/event/bases-loaded/",
+         note="Director: Kentuckiana Elite. Added and verified Dec 18, 2026."),
     dict(name="27th Annual Mother\u2019s Day Classic", dates="May 7\u20139, 2027", month="May",
          city="Columbus", facility="Clifty Park & Dunn Stadium",
          ages="Check the registration page", tags=[],
@@ -2766,7 +2772,7 @@ TOURNAMENTS = [
 
 # Dec 16, 2026 bounce/stale fix: the five Dec 11-13 events have been played;
 # drop them so the calendar/tournaments pages lead with upcoming events
-# (177 upcoming; copy below says 177).
+# (178 upcoming; copy below says 178).
 TOURNAMENTS = [e for e in TOURNAMENTS if not e["dates"].startswith("Dec 11")]
 
 MONTHS = ["December", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October"]
@@ -2865,6 +2871,7 @@ EXPEDIA_CITY_FOR_EVENT_CITY = {
     "Brownsburg": "Brownsburg",
     "Crown Point": "Crown Point",
     "Greenfield": "Indianapolis",
+    "Elkhart": "South Bend",
 }
 
 def expedia_city_for(first):
@@ -3207,7 +3214,7 @@ def this_weekend_body():
         <div class="grid">%s</div>
         <p class="note" style="margin-top:10px;">No Indiana events are listed for Christmas weekend (Dec 25&ndash;27), so the next weekend after this one is %s, on the <a href="tournament-calendar.html">full calendar</a>. Running an Indiana tournament that is not listed? <a href="list-tournament.html">List your tournament</a> &mdash; free, verified within 48 hours. Every event on this page comes from the same verified list as the <a href="tournaments.html">tournaments page</a> and the <a href="tournament-calendar.html">calendar</a>, so the three never drift apart.</p>
         %s
-      </section>""" % (THIS_WEEKEND_LABEL, next_strip([i for i in YOUTH_PLAN_ITEMS if i[0] != "this-weekend.html"] + [("tournament-calendar.html", "Full tournament calendar", "All 177 upcoming Indiana events, month by month.")], label="Plan the weekend", primary="hotels.html"), "".join(cards), THIS_WEEKEND_NEXT,
+      </section>""" % (THIS_WEEKEND_LABEL, next_strip([i for i in YOUTH_PLAN_ITEMS if i[0] != "this-weekend.html"] + [("tournament-calendar.html", "Full tournament calendar", "All 178 upcoming Indiana events, month by month.")], label="Plan the weekend", primary="hotels.html"), "".join(cards), THIS_WEEKEND_NEXT,
                         next_block("Between tournaments",
                                    "The season is more than the bracket. Keep her swing alive, sort the gear, and know where the next roster spot is.",
                                    YOUTH_BETWEEN_ITEMS))
@@ -4723,7 +4730,7 @@ def best_bat_body():
             ("best-catcher.html", "Catcher&rsquo;s gear guide",
              "What a catcher actually needs, and what the team provides."),
             ("tournaments.html", "See where she&rsquo;ll swing it",
-             "177 Indiana tournaments, with registration and hotel links."),
+             "178 Indiana tournaments, with registration and hotel links."),
         ], label="After the bat")}
         <div class="grid">
 {cards}        </div>
@@ -5498,7 +5505,7 @@ def glove_sizing_body():
         </section>
       </section>"""
 
-# --- adult tournaments: 15 verified 2027 Indiana slowpitch events -------------
+# --- adult tournaments: 17 verified 2027 Indiana slowpitch events -------------
 # Source: research/adult-tournaments.md (verified Nov 30, 2026 on host/org pages).
 # The 12 USSSA dates come from the USSSA Indiana slowpitch calendar, which
 # publishes dates, city, and fee only — no event names, facilities, or
@@ -5506,16 +5513,16 @@ def glove_sizing_body():
 _USSSA_CAL = "https://inslowpitch.usssa.com/event-details/upcoming-events/"
 _USSSA_NOTE = "USSSA Indiana slowpitch calendar publishes dates, city, and fee only \u2014 event name, facility, and divisions are not published there yet."
 ADULT_TOURNAMENTS = [
-    dict(name="USSSA Indiana Slowpitch \u2014 Indianapolis", dates="Mar 5\u20137, 2027", month="March",
-         city="Indianapolis", facility="Facility not published on the calendar page",
-         ages="Not published on the calendar page",
+    dict(name="Ice Breaker NIT", dates="Mar 5\u20137, 2027", month="March",
+         city="Indianapolis", facility="Indy Sports Park, 6701 S. Harding Street",
+         ages="Divisions not published on the event page yet",
          org="USSSA Slowpitch (USSSA Indiana)", fee="$420",
-         link=_USSSA_CAL, note=_USSSA_NOTE),
-    dict(name="USSSA Indiana Slowpitch (1-day) \u2014 Indianapolis", dates="Mar 20, 2027", month="March",
-         city="Indianapolis", facility="Facility not published on the calendar page",
-         ages="Not published on the calendar page",
-         org="USSSA Slowpitch (USSSA Indiana)", fee="$420",
-         link=_USSSA_CAL, note=_USSSA_NOTE),
+         link="https://inslowpitch.usssa.com/event/ice-breaker-nit/", note="Director: Richard Foltz. Name and facility published and verified Dec 18, 2026."),
+    dict(name="Title on the Turf USSSA/GSL Winter Nationals (1-day)", dates="Mar 20, 2027", month="March",
+         city="Indianapolis", facility="Indy Sports Park, 6701 S. Harding Street",
+         ages="Men\u2019s D, Men\u2019s E, Mixed C, Mixed D, Mixed E",
+         org="USSSA Slowpitch / GSL (USSSA Indiana)", fee="$420",
+         link="https://inslowpitch.usssa.com/event/title-on-the-turf-usssa-gsl-winter-nationals-2/", note="Director: Richard Foltz. Name, facility, and divisions published and verified Dec 18, 2026."),
     dict(name="USSSA Indiana Slowpitch \u2014 Bloomington", dates="Apr 2\u20134, 2027", month="April",
          city="Bloomington", facility="Facility not published on the calendar page",
          ages="Not published on the calendar page",
@@ -5546,6 +5553,12 @@ ADULT_TOURNAMENTS = [
          ages="Not published on the calendar page",
          org="USSSA Slowpitch (USSSA Indiana)", fee="$447",
          link=_USSSA_CAL, note=_USSSA_NOTE),
+    dict(name="Blue Berry Festival NIT", dates="Jun 12\u201313, 2027", month="June",
+         city="Fort Wayne", facility="Kreager Park, 7225 N River Rd",
+         ages="Men\u2019s B, Men\u2019s C, Men\u2019s D, Men\u2019s E",
+         org="USSSA Slowpitch (USSSA Indiana)", fee="$420",
+         link="https://inslowpitch.usssa.com/event/blue-berry-festival-nit/",
+         note="Director: Richard Foltz. Added and verified Dec 18, 2026."),
     dict(name="USSSA Indiana Slowpitch \u2014 Kokomo", dates="Jun 18\u201320, 2027", month="June",
          city="Kokomo", facility="Facility not published on the calendar page",
          ages="Not published on the calendar page",
@@ -5573,6 +5586,12 @@ ADULT_TOURNAMENTS = [
          ages="Not published on the calendar page",
          org="USSSA Slowpitch (USSSA Indiana)", fee="$447",
          link=_USSSA_CAL, note=_USSSA_NOTE),
+    dict(name="USSSA D and Low E/Rec State", dates="Aug 14\u201315, 2027", month="August",
+         city="Columbus", facility="Lincoln Park, 2501 Lincoln Park Dr",
+         ages="Men\u2019s C, Men\u2019s E (D and Low E/Rec State)",
+         org="USSSA Slowpitch (USSSA Indiana)", fee="$473",
+         link="https://inslowpitch.usssa.com/event/usssa-d-and-low-e-rec-state/",
+         note="Director: Richard Foltz. Added and verified Dec 18, 2026."),
     dict(name="Pocket City Dual Major (Conference USSSA)", dates="Aug 12\u201315, 2027", month="August",
          city="Evansville", facility="Deaconess Sports Park, 4300 Heckel Rd",
          ages="Men\u2019s & Women\u2019s Conference Major Dual I & II",
@@ -5830,7 +5849,7 @@ def hotels_body():
         <h1 class="pagetitle">Hotels for Indiana Softball Tournaments</h1>
         <p class="lede">Where to stay for an Indiana softball tournament weekend &mdash; mid-range hotels near the fields in Indianapolis/Westfield, Fort Wayne, Evansville, South Bend, and Columbus. Prices are starting figures from the named source, not guaranteed tournament-weekend rates &mdash; tournament weekends run higher, especially in Westfield and on Notre Dame football weekends in South Bend.</p>
         <div style="height:16px"></div>
-        {next_strip([("this-weekend.html", "This weekend", "The Indiana tournaments playing this Friday to Sunday."), ("tournament-calendar.html", "Full tournament calendar", "All 177 upcoming Indiana events, month by month.")], label="Plan the weekend", primary="this-weekend.html")}
+        {next_strip([("this-weekend.html", "This weekend", "The Indiana tournaments playing this Friday to Sunday."), ("tournament-calendar.html", "Full tournament calendar", "All 178 upcoming Indiana events, month by month.")], label="Plan the weekend", primary="this-weekend.html")}
         <p class="note">Hotel links below are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
         <div style="height:16px"></div>
         <section class="block">
