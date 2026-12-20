@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hoosier Softball Diamond Directory//January deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Indiana softball January deadlines
+BEGIN:VEVENT
+UID:softball-deadline-20261230@hoosier-softball-diamond-directory.vercel.app
+DTSTAMP:20261220T043000Z
+DTSTART:20261230T140000Z
+DTEND:20261230T150000Z
+SUMMARY:Indiana softball entry closes today: Ring in the Swing + Winter Hitfest
+DESCRIPTION:Ring in the Swing (Jan 2-3, Lebanon) and the sold-out Winter Hitfest (Jan 8-10, Columbus) close Dec 30, 2026. Sold out means ask about a waitlist. Full calendar: https://hoosier-softball-diamond-directory.vercel.app/tournament-calendar.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=jan_deadlines_dec19
+URL:https://hoosier-softball-diamond-directory.vercel.app/tournament-calendar.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=jan_deadlines_dec19
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Indiana softball entry closes today: Ring in the Swing + Winter Hitfest
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Indiana softball entry closes today: Ring in the Swing + Winter Hitfest
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-deadline-20270101@hoosier-softball-diamond-directory.vercel.app
+DTSTAMP:20261220T043000Z
+DTSTART:20270101T140000Z
+DTEND:20270101T150000Z
+SUMMARY:Indiana softball entry closes today: Indoor Battle at Nexus
+DESCRIPTION:The sold-out Indoor Battle at Nexus (Jan 22-24, Columbus) closes Jan 1, 2027. Sold out means ask about a waitlist. Full calendar: https://hoosier-softball-diamond-directory.vercel.app/tournament-calendar.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=jan_deadlines_dec19
+URL:https://hoosier-softball-diamond-directory.vercel.app/tournament-calendar.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=jan_deadlines_dec19
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Indiana softball entry closes today: Indoor Battle at Nexus
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Indiana softball entry closes today: Indoor Battle at Nexus
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-deadline-20270103@hoosier-softball-diamond-directory.vercel.app
+DTSTAMP:20261220T043000Z
+DTSTART:20270103T140000Z
+DTEND:20270103T150000Z
+SUMMARY:Indiana softball entry closes today: USSSA Freeze Out
+DESCRIPTION:3rd Annual USSSA Freeze Out (Jan 15-17, Columbus) entry closes Jan 3, 2027 and was listed sold out - ask about a waitlist. Full calendar: https://hoosier-softball-diamond-directory.vercel.app/tournament-calendar.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=jan_deadlines_dec19
+URL:https://hoosier-softball-diamond-directory.vercel.app/tournament-calendar.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=jan_deadlines_dec19
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Indiana softball entry closes today: USSSA Freeze Out
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Indiana softball entry closes today: USSSA Freeze Out
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
