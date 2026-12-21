@@ -170,7 +170,7 @@ BUILT = {"index.html", "cages.html", "first-season.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html", "this-weekend.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "travel-teams.html", "list-tournament.html",
          "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "best-slowpitch-bats.html", "glove-sizing.html", "packing-list.html", "articles.html",
-         "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "article-indiana-winter-indoor-tournaments.html", "contact.html"}
+         "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "article-indiana-winter-indoor-tournaments.html", "article-breaking-in-fastpitch-glove.html", "contact.html"}
 
 # --- next-click paths (bounce fix, Eric order Dec 11, 2026) -----------------
 # Most visitors land deep from a Facebook post, get one answer, and leave.
@@ -444,6 +444,9 @@ PAGE_PHOTOS = {
     "article-indiana-winter-indoor-tournaments.html": ("photo-14u-batter.webp",
         "A youth fastpitch batter at the plate after a swing, with the catcher and umpire behind her",
         "Rick Obst via Wikimedia Commons (CC BY 2.0)"),
+    "article-breaking-in-fastpitch-glove.html": ("photo-glove-wall.webp",
+        "Rows of gloves in many colors and sizes hanging on a shop display wall",
+        "hairyeggg via Wikimedia Commons (CC BY-SA 2.0)"),
     "articles.html": ("photo-rec-leagues.webp",
         "Youth fastpitch players in a rec-league game, a runner sprinting as the first baseman waits for the throw",
         "Rick Obst via Wikimedia Commons (CC BY 2.0)"),
@@ -1232,6 +1235,10 @@ PAGES = [
      "title": "Indiana's Indoor Tournament Season: The January Weekends Worth Entering | Hoosier Softball Diamond Directory",
      "blurb": "Twenty January indoor events across five Indiana cities, entry fees checked December 14 \u2014 which weekends fit which teams, and why the good brackets fill before Christmas.",
      "keys": "indoor tournaments january winter fastpitch fort wayne plex noblesville lebanon columbus lafayette"},
+    {"id": "article-glove-break-in", "url": "article-breaking-in-fastpitch-glove.html", "label": "None",
+     "title": "How to Size and Break In a Fastpitch Glove Before Spring | Hoosier Softball Diamond Directory",
+     "blurb": "A stiff new glove under the tree is only half the gift. Size it by age and position, then break it in over the winter so it closes on a January ground ball \u2014 prices checked December 21.",
+     "keys": "glove break in how to break in fastpitch glove sizing christmas glove"},
     {"id": "contact", "url": "contact.html", "label": "None",
      "title": "Contact | Hoosier Softball Diamond Directory",
      "blurb": "How to reach the Hoosier Softball Diamond Directory — corrections, missing tournaments, gear questions.",
@@ -1316,6 +1323,18 @@ ARTICLES = [
 </ul>
 <div class="callout"><strong>The indoor rule</strong>Pack for a building, not a ballpark. If it is on this list and in the bag Friday night, Saturday morning is just driving.</div>
 <p>And if January tournaments aren't in the plan, the winter still counts. Our <a href="article-winter-cages-training.html">winter cage training guide</a> and the <a href="cages.html">cages page</a> cover where to hit until March, and the full month-by-month slate \u2014 all 174 events \u2014 is on the <a href="tournament-calendar.html">2027 tournament calendar</a>. Either way, don't wait for spring to think about spring. The teams that play one good indoor weekend in January show up in April already knowing how to play together.</p>"""),
+    dict(slug="article-breaking-in-fastpitch-glove.html",
+         title="A new glove for Christmas? Size it right, then break it in before January ball",
+         date="December 21, 2026",
+         prices_date="December 21, 2026",
+         blurb="A stiff new glove under the tree is only half the gift. Size it by age and position, then break it in over the winter so it closes on a January ground ball \u2014 prices checked December 21.",
+         body="""<p>Four days from now, a lot of Indiana fastpitch players are going to tear the paper off a new glove. That is a great gift \u2014 and, if nobody touches it until the first January practice, a frustrating one. A stiff glove that will not close turns a routine ground ball into a story she tells all spring. The fix is not complicated, but it does take the one thing December actually gives you: time. Buy the right size this week, then spend the winter making it hers.</p>
+<p>Size first, because no amount of break-in saves a glove that is too big. Our <a href="glove-sizing.html">glove sizing guide</a> lays it out by age and position, but the short version is this: most 8U and 10U players belong in an 11.5-inch youth glove, most 12U infielders in a 12-inch, and outfielders go longer \u2014 12.5 or 13 inches \u2014 for the reach. When she is between two sizes, go smaller. A glove she can squeeze shut beats a glove she has to fight, every single time, and "she will grow into it" is how a kid spends a season with balls popping out of a pocket she cannot close. Catchers and first basemen are the exception to all of this: they need mitts, not fielding gloves, and the <a href="best-catcher.html">catcher&rsquo;s gear guide</a> has those sets by age.</p>
+<p>Three gloves cover most of the decisions, and we re-checked all three prices today, December 21. The default pick for a travel player is the Rawlings Liberty Advanced 12-inch at $229.99 at Dick&rsquo;s \u2014 full-grain leather, a pull-strap wrist she can snug down, and a quick break-in for a glove at that level. The value pick is the Wilson A1000 IF12, on sale for $139.87 (list $199.95) at SPC Sports when we checked; it is made in Wilson&rsquo;s A2000 factory, and at that price it is hard to argue with for a 12U or 14U infielder. And if her position and hand size are settled and this is the glove she will wear through high school, the Wilson A2000 fastpitch 12-inch is $329.95 at Wilson \u2014 real money, and the stiffest of the three out of the box, which is exactly why it should not be bought in March. <a href="https://www.dickssportinggoods.com/p/rawlings-12-liberty-advanced-color-sync-series-fastpitch-glove-26rawwbase0m3lhqjxbb0/26rawwbase0m3lhqjxbb0?color=White/Berry/Gold" target="_blank" rel="noopener">Liberty Advanced at Dick&rsquo;s &rarr;</a> <a href="https://spcsports.com/collections/wilson-baseball-fastpitch-softball-gloves/products/2025-wilson-a1000-12-if12-fastpitch-softball-glove-wbw10259112" target="_blank" rel="noopener">A1000 at SPC Sports &rarr;</a> <a href="https://www.amazon.com/dp/B0GNDB5K36?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">A2000 on Amazon &rarr;</a></p>
+<p>Here is the break-in that actually works, and it is boring on purpose. Play catch with it \u2014 real catch, with a real softball, ten or fifteen minutes at a time, several days a week. That is the whole secret. The pocket forms where the ball lands, the hinge forms where her hand squeezes, and by February the glove closes the way she closes it, not the way a factory in a hurry thought she might. A stiff pro-grade glove wants two to three weeks of that; a youth glove that comes mostly game-ready wants a few days. Either way, Christmas to the January indoor weekends on our <a href="tournaments.html">tournaments page</a> is enough time \u2014 if the glove comes out of the box on December 26 instead of staying in it.</p>
+<p>Between sessions, store it with a ball in the pocket and the glove wrapped or banded shut around it, sitting on its side rather than flattened under the gear bag. That keeps the pocket deep and round instead of creased flat. If the leather feels dry, a light coat of glove conditioner, worked in thin, is fine \u2014 but go easy. Soaking a glove in oil makes it heavy and floppy, and the shortcuts you will see online \u2014 the oven, the microwave, driving over it, steaming it in a store machine again and again \u2014 trade a week of catch for leather that gives up early. A $230 glove should last seasons, not one spring.</p>
+<p>Two fit checks before the first game. First, the wrist: snug enough that the glove does not wobble when she shakes her hand, loose enough that she can get it on and off without a wrestling match \u2014 most fastpitch gloves adjust with a pull strap or drawstring, so use it. Second, try the two-in-the-pinky grip, where her ring and pinky fingers share the pinky stall and her index finger moves over. Plenty of infielders and outfielders swear by the bigger pocket and stronger squeeze it gives; plenty hate it. Winter catch in the driveway or a lane at one of the facilities on our <a href="cages.html">cages page</a> is where she finds out, not the third inning of a bracket game.</p>
+<p>And keep the old glove in the bag. Until the new one closes on a hard throw without her thinking about it, the old one is the game glove and the new one is the practice glove \u2014 that is not a demotion, it is how every college player you have ever watched did it. The full picks, with sizes by age and position, are on our <a href="best-glove.html">best fastpitch gloves</a> page, and if the bat is also on the Christmas list, start with the <a href="bat-sizing.html">bat sizing guide</a> before you spend anything. Get the size right, play catch all winter, and by the time Indiana fields thaw out, the glove will feel like she has owned it for years.</p>"""),
 ]
 
 ARTICLE_NEXT = {
@@ -1343,6 +1362,11 @@ ARTICLE_NEXT = {
         ("hotels.html", "Hotels &amp; RV stays", "Where to stay near the Indiana fields."),
         ("packing-list.html", "Tournament packing list", "The night-before checklist."),
         ("tournaments.html", "2027 tournament calendar", "Pick the weekends worth the drive."),
+    ],
+    "article-breaking-in-fastpitch-glove.html": [
+        ("best-glove.html", "Best fastpitch gloves", "Six picks by age and position, prices checked."),
+        ("glove-sizing.html", "Glove sizing guide", "Size by age and position before you buy."),
+        ("cages.html", "Cages near you", "Winter lanes to break it in with real throws."),
     ],
 }
 ARTICLE_NEXT_DEFAULT = [
