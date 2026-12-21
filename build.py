@@ -4730,6 +4730,8 @@ def best_bat_body():
 {rows}          </tbody>
         </table>
         {next_strip([
+            ("article-christmas-gifts-fastpitch.html", "Buying it as a Christmas gift?",
+             "Four days out: gift picks by age and budget, and what to skip."),
             ("bat-sizing.html", "Check the length first",
              "Length and drop by age and height, before you spend."),
             ("best-glove.html", "Best fastpitch glove",
