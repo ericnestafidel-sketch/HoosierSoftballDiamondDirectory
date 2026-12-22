@@ -6105,6 +6105,8 @@ EXPOSURE_FAQ = [
      "Mostly, yes, for team events: college coaches concentrate on 16U and 18U, though 14U teams play the same PGF Top 50 and AFCS events. Prospect camps start earlier — the Indiana camps on this page take grades 8–12."),
     ("How do teams qualify for the AFCS?",
      "Teams earn berths at AFCS Qualifiers through Alliance Fastpitch member leagues, then accept the berth, register, and pay. There is no at-large entry."),
+    ("Is the PGF Top 50 Showcase worth it?",
+     "It can be, if five checks line up. First, the calendar: in 2027 the NCAA Division I dead period runs June 1–11 and the contact period opens June 12, so Top 50's June 10 camp and Friday games fall in the dead period while Saturday–Sunday are contact days; Division II, III, NAIA and JUCO rules differ, and no Division I coach can contact a player before September 1 of her junior year. Second, she should be ready to be evaluated against power-pool competition. Third, do the per-player math: $1,499 a team is about $125 a player on a 12-player roster ($107 on 14), gate included, before travel, hotel and food; 12U at $820 is about $68 a player, and the camp is another $275. Fourth, ask the organizer which college coaches attended last year, by school and level. Fifth, she should email target coaches herself about 10–14 days before the event with her grad year, position, team, schedule, jersey number, field and a short video link. If she is not there yet, USSSA Great Lakes Nationals in Evansville (July 5–10, $720 a team, 8U–HS) is the broader-family alternative."),
 ]
 
 def exposure_faq_jsonld():
@@ -6141,6 +6143,17 @@ def exposure_body():
         <div style="height:16px"></div>
         <div class="grid">
 {cards}        </div>
+        <section class="block">
+          <h2>Is Top 50 right for your daughter? Five checks before you pay</h2>
+          <ol class="why">
+            <li><strong>Read the calendar first.</strong> In 2027 the NCAA Division I dead period runs June 1–11 (it moves with the Women’s College World Series) and the contact period opens June 12. Top 50’s camp (Thu June 10) and Friday games fall in the dead period; Saturday–Sunday are contact days. Division II, III, NAIA and JUCO coaches work under different rules — but if Division I eyes are the goal, the weekend days are the ones that count, and no D1 coach can contact her before September 1 of her junior year either way.</li>
+            <li><strong>Is she ready to be evaluated at this level?</strong> Power pools mean the strongest 14U–18U teams are grouped together on purpose. A showcase before she is ready is a first impression that is hard to change.</li>
+            <li><strong>Do the per-player math.</strong> $1,499 a team is about $125 a player on a 12-player roster ($107 on 14), gate included — before travel, hotel and food. 12U at $820 is about $68 a player. The June 10 camp is another $275, decided separately.</li>
+            <li><strong>Ask who actually came last year.</strong> Before paying, ask the organizer which college coaches attended, by school and level, and check that list against programs she could realistically play for.</li>
+            <li><strong>Email coaches before, not after.</strong> About 10–14 days out, she (not a parent) sends a short email: grad year, position, team and event in the subject; game schedule, jersey number, field and a short video link in the body. Coaches plan their weekends from those emails.</li>
+          </ol>
+          <p class="sub">Not sure she is there yet? USSSA Great Lakes Nationals in Evansville (July 5–10, $720 a team, 8U–HS) is the broader-family week — same summer, lower stakes. Save this checklist and run it again when the schedule drops.</p>
+        </section>
         <section class="block">
           <h2>Winter college prospect camps in Indiana</h2>
           <p class="sub">A camp at a specific school is the shortest path to being evaluated by that school’s staff. These three are verified for winter 2027 — dates, prices, and grades checked December 2, 2026. More Indiana camps are listed on <a href="https://idcampfinder.org/womens-softball-id-camps/indiana" target="_blank" rel="noopener">ID Camp Finder’s Indiana page</a>.</p>
