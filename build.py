@@ -707,7 +707,7 @@ def cages_body():
           </div>
         </section>
 """
-    anchor = '        <section class="block">\n          <h2>Make the cage time count</h2>'
+    anchor = '        <section class="block">\n          <h2>Your next three steps</h2>'  # baseball cages renamed Dec 22
     assert anchor in section, "cages FAQ anchor missing - baseball cages.html changed"
     # Dec 16 bounce fix: Own-a-facility callout sat between lede and search,
     # pushing the search below the first screen; move it to the bottom.
@@ -4132,7 +4132,18 @@ def best_glove_body():
           <tbody>
 {rows}          </tbody>
         </table>
-        <div style="height:16px"></div>
+                {next_strip([
+            ("glove-sizing.html", "Check the size first",
+             "Inches by age and position, and how a glove should fit her hand."),
+            ("article-breaking-in-fastpitch-glove.html", "Break it in right",
+             "Size and break in a new glove before the January indoor weekends."),
+            ("best-catcher.html", "Catchers need a mitt",
+             "Sets by age for the player behind the plate."),
+            ("best-bat.html", "Best fastpitch bats",
+             "Six picks by division, swing, and budget &mdash; start with the Bat Finder."),
+            ("article-christmas-gifts-fastpitch.html", "Buying it as a Christmas gift?",
+             "Three days out: gift picks by age and budget, and what to skip."),
+        ], label="After the glove")}
         <div class="grid">
 {cards}        </div>
         <section class="block">
@@ -4191,7 +4202,18 @@ def best_catcher_body():
           <tbody>
 {rows}          </tbody>
         </table>
-        <div style="height:16px"></div>
+                {next_strip([
+            ("best-glove.html", "The mitt is separate",
+             "Glove picks by age and position &mdash; budget for it alongside the set."),
+            ("best-helmets.html", "Batting helmets",
+             "Face guard included, fit explained &mdash; a different helmet from the catcher&rsquo;s."),
+            ("best-bat.html", "Best fastpitch bats",
+             "Six picks by division, swing, and budget."),
+            ("packing-list.html", "Tournament packing list",
+             "The night-before checklist, catcher&rsquo;s bag included."),
+            ("tournaments.html", "Indiana tournaments",
+             "Dates, fees, and divisions across the state."),
+        ], label="After the gear")}
         <div class="grid">
 {cards}        </div>
         <section class="block">
@@ -4245,7 +4267,18 @@ def best_batting_gloves_body():
           <tbody>
 {rows}          </tbody>
         </table>
-        <div style="height:16px"></div>
+                {next_strip([
+            ("best-bat.html", "Best fastpitch bats",
+             "Six picks by division, swing, and budget &mdash; start with the Bat Finder."),
+            ("bat-sizing.html", "Check the length first",
+             "Length and drop by age and height, before you spend."),
+            ("best-helmets.html", "Best batting helmets",
+             "Face guard included, fit explained."),
+            ("best-glove.html", "Best fastpitch glove",
+             "Picks by age and position."),
+            ("cages.html", "Cages near you",
+             "Indoor lanes across Indiana, with hours and prices."),
+        ], label="Complete the at-bat")}
         <div class="grid">
 {cards}        </div>
         <section class="block">
@@ -4375,7 +4408,18 @@ def best_helmets_body():
           <tbody>
 {rows}          </tbody>
         </table>
-        <div style="height:16px"></div>
+                {next_strip([
+            ("best-batting-gloves.html", "Best batting gloves",
+             "Grip without the blisters, sized by hand."),
+            ("best-bat.html", "Best fastpitch bats",
+             "Six picks by division, swing, and budget."),
+            ("best-catcher.html", "Catcher&rsquo;s gear guide",
+             "What a catcher actually needs, and what the team provides."),
+            ("first-season.html", "First-season guide",
+             "Everything a new softball family needs, in order."),
+            ("tournaments.html", "Indiana tournaments",
+             "Dates, fees, and divisions across the state."),
+        ], label="Complete the at-bat")}
         <div class="grid">
 {cards}        </div>
         <section class="block">
@@ -4541,7 +4585,18 @@ def best_practice_softballs_body():
           <tbody>
 {rows}          </tbody>
         </table>
-        <div style="height:16px"></div>
+                {next_strip([
+            ("cages.html", "Cages near you",
+             "Indoor lanes across Indiana, with hours and prices."),
+            ("article-winter-cages-training.html", "Winter cage training",
+             "Keep her swing alive between tournaments."),
+            ("best-bat.html", "Best fastpitch bats",
+             "Six picks by division, swing, and budget."),
+            ("best-glove.html", "Best fastpitch glove",
+             "Picks by age and position."),
+            ("packing-list.html", "Tournament packing list",
+             "The night-before checklist, so nothing gets left at home."),
+        ], label="Put them to work")}
         <div class="grid">
 {cards}        </div>
         <section class="block">
@@ -4753,7 +4808,7 @@ def best_bat_body():
         </table>
         {next_strip([
             ("article-christmas-gifts-fastpitch.html", "Buying it as a Christmas gift?",
-             "Four days out: gift picks by age and budget, and what to skip."),
+             "Three days out: gift picks by age and budget, and what to skip."),
             ("bat-sizing.html", "Check the length first",
              "Length and drop by age and height, before you spend."),
             ("best-glove.html", "Best fastpitch glove",
@@ -4880,7 +4935,18 @@ def best_bat_11u_body():
           <tbody>
 {rows}          </tbody>
         </table>
-        <div style="height:16px"></div>
+                {next_strip([
+            ("bat-sizing.html", "Check the length first",
+             "Length and drop by age and height, before you spend."),
+            ("best-bat.html", "The main best-bat guide",
+             "The full age ladder, 8U through high school."),
+            ("best-glove.html", "Best fastpitch glove",
+             "Picks by age and position."),
+            ("league-age-calculator.html", "Which division is she?",
+             "Her league age and division from one birthdate."),
+            ("tournaments.html", "Indiana tournaments",
+             "Dates, fees, and divisions across the state."),
+        ], label="After the bat")}
         <div class="grid">
 {cards}        </div>
         <section class="block">
@@ -4992,7 +5058,18 @@ def best_slowpitch_bats_body():
           <tbody>
 {rows}          </tbody>
         </table>
-        <div style="height:16px"></div>
+                {next_strip([
+            ("slowpitch-calendar.html", "2027 slowpitch calendar",
+             "Every Indiana adult slowpitch date, month by month."),
+            ("tournaments-adult.html", "Adult tournaments",
+             "Events by division across Indiana."),
+            ("sanctions.html", "Which stamp counts?",
+             "USSSA vs USA Softball, explained before you buy."),
+            ("best-batting-gloves.html", "Best batting gloves",
+             "Grip without the blisters."),
+            ("packing-list.html", "Tournament packing list",
+             "The night-before checklist, so nothing gets left at home."),
+        ], label="After the bat")}
         <div class="grid">
 {cards}        </div>
         <section class="block">
