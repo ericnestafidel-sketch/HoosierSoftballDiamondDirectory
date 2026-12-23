@@ -170,7 +170,7 @@ BUILT = {"index.html", "cages.html", "first-season.html",
          "tournaments-14u.html", "tournaments-adult.html", "hotels.html", "festivals.html", "this-weekend.html",
          "exposure.html", "sanctions.html", "rec-leagues.html", "tryouts.html", "travel-teams.html", "list-tournament.html",
          "best-bat.html", "bat-sizing.html", "bat-size-calculator.html", "tournament-cost-calculator.html", "league-age-calculator.html", "best-bat-11u.html", "best-glove.html", "best-catcher.html", "best-batting-gloves.html", "best-helmets.html", "best-practice-softballs.html", "best-slowpitch-bats.html", "glove-sizing.html", "packing-list.html", "articles.html",
-         "article-2027-fastpitch-bats.html", "article-christmas-gifts-fastpitch.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "article-indiana-winter-indoor-tournaments.html", "article-breaking-in-fastpitch-glove.html", "contact.html"}
+         "article-2027-fastpitch-bats.html", "article-rv-tournament-weekend.html", "article-winter-cages-training.html", "article-indiana-winter-indoor-tournaments.html", "article-breaking-in-fastpitch-glove.html", "contact.html"}
 
 # --- next-click paths (bounce fix, Eric order Dec 11, 2026) -----------------
 # Most visitors land deep from a Facebook post, get one answer, and leave.
@@ -381,9 +381,6 @@ PAGE_PHOTOS = {
     "article-winter-cages-training.html": ("photo-batter-contact.webp",
         "A fastpitch batter making contact with a yellow softball, catcher reaching for the pitch",
         "dave_hensley via Wikimedia Commons (CC BY-SA 2.0)"),
-    "article-christmas-gifts-fastpitch.html": ("photo-christmas-gifts.webp",
-        "A fastpitch batter in a Rawlings helmet with a face mask and batting gloves, bat ready at the plate",
-        "2017 Canada Summer Games via Wikimedia Commons (CC BY 2.0)"),
     "hotels.html": ("photo-hotel.webp",
         "A Hampton Inn hotel exterior, the kind of stay tournament families book near Indiana fields",
         "Harrison Keely via Wikimedia Commons (CC BY 4.0)"),
@@ -1219,10 +1216,6 @@ PAGES = [
      "title": "The 2027 fastpitch bats Indiana travel-ball parents are actually buying | Hoosier Softball Diamond Directory",
      "blurb": "Tryouts are done and the bat she swung last spring is either outgrown or dead. Here's what's actually selling for 2027, what it costs, and where the money is wasted.",
      "keys": "bats 2027 ghost advanced lxt kryo mantra cf"},
-    {"id": "article-christmas-gifts", "url": "article-christmas-gifts-fastpitch.html", "label": "None",
-     "title": "Christmas Gifts for Fastpitch Players | Hoosier Softball Diamond Directory",
-     "blurb": "The bat she wants, the backyard setup that actually gets used, and stocking stuffers under $35 — every price checked, nothing that sits in the bag.",
-     "keys": "christmas gifts fastpitch bat tee net softballs gloves helmet"},
     {"id": "article-rv-tournament", "url": "article-rv-tournament-weekend.html", "label": "None",
      "title": "A Tournament Weekend in an RV Beats Two Hotel Rooms | Hoosier Softball Diamond Directory",
      "blurb": "One family, one RV, no hotel checkout on game day — how renting an RV for a softball tournament weekend works, what it costs, and why it beats two hotel rooms.",
@@ -1255,25 +1248,13 @@ ARTICLES = [
          title="The 2027 fastpitch bats Indiana travel-ball parents are actually buying",
          date="November 30, 2026",
          blurb="Tryouts are done and the bat she swung last spring is either outgrown or dead. Here's what's actually selling for 2027, what it costs, and where the money is wasted.",
-         body="""<p>It's the last weekend of November. Tryouts are over, the winter schedule is out, and every travel-ball parent in Indiana is doing the same math. The bat she swung last spring is either outgrown or dead, and <a href="article-christmas-gifts-fastpitch.html">Christmas is coming</a>. So here's what's actually selling for 2027, what it costs, and where the money gets wasted.</p>
+         body="""<p>It's the last weekend of November. Tryouts are over, the winter schedule is out, and every travel-ball parent in Indiana is doing the same math. The bat she swung last spring is either outgrown or dead, and Christmas is coming. So here's what's actually selling for 2027, what it costs, and where the money gets wasted.</p>
 <p>The bat everyone asks about first is the 2027 Easton Ghost OG, $449.99. Easton brought back the original Ghost recipe — Double Barrel, Sonic Comp, the sound that made the Ghost the Ghost. If your daughter is 14U and hits for power, this is the bat she wants, and there's nothing wrong with that. But $450 is $450, and most families don't need to spend it. <a href="https://www.dickssportinggoods.com/p/easton-ghost-og-fastpitch-bat-2027-11-26easwsofttwllu8qcemy/26easwsofttwllu8qcemy" target="_blank" rel="noopener">Ghost OG at Dick's &rarr;</a></p>
 <p>The buy most families should actually make is the 2026 Ghost Advanced. Same Ghost pop, third-generation Double Barrel 3, and it was $399.98 on sale when we checked November 30 — list is $499.99, and several retailers were back to $449.99 when we re-checked December 15, so check the link before you count on the sale price. It's the default pick for serious travel players at 12U and 14U, and it's the bat we'd hand a kid who needs one bat for the whole year. <a href="https://www.amazon.com/dp/B0CS12QSXZ?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Ghost Advanced on Amazon &rarr;</a></p>
 <p>For 10U and 12U, or any hitter who needs something lighter and more forgiving, the Louisville Slugger LXT at $399.99 is the safest pick in the whole lineup — balanced, fast through the zone, and it fits more kids than any other bat on this list. The DeMarini CF, also $399.99, is the most consistent-feeling bat year after year, and here's the trick nobody tells you: the 2025 CF is a closeout at about $125 in some shops right now. Same feel, a third of the price. <a href="https://www.dickssportinggoods.com/p/louisville-slugger-lxt-fastpitch-bat-2027-11-26louwsoft9izb1i6fsfu/26louwsoft9izb1i6fsfu" target="_blank" rel="noopener">LXT at Dick's &rarr;</a> <a href="https://www.amazon.com/dp/B0FJJNQK5Z?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">CF on Amazon &rarr;</a></p>
 <p>The value pick is the Rawlings Mantra. List is $399.99, but street prices are running $180 to $230, which puts flagship feel in reach of families who aren't spending four hundred bucks on a bat. If your daughter is 10U or 12U and this is her first composite, start here. <a href="https://www.amazon.com/dp/B0FFNY3GFG?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Mantra on Amazon &rarr;</a></p>
 <p>Slappers and contact hitters should look at the Louisville Slugger Kryo — $349.99 on sale, list $449.95 — and the -11 is its sweet spot for 10U and 12U. It's got the biggest sweet spot Louisville makes, and it forgives the mishits younger hitters still have. <a href="https://www.dickssportinggoods.com/p/louisville-slugger-kryo-fastpitch-bat-2026-11-25louwsoftkryfp112eti/25louwsoftkryfp112eti?recid=DS_PDP_YMAL_1" target="_blank" rel="noopener">Kryo at Dick's &rarr;</a></p>
 <p>Two things before you buy. First, get the size right — a $450 bat in the wrong length is worse than a $200 bat that fits. Our <a href="bat-sizing.html">bat sizing guide</a> walks through it by age and height. Second, the -11 drop isn't approved for college play, which doesn't matter for a 12U kid but is worth knowing if you're buying for a high schooler. And if she's playing winter ball — the Plex in Fort Wayne has <a href="tournaments.html">USSSA events running all winter</a> — that's the place to find out whether the bat fits before spring. Full picks, prices, and drops are on our <a href="best-bat.html">best fastpitch bats</a> page.</p>"""),
-    dict(slug="article-christmas-gifts-fastpitch.html",
-         title="Christmas Gifts for Fastpitch Players",
-         date="December 1, 2026",
-         prices_date="November 30, 2026",
-         blurb="The bat she wants, the backyard setup that actually gets used, and stocking stuffers under $35 — every price checked, nothing that sits in the bag.",
-         body="""<p>Christmas shopping for a fastpitch player is easy to get wrong. The wrong bat in the wrong size sits in the bag all spring, and the fancy gadget gets used once. The stuff that actually gets used is boring: a bat that fits, a tee, a net, balls, and something small she pulls out of a stocking on Christmas morning. Here's what to buy, what it costs, and what to skip.</p>
-<p>Start with the bat — it's the gift she'll remember. The 2026 Easton Ghost Advanced was $399.98 on sale when we checked November 30 (list $499.99); several retailers were back to $449.99 on December 15, so with Christmas ten days out, check the link — and the delivery date — before you count on either price, and it's the bat most serious travel players at 12U and 14U actually swing. If she's a power hitter and this is the big gift of the year, the 2027 Ghost OG at $449.99 is the new flagship. Either way, get the size right first — a $450 bat in the wrong length is worse than a $200 bat that fits, and our <a href="bat-sizing.html">bat sizing guide</a> walks through it by age and height. <a href="https://www.amazon.com/dp/B0CS12QSXZ?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Ghost Advanced on Amazon &rarr;</a> <a href="https://www.dickssportinggoods.com/p/easton-ghost-og-fastpitch-bat-2027-11-26easwsofttwllu8qcemy/26easwsofttwllu8qcemy" target="_blank" rel="noopener">Ghost OG at Dick's &rarr;</a></p>
-<p>If $400 is more than the budget, the value picks are real. The Rawlings Mantra lists at $399.99 but street prices run $180 to $230 — flagship feel for about half the money. And the 2025 DeMarini CF is a closeout at about $125 in some shops right now, same feel as the 2026 at $399.99. For a 10U or 12U player getting her first composite, start with the Mantra. <a href="https://www.amazon.com/dp/B0FFNY3GFG?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Mantra on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B0FJJNQK5Z?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">CF on Amazon &rarr;</a></p>
-<p>For younger or smaller hitters, don't buy the big bat yet. The 2027 Louisville Slugger Aura in -12 is $249.95 and the best youth pick under $250, and the DeMarini Prism+ in -11 is the best first composite for 8U through 12U. Both are on our <a href="best-bat.html">best fastpitch bats</a> page.</p>
-<p>The gift that gets used every single day is the backyard setup. A Tanner Tee at $99.99 and a SKLZ Quickster 7&prime; &times; 7&prime; net at $169.99 turn a driveway into a cage, and they're the same two things every cage in Indiana has in its tunnels. Add a 12-pack of JUGS Lite-Flite softballs for about $55 and she can hit all winter without leaving the house. <a href="https://www.amazon.com/dp/B00D3PNZB0?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Tanner Tee on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B0047YQ2JS?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">SKLZ net on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B001CF4YE0?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">JUGS softballs on Amazon &rarr;</a></p>
-<p>Stocking stuffers, all under $35: Franklin Digitek Youth batting gloves at $15.99 — light, flexible, the right first pair for ages 5 to 9 — and a Rawlings COOLFLO helmet at about $34, one vented shell that fits from 8U through 12U. Both are cheap enough to buy twice and useful enough that she'll actually use them. <a href="https://www.amazon.com/dp/B071KKN2J5?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">Franklin gloves on Amazon &rarr;</a> <a href="https://www.amazon.com/dp/B010R04KSA?tag=hoosierdiamon-20" target="_blank" rel="noopener sponsored">COOLFLO helmet on Amazon &rarr;</a></p>
-<p>One last thing: prices move, especially in December. Most prices here were checked November 30, 2026, and the Ghost Advanced price was re-checked December 15, so check the link before you buy. And if she's between sizes, go shorter — control beats reach, and a bat she can swing fast is a bat she'll hit with. The full picks, prices, and drops are on our <a href="best-bat.html">best fastpitch bats</a> page, and the <a href="cages.html">cages page</a> has the winter training spots near you.</p>"""),
     dict(slug="article-rv-tournament-weekend.html",
          title="A Tournament Weekend in an RV Beats Two Hotel Rooms",
          date="December 6, 2026",
@@ -1347,11 +1328,6 @@ ARTICLE_NEXT = {
         ("best-bat.html", "Bat Finder", "Four questions, one of the six picks matched to her."),
         ("bat-sizing.html", "Bat sizing guide", "Length and drop before you spend."),
         ("tournaments.html", "2027 tournament calendar", "Where she will swing it this season."),
-    ],
-    "article-christmas-gifts-fastpitch.html": [
-        ("best-bat.html", "Best fastpitch bats", "The six verified picks, with current prices."),
-        ("best-glove.html", "Best fastpitch glove", "Sized by age and position."),
-        ("best-catcher.html", "Catcher&rsquo;s gear guide", "For the player behind the plate."),
     ],
     "article-indiana-winter-indoor-tournaments.html": [
         ("tournament-calendar.html", "2027 tournament calendar", "All 174 Indiana events, month by month."),
@@ -1538,7 +1514,7 @@ def main():
          calendar_body(TOURNAMENTS,
                        "2027 Indiana Fastpitch Tournament Calendar",
                        "Every Indiana youth fastpitch tournament, month by month \u2014 January 2027 to October 2027, 174 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
-                       "174 upcoming tournaments listed now \u2014 January 2027 to October 2027 (the December 2026 events have been played and are off the calendar). Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, the January\u2013February 2027 USSSA indoor events and the March\u2013July 2027 USSSA events added and verified December 11, 2026, the Little League Central Regional, verified against Little League's own announcement December 7, 2026, five Northern Indiana USFA events added and verified December 13, 2026, and eight Indiana NSA indoor events and three PGF Indiana showcases added and verified December 13, 2026 against official NSA and PGF pages (the NSA Northern World Series and PGF Top 50 were already listed and were re-confirmed the same day); fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>. Making a weekend of it? Five 2027 weekends pair a tournament with a town festival &mdash; see <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a>. Choosing a January indoor weekend? Start with our <a href=\"article-indiana-winter-indoor-tournaments.html\">guide to Indiana&rsquo;s indoor tournament season</a> &mdash; which weekends are worth entering and what they cost. Christmas is two days out &mdash; if gear is still on her list, our <a href=\"article-christmas-gifts-fastpitch.html\">fastpitch Christmas gift guide</a> sorts the picks by what actually gets used, and in-store pickup beats shipping this close.",
+                       "174 upcoming tournaments listed now \u2014 January 2027 to October 2027 (the December 2026 events have been played and are off the calendar). Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, the January\u2013February 2027 USSSA indoor events and the March\u2013July 2027 USSSA events added and verified December 11, 2026, the Little League Central Regional, verified against Little League's own announcement December 7, 2026, five Northern Indiana USFA events added and verified December 13, 2026, and eight Indiana NSA indoor events and three PGF Indiana showcases added and verified December 13, 2026 against official NSA and PGF pages (the NSA Northern World Series and PGF Top 50 were already listed and were re-confirmed the same day); fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>. Making a weekend of it? Five 2027 weekends pair a tournament with a town festival &mdash; see <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a>. Choosing a January indoor weekend? Start with our <a href=\"article-indiana-winter-indoor-tournaments.html\">guide to Indiana&rsquo;s indoor tournament season</a> &mdash; which weekends are worth entering and what they cost.",
                        FASTPITCH_PLAN))
     page("this-weekend.html",
          "This Weekend in Indiana Softball | Hoosier Softball Diamond Directory",
@@ -3238,7 +3214,7 @@ def this_weekend_body():
         %s
         <div class="callout"><strong>January is filling before Christmas.</strong> Columbus is the warning: three Circle K Fieldhouse weekends are now listed sold out &mdash; the Jan 8&ndash;10 USSSA Winter Hitfest, the Jan 15&ndash;17 Freeze Out (checked Dec 21), and the Jan 29 Winter Blast, and USFA&rsquo;s Ring in the Swing (Jan 2&ndash;3, Lebanon) closes registration Dec 30. If your team wants a January indoor weekend, pick it this week from the <a href="tournament-calendar.html">full calendar</a> &mdash; our <a href="article-indiana-winter-indoor-tournaments.html">January indoor guide</a> walks through which weekends fit which teams.</div>
         <div style="height:16px"></div>
-        <div class="callout"><strong>Christmas is two days out.</strong> If a bat or glove is still on the list, in-store pickup is the only safe bet now &mdash; standard shipping windows have closed for most gear. A glove bought this week still has time to break in before the January indoor weekends if it comes out of the box on December 26. Our <a href="article-christmas-gifts-fastpitch.html">fastpitch Christmas gift guide</a> sorts the picks by what actually gets used, with prices checked.</div>
+        <div class="callout"><strong>Christmas is two days out.</strong> If a bat or glove is still on the list, in-store pickup is the only safe bet now &mdash; standard shipping windows have closed for most gear. A glove bought this week still has time to break in before the January indoor weekends if it comes out of the box on December 26.</div>
         <div style="height:16px"></div>
         <div class="grid">%s</div>
         <p class="note" style="margin-top:10px;">The weekend after this one is %s, on the <a href="tournament-calendar.html">full calendar</a>. Running an Indiana tournament that is not listed? <a href="list-tournament.html">List your tournament</a> &mdash; free, verified within 48 hours. Every event on this page comes from the same verified list as the <a href="tournaments.html">tournaments page</a> and the <a href="tournament-calendar.html">calendar</a>, so the three never drift apart.</p>
@@ -4141,8 +4117,6 @@ def best_glove_body():
              "Sets by age for the player behind the plate."),
             ("best-bat.html", "Best fastpitch bats",
              "Six picks by division, swing, and budget &mdash; start with the Bat Finder."),
-            ("article-christmas-gifts-fastpitch.html", "Buying it as a Christmas gift?",
-             "Two days out: gift picks by age and budget, and what to skip."),
         ], label="After the glove")}
         <div class="grid">
 {cards}        </div>
@@ -4807,8 +4781,6 @@ def best_bat_body():
 {rows}          </tbody>
         </table>
         {next_strip([
-            ("article-christmas-gifts-fastpitch.html", "Buying it as a Christmas gift?",
-             "Two days out: gift picks by age and budget, and what to skip."),
             ("bat-sizing.html", "Check the length first",
              "Length and drop by age and height, before you spend."),
             ("best-glove.html", "Best fastpitch glove",
