@@ -1,0 +1,78 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hoosier Softball Diamond Directory//PGF Top 50 dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:PGF Top 50 Showcase 2027 key dates
+BEGIN:VEVENT
+UID:softball-top50-email-window-20270528@hoosier-softball-diamond-directory.vercel.app
+DTSTAMP:20261224T043500Z
+DTSTART:20270528T130000Z
+DTEND:20270528T140000Z
+SUMMARY:Top 50: coach-email window opens (10-14 days out)
+DESCRIPTION:PGF Top 50 Showcase is June 11-13, 2027 at Notre Dame/South Bend. About 10-14 days out is when she (not a parent) emails target coaches: grad year, position, team and event in the subject; schedule, jersey number, field and a short video link in the body. Check current NCAA rules for her division and grad year before sending. Five checks before you pay: https://hoosier-softball-diamond-directory.vercel.app/exposure.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=top50_save_dec23
+URL:https://hoosier-softball-diamond-directory.vercel.app/exposure.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=top50_save_dec23
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Top 50: coach-email window opens (10-14 days out)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Top 50: coach-email window opens (10-14 days out)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-top50-followup-20270608@hoosier-softball-diamond-directory.vercel.app
+DTSTAMP:20261224T043500Z
+DTSTART:20270608T130000Z
+DTEND:20270608T140000Z
+SUMMARY:Top 50: send schedule/field update to coaches
+DESCRIPTION:48-72 hours before the June 11-13, 2027 PGF Top 50 Showcase: one short follow-up with final game times, fields and jersey number if anything changed since the first email. Details: https://hoosier-softball-diamond-directory.vercel.app/exposure.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=top50_save_dec23
+URL:https://hoosier-softball-diamond-directory.vercel.app/exposure.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=top50_save_dec23
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Top 50: send schedule/field update to coaches
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-top50-camp-20270610@hoosier-softball-diamond-directory.vercel.app
+DTSTAMP:20261224T043500Z
+DTSTART:20270610T130000Z
+DTEND:20270610T140000Z
+SUMMARY:PGF Top 50 camp day (optional, separate fee)
+DESCRIPTION:The Top 50 camp runs Thu June 10, 2027, the day before the showcase, for a separate fee ($275 when checked Dec 2026 - confirm on the official page). Note: June 10-11 fall in the 2027 NCAA Division I dead period as published; Saturday-Sunday are contact days. Confirm dates and rules before you book. https://hoosier-softball-diamond-directory.vercel.app/exposure.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=top50_save_dec23
+URL:https://hoosier-softball-diamond-directory.vercel.app/exposure.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=top50_save_dec23
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PGF Top 50 camp day (optional, separate fee)
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PGF Top 50 camp day (optional, separate fee)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:softball-top50-showcase-20270611@hoosier-softball-diamond-directory.vercel.app
+DTSTAMP:20261224T043500Z
+DTSTART:20270611T130000Z
+DTEND:20270613T230000Z
+SUMMARY:PGF Top 50 Showcase, Notre Dame/South Bend (June 11-13)
+DESCRIPTION:PGF Top 50 Showcase, June 11-13, 2027, 12U-18U. Saturday-Sunday are the 2027 NCAA Division I contact days as published (dead period June 1-11, moves with the Women's College World Series - recheck). Confirm schedule, fields and fees on the official organizer page. https://hoosier-softball-diamond-directory.vercel.app/exposure.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=top50_save_dec23
+URL:https://hoosier-softball-diamond-directory.vercel.app/exposure.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=top50_save_dec23
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PGF Top 50 Showcase, Notre Dame/South Bend (June 11-13)
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PGF Top 50 Showcase, Notre Dame/South Bend (June 11-13)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

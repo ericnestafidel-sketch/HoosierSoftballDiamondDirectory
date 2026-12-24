@@ -6202,6 +6202,7 @@ def exposure_body():
             <li><strong>Email coaches before, not after.</strong> About 10–14 days out, she (not a parent) sends a short email: grad year, position, team and event in the subject; game schedule, jersey number, field and a short video link in the body. Coaches plan their weekends from those emails.</li>
           </ol>
           <p class="sub">Not sure she is there yet? USSSA Great Lakes Nationals in Evansville (July 5–10, $720 a team, 8U–HS) is the broader-family week — same summer, lower stakes. Save this checklist and run it again when the schedule drops.</p>
+          <nav class="nextstrip" aria-label="Top 50 date reminders"><a class="nextcard primary" href="top50-dates.ics" download><span class="t">Save the Top 50 dates to your phone calendar</span><span class="d">Four reminders, no email signup: the coach-email window opening May 28, 2027 (10–14 days out), the schedule-update follow-up June 8, camp day June 10, and the showcase June 11–13 at Notre Dame. Each one links back to this checklist, so the decision gets re-run when it matters — not just the weekend you first read about it.</span></a></nav>
         </section>
         <section class="block">
           <h2>Winter college prospect camps in Indiana</h2>
