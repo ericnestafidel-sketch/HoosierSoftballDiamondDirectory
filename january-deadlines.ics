@@ -61,4 +61,23 @@ DESCRIPTION:Indiana softball entry closes today: USSSA Freeze Out
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:softball-deadline-20270122@hoosier-softball-diamond-directory.vercel.app
+DTSTAMP:20261226T043000Z
+DTSTART:20270122T140000Z
+DTEND:20270122T150000Z
+SUMMARY:Indiana softball sign-up closes today: Blizzard Bash (NSA)
+DESCRIPTION:Blizzard Bash (Jan 29-31, Fort Wayne, Plex South) sign-up is by Jan 22, 2027. Fee differs by NSA page ($475 Indiana / $500 national) - confirm with the director before paying. Full calendar: https://hoosier-softball-diamond-directory.vercel.app/tournament-calendar.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=jan_deadlines_dec19
+URL:https://hoosier-softball-diamond-directory.vercel.app/tournament-calendar.html?utm_source=phone_calendar&utm_medium=reminder&utm_campaign=jan_deadlines_dec19
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Indiana softball sign-up closes today: Blizzard Bash (NSA)
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Indiana softball sign-up closes today: Blizzard Bash (NSA)
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
 END:VCALENDAR
