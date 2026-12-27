@@ -639,7 +639,9 @@ var CAGES = [
           var okQ = !q || (c.name + " " + c.city + " " + (c.meta || "") + " " + c.note).toLowerCase().indexOf(q) !== -1;
           return okKind && okArea && okQ;
         });
-        document.getElementById("cagecount").textContent = list.length + (list.length === 1 ? " listing" : " listings");
+        var statewide = list.filter(function (c) { return c.area === "Statewide"; }).length;
+        var facilities = list.length - statewide;
+        document.getElementById("cagecount").textContent = facilities + (facilities === 1 ? " facility" : " facilities") + (statewide ? " + " + statewide + (statewide === 1 ? " statewide option" : " statewide options") : "");
         grid.innerHTML = list.map(function (c) {
           return '<article class="card">' + (c.tag ? '<div><span class="tag red">' + esc(c.tag) + '</span></div>' : '') +
             '<h3>' + esc(c.name) + '</h3><p class="meta">' + esc(c.meta || c.city) + '</p>' +
