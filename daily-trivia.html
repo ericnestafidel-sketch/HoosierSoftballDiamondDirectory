@@ -438,7 +438,7 @@
         <figure class="photo"><img style="object-position:72% 18%" src="photo-bat-swing.webp" srcset="photo-bat-swing-768.webp 768w, photo-bat-swing.webp 1200w" sizes="(max-width: 1060px) calc(100vw - 36px), 1024px" alt="Youth fastpitch batter swinging with catcher and umpire behind her" width="1200" height="800" loading="eager" fetchpriority="high" /><figcaption>Photo: youth fastpitch at the plate</figcaption></figure>
         <div class="crumb">Daily game</div>
         <h1 class="pagetitle">Indiana Softball Trivia</h1>
-        <p class="lede">One Indiana fastpitch question a day &mdash; tournaments, rules, gear and the Hoosier game. Pick an answer, see the story behind it, and keep your streak alive. A new question lands at midnight Eastern.</p>
+        <p class="lede">One Indiana fastpitch question a day &mdash; tournaments, rules, gear and the Hoosier game. Pick an answer, see the story behind it, and keep your streak alive &mdash; playing is what counts, right or wrong. A new question lands at midnight Eastern.</p>
         <p style="background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0"><strong>Keep exploring:</strong> <a href="this-weekend.html">This weekend in Indiana softball</a> &middot; <a href="tournament-calendar.html">Tournament calendar</a> &middot; <a href="cages.html">Cages near you</a> &middot; <a href="league-age-calculator.html">League age calculator</a></p>
         <div id="trivia" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0">
           <p class="meta" id="tdate"></p>
@@ -725,20 +725,20 @@
       document.getElementById("tq").textContent=item.q;
       var box=document.getElementById("tchoices"), saved=null;
       try{saved=JSON.parse(localStorage.getItem(key)||"null");}catch(e){}
-      function stats(){try{return JSON.parse(localStorage.getItem("hsdd-trivia-stats")||'{"played":0,"correct":0,"streak":0,"last":0}');}catch(e){return{played:0,correct:0,streak:0,last:0};}}
-      function showScore(){var s=stats();document.getElementById("tscore").textContent="Score: "+s.correct+" correct of "+s.played+" played \u00b7 streak "+s.streak+" day"+(s.streak===1?"":"s");}
+      function stats(){try{return JSON.parse(localStorage.getItem("hsdd-trivia-stats")||'{"played":0,"correct":0,"streak":0,"best":0,"last":0}');}catch(e){return{played:0,correct:0,streak:0,best:0,last:0};}}
+      function showScore(){var s=stats();document.getElementById("tscore").textContent="Score: "+s.correct+" correct of "+s.played+" played \u00b7 streak "+s.streak+" day"+(s.streak===1?"":"s")+" (best "+(s.best||s.streak)+")";}
       function reveal(pick,record){
         var btns=box.querySelectorAll("button");
         btns.forEach(function(b,i){b.disabled=true;if(i===item.a){b.style.background="#1d6b4f";b.style.color="#fff";}else if(i===pick){b.style.background="#a33";b.style.color="#fff";}});
         var right=pick===item.a;
         document.getElementById("tresult").textContent=right?"Correct!":"Not quite \u2014 the answer is "+item.c[item.a]+".";
         document.getElementById("texplain").textContent=item.e;
-        document.getElementById("tnext").innerHTML='<a href="'+item.u+'">'+item.n+' \u2192</a> \u00b7 Come back tomorrow for a new question.';
+        var minsLeft=(24*60)-(et.getHours()*60+et.getMinutes());var hrsLeft=Math.floor(minsLeft/60);document.getElementById("tnext").innerHTML='<a href="'+item.u+'">'+item.n+' \u2192</a> \u00b7 Next question at midnight Eastern (about '+hrsLeft+'h '+(minsLeft%60)+'m) \u2014 come back tomorrow to keep the streak.';
         var sh=document.getElementById("tshare");sh.style.display="";
-        sh.onclick=function(){var s=stats();var txt="Indiana Softball Trivia: I got today's question "+(right?"right":"wrong")+" (streak "+s.streak+"). Can you beat it? https://hoosier-softball-diamond-directory.vercel.app/daily-trivia.html";
+        sh.onclick=function(){var s=stats();var txt="Indiana Softball Trivia "+et.toLocaleDateString("en-US",{month:"short",day:"numeric"})+": "+(right?"\uD83D\uDFE9 got it":"\uD83D\uDFE5 missed it")+" \u00b7 streak "+s.streak+" day"+(s.streak===1?"":"s")+". Same question for everyone today \u2014 can you beat it before midnight Eastern? https://hoosier-softball-diamond-directory.vercel.app/daily-trivia.html";
           if(navigator.share){navigator.share({title:"Indiana Softball Trivia",text:txt});}
           else if(navigator.clipboard){navigator.clipboard.writeText(txt);sh.textContent="Copied \u2014 paste it anywhere";}};
-        if(record){var s=stats();s.played++;if(right)s.correct++;s.streak=(right?(s.last===day-1?s.streak+1:1):0);s.last=day;
+        if(record){var s=stats();s.played++;if(right)s.correct++;s.streak=(s.last===day-1?s.streak+1:1);s.best=Math.max(s.best||0,s.streak);s.last=day;
           try{localStorage.setItem("hsdd-trivia-stats",JSON.stringify(s));localStorage.setItem(key,JSON.stringify({pick:pick}));}catch(e){}}
         showScore();
       }
