@@ -420,6 +420,8 @@
     .featureditem .fimg { min-height:210px; }
     .featureditem .fbody { padding:18px; }
   }
+  .photo.articlehero img { height:clamp(230px,42vh,360px); object-position:center 18%; }
+  @media (max-width:860px){ .photo.articlehero img { height:200px; object-position:center 12%; } }
 </style>
   </head>
   <body>
@@ -436,7 +438,7 @@
     </header>
     <main class="wrap">
 <section class="page active">
-        <figure class="photo"><img src="photo-college-preview.webp" alt="A college softball pitcher mid-delivery with the yellow ball in hand" width="682" height="357" loading="eager" fetchpriority="high" /><figcaption>Photo: StuSeeger via Wikimedia Commons (CC BY 2.0)</figcaption></figure>
+        <figure class="photo articlehero"><img src="photo-college-preview.webp" alt="A college softball pitcher mid-delivery with the yellow ball in hand" width="682" height="357" loading="eager" fetchpriority="high" /><figcaption>Photo: StuSeeger via Wikimedia Commons (CC BY 2.0)</figcaption></figure>
         <div class="crumb"><a href="articles.html">Articles</a></div>
         <h1 class="pagetitle">Indiana has 10 Division I softball teams — and a national runner-up hiding in Angola</h1>
         <p class="lede">Indiana&rsquo;s Division I teams are only half the story. In 2026 a Division III team in Angola played for a national title, a Division II team in Indianapolis won 59 games, and two NAIA teams reached their World Series. Here is who to watch in 2027 &mdash; and which home games are worth the drive.</p>
