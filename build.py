@@ -335,7 +335,7 @@ def json_ld(title, description, filename, image_url, canonical):
 PAGE_PHOTOS = {
     "best-bat.html": ("photo-bat-swing.webp",
         "A fastpitch batter mid-swing at home plate, catcher and umpire behind her",
-        "Rick Obst via Wikimedia Commons (CC BY 2.0)"),
+        "Rick Obst via Wikimedia Commons (CC BY 2.0)", "68% 22%"),
     "best-bat-11u.html": ("photo-batter-catcher.webp",
         "A youth fastpitch batter at the plate with the catcher set behind her",
         "Terren Peterson via Wikimedia Commons (CC BY 2.0)"),
@@ -549,11 +549,12 @@ def page(filename, title, description, body, extra_head=""):
     else:
         preload = ""
     if photo:
-        src, alt, credit = photo
+        src, alt, credit = photo[:3]
+        _pos = f' style="object-position:{photo[3]}"' if len(photo) > 3 else ""
         img_w, img_h = webp_size(os.path.join(OUT, src))
         _ss, _sizes = srcset_attrs(src)
         _resp = f' srcset="{_ss}" sizes="{_sizes}"' if _ss else ""
-        fig = (f"""<figure class="photo"><img src="{src}"{_resp} alt="{alt}" width="{img_w}" height="{img_h}" loading="eager" fetchpriority="high" />"""
+        fig = (f"""<figure class="photo"><img{_pos} src="{src}"{_resp} alt="{alt}" width="{img_w}" height="{img_h}" loading="eager" fetchpriority="high" />"""
                f"""<figcaption>Photo: {credit}</figcaption></figure>""")
         j = body.find("<section")
         k = body.find(">", j)
@@ -3789,7 +3790,7 @@ _BAT_PATTERN = {
         keep="Composite bats need break-in before they feel their best, and this one is priced like a flagship.",
         bottom="The default recommendation for serious travel players.",
         btn_price="$449.99",
-        pricenote="$499.99 MSRP; was $399.98 Nov 30, most retailers $449.99 Dec 15, 2026 — check the link. Also at <a href=\"https://easton.rawlings.com/s/rawlings-consolidated/product/E00711884.html\" target=\"_blank\" rel=\"noopener\">Easton &rarr;</a>"),
+        pricenote="$499.99 MSRP; Amazon price checked Nov 30, 2026 ($399.98 then), most retailers $449.99 Dec 15, 2026 — check the link for today&rsquo;s price. Also at <a href=\"https://easton.rawlings.com/s/rawlings-consolidated/product/E00711884.html\" target=\"_blank\" rel=\"noopener\">Easton &rarr;</a>"),
     "2027 Louisville Slugger LXT": dict(
         qp="Contact hitters, all-around players",
         bullets=["Revamped PBF-X single-wall composite barrel with a balanced swing weight",
@@ -4884,7 +4885,7 @@ def best_bat_11u_body():
              bottom="The default answer for a reason &mdash; and at 11U, most players should stay -11 one more year.",
              btn_url="https://www.amazon.com/dp/B0CS12QSXZ?tag=hoosierdiamon-20", btn_label="Check Price on Amazon",
              btn_price="$449.99",
-             pricenote="$499.99 MSRP; was $399.98 Nov 30, most retailers $449.99 Dec 15, 2026 — check the link. Also at <a href=\"https://easton.rawlings.com/s/rawlings-consolidated/product/E00711884.html\" target=\"_blank\" rel=\"noopener\">Easton &rarr;</a>"),
+             pricenote="$499.99 MSRP; Amazon price checked Nov 30, 2026 ($399.98 then), most retailers $449.99 Dec 15, 2026 — check the link for today&rsquo;s price. Also at <a href=\"https://easton.rawlings.com/s/rawlings-consolidated/product/E00711884.html\" target=\"_blank\" rel=\"noopener\">Easton &rarr;</a>"),
         dict(name="2027 Louisville Slugger LXT", drops="-11 / -10",
              tag="Best balanced",
              best="Contact hitters and all-around players who want pop without losing bat speed.",
