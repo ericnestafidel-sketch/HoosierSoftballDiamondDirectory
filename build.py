@@ -685,6 +685,16 @@ def cages_body():
     section = section.replace(
         "Memberships almost always beat walk-in tokens if your player goes twice a week or more.",
         "Memberships almost always beat walk-in tokens if your player goes twice a week or more. Planning the winter? Our <a href=\"article-winter-cages-training.html\">winter cage training guide</a> breaks down walk-in lanes vs memberships vs lessons, and what each one really costs.", 1)
+    # Dec 31 bounce fix: first-screen next-step strip (was hand-edit only in
+    # cages.html; mirrored here so a rebuild keeps it). No hotel links.
+    _cages_strip = ('<nav class="nextstrip" aria-label="Start here">'
+        '<a class="nextcard primary" href="article-winter-cages-training.html"><span class="t">Winter training plan &rarr;</span><span class="d">Walk-in lanes vs memberships vs lessons, and what each one really costs.</span></a>'
+        '<a class="nextcard" href="bat-size-calculator.html"><span class="t">Bat size check &rarr;</span><span class="d">Before a winter of reps, make sure the bat in her bag still fits.</span></a>'
+        '<a class="nextcard" href="tournament-calendar.html"><span class="t">January deadlines &rarr;</span><span class="d">Entry closings Jan 1, Jan 3 and Jan 22 &mdash; check the calendar before a door closes.</span></a></nav>')
+    if 'class="nextstrip"' not in section:
+        section = section.replace(
+            "what each one really costs.</p>",
+            "what each one really costs.</p>\n        " + _cages_strip, 1)
     # Dec 14 FAQ content (Supervisor go-ahead; research_notes/
     # softball-nightly-20261213-cages-seo): visible Q&As after "The winter
     # math", facts only from the facility cards / winter-math copy already
@@ -1381,7 +1391,7 @@ def article_body(a):
     # Dec 30, 2026 (Eric hotel CTA): winter-indoor guide gets a first-screen
     # dated stay CTA + disclosure; other articles keep the footer affnote.
     top_callout = """<div class="callout"><strong>Playing in January? Book the room when you enter.</strong> The first weekend is Jan 1&ndash;3, 2027 &mdash; Noblesville, Lafayette, Fort Wayne, and Lebanon (Ring in the Swing, Jan 2&ndash;3, closed registration Dec 30). Each event on our <a href="this-weekend.html">This Weekend page</a> carries a hotel link already set to that weekend&rsquo;s dates, and the <a href="hotels.html">hotels page</a> lists where to stay by tournament town. Paid links: those hotel links are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you (<a href="disclosure.html">Affiliate Disclosure</a>). Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play.</div>
-        <div style="height:16px"></div>
+        <nav class="nextstrip" aria-label="Your next step"><a class="nextcard primary" href="this-weekend.html"><span class="t">Playing Jan 1&ndash;3? &rarr;</span><span class="d">The four tournaments opening the year, with registration and dated hotel links.</span></a><a class="nextcard" href="hotels.html"><span class="t">Hotels near the fields &rarr;</span><span class="d">Where to stay by tournament town &mdash; check stay-to-play rules first.</span></a><a class="nextcard" href="cages.html"><span class="t">Cages near you &rarr;</span><span class="d">Keep hitting between January weekends.</span></a></nav>
         """ if a["slug"] == "article-indiana-winter-indoor-tournaments.html" else ""
     next_items = ARTICLE_NEXT.get(a["slug"], ARTICLE_NEXT_DEFAULT)
     return f"""<section class="page active">
@@ -3277,17 +3287,17 @@ def this_weekend_body():
     return """<section class="page active" data-page="tournaments">
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">This Weekend in Indiana Softball</h1>
-        <p class="lede">Wednesday Dec 30 is a quiet day on Indiana fields &mdash; no tournaments listed today &mdash; so here is the weekend that matters next: four Indiana tournaments &mdash; %s, in Noblesville, Lafayette, Fort Wayne, and Lebanon. Every card has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend. Entry-closed and spots-left flags are as in the calendar notes, checked Dec 14-21, 2026 &mdash; confirm on the registration page before you enter.</p>
+        <p class="lede">It is Thursday Dec 31 and the January indoor season starts tomorrow: four Indiana tournaments &mdash; %s, in Noblesville, Lafayette, Fort Wayne, and Lebanon. Every card has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend. Entry-closed and spots-left flags are as in the calendar notes, checked Dec 14-21, 2026 &mdash; confirm on the registration page before you enter.</p>
         <p class="note">Paid links: the hotel links on this page are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>. Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play and require their approved hotels.</p>
         %s
-        <div class="callout"><strong>Last day today on one January door.</strong> USFA&rsquo;s Ring in the Swing (Jan 2&ndash;3, Lebanon, 8U&ndash;18U, four-game guarantee) closed registration Wednesday Dec 30 &mdash; deadline rechecked Dec 30, $300 team gate fee due at check-in. After today, the Jan 1&ndash;3 weekend is down to the other three cards below. Columbus is the warning: three Circle K Fieldhouse weekends are now listed sold out &mdash; the Jan 8&ndash;10 USSSA Winter Hitfest, the Jan 15&ndash;17 Freeze Out (checked Dec 21), and the Jan 29 Winter Blast. If your team wants a January indoor weekend, pick it this week from the <a href="tournament-calendar.html">full calendar</a> &mdash; our <a href="article-indiana-winter-indoor-tournaments.html">January indoor guide</a> walks through which weekends fit which teams.</div>
+        <div class="callout"><strong>One January door already closed.</strong> USFA&rsquo;s Ring in the Swing (Jan 2&ndash;3, Lebanon, 8U&ndash;18U, four-game guarantee) closed registration Wednesday Dec 30 &mdash; deadline rechecked Dec 30, $300 team gate fee due at check-in. That leaves the other three Jan 1&ndash;3 cards below &mdash; check each card&rsquo;s entry flag before you plan the drive. Columbus is the warning: three Circle K Fieldhouse weekends are now listed sold out &mdash; the Jan 8&ndash;10 USSSA Winter Hitfest, the Jan 15&ndash;17 Freeze Out (checked Dec 21), and the Jan 29 Winter Blast. If your team wants a January indoor weekend, pick it this week from the <a href="tournament-calendar.html">full calendar</a> &mdash; our <a href="article-indiana-winter-indoor-tournaments.html">January indoor guide</a> walks through which weekends fit which teams.</div>
         <div style="height:16px"></div>
         <div class="callout"><strong>New glove under the tree? Start the break-in today.</strong> A glove that came out of the box December 25 still has time to break in before the January indoor weekends &mdash; our <a href="article-breaking-in-fastpitch-glove.html">glove break-in guide</a> walks through sizing and the winter routine. Planning further out this weekend? The 12th annual PGF Top 50 Showcase runs June 11&ndash;13, 2027 at Notre Dame (camp June 10, $275) &mdash; only 100 teams total across 14U/16U/18U, 5 games guaranteed, $820 for 12U and $1,499 for 14U&ndash;18U with the team gate included, and a spot is not secure until fees are paid. Our <a href="exposure.html">exposure guide</a> covers who it fits, what it costs per player, and which Indiana events college coaches actually attend.</div>
         <div style="height:16px"></div>
         <div class="grid">%s</div>
         <p class="note" style="margin-top:10px;">The weekend after this one is %s, on the <a href="tournament-calendar.html">full calendar</a>. Running an Indiana tournament that is not listed? <a href="list-tournament.html">List your tournament</a> &mdash; free, verified within 48 hours. Every event on this page comes from the same verified list as the <a href="tournaments.html">tournaments page</a> and the <a href="tournament-calendar.html">calendar</a>, so the three never drift apart.</p>
         %s
-      </section>""" % (THIS_WEEKEND_LABEL, next_strip([i for i in YOUTH_PLAN_ITEMS if i[0] != "this-weekend.html"] + [("tournament-calendar.html", "Full tournament calendar", "All 180 upcoming Indiana events, month by month.")], label="Plan the weekend", primary="hotels.html"), "".join(cards), THIS_WEEKEND_NEXT,
+      </section>""" % (THIS_WEEKEND_LABEL, next_strip([("hotels.html", "Hotels near the fields", "Where to stay in the tournament towns, hub by hub."), ("packing-list.html", "Tournament packing list", "The night-before checklist, so nothing gets left at home."), ("tournament-calendar.html", "Full tournament calendar", "All 180 upcoming Indiana events, month by month.")], label="Plan the weekend", primary="hotels.html") , "".join(cards), THIS_WEEKEND_NEXT,
                         next_block("Between tournaments",
                                    "The season is more than the bracket. Keep her swing alive, sort the gear, and know where the next roster spot is.",
                                    YOUTH_BETWEEN_ITEMS))
