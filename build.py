@@ -1378,6 +1378,11 @@ ARTICLE_NEXT_DEFAULT = [
 
 def article_body(a):
     pd = a.get("prices_date", a["date"])
+    # Dec 30, 2026 (Eric hotel CTA): winter-indoor guide gets a first-screen
+    # dated stay CTA + disclosure; other articles keep the footer affnote.
+    top_callout = """<div class="callout"><strong>Playing in January? Book the room when you enter.</strong> The first weekend is Jan 1&ndash;3, 2027 &mdash; Noblesville, Lafayette, Fort Wayne, and Lebanon (Ring in the Swing, Jan 2&ndash;3, closes registration Dec 30). Each event on our <a href="this-weekend.html">This Weekend page</a> carries a hotel link already set to that weekend&rsquo;s dates, and the <a href="hotels.html">hotels page</a> lists where to stay by tournament town. Paid links: those hotel links are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you (<a href="disclosure.html">Affiliate Disclosure</a>). Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play.</div>
+        <div style="height:16px"></div>
+        """ if a["slug"] == "article-indiana-winter-indoor-tournaments.html" else ""
     next_items = ARTICLE_NEXT.get(a["slug"], ARTICLE_NEXT_DEFAULT)
     return f"""<section class="page active">
         <div class="crumb"><a href="articles.html">Articles</a></div>
@@ -1385,7 +1390,7 @@ def article_body(a):
         <p class="lede">{a["blurb"]}</p>
         <p class="meta">{a["date"]}</p>
         <div style="height:16px"></div>
-        <div class="prose">
+        {top_callout}<div class="prose">
 {a["body"]}
         </div>
         {next_block("Your next step", "Where Indiana fastpitch families go from here.", next_items)}
@@ -3236,6 +3241,7 @@ def calendar_body(events, title, lede, data_note, plan_html, audience="youth"):
         <h1 class="pagetitle">%s</h1>
         <p class="lede">%s</p>
         %s
+        <p class="note">Paid links: the hotel links on this page are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>. Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play and require their approved hotels.</p>
         %s
         <p class="sub">Jump to a month: %s</p>
         %s
@@ -3272,6 +3278,7 @@ def this_weekend_body():
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">This Weekend in Indiana Softball</h1>
         <p class="lede">Wednesday Dec 30 is a quiet day on Indiana fields &mdash; no tournaments listed today &mdash; so here is the weekend that matters next: four Indiana tournaments &mdash; %s, in Noblesville, Lafayette, Fort Wayne, and Lebanon. Every card has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend. Entry-closed and spots-left flags are as in the calendar notes, checked Dec 14-21, 2026 &mdash; confirm on the registration page before you enter.</p>
+        <p class="note">Paid links: the hotel links on this page are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>. Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play and require their approved hotels.</p>
         %s
         <div class="callout"><strong>Last day today on one January door.</strong> USFA&rsquo;s Ring in the Swing (Jan 2&ndash;3, Lebanon, 8U&ndash;18U, four-game guarantee) closes registration today, Wednesday Dec 30 &mdash; deadline rechecked Dec 30, $300 team gate fee due at check-in. After today, the Jan 1&ndash;3 weekend is down to the other three cards below. Columbus is the warning: three Circle K Fieldhouse weekends are now listed sold out &mdash; the Jan 8&ndash;10 USSSA Winter Hitfest, the Jan 15&ndash;17 Freeze Out (checked Dec 21), and the Jan 29 Winter Blast. If your team wants a January indoor weekend, pick it this week from the <a href="tournament-calendar.html">full calendar</a> &mdash; our <a href="article-indiana-winter-indoor-tournaments.html">January indoor guide</a> walks through which weekends fit which teams.</div>
         <div style="height:16px"></div>
@@ -5974,7 +5981,7 @@ def hotels_body():
           <h3>{h["name"]}</h3>
           <p class="meta">{h["area"]} &middot; {h["dist"]}</p>
 {addr}          <p class="why">{h["amenities"]}</p>
-          <div class="cardfoot"><span class="price">{h["price"]}</span><a class="afflink" href="{h["link"]}" target="_blank" rel="noopener">{label}</a></div>
+          <div class="cardfoot"><span class="price">{h["price"]}</span><a class="afflink" href="{h["link"]}" target="_blank" rel="noopener sponsored">{label}</a></div>
         </article>
 """
         sections += f"""<section class="block" id="{hub["id"]}">
@@ -5985,13 +5992,39 @@ def hotels_body():
           <p class="sub">Prefer a whole home? <a href="{hub["vrbo"]}" target="_blank" rel="noopener sponsored">Browse Vrbo rentals near {hub["name"]} &rarr;</a></p>
         </section>
 """
+    # Dec 30, 2026 (Eric hotel CTA): dated Jan 1-3 stay cards first screen,
+    # same date-matched Expedia links as this-weekend cards.
+    _by_name = {e["name"]: e for e in TOURNAMENTS}
+    _notes = {
+        "Ring in the Swing (USFA)": "Registration closes today, Dec 30 &mdash; if you&rsquo;re in, book the room tonight. Search opens on Brownsburg, the nearest hotel cluster to Lebanon.",
+        "8th Annual Holiday Classic": "Search opens on Westfield, next to Noblesville, for Dec 31&ndash;Jan 3.",
+    }
+    dated_cards = ""
+    for _name in THIS_WEEKEND:
+        _e = _by_name.get(_name)
+        if not _e:
+            continue
+        _href, _label, _attrs = hotel_card_link(_e)
+        dated_cards += f"""<article class="card pick">
+          <h3>{_e["name"]}</h3>
+          <p class="meta">{_e["dates"]} &middot; {_e["city"]} &middot; {_e["facility"]}</p>
+          <p class="why">{_notes.get(_name, "Date-matched search for this event&rsquo;s weekend &mdash; change the dates on Expedia if you&rsquo;re staying fewer nights.")}</p>
+          <div class="cardfoot"><span class="price">Jan 1&ndash;3, 2027 weekend</span><a class="afflink" href="{_href}"{_attrs}>{_label}</a></div>
+        </article>
+"""
     return f"""<section class="page active" data-page="hotels">
         <div class="crumb">Tournament travel</div>
         <h1 class="pagetitle">Hotels for Indiana Softball Tournaments</h1>
         <p class="lede">Where to stay for an Indiana softball tournament weekend &mdash; mid-range hotels near the fields in Indianapolis/Westfield, Fort Wayne, Evansville, South Bend, and Columbus. Prices are starting figures from the named source, not guaranteed tournament-weekend rates &mdash; tournament weekends run higher, especially in Westfield and on Notre Dame football weekends in South Bend.</p>
+        <p class="note">Paid links: the hotel and Vrbo links on this page are tracked Expedia Group links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>. Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play and require their approved hotels.</p>
         <div style="height:16px"></div>
         {next_strip([("this-weekend.html", "This weekend", "The Indiana tournaments playing this Friday to Sunday."), ("tournament-calendar.html", "Full tournament calendar", "All 180 upcoming Indiana events, month by month.")], label="Plan the weekend", primary="this-weekend.html")}
-        <p class="note">Hotel links below are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        <section class="block">
+          <h2>Playing Jan 1&ndash;3? Book the stay for that weekend</h2>
+          <p class="sub">Four Indiana indoor tournaments open the year &mdash; Noblesville, Lafayette, Fort Wayne, and Lebanon. Each hotel link below opens an Expedia search already set to that event&rsquo;s dates, so you land on bookable rooms instead of a generic city page. Prefer a whole home for the team? The Vrbo links under each hub below cover the same towns.</p>
+          <div class="grid">
+{dated_cards}          </div>
+        </section>
         <div style="height:16px"></div>
         <section class="block">
           <h2>Staying in an RV?</h2>
