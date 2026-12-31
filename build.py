@@ -804,13 +804,13 @@ def home_body():
         </div>
         <div id="searchresults"></div>
 
-        <div class="feature" aria-label="Featured topic: 2027 tournament season preview">
+        <div class="feature" aria-label="Featured topic: bat sizing by age">
           <div>
-            <h2>Featured: 2027 Indiana tournament season preview</h2>
-            <p>Indiana fastpitch softball in 2027 starts indoors: 20 January tournaments, from the 8th Annual Holiday Classic in Noblesville (Jan 1&ndash;3) to the Confetti Classic in Fort Wayne (Jan 2&ndash;3), then 180 listed events through October &mdash; dates, cities, divisions, entry fees, and registration and hotel links, month by month. Picking a January weekend first? Our <a href="article-indiana-winter-indoor-tournaments.html">Indiana indoor tournament guide</a> sorts which weekends fit which teams.</p>
+            <h2>Featured: Bat sizing by age &mdash; length and drop, 8U to 14U</h2>
+            <p>Indiana fastpitch softball parents: get length from her height first, then drop from age and strength &mdash; 8U usually 26&ndash;28&Prime; at -11 to -13, 10U 28&ndash;29&Prime;, 12U 29&ndash;31&Prime;, and 14U 30&ndash;32&Prime;. Between two lengths, go shorter: a bat she can swing fast beats a bigger bat she has to drag. Our guide has the age cards, the height table, and two fit checks you can do in the store &mdash; and the <a href="bat-size-calculator.html">bat size calculator</a> does the looking-up for you.</p>
           </div>
           <div class="cta">
-            <a class="btn light" href="tournament-calendar.html" style="text-decoration:none; display:inline-flex; align-items:center;">See the 2027 tournament calendar</a>
+            <a class="btn light" href="bat-sizing.html" style="text-decoration:none; display:inline-flex; align-items:center;">See the bat sizing guide</a>
           </div>
         </div>
 
@@ -5476,9 +5476,9 @@ def bat_sizing_body():
         <div style="height:16px"></div>
         <div class="agegrid">
           <div class="agecard"><span class="age">8U</span><span class="level">Ages 7&ndash;8</span><dl><div><dt>Length</dt><dd>26&ndash;28&Prime;</dd></div><div><dt>Drop</dt><dd>-11 to -13</dd></div></dl><p class="tip">Coach pitch and first kid pitch. Keep it light so she can swing fast and learn good mechanics.</p></div>
-          <div class="agecard"><span class="age">10U</span><span class="level">Ages 9&ndash;10</span><dl><div><dt>Length</dt><dd>28&ndash;29&Prime;</dd></div><div><dt>Drop</dt><dd>-11 to -12</dd></div></dl><p class="tip">Most popular size in the age band: 30&Prime; at -11 or -12. First real kid-pitch division, 35-foot distance.</p></div>
-          <div class="agecard"><span class="age">12U</span><span class="level">Ages 11&ndash;12</span><dl><div><dt>Length</dt><dd>29&ndash;31&Prime;</dd></div><div><dt>Drop</dt><dd>-10 to -11</dd></div></dl><p class="tip">Most play 30&Prime; at -11 or -12. 40-foot pitching distance, 12-inch ball.</p></div>
-          <div class="agecard"><span class="age">14U</span><span class="level">Ages 13&ndash;14</span><dl><div><dt>Length</dt><dd>30&ndash;32&Prime;</dd></div><div><dt>Drop</dt><dd>-9 to -10</dd></div></dl><p class="tip">The transition years. 43-foot distance. Stronger hitters move toward -9; most stay -10.</p></div>
+          <div class="agecard"><span class="age">10U</span><span class="level">Ages 9&ndash;10</span><dl><div><dt>Length</dt><dd>28&ndash;29&Prime;</dd></div><div><dt>Drop</dt><dd>-11 to -12</dd></div></dl><p class="tip">First real kid-pitch division, 35-foot distance, 11-inch ball. Taller, stronger 10-year-olds sometimes handle a 30&Prime;, but start with her height &mdash; when between lengths, go shorter.</p></div>
+          <div class="agecard"><span class="age">12U</span><span class="level">Ages 11&ndash;12</span><dl><div><dt>Length</dt><dd>29&ndash;31&Prime;</dd></div><div><dt>Drop</dt><dd>-10 to -11</dd></div></dl><p class="tip">Most play 30&Prime; at -11; stronger 12-year-olds move to -10. 40-foot pitching distance, 12-inch ball.</p></div>
+          <div class="agecard"><span class="age">14U</span><span class="level">Ages 13&ndash;14</span><dl><div><dt>Length</dt><dd>30&ndash;32&Prime;</dd></div><div><dt>Drop</dt><dd>-9 to -10</dd></div></dl><p class="tip">The transition years, 43-foot distance. Most stay -10 (smaller hitters -11); -9 is for strong 14-year-olds who keep their bat speed.</p></div>
         </div>
         <section class="block">
           <h2>Buying for an 11U player?</h2>
@@ -5493,7 +5493,7 @@ def bat_sizing_body():
           <tr><td>13&ndash;14 (14U)</td><td>5&prime;0&Prime;&ndash;5&prime;8&Prime;+</td><td>30&Prime;&ndash;33&Prime;</td><td class="amt">-11 to -9</td></tr>
           <tr><td>15+ (high school)</td><td>5&prime;2&Prime;&ndash;5&prime;10&Prime;+</td><td>32&Prime;&ndash;34&Prime;</td><td class="amt">-10 to -8</td></tr>
           </tbody></table>
-          <p class="note" style="margin-top:10px;">Drop = length in inches minus weight in ounces (a 30&Prime; bat at 19 oz is a -11). Bigger number = lighter bat.</p>
+          <p class="note" style="margin-top:10px;">Drop = length in inches minus weight in ounces (a 30&Prime; bat at 19 oz is a -11). Bigger number = lighter bat. Age bands re-checked December 31, 2026 against the DeMarini and Louisville Slugger fastpitch sizing charts (8&ndash;9: 26&ndash;28&Prime;; 10: 28&ndash;29&Prime;; 11&ndash;12: 30&ndash;31&Prime;; 13&ndash;14: 31&ndash;32&Prime;; drop -12 ages 8&ndash;12, -11 ages 8&ndash;13, -10 from 12, -9 from 14) &mdash; height still beats age when the two disagree.</p>
         </section>
         <section class="block">
           <h2>Two quick fit checks</h2>
