@@ -524,6 +524,55 @@ def srcset_attrs(src):
     sizes = "(max-width: 1060px) calc(100vw - 36px), 1024px"
     return ss, sizes
 
+def attribute_links(html_text, filename):
+    """Per-page affiliate attribution (Jan 1, 2027 audit; judge Jan 31 clicks).
+
+    Amazon tag hoosierdiamon-20 alone cannot tell which page earned a click,
+    so add ascsubtag=softball-<page>; CJ (property 101952818) gets
+    sid=softball-<page> like fishing's sid=fishing-<lake>; Fanatics/Impact
+    shortlink already encodes sub-ID hoosier-softball, add subId1 for the
+    page. Awin links already carry clickref=softball-calendar/hotels and
+    Expedia long links carry camref=1100l6A87P (shortlinks encode it), so
+    those are left untouched. Idempotent: safe to re-run on built HTML.
+    """
+    slug = filename[:-5] if filename.endswith(".html") else filename
+    if slug == "index":
+        slug = "home"
+
+    def add_param(url, param):
+        sep = "&" if "?" in url else "?"
+        return url + sep + param
+
+    def amazon(m):
+        url = m.group(0)
+        if "tag=hoosierdiamon-20" in url and "ascsubtag=" not in url:
+            return add_param(url, "ascsubtag=softball-" + slug)
+        return url
+
+    def cj(m):
+        url = m.group(0)
+        if "sid=" not in url:
+            return add_param(url, "sid=softball-" + slug)
+        return url
+
+    def fanatics(m):
+        url = m.group(0)
+        if "subId1=" not in url:
+            return add_param(url, "subId1=hoosier-softball-" + slug)
+        return url
+
+    def awin(m):
+        url = m.group(0)
+        if "clickref=" not in url:
+            return add_param(url, "clickref=softball-" + slug)
+        return url
+
+    html_text = re.sub(r"https://www\.amazon\.com/[^\"'\s<>\\]+", amazon, html_text)
+    html_text = re.sub(r"https://www\.tkqlhce\.com/click-101952818-[^\"'\s<>\\]+", cj, html_text)
+    html_text = re.sub(r"https://fanatics\.93n6tx\.net/[^\"'\s<>\\]+", fanatics, html_text)
+    html_text = re.sub(r"https://www\.awin1\.com/[^\"'\s<>\\]+", awin, html_text)
+    return html_text
+
 def page(filename, title, description, body, extra_head=""):
     title, core_title = seo_title(filename, title)
     description = DESC_OVERRIDES.get(filename, description)
@@ -602,6 +651,7 @@ def page(filename, title, description, body, extra_head=""):
 </body>
 </html>
 """
+    html = attribute_links(html, filename)
     with open(os.path.join(OUT, filename), "w", encoding="utf-8") as f:
         f.write(html)
     print("wrote", filename, len(html), "bytes")
