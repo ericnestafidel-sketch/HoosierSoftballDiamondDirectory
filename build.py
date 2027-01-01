@@ -6030,7 +6030,7 @@ def hotels_body():
         <p class="note">Paid links: the hotel and Vrbo links on this page are tracked Expedia Group links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>. Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play and require their approved hotels.</p>
         <div style="height:16px"></div>
         {next_strip([("#jan1-3-stays", "Playing Jan 1&ndash;3? Book that stay &rarr;", "Four Indiana indoor tournaments open the year &mdash; date-matched Expedia searches for Noblesville, Lafayette, Fort Wayne, and Lebanon. Check stay-to-play rules first."), ("this-weekend.html", "This weekend", "The Indiana tournaments playing this Friday to Sunday."), ("tournament-calendar.html", "Full tournament calendar", "All 180 upcoming Indiana events, month by month.")], label="Plan the weekend", primary="#jan1-3-stays")}
-        <section class="block" id="jan1-3-stays">
+        <section class="block" id="jan1-3-stays" style="scroll-margin-top:96px">
           <h2>Playing Jan 1&ndash;3? Book the stay for that weekend</h2>
           <p class="sub">Four Indiana indoor tournaments open the year &mdash; Noblesville, Lafayette, Fort Wayne, and Lebanon. Each hotel link below opens an Expedia search already set to that event&rsquo;s dates, so you land on bookable rooms instead of a generic city page. Prefer a whole home for the team? The Vrbo links under each hub below cover the same towns.</p>
           <div class="grid">
