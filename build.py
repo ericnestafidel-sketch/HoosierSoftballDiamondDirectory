@@ -2738,7 +2738,7 @@ TOURNAMENTS = [
     dict(name="Alliance Fastpitch Championship Series (AFCS)", dates="July 12\u201330, 2027", month="July",
          city="Westfield / Kokomo / Noblesville", facility="Grand Park, Championship Park & Noblesville Park",
          ages="10U\u201318U", tags=["10u", "12u", "14u"],
-         org="Alliance Fastpitch", fee="$2,750 (14U\u201318U qualified; younger divisions TBA)",
+         org="Alliance Fastpitch", fee="$1,395 (10U/11U qualified) \u00b7 $2,295 (12U qualified) \u00b7 $2,750 (14U\u201318U qualified)",
          link="https://thealliancefastpitch.com/afcs-2027/",
          note="Hosted by Bullpen Tournaments. Qualification required \u2014 teams earn berths through Alliance league championships and qualifiers. 10U/11U/12U July 12\u201319; 16U/18U July 18\u201325; 14U July 23\u201330. All athletes and coaches must be Alliance Fastpitch members."),
     dict(name="NSA Northern World Series", dates="July 13\u201318, 2027", month="July",
