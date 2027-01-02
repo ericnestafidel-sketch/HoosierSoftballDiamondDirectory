@@ -188,11 +188,19 @@ def next_block(title, sub, items, primary=None):
     return ('<section class="block"><h2>%s</h2><p class="sub">%s</p>%s</section>'
             % (title, sub, next_strip(items, label=title, primary=primary)))
 
+# Jan 2, 2027 (Eric, stays felt slimy): content first — no hotel card in any
+# top strip, no per-event hotel links. Stays live in STAYS_BLOCK at the
+# bottom (optional) and on hotels.html, the travel page.
+STAYS_BLOCK = """<section class="block" id="stays">
+          <h2>Staying overnight? (optional)</h2>
+          <p class="sub">Only if your team is traveling in: our <a href="hotels.html">hotels page</a> lists mid-range stays near the fields by tournament town, with date-matched searches for the Jan 1&ndash;3 weekend. Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play and require their approved hotels.</p>
+          <p class="note">Paid links: the hotel and Vrbo links on the hotels page are tracked Expedia Group links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+        </section>
+        """
+
 YOUTH_PLAN_ITEMS = [
     ("this-weekend.html", "This weekend",
      "The Indiana tournaments playing this Friday to Sunday."),
-    ("hotels.html", "Hotels near the fields",
-     "Where to stay in the tournament towns, hub by hub."),
     ("tournament-cost-calculator.html", "What the weekend costs",
      "Entry fee, hotel, driving, and food, added up honestly."),
     ("packing-list.html", "Tournament packing list",
@@ -202,8 +210,6 @@ YOUTH_PLAN_ITEMS = [
 ]
 
 ADULT_PLAN_ITEMS = [
-    ("hotels.html", "Hotels near the fields",
-     "Where to stay in the tournament towns, hub by hub."),
     ("tournament-cost-calculator.html", "What the weekend costs",
      "Entry fee, hotel, driving, and food, added up honestly."),
     ("packing-list.html", "Tournament packing list",
@@ -229,7 +235,7 @@ ADULT_BETWEEN_ITEMS = [
     ("slowpitch-calendar.html", "Slowpitch calendar",
      "Every 2027 Indiana slowpitch date, month by month."),
     ("hotels.html", "Hotels near the fields",
-     "Book the stay before the bracket fills the town."),
+     "Where to stay in the tournament towns, if you need it."),
 ]
 
 
@@ -492,7 +498,7 @@ DESC_OVERRIDES = {
     "article-indiana-winter-indoor-tournaments.html": "January indoor fastpitch in Indiana: Fort Wayne, Noblesville, Lebanon, Lafayette and Columbus weekends, entry fees checked Dec 14, and how to pick one.",
     "first-season.html": "Rec vs travel, evaluations, gear, and costs: a parent\u2019s guide to a daughter\u2019s first fastpitch softball season in Indiana, step by step.",
     "bat-sizing.html": "Size a fastpitch bat by age, height, and division: length, drop weight, and barrel rules, so you pick the right bat the first time.",
-    "this-weekend.html": "The Indiana softball tournaments playing this weekend: dates, cities, entry fees, registration links, and hotels near the fields.",
+    "this-weekend.html": "The Indiana softball tournaments playing this weekend: dates, cities, entry fees, registration links.",
     "tournaments-adult.html": "2027 Indiana adult slowpitch softball tournaments: USSSA dates, senior nationals, Conference events, entry fees, and how to enter your team.",
     "articles.html": "One article a week on Indiana youth fastpitch softball: bats and gear, tournaments, winter training, and tournament travel for parents.",
 }
@@ -828,7 +834,7 @@ def home_body():
         <div class="dailycaption"><span id="dailycap"><strong>Today:</strong> Contact. The swing she brings to March is built in winter.</span><span id="dailycredit">Photo: dave_hensley via Wikimedia Commons (CC BY-SA 2.0)</span></div>
 
         <nav class="nextstrip pathcards" aria-label="Start here">
-          <a class="nextcard primary" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">180 upcoming Indiana youth tournaments listed, January to October &mdash; dates, fees, divisions, and a hotel link on every event.</span></a>
+          <a class="nextcard primary" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">180 upcoming Indiana youth tournaments listed, January to October &mdash; dates, fees, and divisions.</span></a>
           <a class="nextcard" href="cages.html"><span class="t">Cages near you &rarr;</span><span class="d">32 indoor cages and training facilities across Indiana, with hours and what each one costs.</span></a>
           <a class="nextcard" href="best-bat.html"><span class="t">Best bats &amp; Bat Finder &rarr;</span><span class="d">Six verified fastpitch bat picks by division, swing, and budget &mdash; start with the Bat Finder.</span></a>
         </nav>
@@ -1251,7 +1257,7 @@ PAGES = [
      "keys": "travel teams travel softball teams near me west central indiana teams list"},
     {"id": "this-weekend", "url": "this-weekend.html", "label": "None",
      "title": "This Weekend in Indiana Softball | Hoosier Softball Diamond Directory",
-     "blurb": "The Indiana softball tournaments playing this weekend \u2014 dates, cities, fees, registration and hotel links.",
+     "blurb": "The Indiana softball tournaments playing this weekend \u2014 dates, cities, fees, registration links.",
      "keys": "this weekend indiana softball tournaments this weekend weekend tournaments december"},
     {"id": "list-tournament", "url": "list-tournament.html", "label": "None",
      "title": "List Your Tournament | Hoosier Softball Diamond Directory",
@@ -1439,10 +1445,10 @@ ARTICLE_NEXT_DEFAULT = [
 
 def article_body(a):
     pd = a.get("prices_date", a["date"])
-    # Dec 30, 2026 (Eric hotel CTA): winter-indoor guide gets a first-screen
-    # dated stay CTA + disclosure; other articles keep the footer affnote.
-    top_callout = """<div class="callout"><strong>Playing in January? Book the room when you enter.</strong> The first weekend is Jan 1&ndash;3, 2027 &mdash; Noblesville, Lafayette, Fort Wayne, and Lebanon (Ring in the Swing, Jan 2&ndash;3, closed registration Dec 30). Each event on our <a href="this-weekend.html">This Weekend page</a> carries a hotel link already set to that weekend&rsquo;s dates, and the <a href="hotels.html">hotels page</a> lists where to stay by tournament town. Paid links: those hotel links are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you (<a href="disclosure.html">Affiliate Disclosure</a>). Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play.</div>
-        <nav class="nextstrip" aria-label="Your next step"><a class="nextcard primary" href="this-weekend.html"><span class="t">Playing Jan 1&ndash;3? &rarr;</span><span class="d">The four tournaments opening the year, with registration and dated hotel links.</span></a><a class="nextcard" href="hotels.html"><span class="t">Hotels near the fields &rarr;</span><span class="d">Where to stay by tournament town &mdash; check stay-to-play rules first.</span></a><a class="nextcard" href="cages.html"><span class="t">Cages near you &rarr;</span><span class="d">Keep hitting between January weekends.</span></a></nav>
+    # Jan 2, 2027 (Eric, stays felt slimy): stay note sits BELOW the article
+    # prose as an optional bottom section, never a first-screen CTA.
+    bottom_callout = """<div class="callout"><strong>Staying overnight in January? (optional)</strong> The first weekend is Jan 1&ndash;3, 2027 &mdash; Noblesville, Lafayette, Fort Wayne, and Lebanon (Ring in the Swing, Jan 2&ndash;3, closed registration Dec 30). If you need a room, our <a href="hotels.html">hotels page</a> lists where to stay by tournament town, with date-matched searches for that weekend. Paid links: the hotel links on the hotels page are tracked Expedia Group links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you (<a href="disclosure.html">Affiliate Disclosure</a>). Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play and require their approved hotels.</div>
+        <nav class="nextstrip" aria-label="Your next step"><a class="nextcard primary" href="this-weekend.html"><span class="t">Playing Jan 1&ndash;3? &rarr;</span><span class="d">The four tournaments opening the year, with registration links.</span></a><a class="nextcard" href="hotels.html"><span class="t">Hotels near the fields &rarr;</span><span class="d">Where to stay by tournament town &mdash; check stay-to-play rules first.</span></a><a class="nextcard" href="cages.html"><span class="t">Cages near you &rarr;</span><span class="d">Keep hitting between January weekends.</span></a></nav>
         """ if a["slug"] == "article-indiana-winter-indoor-tournaments.html" else ""
     next_items = ARTICLE_NEXT.get(a["slug"], ARTICLE_NEXT_DEFAULT)
     return f"""<section class="page active">
@@ -1451,10 +1457,10 @@ def article_body(a):
         <p class="lede">{a["blurb"]}</p>
         <p class="meta">{a["date"]}</p>
         <div style="height:16px"></div>
-        {top_callout}<div class="prose">
+        <div class="prose">
 {a["body"]}
         </div>
-        {next_block("Your next step", "Where Indiana fastpitch families go from here.", next_items)}
+        {bottom_callout}{next_block("Your next step", "Where Indiana fastpitch families go from here.", next_items)}
         <p class="affnote">Prices as seen {pd}; they change. Some links on this page may earn the site a small commission at no extra cost to you &mdash; see the <a href="disclosure.html">Affiliate Disclosure</a>. Dick&rsquo;s links are plain shop links for now while that application is pending.</p>
       </section>"""
 
@@ -1539,10 +1545,10 @@ def main():
          "List your Indiana youth fastpitch or adult slowpitch tournament on the directory — free, verified within 48 hours.",
          prose_page("Directory", "List Your Tournament",
                     "Run an Indiana softball tournament? List it here &mdash; free. Every submission is verified against the organizer&rsquo;s own page and answered within 48 hours.",
-                    """<div id="listthanks" style="display:none;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:16px;"><strong>Thanks &mdash; your tournament is in.</strong> We verify every submission against the organizer&rsquo;s own page and reply within 48 hours. We add nearby hotel options to every tournament we list, so families coming to town can book right from your listing.</div>
+                    """<div id="listthanks" style="display:none;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:16px;"><strong>Thanks &mdash; your tournament is in.</strong> We verify every submission against the organizer&rsquo;s own page and reply within 48 hours. Families coming to town can find optional stay ideas on our hotels page.</div>
 <p>Listings are free, for youth fastpitch and adult slowpitch. Your contact email is only used to verify the listing &mdash; it is never published and never added to the monthly email list. See the <a href="privacy.html">Privacy Policy</a>.</p>
 <p>Correcting a listing? Choose &ldquo;Correction to a listed tournament&rdquo; below, put the event name in, and say what should change.</p>
-<p>We add nearby hotel options to every tournament we list, so families coming to town can book right from your listing.</p>
+<p>Families coming to town can find optional stay ideas on our hotels page.</p>
 <form action="https://api.web3forms.com/submit" method="POST">
 <input type="hidden" name="access_key" value="85b0a548-2e27-4c4f-bcf2-4698eb891802">
 <input type="hidden" name="subject" value="New tournament listing for the directory">
@@ -1593,7 +1599,7 @@ def main():
         TOURNAMENTS,
         "Indiana Youth Softball Tournaments 2027",
         "2027 Indiana youth softball tournaments: Grand Park, USSSA and USA Softball events, PGF and NSA showcases and more \u2014 fees, ages, and formats. Filter by age, region, or sanction \u2014 or search by town.",
-        "<strong>January indoor deadlines are this week:</strong> three Columbus Circle K weekends are listed sold out and Lebanon Ring in the Swing (Jan 2\u20133) closes Dec 30 \u2014 our <a href=\"article-indiana-winter-indoor-tournaments.html\">January indoor guide</a> sorts the 20 January events by which teams they fit. Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 180 upcoming tournaments listed now \u2014 January 2027 to October 2027, Fort Wayne to Evansville. Playing this weekend? See <a href=\"this-weekend.html\">This Weekend in Indiana Softball</a>. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>. Playing indoors this winter? Our <a href=\"article-indiana-winter-indoor-tournaments.html\">Indiana indoor tournament guide</a> walks through the January weekends worth entering, with entry fees checked December 14.",
+        "<strong>January indoor deadlines are this week:</strong> three Columbus Circle K weekends are listed sold out and Lebanon Ring in the Swing (Jan 2\u20133) closes Dec 30 \u2014 our <a href=\"article-indiana-winter-indoor-tournaments.html\">January indoor guide</a> sorts the 20 January events by which teams they fit. Prefer a month-by-month view? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a> \u2014 every event by month, month by month. 180 upcoming tournaments listed now \u2014 January 2027 to October 2027, Fort Wayne to Evansville. Playing this weekend? See <a href=\"this-weekend.html\">This Weekend in Indiana Softball</a>. Fees and dates change; confirm on the registration link before you enter. Packing for the weekend? See <a href=\"packing-list.html\">Tournament Packing List</a>. Adult slowpitch? See <a href=\"tournaments-adult.html\">Adult Tournaments 2027</a>. Planning a weekend around the ballpark? See <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a> \u2014 five weekends where a festival lands on a tournament. College-bound? See <a href=\"exposure.html\">Exposure &amp; Showcase Events in Indiana</a> \u2014 the AFCS, the PGF Top 50 at Notre Dame, and winter college camps. New to travel ball? See <a href=\"sanctions.html\">USSSA vs USA Softball vs NSA vs PGF vs Alliance</a>. Starting out? See <a href=\"rec-leagues.html\">Indiana Rec Softball Leagues</a> \u2014 85 verified leagues by county, with registration links. Looking for a team? See <a href=\"tryouts.html\">Indiana Fastpitch Tryouts &amp; Open Roster Spots</a>. Playing indoors this winter? Our <a href=\"article-indiana-winter-indoor-tournaments.html\">Indiana indoor tournament guide</a> walks through the January weekends worth entering, with entry fees checked December 14.",
         finder=True, city_hotels=True)
     page("tournaments.html",
          "Indiana Youth Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
@@ -1601,29 +1607,29 @@ def main():
          hub)
     page("tournament-calendar.html",
          "2027 Indiana Fastpitch Tournament Calendar | Hoosier Softball Diamond Directory",
-         "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 dates, cities, fees, registration and hotel links.",
+         "Every 2027 Indiana youth fastpitch tournament, month by month \u2014 dates, cities, fees, registration links.",
          calendar_body(TOURNAMENTS,
                        "2027 Indiana Fastpitch Tournament Calendar",
-                       "Every Indiana youth fastpitch tournament, month by month \u2014 January 2027 to October 2027, 180 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend.",
+                       "Every Indiana youth fastpitch tournament, month by month \u2014 January 2027 to October 2027, 180 events from Fort Wayne to Evansville. Each entry has dates, city, fields, divisions, fee, and a registration link.",
                        "180 upcoming tournaments listed now \u2014 January 2027 to October 2027 (the December 2026 events have been played and are off the calendar). Dates and fees verified on host and organizer pages November 30, 2026, except the December 2026 and January 2027 indoor events, verified December 10, 2026, the January\u2013February 2027 USSSA indoor events and the March\u2013July 2027 USSSA events added and verified December 11, 2026, the Little League Central Regional, verified against Little League's own announcement December 7, 2026, five Northern Indiana USFA events added and verified December 13, 2026, and eight Indiana NSA indoor events and three PGF Indiana showcases added and verified December 13, 2026 against official NSA and PGF pages (the NSA Northern World Series and PGF Top 50 were already listed and were re-confirmed the same day), and six Elkhart USSSA events added and verified December 25, 2026 against USSSA Indiana event pages; fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments.html\">tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Adult slowpitch? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a>. Making a weekend of it? Five 2027 weekends pair a tournament with a town festival &mdash; see <a href=\"festivals.html\">Tournaments &amp; Town Festivals 2027</a>. Choosing a January indoor weekend? Start with our <a href=\"article-indiana-winter-indoor-tournaments.html\">guide to Indiana&rsquo;s indoor tournament season</a> &mdash; which weekends are worth entering and what they cost.",
                        FASTPITCH_PLAN))
     page("this-weekend.html",
          "This Weekend in Indiana Softball | Hoosier Softball Diamond Directory",
-         "The Indiana softball tournaments playing this weekend \u2014 dates, cities, fees, registration and hotel links.",
+         "The Indiana softball tournaments playing this weekend \u2014 dates, cities, fees, registration links.",
          this_weekend_body())
     page("slowpitch-calendar.html",
          "2027 Indiana Slowpitch Tournament Calendar | Hoosier Softball Diamond Directory",
-         "Every 2027 Indiana adult slowpitch tournament, month by month \u2014 dates, cities, fees, registration and hotel links.",
+         "Every 2027 Indiana adult slowpitch tournament, month by month \u2014 dates, cities, fees, registration links.",
          calendar_body(ADULT_TOURNAMENTS,
                        "2027 Indiana Slowpitch Tournament Calendar",
-                       "Every 2027 Indiana adult slowpitch tournament, month by month \u2014 March to September, 17 events from Indianapolis to Evansville. Each entry has dates, city, fee, a registration link, and a hotel link for the weekend.",
+                       "Every 2027 Indiana adult slowpitch tournament, month by month \u2014 March to September, 17 events from Indianapolis to Evansville. Each entry has dates, city, fee, and a registration link.",
                        "17 tournaments listed now \u2014 March to September 2027. Fourteen of the seventeen come from the USSSA Indiana slowpitch calendar; as of Dec 18, 2026 director Richard Foltz has published names, facilities, and divisions for some of them (Ice Breaker NIT, Title on the Turf, Blue Berry Festival NIT, D and Low E/Rec State), and the rest still list dates, city, and fee only until he publishes more. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Fees and dates change \u2014 confirm on the registration link before you enter. This calendar is built from the same verified list as the <a href=\"tournaments-adult.html\">Adult Tournaments page</a>, so the two never drift apart \u2014 when a date changes there, it changes here. Youth fastpitch? See <a href=\"tournament-calendar.html\">Tournament Calendar 2027</a>.",
                        SLOWPITCH_PLAN, audience="adult"))
     adult = tournament_body(
         ADULT_TOURNAMENTS,
         "Indiana Adult Softball Tournaments 2027",
         "2027 Indiana adult slowpitch tournaments \u2014 USSSA dates, senior nationals, and Conference events. Fees, cities, and what the calendar does and doesn\u2019t say yet.",
-        "Prefer a month-by-month view? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a> \u2014 every event by month, with hotel links on each entry. 17 adult tournaments listed now \u2014 March to September 2027. Fourteen of the seventeen come from the USSSA Indiana slowpitch calendar; names, facilities, and divisions are now published for some (verified Dec 18, 2026) and land here as director Richard Foltz publishes the rest. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Youth fastpitch? See <a href=\"tournaments.html\">Youth Tournaments 2027</a>.", audience="adult", city_hotels=True)
+        "Prefer a month-by-month view? See <a href=\"slowpitch-calendar.html\">Slowpitch Calendar 2027</a> \u2014 every event by month, month by month. 17 adult tournaments listed now \u2014 March to September 2027. Fourteen of the seventeen come from the USSSA Indiana slowpitch calendar; names, facilities, and divisions are now published for some (verified Dec 18, 2026) and land here as director Richard Foltz publishes the rest. NSA, One Nation, and WSL 2027 schedules were not published as of Nov 30, 2026; they get re-checked Jan\u2013Feb 2027. Youth fastpitch? See <a href=\"tournaments.html\">Youth Tournaments 2027</a>.", audience="adult", city_hotels=True)
     page("tournaments-adult.html",
          "Indiana Adult Softball Tournaments 2027 | Hoosier Softball Diamond Directory",
          "2027 Indiana adult slowpitch tournaments: USSSA dates, senior nationals, and Conference events.",
@@ -3109,20 +3115,15 @@ def sanction_of(org):
     return "Showcase"
 
 def tournament_script(events, city_hotels=False):
-    def _hotel(e):
-        return city_stay_link(e) if city_hotels else hotel_link(e)
-    def _hlabel(e):
-        if not city_hotels:
-            return "Hotels \u2192"
-        first = e["city"].split("/")[0].split(",")[0].strip()
-        return ("Hotels near %s \u2192" % first) if expedia_city_for(first) else "Hotels \u2192"
+    # Jan 2, 2027: no per-event hotel links (Eric) — stays are the optional
+    # bottom STAYS_BLOCK + hotels.html only.
     items = ",\n        ".join(
-        '{ name: "%s", dates: "%s", month: "%s", city: "%s", facility: "%s", ages: "%s", org: "%s", fee: "%s", link: "%s", label: "%s", note: "%s", hotel: "%s", hlabel: "%s", tags: "%s", region: "%s", sanction: "%s" }'
+        '{ name: "%s", dates: "%s", month: "%s", city: "%s", facility: "%s", ages: "%s", org: "%s", fee: "%s", link: "%s", label: "%s", note: "%s", tags: "%s", region: "%s", sanction: "%s" }'
         % (_js_str(e["name"]), _js_str(e["dates"]), e["month"], _js_str(e["city"]),
            _js_str(e["facility"]), _js_str(e["ages"]), _js_str(e["org"]),
            _js_str(e["fee"]), _js_str(e["link"]), _js_str(e.get("link_label", "Register \u2192")),
            _js_str(e.get("note", "")),
-           _js_str(_hotel(e)), _js_str(_hlabel(e)), _js_str(" ".join(e.get("tags", []))),
+           _js_str(" ".join(e.get("tags", []))),
            region_of(e["city"]), sanction_of(e["org"]))
         for e in events)
     return """
@@ -3138,7 +3139,7 @@ def tournament_script(events, city_hotels=False):
           '<p class="note">' + esc(e.org) + ' &middot; Divisions: ' + esc(e.ages) + '</p>' + note +
           '<div class="cardfoot"><span class="fee">' + esc(e.fee) + '</span>' +
           '<a class="afflink" href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(e.label) + '</a>' +
-          '<a class="afflink" href="' + esc(e.hotel) + '"' + (e.hotel.indexOf("http") === 0 ? ' target="_blank" rel="noopener sponsored"' : '') + '>' + esc(e.hlabel) + '</a></div>' +
+          '</div>' +
           '<p class="note">Run this event? <a href="list-tournament.html">Claim or correct this listing</a> &mdash; free.</p></article>';
       }
       var ae = document.getElementById("tage"), re = document.getElementById("tregion"), se = document.getElementById("tsanction");
@@ -3217,7 +3218,7 @@ def tournament_body(events, title, lede, count_note, finder=False, city_hotels=F
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">{title}</h1>
         <p class="lede">{lede}</p>
-        {next_strip(plan_items, label="Plan the weekend", primary="this-weekend.html" if audience == "youth" else "hotels.html")}
+        {next_strip(plan_items, label="Plan the weekend", primary="this-weekend.html" if audience == "youth" else "tournament-cost-calculator.html")}
         {age_line}
         <div class="searchbar">
           <input type="search" id="tsearch" placeholder="Search by town or tournament &mdash; try &ldquo;Grand Park&rdquo;, &ldquo;USSSA&rdquo;, &ldquo;Evansville&rdquo;&hellip;" aria-label="Search tournaments" />
@@ -3234,19 +3235,21 @@ def tournament_body(events, title, lede, count_note, finder=False, city_hotels=F
           <h2>How to pick a tournament</h2>
           <p class="sub">Four questions before you enter: is it a qualifier or a state event (points matter for seeding), how many games are guaranteed, what does the gate cost a family for the weekend, and how far is the drive from your fields. A $450 entry with a $25 gate and a two-hour drive is a different weekend than a $450 entry with free gate ten minutes away. Not sure which division she plays? The <a href="league-age-calculator.html">league age calculator</a> gives it from one birthdate.</p>
         </section>
-        {between}
+        {STAYS_BLOCK}{between}
       </section>""" + tournament_script(events, city_hotels=city_hotels)
 
 FASTPITCH_PLAN = """<section class="block">
-          <h2>Plan the weekend</h2>
-          <p class="sub">A tournament is a weekend, not just a bracket. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms; and the <a href="cages.html">cages page</a> has where to get swings in before the first game. Wondering what the weekend costs? The <a href="tournament-cost-calculator.html">tournament cost calculator</a> adds it up &mdash; entry fee, hotel, driving, and food. Not sure which division she plays? The <a href="league-age-calculator.html">league age calculator</a> sorts it out from one birthdate.</p>
+          <h2>Staying overnight? (optional)</h2>
+          <p class="sub">Only if your team is traveling in: our <a href="hotels.html">hotels page</a> lists where to stay in all five hubs, with date-matched searches for the Jan 1&ndash;3 weekend. Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play and require their approved hotels. The the <a href="packing-list.html">packing list</a> covers what to bring; the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms; and the <a href="cages.html">cages page</a> has where to get swings in before the first game. Wondering what the weekend costs? The <a href="tournament-cost-calculator.html">tournament cost calculator</a> adds it up &mdash; entry fee, hotel, driving, and food. Not sure which division she plays? The <a href="league-age-calculator.html">league age calculator</a> sorts it out from one birthdate.</p>
           <p class="sub">Playing this weekend? <a href="this-weekend.html">This Weekend in Indiana Softball</a> has just the coming Friday\u2013Sunday\u2019s events.</p>
+          <p class="note">Paid links: the hotel and Vrbo links on the hotels page are tracked Expedia Group links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
           <p class="sub">Run an Indiana tournament that is not listed? <a href="list-tournament.html">List your tournament</a> &mdash; free, verified within 48 hours.</p>
         </section>"""
 
 SLOWPITCH_PLAN = """<section class="block">
-          <h2>Plan the weekend</h2>
-          <p class="sub">A slowpitch weekend is a road trip with a cooler. <a href="hotels.html">Hotels near the fields</a> has where to stay in all five hubs; the <a href="packing-list.html">packing list</a> covers what to bring; and the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms. Wondering what the weekend costs? The <a href="tournament-cost-calculator.html">tournament cost calculator</a> adds it up &mdash; entry fee, hotel, driving, and food. Youth fastpitch? See the <a href="tournament-calendar.html">fastpitch calendar</a>.</p>
+          <h2>Staying overnight? (optional)</h2>
+          <p class="sub">Only if your team is traveling in: our <a href="hotels.html">hotels page</a> lists where to stay in all five hubs. Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play and require their approved hotels. The the <a href="packing-list.html">packing list</a> covers what to bring; and the <a href="article-rv-tournament-weekend.html">RV guide</a> walks through renting a rig instead of two hotel rooms. Wondering what the weekend costs? The <a href="tournament-cost-calculator.html">tournament cost calculator</a> adds it up &mdash; entry fee, hotel, driving, and food. Youth fastpitch? See the <a href="tournament-calendar.html">fastpitch calendar</a>.</p>
+          <p class="note">Paid links: the hotel and Vrbo links on the hotels page are tracked Expedia Group links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p>
           <p class="sub">Run an Indiana tournament that is not listed? <a href="list-tournament.html">List your tournament</a> &mdash; free, verified within 48 hours.</p>
         </section>"""
 
@@ -3265,14 +3268,12 @@ def calendar_body(events, title, lede, data_note, plan_html, audience="youth"):
         cards = []
         for e in evs:
             note = '<p class="note">' + html.escape(e["note"]) + '</p>' if e.get("note") else ""
-            hhref, hlabel, hattrs = hotel_card_link(e)
             cards.append(
                 '<article class="card"><h3>' + html.escape(e["name"]) + '</h3>' +
                 '<p class="meta">' + html.escape(e["dates"]) + ' &middot; ' + html.escape(e["city"]) + ' &middot; ' + html.escape(e["facility"]) + '</p>' +
                 '<p class="note">' + html.escape(e["org"]) + ' &middot; Divisions: ' + html.escape(e["ages"]) + '</p>' + note +
                 '<div class="cardfoot"><span class="fee">' + html.escape(e["fee"]) + '</span>' +
-                '<a class="afflink" href="' + html.escape(e["link"], quote=True) + '" target="_blank" rel="noopener">' + html.escape(e.get("link_label", "Register \u2192")) + '</a>' +
-                '<a class="afflink" href="' + html.escape(hhref, quote=True) + '"' + hattrs + '>' + html.escape(hlabel) + '</a></div>' +
+                '<a class="afflink" href="' + html.escape(e["link"], quote=True) + '" target="_blank" rel="noopener">' + html.escape(e.get("link_label", "Register \u2192")) + '</a></div>' +
                 '<p class="note">Run this event? <a href="list-tournament.html">Claim or correct this listing</a> &mdash; free.</p></article>')
         sections.append(
             '<section class="block" id="%s"><h2>%s %s</h2><p class="sub">%d tournament%s</p><div class="grid">%s</div></section>'
@@ -3293,8 +3294,7 @@ def calendar_body(events, title, lede, data_note, plan_html, audience="youth"):
           <h2>Indoor deadlines to know</h2>
           <p class="sub">The December indoor weekends are played; January is next. Real deadlines: Ring in the Swing (Jan 2&ndash;3, Lebanon) closed Dec 30, 2026; the sold-out Winter Hitfest (Jan 8&ndash;10, Columbus) closed Dec 30; the sold-out Indoor Battle at Nexus (Jan 22&ndash;24, Columbus) closes Jan 1, 2027; the sold-out Freeze Out (Jan 15&ndash;17, Columbus, sold out as of Dec 21) closes Jan 3; and Blizzard Bash (Jan 29&ndash;31, Fort Wayne) sign-up is by Jan 22. Sold out means ask about a waitlist, not that a spot is waiting.</p>
           <nav class="nextstrip" aria-label="Deadline reminders"><a class="nextcard primary" href="january-deadlines.ics" download><span class="t">Add the January deadlines to your phone calendar</span><span class="d">Dec 30, Jan 1, Jan 3 and Jan 22 entry closings, with a reminder 3 days before and again the day before each one. No email signup &mdash; the reminder lives on your phone, and it links back here. Then make Friday your check-back day: we refresh these listings on Fridays, so a Friday look catches new tournaments before the next deadline closes.</span></a></nav>
-          <p class="sub"><strong>Entered a weekend? Book the stay the same week you register.</strong> First check the event&rsquo;s housing rules &mdash; some tournaments are stay-to-play and require their approved hotels. If yours isn&rsquo;t, January indoor weekends mean a hotel near the fieldhouse (Columbus in January is already sold out for entry, and rooms near a full fieldhouse go the same way), while spring and summer weekends open up the campground option: Campspot&rsquo;s own booking data puts peak-date campground reservations 60&ndash;90 days out, so a June tournament weekend is a March booking, not a May one.</p>
-          <nav class="nextstrip" aria-label="Book your stay"><a class="nextcard" href="hotels.html"><span class="t">Hotels near the fields</span><span class="d">Mid-range hotels near the Indiana fieldhouses and complexes, by tournament town.</span></a><a class="nextcard" href="https://www.awin1.com/cread.php?awinmid=22326&amp;awinaffid=3172017&amp;clickref=softball-calendar" target="_blank" rel="noopener sponsored"><span class="t">Campgrounds on Campspot</span><span class="d">RV sites and cabins near tournament towns for spring and summer weekends &mdash; book peak weekends 60&ndash;90 days out.</span></a></nav>
+          <p class="sub">Entered a weekend and staying over? Check the event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play and require their approved hotels. Optional stay ideas are at the bottom of this page.</p>
           <p class="sub">Not playing indoors this month? Winter reps still count &mdash; the <a href="cages.html">cages page</a> lists 30 Indiana indoor facilities, and the <a href="article-winter-cages-training.html">winter cage training guide</a> sorts lanes, memberships, and lessons.</p>
         </section>""" if audience == "youth" else ""
     return """<section class="page active" data-page="tournaments">
@@ -3302,14 +3302,13 @@ def calendar_body(events, title, lede, data_note, plan_html, audience="youth"):
         <h1 class="pagetitle">%s</h1>
         <p class="lede">%s</p>
         %s
-        <p class="note">Paid links: the hotel links on this page are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>. Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play and require their approved hotels.</p>
         %s
         <p class="sub">Jump to a month: %s</p>
         %s
         <p class="note" style="margin-top:10px;">%s</p>
         %s
         %s
-      </section>""" % (title, lede, next_strip(plan_items, label="Plan the weekend", primary="this-weekend.html" if audience == "youth" else "hotels.html"), deadline_strip, nav, "\n        ".join(sections), data_note, plan_html, between)
+      </section>""" % (title, lede, next_strip(plan_items, label="Plan the weekend", primary="this-weekend.html" if audience == "youth" else "tournament-cost-calculator.html"), deadline_strip, nav, "\n        ".join(sections), data_note, plan_html, between)
 
 # "This Weekend in Indiana Softball" (Dec 10, 2026, research round 2 application):
 # the current weekend's events, by name, looked up in TOURNAMENTS so the page
@@ -3325,21 +3324,18 @@ def this_weekend_body():
     cards = []
     for e in evs:
         note = '<p class="note">' + html.escape(e["note"]) + '</p>' if e.get("note") else ""
-        hhref, hlabel, hattrs = hotel_card_link(e)
         closed = ("Entry closed" in e.get("note", "") or "Entry deadline was" in e.get("note", ""))
         cards.append(
             '<article class="card"><h3>' + html.escape(e["name"]) + '</h3>' +
             '<p class="meta">' + html.escape(e["dates"]) + ' &middot; ' + html.escape(e["city"]) + ' &middot; ' + html.escape(e["facility"]) + '</p>' +
             '<p class="note">' + html.escape(e["org"]) + ' &middot; Divisions: ' + html.escape(e["ages"]) + '</p>' + note +
             '<div class="cardfoot"><span class="fee">' + html.escape(e["fee"]) + '</span>' +
-            '<a class="afflink" href="' + html.escape(e["link"], quote=True) + '" target="_blank" rel="noopener">' + html.escape("Check with director \u2192" if closed else e.get("link_label", "Register \u2192")) + '</a>' +
-            '<a class="afflink" href="' + html.escape(hhref, quote=True) + '"' + hattrs + '>' + html.escape(hlabel) + '</a></div>' +
+            '<a class="afflink" href="' + html.escape(e["link"], quote=True) + '" target="_blank" rel="noopener">' + html.escape("Check with director \u2192" if closed else e.get("link_label", "Register \u2192")) + '</a></div>' +
             '<p class="note">Run this event? <a href="list-tournament.html">Claim or correct this listing</a> &mdash; free.</p></article>')
     return """<section class="page active" data-page="tournaments">
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">This Weekend in Indiana Softball</h1>
-        <p class="lede">Happy New Year &mdash; it is Friday Jan 1 and the January indoor season starts today: four Indiana tournaments &mdash; %s, in Noblesville, Lafayette, Fort Wayne, and Lebanon. Every card has dates, city, fields, divisions, fee, a registration link, and a hotel link for the weekend. Entry-closed and spots-left flags are as in the calendar notes, checked Dec 14-21, 2026 &mdash; confirm on the registration page before you enter.</p>
-        <p class="note">Paid links: the hotel links on this page are tracked Expedia links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>. Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play and require their approved hotels.</p>
+        <p class="lede">Happy New Year &mdash; it is Friday Jan 1 and the January indoor season starts today: four Indiana tournaments &mdash; %s, in Noblesville, Lafayette, Fort Wayne, and Lebanon. Every card has dates, city, fields, divisions, fee, and a registration link. Entry-closed and spots-left flags are as in the calendar notes, checked Dec 14-21, 2026 &mdash; confirm on the registration page before you enter.</p>
         %s
         <div class="callout"><strong>One January door already closed.</strong> USFA&rsquo;s Ring in the Swing (Jan 2&ndash;3, Lebanon, 8U&ndash;18U, four-game guarantee) closed registration Wednesday Dec 30 &mdash; deadline rechecked Dec 30, $300 team gate fee due at check-in. That leaves the other three Jan 1&ndash;3 cards below &mdash; check each card&rsquo;s entry flag before you plan the drive. Columbus is the warning: three Circle K Fieldhouse weekends are now listed sold out &mdash; the Jan 8&ndash;10 USSSA Winter Hitfest, the Jan 15&ndash;17 Freeze Out (checked Dec 21), and the Jan 29 Winter Blast. If your team wants a January indoor weekend, pick it this week from the <a href="tournament-calendar.html">full calendar</a> &mdash; our <a href="article-indiana-winter-indoor-tournaments.html">January indoor guide</a> walks through which weekends fit which teams.</div>
         <div style="height:16px"></div>
@@ -3347,8 +3343,8 @@ def this_weekend_body():
         <div style="height:16px"></div>
         <div class="grid">%s</div>
         <p class="note" style="margin-top:10px;">The weekend after this one is %s, on the <a href="tournament-calendar.html">full calendar</a>. Running an Indiana tournament that is not listed? <a href="list-tournament.html">List your tournament</a> &mdash; free, verified within 48 hours. Every event on this page comes from the same verified list as the <a href="tournaments.html">tournaments page</a> and the <a href="tournament-calendar.html">calendar</a>, so the three never drift apart.</p>
-        %s
-      </section>""" % (THIS_WEEKEND_LABEL, next_strip([("hotels.html", "Hotels near the fields", "Where to stay in the tournament towns, hub by hub."), ("packing-list.html", "Tournament packing list", "The night-before checklist, so nothing gets left at home."), ("tournament-calendar.html", "Full tournament calendar", "All 180 upcoming Indiana events, month by month.")], label="Plan the weekend", primary="hotels.html") , "".join(cards), THIS_WEEKEND_NEXT,
+        %s%s
+      </section>""" % (THIS_WEEKEND_LABEL, next_strip([("tournament-calendar.html", "Full tournament calendar", "All 180 upcoming Indiana events, month by month."), ("packing-list.html", "Tournament packing list", "The night-before checklist, so nothing gets left at home.")], label="Plan the weekend", primary="tournament-calendar.html") , "".join(cards), THIS_WEEKEND_NEXT, STAYS_BLOCK,
                         next_block("Between tournaments",
                                    "The season is more than the bracket. Keep her swing alive, sort the gear, and know where the next roster spot is.",
                                    YOUTH_BETWEEN_ITEMS))
@@ -4917,7 +4913,7 @@ def best_bat_body():
             ("best-catcher.html", "Catcher&rsquo;s gear guide",
              "What a catcher actually needs, and what the team provides."),
             ("tournaments.html", "See where she&rsquo;ll swing it",
-             "180 Indiana tournaments, with registration and hotel links."),
+             "180 Indiana tournaments, with registration links."),
         ], label="After the bat")}
         <div class="grid">
 {cards}        </div>
@@ -5821,7 +5817,7 @@ ADULT_TOURNAMENTS = [
 # where no source showed one. Links are plain (non-affiliate) for now.
 HOTEL_HUBS = [
     dict(id="indianapolis-westfield", vrbo="https://vrbo.com/affiliate/O22kCOa", name="Indianapolis / Westfield",
-         intro="Two clusters about 30 miles apart: Grand Park in Westfield, and Indy Sports Park on the south side. Book Westfield for Grand Park weekends \u2014 it sells out first.",
+         intro="Two clusters about 30 miles apart: Grand Park in Westfield, and Indy Sports Park on the south side. Westfield rooms for Grand Park weekends tend to fill first.",
          hotels=[
             dict(name="Holiday Inn Express & Suites Westfield \u2013 Indianapolis",
                  area="Westfield, near Grand Park", address="18975 Sunny Dr, Westfield, IN 46074",
@@ -6057,7 +6053,7 @@ def hotels_body():
     # same date-matched Expedia links as this-weekend cards.
     _by_name = {e["name"]: e for e in TOURNAMENTS}
     _notes = {
-        "Ring in the Swing (USFA)": "Registration closed Dec 30 &mdash; if you&rsquo;re in, book the room tonight. Search opens on Brownsburg, the nearest hotel cluster to Lebanon.",
+        "Ring in the Swing (USFA)": "Registration closed Dec 30. Search opens on Brownsburg, the nearest hotel cluster to Lebanon.",
         "8th Annual Holiday Classic": "Search opens on Westfield, next to Noblesville, for Dec 31&ndash;Jan 3.",
     }
     dated_cards = ""
@@ -6079,9 +6075,9 @@ def hotels_body():
         <p class="lede">Where to stay for an Indiana softball tournament weekend &mdash; mid-range hotels near the fields in Indianapolis/Westfield, Fort Wayne, Evansville, South Bend, and Columbus. Prices are starting figures from the named source, not guaranteed tournament-weekend rates &mdash; tournament weekends run higher, especially in Westfield and on Notre Dame football weekends in South Bend.</p>
         <p class="note">Paid links: the hotel and Vrbo links on this page are tracked Expedia Group links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>. Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play and require their approved hotels.</p>
         <div style="height:16px"></div>
-        {next_strip([("#jan1-3-stays", "Playing Jan 1&ndash;3? Book that stay &rarr;", "Four Indiana indoor tournaments open the year &mdash; date-matched Expedia searches for Noblesville, Lafayette, Fort Wayne, and Lebanon. Check stay-to-play rules first."), ("this-weekend.html", "This weekend", "The Indiana tournaments playing this Friday to Sunday."), ("tournament-calendar.html", "Full tournament calendar", "All 180 upcoming Indiana events, month by month.")], label="Plan the weekend", primary="#jan1-3-stays")}
+        {next_strip([("this-weekend.html", "This weekend", "The Indiana tournaments playing this Friday to Sunday."), ("tournament-calendar.html", "Full tournament calendar", "All 180 upcoming Indiana events, month by month."), ("#jan1-3-stays", "Jan 1&ndash;3 stays", "Date-matched searches for Noblesville, Lafayette, Fort Wayne, and Lebanon, if you need a room. Check stay-to-play rules first.")], label="Plan the weekend", primary="this-weekend.html")}
         <section class="block" id="jan1-3-stays" style="scroll-margin-top:140px">
-          <h2>Playing Jan 1&ndash;3? Book the stay for that weekend</h2>
+          <h2>Jan 1&ndash;3 tournaments: stays by town</h2>
           <p class="sub">Four Indiana indoor tournaments open the year &mdash; Noblesville, Lafayette, Fort Wayne, and Lebanon. Each hotel link below opens an Expedia search already set to that event&rsquo;s dates, so you land on bookable rooms instead of a generic city page. Prefer a whole home for the team? The Vrbo links under each hub below cover the same towns.</p>
           <div class="grid">
 {dated_cards}          </div>
@@ -6089,10 +6085,10 @@ def hotels_body():
         <div style="height:16px"></div>
         <section class="block">
           <h2>Staying in an RV?</h2>
-          <p class="sub">Some families rent an RV for tournament weekends instead of booking hotel rooms &mdash; one rig sleeps the whole family, the kitchen saves on eating out, and there&rsquo;s no 11 AM checkout on game day. RV rentals in Indiana average $171 a night on RVShare (checked December 6, 2026). Our <a href="article-rv-tournament-weekend.html">RV tournament weekend guide</a> walks through how it works. Planning the trip around more than softball? Five 2027 weekends pair a tournament with a town festival in the same place &mdash; see <a href="festivals.html">Tournaments &amp; Town Festivals 2027</a> before you book the room. <a href="https://www.tkqlhce.com/click-101952818-15734916?url=https%3A%2F%2Frvshare.com%2Frv-rental%2Findiana" target="_blank" rel="noopener sponsored">Browse RV rentals in Indiana on RVShare &rarr;</a> You still need a site to park it &mdash; most complexes don&rsquo;t allow overnight parking at the fields, so book a campground near the fields: <a href="https://www.awin1.com/cread.php?awinmid=22326&amp;awinaffid=3172017&amp;clickref=softball-hotels" target="_blank" rel="noopener sponsored">find campgrounds on Campspot &rarr;</a> Peak summer weekends there book 60&ndash;90 days out, so reserve the site when you register for the tournament, not the week before.</p>
+          <p class="sub">Some families rent an RV for tournament weekends instead of booking hotel rooms &mdash; one rig sleeps the whole family, the kitchen saves on eating out, and there&rsquo;s no 11 AM checkout on game day. RV rentals in Indiana average $171 a night on RVShare (checked December 6, 2026). Our <a href="article-rv-tournament-weekend.html">RV tournament weekend guide</a> walks through how it works. Planning the trip around more than softball? Five 2027 weekends pair a tournament with a town festival in the same place &mdash; see <a href="festivals.html">Tournaments &amp; Town Festivals 2027</a> before you decide where to stay. <a href="https://www.tkqlhce.com/click-101952818-15734916?url=https%3A%2F%2Frvshare.com%2Frv-rental%2Findiana" target="_blank" rel="noopener sponsored">Browse RV rentals in Indiana on RVShare &rarr;</a> You still need a site to park it &mdash; most complexes don&rsquo;t allow overnight parking at the fields, so reserve a campground near the fields: <a href="https://www.awin1.com/cread.php?awinmid=22326&amp;awinaffid=3172017&amp;clickref=softball-hotels" target="_blank" rel="noopener sponsored">find campgrounds on Campspot &rarr;</a> Peak summer weekends there are often reserved 60&ndash;90 days out.</p>
         </section>
         <div style="height:16px"></div>
-{sections}        {next_block("Plan the rest of the weekend", "Booked the room? Line up the rest of the trip.", [("packing-list.html", "Tournament packing list", "The night-before checklist, so nothing gets left at home."), ("tournament-cost-calculator.html", "What the weekend costs", "Entry fee, hotel, driving, and food, added up honestly."), ("article-rv-tournament-weekend.html", "RV instead of a hotel?", "Renting a rig for the weekend, worked through honestly."), ("festivals.html", "Tournaments &amp; town festivals", "Five 2027 weekends where a festival lands on a tournament.")], primary="packing-list.html")}
+{sections}        {next_block("Plan the rest of the weekend", "Line up the rest of the trip.", [("packing-list.html", "Tournament packing list", "The night-before checklist, so nothing gets left at home."), ("tournament-cost-calculator.html", "What the weekend costs", "Entry fee, hotel, driving, and food, added up honestly."), ("article-rv-tournament-weekend.html", "RV instead of a hotel?", "Renting a rig for the weekend, worked through honestly."), ("festivals.html", "Tournaments &amp; town festivals", "Five 2027 weekends where a festival lands on a tournament.")], primary="packing-list.html")}
       </section>"""
 
 
