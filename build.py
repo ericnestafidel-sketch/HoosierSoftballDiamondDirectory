@@ -68,6 +68,8 @@ STYLE = STYLE.replace("</style>", """  .buybtn { display:block; background:var(-
   .nextcard:hover { border-color:var(--navy); }
   .nextcard .t { display:block; font-weight:800; color:var(--navy); margin-bottom:3px; }
   .nextcard .d { display:block; font-size:.88rem; color:var(--muted); line-height:1.4; }
+  .nextcard .cardimg { width:100%; height:110px; object-fit:cover; border-radius:8px; display:block; margin:0 0 10px; }
+  .pickimg { width:100%; height:220px; object-fit:contain; background:#fff; border-radius:8px; display:block; margin:8px 0 4px; }
   .pathcards { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin:18px 0 20px; }
   .pathcards .nextcard { padding:16px 18px; }
   .pathcards .t { font-size:1.1rem; }
@@ -177,11 +179,41 @@ BUILT = {"index.html", "cages.html", "first-season.html",
 # Every landing page gets an obvious, intent-matched next click: a compact
 # strip near the top and a block at the natural exit point. Internal links
 # only; hotel links stay on travel pages.
+CARD_PHOTOS = {
+    'bat-size-calculator.html': ('photo-bat-on-dirt-768.webp', 'A fastpitch bat lying on the dirt by home plate'),
+    'bat-sizing.html': ('photo-bat-on-dirt-768.webp', 'A fastpitch bat lying on the dirt by home plate'),
+    'best-glove.html': ('photo-glove-wall-768.webp', 'Rows of softball gloves on a shop display wall'),
+    'glove-sizing.html': ('photo-fielder-768.webp', 'A young infielder in ready position with her glove up'),
+    'article-breaking-in-fastpitch-glove.html': ('photo-glove-wall-768.webp', 'Rows of softball gloves on a shop display wall'),
+    'cages.html': ('photo-batter-contact-768.webp', 'A fastpitch batter making contact at home plate'),
+    'best-catcher.html': ('photo-catcher-768.webp', 'A fastpitch catcher in her crouch behind the plate'),
+    'tournaments.html': ('photo-tournament-field-768.webp', 'A softball tournament field under a blue sky'),
+    'tournament-calendar.html': ('photo-tournament-field-768.webp', 'A softball tournament field under a blue sky'),
+    'best-helmets.html': ('photo-helmet-768.webp', 'A player looking through the faceguard of her batting helmet'),
+    'best-batting-gloves.html': ('photo-batter-gloves-768.webp', 'A batter in her helmet gripping the bat, batting gloves on'),
+    'best-practice-softballs.html': ('photo-softball-768.webp', 'A yellow fastpitch softball, close up'),
+    'article-winter-cages-training.html': ('photo-batter-catcher-768.webp', 'A young batter at the plate with the catcher behind her'),
+    'best-bat.html': ('photo-bat-swing-768.webp', 'A fastpitch batter mid-swing at home plate'),
+    'this-weekend.html': ('photo-tournament-field-12u-768.webp', 'A youth softball tournament field during a game'),
+    '#jan1-3-stays': ('photo-hotel-768.webp', 'A mid-range hotel exterior of the kind tournament families book'),
+    'packing-list.html': ('photo-gear-rack-768.webp', 'A team bat rack and gear by the dugout fence'),
+    'tournament-cost-calculator.html': ('photo-14u-batter.webp', 'A 14U batter at the plate during a tournament game'),
+    'article-rv-tournament-weekend.html': ('photo-rv-park-768.webp', 'Rows of RVs parked at a campground'),
+    'festivals.html': ('photo-fair-768.webp', 'A small-town fair game booth with stuffed-animal prizes'),
+    'league-age-calculator.html': ('photo-league-age-768.webp', 'A youth softball team in a huddle with gloves up'),
+    'travel-teams.html': ('photo-rec-leagues-768.webp', 'Youth softball players in a game on a dirt infield'),
+}
+
 def next_strip(items, cls="nextstrip", label="Your next step", primary=None):
-    cards = "".join(
-        '<a class="nextcard%s" href="%s"><span class="t">%s</span>'
-        '<span class="d">%s</span></a>' % (" primary" if href == primary else "", href, title, why)
-        for href, title, why in items)
+    def _card(href, title, why):
+        img = ""
+        if href in CARD_PHOTOS:
+            src, alt = CARD_PHOTOS[href]
+            img = '<img class="cardimg" src="%s" alt="%s" loading="lazy" />' % (src, alt)
+        return ('<a class="nextcard%s" href="%s">%s<span class="t">%s</span>'
+                '<span class="d">%s</span></a>'
+                % (" primary" if href == primary else "", href, img, title, why))
+    cards = "".join(_card(href, title, why) for href, title, why in items)
     return '<nav class="%s" aria-label="%s">%s</nav>' % (cls, label, cards)
 
 def next_block(title, sub, items, primary=None):
@@ -744,9 +776,9 @@ def cages_body():
     # Dec 31 bounce fix: first-screen next-step strip (was hand-edit only in
     # cages.html; mirrored here so a rebuild keeps it). No hotel links.
     _cages_strip = ('<nav class="nextstrip" aria-label="Start here">'
-        '<a class="nextcard primary" href="article-winter-cages-training.html"><span class="t">Winter training plan &rarr;</span><span class="d">Walk-in lanes vs memberships vs lessons, and what each one really costs.</span></a>'
-        '<a class="nextcard" href="bat-size-calculator.html"><span class="t">Bat size check &rarr;</span><span class="d">Before a winter of reps, make sure the bat in her bag still fits.</span></a>'
-        '<a class="nextcard" href="tournament-calendar.html"><span class="t">January deadlines &rarr;</span><span class="d">Entry closings Jan 1, Jan 3 and Jan 22 &mdash; check the calendar before a door closes.</span></a></nav>')
+        '<a class="nextcard primary" href="article-winter-cages-training.html"><img class="cardimg" src="photo-batter-catcher-768.webp" alt="A young batter at the plate with the catcher behind her" loading="lazy" /><span class="t">Winter training plan &rarr;</span><span class="d">Walk-in lanes vs memberships vs lessons, and what each one really costs.</span></a>'
+        '<a class="nextcard" href="bat-size-calculator.html"><img class="cardimg" src="photo-bat-on-dirt-768.webp" alt="A fastpitch bat lying on the dirt by home plate" loading="lazy" /><span class="t">Bat size check &rarr;</span><span class="d">Before a winter of reps, make sure the bat in her bag still fits.</span></a>'
+        '<a class="nextcard" href="tournament-calendar.html"><img class="cardimg" src="photo-tournament-field-768.webp" alt="A softball tournament field under a blue sky" loading="lazy" /><span class="t">January deadlines &rarr;</span><span class="d">Entry closings Jan 1, Jan 3 and Jan 22 &mdash; check the calendar before a door closes.</span></a></nav>')
     if 'class="nextstrip"' not in section:
         section = section.replace(
             "what each one really costs.</p>",
@@ -834,9 +866,9 @@ def home_body():
         <div class="dailycaption"><span id="dailycap"><strong>Today:</strong> Contact. The swing she brings to March is built in winter.</span><span id="dailycredit">Photo: dave_hensley via Wikimedia Commons (CC BY-SA 2.0)</span></div>
 
         <nav class="nextstrip pathcards" aria-label="Start here">
-          <a class="nextcard primary" href="tournaments.html"><span class="t">Tournaments &rarr;</span><span class="d">180 upcoming Indiana youth tournaments listed, January to October &mdash; dates, fees, and divisions.</span></a>
-          <a class="nextcard" href="cages.html"><span class="t">Cages near you &rarr;</span><span class="d">32 indoor cages and training facilities across Indiana, with hours and what each one costs.</span></a>
-          <a class="nextcard" href="best-bat.html"><span class="t">Best bats &amp; Bat Finder &rarr;</span><span class="d">Six verified fastpitch bat picks by division, swing, and budget &mdash; start with the Bat Finder.</span></a>
+          <a class="nextcard primary" href="tournaments.html"><img class="cardimg" src="photo-tournament-field-768.webp" alt="A softball tournament field under a blue sky" loading="lazy" /><span class="t">Tournaments &rarr;</span><span class="d">180 upcoming Indiana youth tournaments listed, January to October &mdash; dates, fees, and divisions.</span></a>
+          <a class="nextcard" href="cages.html"><img class="cardimg" src="photo-batter-contact-768.webp" alt="A fastpitch batter making contact at home plate" loading="lazy" /><span class="t">Cages near you &rarr;</span><span class="d">32 indoor cages and training facilities across Indiana, with hours and what each one costs.</span></a>
+          <a class="nextcard" href="best-bat.html"><img class="cardimg" src="photo-bat-swing-768.webp" alt="A fastpitch batter mid-swing at home plate" loading="lazy" /><span class="t">Best bats &amp; Bat Finder &rarr;</span><span class="d">Six verified fastpitch bat picks by division, swing, and budget &mdash; start with the Bat Finder.</span></a>
         </nav>
 
         <div class="searchbar homesearchrow" role="search">
@@ -1448,7 +1480,7 @@ def article_body(a):
     # Jan 2, 2027 (Eric, stays felt slimy): stay note sits BELOW the article
     # prose as an optional bottom section, never a first-screen CTA.
     bottom_callout = """<div class="callout"><strong>Staying overnight in January? (optional)</strong> The first weekend is Jan 1&ndash;3, 2027 &mdash; Noblesville, Lafayette, Fort Wayne, and Lebanon (Ring in the Swing, Jan 2&ndash;3, closed registration Dec 30). If you need a room, our <a href="hotels.html">hotels page</a> lists where to stay by tournament town, with date-matched searches for that weekend. Paid links: the hotel links on the hotels page are tracked Expedia Group links &mdash; if you book through one, Expedia pays the site a small commission at no extra cost to you (<a href="disclosure.html">Affiliate Disclosure</a>). Check your event&rsquo;s housing rules first &mdash; some tournaments are stay-to-play and require their approved hotels.</div>
-        <nav class="nextstrip" aria-label="Your next step"><a class="nextcard primary" href="this-weekend.html"><span class="t">Playing Jan 1&ndash;3? &rarr;</span><span class="d">The four tournaments opening the year, with registration links.</span></a><a class="nextcard" href="hotels.html"><span class="t">Hotels near the fields &rarr;</span><span class="d">Where to stay by tournament town &mdash; check stay-to-play rules first.</span></a><a class="nextcard" href="cages.html"><span class="t">Cages near you &rarr;</span><span class="d">Keep hitting between January weekends.</span></a></nav>
+        <nav class="nextstrip" aria-label="Your next step"><a class="nextcard primary" href="this-weekend.html"><img class="cardimg" src="photo-tournament-field-12u-768.webp" alt="A youth softball tournament field during a game" loading="lazy" /><span class="t">Playing Jan 1&ndash;3? &rarr;</span><span class="d">The four tournaments opening the year, with registration links.</span></a><a class="nextcard" href="hotels.html"><span class="t">Hotels near the fields &rarr;</span><span class="d">Where to stay by tournament town &mdash; check stay-to-play rules first.</span></a><a class="nextcard" href="cages.html"><img class="cardimg" src="photo-batter-contact-768.webp" alt="A fastpitch batter making contact at home plate" loading="lazy" /><span class="t">Cages near you &rarr;</span><span class="d">Keep hitting between January weekends.</span></a></nav>
         """ if a["slug"] == "article-indiana-winter-indoor-tournaments.html" else ""
     next_items = ARTICLE_NEXT.get(a["slug"], ARTICLE_NEXT_DEFAULT)
     return f"""<section class="page active">
@@ -3570,7 +3602,7 @@ def travel_teams_body():
         <div class="crumb">Parent guide</div>
         <h1 class="pagetitle">West Central Indiana Travel Softball Teams</h1>
         <p class="lede">Travel fastpitch teams based in west-central Indiana &mdash; Boone, Clay, Clinton, Fountain, Hendricks, Montgomery, Parke, Putnam, Tippecanoe, and Vermillion counties. Find a team near you, then follow its own page for the details.</p>
-        <nav class="nextstrip" aria-label="Start here"><a class="nextcard primary" href="best-bat.html"><span class="t">Pick her tryout bat &rarr;</span><span class="d">Six fastpitch bats by age and budget, prices checked &mdash; the right length and drop for a private tryout.</span></a><a class="nextcard" href="tryouts.html"><span class="t">Open roster spots &rarr;</span><span class="d">Private tryouts and interest forms open right now, verified on the team&rsquo;s own page.</span></a><a class="nextcard" href="cages.html"><span class="t">Winter swings near you &rarr;</span><span class="d">Indoor cages and training facilities across Indiana to get tryout-ready before spring.</span></a></nav>
+        <nav class="nextstrip" aria-label="Start here"><a class="nextcard primary" href="best-bat.html"><img class="cardimg" src="photo-bat-swing-768.webp" alt="A fastpitch batter mid-swing at home plate" loading="lazy" /><span class="t">Pick her tryout bat &rarr;</span><span class="d">Six fastpitch bats by age and budget, prices checked &mdash; the right length and drop for a private tryout.</span></a><a class="nextcard" href="tryouts.html"><span class="t">Open roster spots &rarr;</span><span class="d">Private tryouts and interest forms open right now, verified on the team&rsquo;s own page.</span></a><a class="nextcard" href="cages.html"><img class="cardimg" src="photo-batter-contact-768.webp" alt="A fastpitch batter making contact at home plate" loading="lazy" /><span class="t">Winter swings near you &rarr;</span><span class="d">Indoor cages and training facilities across Indiana to get tryout-ready before spring.</span></a></nav>
         <p class="note"><strong>Last updated Dec 9, 2026 &mdash; %d teams in %d counties.</strong> This is a static list of teams &mdash; no tryout dates or open roster spots are listed here. Coverage is partial: a team may have formed since this list was checked, and coaches change. A link goes to the team&rsquo;s own Facebook page or website; where a team has no public page, that is stated rather than guessed. If a link is wrong or a team is missing, <a href="contact.html">tell us</a> and it gets checked and added.</p>
 %s
         <section class="block">
@@ -3772,7 +3804,7 @@ def tryouts_body():
         <div class="crumb">Directory</div>
         <h1 class="pagetitle">Indiana Fastpitch Softball Tryouts &amp; Open Roster Spots</h1>
         <p class="lede">Travel teams looking for players right now &mdash; and the programs to watch for the next tryout cycle. Every listing below was verified on the team&rsquo;s own page or form.</p>
-        <nav class="nextstrip" aria-label="Start here"><a class="nextcard primary" href="league-age-calculator.html"><span class="t">Which division is she? &rarr;</span><span class="d">Her league age and division from one birthdate, before you contact a team.</span></a><a class="nextcard" href="travel-teams.html"><span class="t">Travel teams by county &rarr;</span><span class="d">Every west-central Indiana team, not just the open spots below.</span></a><a class="nextcard" href="best-bat.html"><span class="t">Pick her tryout bat &rarr;</span><span class="d">Six fastpitch bats by age and budget, prices checked &mdash; the right length and drop for a private tryout.</span></a></nav>
+        <nav class="nextstrip" aria-label="Start here"><a class="nextcard primary" href="league-age-calculator.html"><img class="cardimg" src="photo-league-age-768.webp" alt="A youth softball team in a huddle with gloves up" loading="lazy" /><span class="t">Which division is she? &rarr;</span><span class="d">Her league age and division from one birthdate, before you contact a team.</span></a><a class="nextcard" href="travel-teams.html"><img class="cardimg" src="photo-rec-leagues-768.webp" alt="Youth softball players in a game on a dirt infield" loading="lazy" /><span class="t">Travel teams by county &rarr;</span><span class="d">Every west-central Indiana team, not just the open spots below.</span></a><a class="nextcard" href="best-bat.html"><img class="cardimg" src="photo-bat-swing-768.webp" alt="A fastpitch batter mid-swing at home plate" loading="lazy" /><span class="t">Pick her tryout bat &rarr;</span><span class="d">Six fastpitch bats by age and budget, prices checked &mdash; the right length and drop for a private tryout.</span></a></nav>
         <p class="note"><strong>Checked Dec 2, 2026.</strong> The 2027 tryout season is mostly over &mdash; most Indiana travel teams held tryouts July through October 2026 and rosters are set. What is open right now is private tryouts and interest forms, and that is all that is listed here. Tryouts move fast &mdash; confirm on the team&rsquo;s own page before you drive. For the full list of west-central Indiana travel teams &mdash; every team by county, not just open spots &mdash; see <a href="travel-teams.html">West Central Indiana Travel Softball Teams</a>. New to the game? Start with a <a href="rec-leagues.html">rec league</a> &mdash; most girls play a season or two of rec before travel. Not sure which division she belongs in? The <a href="league-age-calculator.html">league age calculator</a> gives it from her birthdate.</p>
         <section class="block">
           <h2>Open now</h2>
@@ -4197,6 +4229,15 @@ _BATTING_GLOVE_PATTERN = {
         pricenote="About $26 on Amazon (Mavtrax, Oct 28, 2026); $27.99 at Easton (checked Nov 15, 2026). Prices vary by size and color \u2014 check the listing."),
 }
 
+_GLOVE_IMG = {
+    'Rawlings Liberty Advanced 12"': "rawlings-liberty-advanced-12.jpg",
+    'Wilson A2000 Fastpitch 12"': "wilson-a2000-fastpitch-12.jpg",
+    'Wilson A1000 IF12 12"': "wilson-a1000-if12.jpg",
+    'Mizuno MVP Prime 12.5"': "mizuno-mvp-prime-125.jpg",
+    'Rawlings Heart of the Hide R2G 12.5"': "rawlings-hoh-r2g-125.jpg",
+    'Rawlings Sure Catch Youth Softball 11.5"': "rawlings-sure-catch-115.jpg",
+}
+
 def best_glove_body():
     cards = ""
     rows = ""
@@ -4211,6 +4252,7 @@ def best_glove_body():
         bullets = "".join(f"            <li>{x}</li>\n" for x in p["bullets"])
         cards += f"""<article class="card pick">
           <div><span class="tag red">{g["tag"]}</span></div>
+          <img class="pickimg" src="products/{_GLOVE_IMG[g["name"]]}" alt="{g["name"]} fastpitch glove" loading="lazy" />
           <h3>{g["name"]}</h3>
           <p class="meta">Best for: {g["best"]}</p>
           <p class="note">Sizes: {g["sizes"]}</p>
@@ -4762,6 +4804,14 @@ def best_bat_body():
         "cf": "The most consistent feel in the lineup, year after year. DeMarini calls the -11 preferred by young contact hitters and slappers, and at 12U and 14U it is a staple.",
         "mantra": "Flagship feel without the flagship price &mdash; a two-piece composite with a big sweet spot and strong gap power. The list price is $399.99, but street deals run $180&ndash;$230, so shop around before you buy.",
     }
+    _PICK_IMG = {
+        "ghost-og": "easton-ghost-og-2027.jpg",
+        "ghost-advanced": "easton-ghost-advanced-2026.jpg",
+        "lxt": "louisville-lxt-2027.jpg",
+        "kryo": "louisville-kryo-2026.jpg",
+        "cf": "demarini-cf-2026.jpg",
+        "mantra": "rawlings-mantra-2026.jpg",
+    }
     finder_data = {}
     cards = ""
     rows = ""
@@ -4781,6 +4831,7 @@ def best_bat_body():
         bullets = "".join(f"            <li>{x}</li>\n" for x in p["bullets"])
         cards += f"""<article class="card pick">
           <div><span class="tag red">{b["tag"]}</span></div>
+          <img class="pickimg" src="products/{_PICK_IMG[slug]}" alt="{b["name"]} fastpitch bat" loading="lazy" />
           <h3>{b["name"]}</h3>
           <p class="meta">Best for: {b["best"]}</p>
           <p class="note">Drops: {b["drops"]}</p>
